@@ -12,12 +12,15 @@ A file is SKIPPED when:
     - a matching <name>_ar.json exists     (already translated)
     - it contains no questions array       (not a question file)
 
+Translation, glossary, model and cost: translate_questions.py and core_link.py
+(the shared core of translate-he-ar).
+
 Usage:
-    python3 translate_all.py -g glossary.csv
-    python3 translate_all.py questions/ -g glossary.csv --dry-run
+    python3 translate_all.py units/unit4/4.1 --dry-run
+    python3 translate_all.py units/unit4/4.1
 
 Requirements:
-    translate_questions.py must sit in the same folder as this script.
+    translate_questions.py and core_link.py in the same folder as this script.
     pip install openai openpyxl
     export OPENAI_API_KEY="sk-..."
 """
@@ -33,27 +36,18 @@ try:
 except ImportError:
     print("Error: translate_questions.py must be in the same folder as this script.")
     sys.exit(1)
-
-from openai import OpenAI
+import core_link
 
 
 SUFFIX = "_ar"
 
 
 def load_questions(path: Path):
-    """Returns the Hebrew questions list, or None if this isn't a question file."""
+    """Returns ("ok", questions), or ("skip"/"error", reason)."""
     try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
+        questions = tq.load_questions(path)
     except (json.JSONDecodeError, UnicodeDecodeError) as e:
         return ("error", f"invalid JSON — {e}")
-
-    if isinstance(data, list):
-        questions = data
-    elif isinstance(data, dict):
-        questions = data.get("questionsHe") or data.get("questions") or []
-    else:
-        questions = []
 
     if not isinstance(questions, list) or not questions:
         return ("skip", "no questions array")
@@ -88,7 +82,7 @@ def scan_folder(folder: Path, recursive: bool, force: bool):
 
 
 def translate_file(client, path: Path, questions: list, glossary: list,
-                   full_glossary: bool):
+                   full_glossary: bool, include_unapproved: bool):
     """
     Translates one file. Writes the outputs only after all questions succeeded,
     so a failure never leaves a half-written translation behind.
@@ -98,29 +92,22 @@ def translate_file(client, path: Path, questions: list, glossary: list,
     total = len(questions)
 
     for i, q in enumerate(questions, 1):
-        active = glossary if full_glossary else tq.relevant_glossary(glossary, q)
-        print(f"    question {i}/{total} ({len(active)} terms)...",
-              end=" ", flush=True)
+        print(f"    question {i}/{total}...", end=" ", flush=True)
         try:
-            ar_q = tq.translate_question(client, q, active)
+            ar_q, n_terms, problems = tq.translate_one(client, q, glossary, full_glossary,
+                                                       include_unapproved)
         except Exception as e:
             print("FAILED")
             return False, f"question {i}: {e}", warnings
 
         ar_questions.append(ar_q)
-        missing = tq.check_glossary_usage(active, q, ar_q)
-        if missing:
-            warnings.append((i, missing))
-            print(f"done — check: {', '.join(missing)}")
+        if problems:
+            warnings.append((i, problems))
+            print(f"done ({n_terms} terms) — check: {', '.join(problems)}")
         else:
-            print("done")
+            print(f"done ({n_terms} terms)")
 
-    json_out  = path.parent / f"{path.stem}{SUFFIX}.json"
-    excel_out = path.parent / f"{path.stem}_review.xlsx"
-
-    with open(json_out, "w", encoding="utf-8") as f:
-        json.dump({"questionsAr": ar_questions}, f, ensure_ascii=False, indent=2)
-    tq.save_excel(questions, ar_questions, str(excel_out), glossary)
+    json_out, excel_out = tq.write_outputs(path, questions, ar_questions, glossary)
 
     return True, f"{json_out.name} + {excel_out.name}", warnings
 
@@ -142,56 +129,18 @@ WHAT IT DOES:
 HOW TO RUN
 ----------
 
-    python3 translate_all.py <folder> -g <glossary.csv> [options]
+    python3 translate_all.py <folder> [options]
 
     <folder>   Folder holding the question JSON files.
                Optional — defaults to the folder you are running from.
 
 Example:
 
-    python3 translate_all.py data/questions -g config/glossary.csv
+    python3 translate_all.py units/unit4/4.1 --dry-run
 
 The script first prints the plan — which files will be translated and which
 are skipped and why — and asks for confirmation before spending any API calls.
-Add --dry-run to see the plan and stop there.
-
-
-WHERE THE FILES CAN LIVE
-------------------------
-    Only one thing is fixed: translate_all.py and translate_questions.py must
-    sit in the SAME folder, because the first imports the second.
-
-    Everything else is free. The question folder and the glossary are ordinary
-    paths — relative or absolute — and they may live anywhere:
-
-        project/
-          scripts/     translate_all.py, translate_questions.py
-          config/      glossary.csv
-          data/questions/   while_level01.json, for_level02.json
-
-    From the project root, using relative paths:
-        python3 scripts/translate_all.py data/questions -g config/glossary.csv
-
-    From anywhere, using absolute paths:
-        python3 /home/user/project/scripts/translate_all.py \\
-                /home/user/project/data/questions \\
-                -g /home/user/project/config/glossary.csv
-
-    From inside the scripts folder, walking up:
-        cd scripts
-        python3 translate_all.py ../data/questions -g ../config/glossary.csv
-
-    Output is always written NEXT TO EACH SOURCE FILE — inside the question
-    folder — never into the folder you happened to run the command from.
-
-    If your layout is fixed, a one-line shell script at the project root saves
-    the typing:
-
-        #!/bin/bash
-        # translate.sh
-        python3 scripts/translate_all.py data/questions -g config/glossary.csv "$@"
-
-    Then just:  ./translate.sh --dry-run    or    ./translate.sh -y
+Add --dry-run to see the plan and a cost estimate, and stop there.
 
 
 OUTPUT (per translated file, saved next to the source file):
@@ -201,10 +150,10 @@ OUTPUT (per translated file, saved next to the source file):
 
 OPTIONS
 -------
-    -g, --glossary <csv>   CSV file with a Hebrew->Arabic terminology table.
-                           Same format as translate_questions.py.
-    --dry-run              Show the plan and exit. No API calls, no files
-                           written, no API key needed.
+    -g, --glossary <csv>   Glossary CSV. Default: glossary.csv of translate-he-ar
+                           (see core_link.py).
+    --dry-run              Show the plan and a cost estimate, and exit. No API
+                           calls, no files written, no API key needed.
     -y, --yes              Skip the confirmation prompt.
     -f, --force            Re-translate files that already have an _ar.json,
                            overwriting the previous output.
@@ -218,30 +167,8 @@ OPTIONS
 
 SETUP (one time only)
 ---------------------
-    1. Activate the virtual environment:
-           source venv/bin/activate
-    2. Install dependencies:
-           pip install openai openpyxl
-    3. Set your OpenAI API key:
-           export OPENAI_API_KEY="sk-..."
-
-
-EXAMPLES
---------
-    See the plan without translating anything:
-        python3 translate_all.py data/questions -g config/glossary.csv --dry-run
-
-    Translate everything not yet translated:
-        python3 translate_all.py data/questions -g config/glossary.csv
-
-    Same, without the confirmation prompt:
-        python3 translate_all.py data/questions -g config/glossary.csv -y
-
-    Include subfolders:
-        python3 translate_all.py data -g config/glossary.csv -r
-
-    Re-translate files that already have an _ar.json:
-        python3 translate_all.py data/questions -g config/glossary.csv --force
+    export OPENAI_API_KEY="sk-..."          (never in a file)
+    export TRANSLATE_MODEL=<model id>       (optional; default in core.py)
 """)
 
 
@@ -265,7 +192,15 @@ def main():
              "--full-glossary", "--include-unapproved", "--stop-on-error"}
     args = [a for a in args if a not in flags]
 
-    glossary_path = tq.take_value(args, "--glossary") or tq.take_value(args, "-g")
+    glossary_path = None
+    for flag in ("--glossary", "-g"):
+        if flag in args:
+            i = args.index(flag)
+            if i + 1 >= len(args):
+                print(f"Error: {flag} requires a value.")
+                sys.exit(1)
+            glossary_path = args[i + 1]
+            del args[i:i + 2]
 
     unknown = [a for a in args if a.startswith("-")]
     if unknown:
@@ -302,32 +237,17 @@ def main():
         print(f"  - {path.name:<32} {len(questions)} questions")
     print()
 
+    # ─── Glossary and estimate ───────────────────────────────────
+    core_link.run_header()
+    glossary = core_link.load_glossary(glossary_path)
+    all_questions = [q for _, qs in todo for q in qs]
+    core_link.print_estimate(*tq.estimate(all_questions, glossary, full_glossary,
+                                          include_unappr))
+    print()
+
     if dry_run:
         print("Dry run — nothing was translated.")
         sys.exit(0)
-
-    # ─── Glossary ────────────────────────────────────────────────
-    if glossary_path:
-        gp = Path(glossary_path)
-        if not gp.exists():
-            print(f"Error: glossary file '{gp}' not found.")
-            sys.exit(1)
-        try:
-            glossary, stats = tq.load_glossary(gp, {}, include_unappr)
-        except ValueError as e:
-            print(f"Error: {e}")
-            sys.exit(1)
-        tq.report_glossary(glossary, stats, gp)
-        print()
-    else:
-        glossary = tq.DEFAULT_GLOSSARY
-        print(f"Glossary: {len(glossary)} built-in terms "
-              f"(use -g <csv> to supply your own)\n")
-
-    if not tq.API_KEY:
-        print("Error: OPENAI_API_KEY is not set.")
-        print("Run: export OPENAI_API_KEY='sk-...'")
-        sys.exit(1)
 
     if not assume_yes:
         answer = input(f"Translate {len(todo)} file(s), "
@@ -338,13 +258,13 @@ def main():
         print()
 
     # ─── Run ─────────────────────────────────────────────────────
-    client = OpenAI(api_key=tq.API_KEY)
+    client = core_link.make_client()
     done, failed, all_warnings = [], [], []
 
     for n, (path, questions) in enumerate(todo, 1):
         print(f"[{n}/{len(todo)}] {path.name}")
         ok, message, warnings = translate_file(client, path, questions,
-                                               glossary, full_glossary)
+                                               glossary, full_glossary, include_unappr)
         if ok:
             done.append((path, message))
             print(f"    -> {message}\n")
@@ -368,9 +288,11 @@ def main():
             print(f"  {path.name}: {message}")
         print("  These files were left untranslated — re-run to retry them.")
 
+    core_link.print_cost()
+
     if all_warnings:
-        print("\nGlossary check — questions whose Arabic may not follow the "
-              "glossary:")
+        print("\nCheck these questions — glossary term missing in the Arabic, "
+              "or Hebrew left:")
         for name, warnings in all_warnings:
             for num, terms in warnings:
                 print(f"  {name} question {num}: {', '.join(terms)}")

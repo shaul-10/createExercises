@@ -1,0 +1,982 @@
+{
+ "core_version": "v2",
+ "filtering": {
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#1": [
+   "אורך",
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "אופרטור",
+   "מחלק",
+   "ביטוי בוליאני",
+   "מספר",
+   "סטטי"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#2": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "תווים",
+   "אופרטור",
+   "מחלק",
+   "ביטוי בוליאני",
+   "אחרת",
+   "מספר",
+   "גדול",
+   "סטטי"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#3": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "טווח",
+   "אופרטור",
+   "מחלק",
+   "ביטוי בוליאני",
+   "מספר",
+   "סטטי",
+   "הגרלה",
+   "טסט"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#4": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "אופרטור",
+   "מחלק",
+   "דיוק",
+   "ביטוי בוליאני",
+   "מספר",
+   "סטטי"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#5": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "אופרטור",
+   "מחלק",
+   "ביטוי בוליאני",
+   "מספר",
+   "גדול",
+   "תיעוד",
+   "סטטי"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#6": [
+   "אורך",
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "אופרטור",
+   "מחלק",
+   "ביטוי בוליאני",
+   "מספר",
+   "סטטי"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#7": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "קובץ",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "אופרטור",
+   "מחלק",
+   "נקודה",
+   "ביטוי בוליאני",
+   "מספר",
+   "תיעוד",
+   "סטטי",
+   "סיומת"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#8": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "כוכביות",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "אופרטור",
+   "מחלק",
+   "ספרות",
+   "ביטוי בוליאני",
+   "מספר",
+   "סטטי"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#9": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "אופרטור",
+   "מחלק",
+   "ספרות",
+   "ביטוי בוליאני",
+   "מספר",
+   "סטטי",
+   "אקראי",
+   "הגרלה",
+   "טסט"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#10": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "קולט",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "אופרטור",
+   "מחלק",
+   "הפלט",
+   "ספרות",
+   "ביטוי בוליאני",
+   "מספר",
+   "תיעוד",
+   "סטטי"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#11": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "אופרטור",
+   "מחלק",
+   "ספרות",
+   "ביטוי בוליאני",
+   "מספר",
+   "תיעוד",
+   "סטטי"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#12": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "סוג",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "דוגמאות",
+   "תווים",
+   "אופרטור",
+   "מחלק",
+   "ספרות",
+   "ביטוי בוליאני",
+   "מספר",
+   "גדול",
+   "סיסמה",
+   "סטטי",
+   "אקראי",
+   "הגרלה",
+   "טסט"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_codeQ_heb.xml#13": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "מחשב",
+   "משתמש",
+   "מריץ",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "תוצאה",
+   "דוגמאות",
+   "משתנים",
+   "אופרטור",
+   "מחלק",
+   "ביטוי בוליאני",
+   "מספר",
+   "גדול",
+   "סטטי",
+   "הגרלה"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#1": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "אובייקט",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "שם המחלקה",
+   "תוכנית ראשית",
+   "המרה",
+   "אופרטור",
+   "מחלק",
+   "ביטוי בוליאני",
+   "מספר",
+   "בנאי",
+   "סטטי",
+   "מצביע"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#2": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "טווח",
+   "אופרטור",
+   "ביטוי בוליאני",
+   "מספר",
+   "גדול"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#3": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "טווח",
+   "אופרטור",
+   "כפל",
+   "ביטוי בוליאני",
+   "מספר",
+   "אקראי"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#4": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "שגיאת קומפילציה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "אופרטור",
+   "ביטוי בוליאני",
+   "מספר"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#5": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "ביטוי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "תווים",
+   "אופרטור",
+   "ביטוי בוליאני",
+   "מספר"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#6": [
+   "אינדקס",
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "אופרטור",
+   "מחלק",
+   "ביטוי בוליאני",
+   "מספר",
+   "תיעוד"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#7": [
+   "אינדקס",
+   "אורך",
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "ריצה",
+   "תוצאה",
+   "אופרטור",
+   "ביטוי בוליאני",
+   "מספר"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#8": [
+   "אינדקס",
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "אופרטור",
+   "דיוק",
+   "הפלט",
+   "לעצור",
+   "ביטוי בוליאני",
+   "מספר"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#9": [
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "משתמש",
+   "סוג",
+   "תוכנית ראשית",
+   "המרה",
+   "אופרטור",
+   "הפלט",
+   "ביטוי בוליאני",
+   "מספר",
+   "פרמטר"
+  ],
+  "units/unit3/3.3/examples/useObject_3.3_02.json#10": [
+   "אינדקס",
+   "אורך",
+   "שיטה סטטית",
+   "שיטה",
+   "לולאה",
+   "השמה",
+   "מספר שלם",
+   "מספר ממשי",
+   "משתנה",
+   "מחלקה",
+   "תוכנית",
+   "פלט",
+   "קלט",
+   "תנאי",
+   "הדפסה",
+   "מחרוזת",
+   "ערך",
+   "טיפוס",
+   "קולט",
+   "משתמש",
+   "תוכנית ראשית",
+   "המרה",
+   "טווח",
+   "אופרטור",
+   "ביטוי בוליאני",
+   "מספר",
+   "פרמטר",
+   "אקראי"
+  ]
+ },
+ "xml_requests": [
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nאורך = طول\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nאופרטור = عامل\nמחלק = المقسوم عليه\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nסטטי = ثابت"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 1 – שיטות של אובייקט – המילה הארוכה\n[2] כתבו שיטה סטטית:\n[3] השיטה מקבלת שתי מילים ומחזירה את הארוכה מביניהן. אם אורכן שווה, השיטה מחזירה את המילה הראשונה.\n[4] דוגמאות ריצה:\n[5] הורידו את המחלקה\n[6] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nתווים = رموز\nאופרטור = عامل\nמחלק = المقسوم عليه\nביטוי בוליאני = تعبير منطقي\nאחרת = وإلا\nמספר = عدد\nגדול = أكبر\nסטטי = ثابت"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 2 – שיטות של אובייקט – התו הראשון והתו האחרון\n[2] כתבו שיטה סטטית:\n[3] השיטה מקבלת מילה ומחזירה\n[4] אם התו הראשון שלה שווה לתו האחרון, ו-\n[5] אחרת. אות גדולה ואות קטנה הן תווים שונים.\n[6] דוגמאות ריצה:\n[7] הורידו את המחלקה\n[8] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nטווח = نطاق\nאופרטור = عامل\nמחלק = المقسوم عليه\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nסטטי = ثابت\nהגרלה = توليد عشوائي\nטסט = اختبار"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 3 – שיטות של אובייקט – מספר בלוטו\n[2] כתבו שיטה סטטית:\n[3] השיטה מגרילה מספר שלם מ-1 עד 37, כולל שניהם, ומחזירה אותו. ההגרלה נעשית בתוך השיטה.\n[4] המספר המוגרל משתנה מזימון לזימון, ולכן הטסטר מזמן את השיטה כמה פעמים ובודק שכל מספר נמצא בטווח.\n[5] דוגמאות ריצה:\n[6] הורידו את המחלקה\n[7] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nאופרטור = عامل\nמחלק = المقسوم عليه\nדיוק = دقة\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nסטטי = ثابت"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 4 – שיטות של אובייקט – תבנית של תאריך\n[2] כתבו שיטה סטטית:\n[3] השיטה מקבלת תאריך במחרוזת בתבנית\n[4] ומחזירה אותו בתבנית\n[5] . אפשר להניח שהמחרוזת בנויה תמיד בדיוק בתבנית הזו.\n[6] דוגמאות ריצה:\n[7] הורידו את המחלקה\n[8] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nאופרטור = عامل\nמחלק = المقسوم عليه\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nגדול = أكبر\nתיעוד = توثيق\nסטטי = ثابت"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 5 – שיטות של אובייקט – אות גדולה בתחילת מילה\n[2] כתבו שיטה סטטית:\n[3] השיטה מקבלת מילה באותיות לטיניות ומחזירה אותה כשהאות הראשונה גדולה וכל שאר האותיות קטנות. אפשר להניח שהמילה אינה ריקה.\n[4] השתמשו בשיטות\n[5] ו-\n[6] של המחלקה\n[7] מתוך התיעוד:\n[8] דוגמאות ריצה:\n[9] הורידו את המחלקה\n[10] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nאורך = طول\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nאופרטור = عامل\nמחלק = المقسوم عليه\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nסטטי = ثابت"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 6 – שיטות של אובייקט – מקף באמצע המילה\n[2] כתבו שיטה סטטית:\n[3] השיטה מקבלת מילה ומחזירה אותה עם מקף באמצע, בין החצי הראשון לחצי השני. אם אורך המילה אי-זוגי, החצי הראשון קצר בתו אחד מהחצי השני.\n[4] דוגמאות ריצה:\n[5] הורידו את המחלקה\n[6] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nקובץ = ملف\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nאופרטור = عامل\nמחלק = المقسوم عليه\nנקודה = نقطة عشرية\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nתיעוד = توثيق\nסטטי = ثابت\nסיומת = امتداد الملف"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 7 – שיטות של אובייקט – סיומת של קובץ\n[2] כתבו שיטה סטטית:\n[3] השיטה מקבלת שם של קובץ ומחזירה את הסיומת שלו – החלק שאחרי הנקודה האחרונה בשם. אפשר להניח שיש בשם לפחות נקודה אחת.\n[4] השתמשו בשיטה\n[5] של המחלקה\n[6] . אפשר לשלוח לה תו, למשל\n[7] מתוך התיעוד:\n[8] דוגמאות ריצה:\n[9] הורידו את המחלקה\n[10] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nכוכביות = نجوم (علامة *)\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nאופרטור = عامل\nמחלק = المقسوم عليه\nספרות = منازل\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nסטטי = ثابت"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 8 – שיטות של אובייקט – מספר טלפון מוסתר\n[2] כתבו שיטה סטטית:\n[3] השיטה מקבלת מספר טלפון בן 10 ספרות, ומחזירה אותו כשהספרות הרביעית, החמישית והשישית מוחלפות בשלוש כוכביות, עם מקף לפני הכוכביות ואחריהן.\n[4] דוגמאות ריצה:\n[5] הורידו את המחלקה\n[6] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nאופרטור = عامل\nמחלק = المقسوم عليه\nספרות = منازل\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nסטטי = ثابت\nאקראי = عشوائي\nהגרלה = توليد عشوائي\nטסט = اختبار"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 9 – שיטות של אובייקט – קוד סודי אקראי\n[2] כתבו שיטה סטטית:\n[3] השיטה מגרילה קוד סודי בן 4 ספרות ומחזירה אותו כמחרוזת. כל אחת מ-4 הספרות יכולה להיות כל ספרה מ-0 עד 9, גם הספרה הראשונה. ההגרלה נעשית בתוך השיטה.\n[4] הקוד משתנה מזימון לזימון, ולכן הטסטר בודק רק שהמחרוזת בנויה מ-4 ספרות.\n[5] דוגמאות ריצה:\n[6] הורידו את המחלקה\n[7] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nקולט = جهاز استقبال\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nאופרטור = عامل\nמחלק = المقسوم عليه\nהפלט = المخرجات\nספרות = منازل\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nתיעוד = توثيق\nסטטי = ثابت"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 10 – שיטות של אובייקט – שם משתמש\n[2] כתבו שיטה סטטית:\n[3] חלק א׳ – השיטה\n[4] השיטה מקבלת שם פרטי, שם משפחה ושנת לידה, ומחזירה שם משתמש: האות הראשונה של השם הפרטי, שם המשפחה כולו ושתי הספרות האחרונות של השנה. כל האותיות בשם המשתמש קטנות.\n[5] השתמשו בשיטה\n[6] של המחלקה\n[7] מתוך התיעוד:\n[8] דוגמאות ריצה:\n[9] חלק ב׳ – התוכנית הראשית\n[10] כתבו תוכנית ראשית הקולטת שם פרטי, שם משפחה ושנת לידה, ומדפיסה את שם המשתמש. השתמשו בשיטה שכתבתם.\n[11] נתוני הקלט:\n[12] הפלט הנדרש בריצה הראשונה:\n[13] הריצו את התוכנית שוב עם נתוני הקלט הבאים:\n[14] הפלט הנדרש בריצה השנייה:\n[15] הורידו את המחלקה\n[16] לסביבת העבודה, השלימו את השיטה, כתבו את התוכנית הראשית והריצו אותה."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nאופרטור = عامل\nמחלק = المقسوم عليه\nספרות = منازل\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nתיעוד = توثيق\nסטטי = ثابت"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 11 – שיטות של אובייקט – דקות בין שתי שעות\n[2] כתבו שתי שיטות סטטיות:\n[3] שעה נכתבת במחרוזת בתבנית\n[4] , תמיד עם שתי ספרות לשעות ושתי ספרות לדקות.\n[5] השיטה\n[6] מקבלת שעה ומחזירה כמה דקות עברו מחצות עד השעה הזו. זו שיטת עזר, ולכן היא פרטית –\n[7] : אפשר לזמן אותה רק מתוך המחלקה שבה היא כתובה.\n[8] השיטה\n[9] מקבלת שעת התחלה ושעת סיום באותו יום, ומחזירה את מספר הדקות ביניהן. השתמשו בשיטה\n[10] כדי לכתוב את השיטה\n[11] כדי להמיר מחרוזת של ספרות למספר, השתמשו בשיטה הסטטית\n[12] של המחלקה\n[13] מתוך התיעוד:\n[14] דוגמאות ריצה:\n[15] הורידו את המחלקה\n[16] לסביבת העבודה, השלימו את השיטות והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמשתמש = مستخدم\nסוג = نوع\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nדוגמאות = أمثلة\nתווים = رموز\nאופרטור = عامل\nמחלק = المقسوم عليه\nספרות = منازل\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nגדול = أكبر\nסיסמה = كلمة المرور\nסטטי = ثابت\nאקראי = عشوائي\nהגרלה = توليد عشوائي\nטסט = اختبار"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 12 – שיטות של אובייקט – סיסמה אקראית\n[2] כתבו שיטה סטטית:\n[3] השיטה מגרילה סיסמה בת 4 תווים ומחזירה אותה. כל תו מוגרל בנפרד, וכל ערך שמותר במקומו יכול להתקבל. ההגרלה נעשית בתוך השיטה.\n[4] התו הראשון – אות גדולה, מ-\n[5] עד\n[6] התו השני – אות קטנה, מ-\n[7] עד\n[8] התו השלישי והתו הרביעי – ספרות, מ-\n[9] עד\n[10] הסיסמה משתנה מזימון לזימון, ולכן הטסטר בודק רק את סוג התו בכל מקום.\n[11] דוגמאות ריצה:\n[12] הורידו את המחלקה\n[13] לסביבת העבודה, השלימו את השיטה והריצו את התוכנית הראשית."
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional translator specializing in technical and educational content.\nTranslate the numbered Hebrew text segments below into Arabic.\n\nRules:\n- Translate ONLY the text after the number and bracket, e.g. [1] text\n- Translate ALL Hebrew words into Arabic, including Hebrew words that describe programming concepts.\n  For example: the Hebrew word for \"static\" must become the Arabic word for \"static\" (e.g. Arabic: ساكنة), NOT the English word \"static\".\n  The same applies to all Hebrew descriptive words such as \"method\", \"loop\", \"integer\", \"boolean\", etc.\n- Keep actual Java code, method signatures, and identifiers exactly as-is (e.g. public static void, int, boolean, method names with parentheses).\n  These appear verbatim in the source text and must remain unchanged.\n- Keep HTML entities (&times; &radic; &sup2; &ndash; &amp;) and mathematical formulas exactly as they appear, in their original left-to-right order.\n- Always insert a space between translated Arabic text and any adjacent Java code snippet.\n- Keep mathematical symbols and operators as-is\n- Return ONLY the numbered translations, one per line, in the same format: [1] translation\n- Do not add explanations or extra text\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\nשיטה סטטית = عملية ثابتة\nשיטה = عملية\nלולאה = حلقة\nהשמה = تعويض\nמספר שלם = عدد صحيح\nמספר ממשי = عدد حقيقي\nמשתנה = متغير\nמחלקה = فئة\nאובייקט = كائن\nתוכנית = برنامج\nפלט = مخرجات\nקלט = مدخلات\nתנאי = شرط\nהדפסה = طباعة\nמחרוזת = نص\nערך = قيمة\nטיפוס = نوع\nמחשב = حاسوب\nמשתמש = مستخدم\nמריץ = يشغّل (ينفذ)\nתוכנית ראשית = البرنامج الرئيسي\nהמרה = تحويل\nריצה = تشغيل\nתוצאה = نتيجة\nדוגמאות = أمثلة\nמשתנים = متغيرات\nאופרטור = عامل\nמחלק = المقسوم عليه\nביטוי בוליאני = تعبير منطقي\nמספר = عدد\nגדול = أكبر\nסטטי = ثابت\nהגרלה = توليد عشوائي"
+    },
+    {
+     "role": "user",
+     "content": "[1] שאלה 13 – שיטות של אובייקט – הקלף הגבוה\n[2] כתבו שתי שיטות סטטיות:\n[3] חלק א׳ – השיטות\n[4] השיטה\n[5] מגרילה ערך של קלף, מ-1 עד 13, ומחזירה אותו. ההגרלה נעשית בתוך השיטה.\n[6] השיטה\n[7] מקבלת ערך של קלף ומחזירה את השם שלו:\n[8] הערך 1 –\n[9] הערך 11 –\n[10] הערך 12 –\n[11] הערך 13 –\n[12] כל ערך אחר – המספר עצמו, כמחרוזת\n[13] דוגמאות ריצה:\n[14] חלק ב׳ – התוכנית הראשית\n[15] כתבו תוכנית ראשית שמגרילה קלף לשחקן וקלף למחשב, ומדפיסה את שמות שני הקלפים ואת התוצאה. הקלף שהערך שלו גדול יותר מנצח. השתמשו בשתי השיטות.\n[16] דוגמאות ריצה של התוכנית:\n[17] הערכים המוגרלים משתנים מריצה לריצה. הנה שלוש ריצות לדוגמה:\n[18] הורידו את המחלקה\n[19] לסביבת העבודה, השלימו את השיטות, כתבו את התוכנית הראשית והריצו אותה כמה פעמים."
+    }
+   ],
+   "reasoning_effort": "low"
+  }
+ ],
+ "questions_requests": [
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- שיטה סטטית (static method)         -> عملية ثابتة\n- שיטה (method)                      -> عملية\n- לולאה (loop)                       -> حلقة\n- השמה (assignment)                  -> تعويض\n- מספר שלם (integer)                 -> عدد صحيح\n- מספר ממשי (real number)            -> عدد حقيقي\n- משתנה (variable)                   -> متغير\n- מחלקה (class)                      -> فئة\n- אובייקט (object)                   -> كائن\n- תוכנית (program)                   -> برنامج\n- פלט (output)                       -> مخرجات\n- קלט (input)                        -> مدخلات\n- תנאי (condition)                   -> شرط\n- הדפסה (print)                      -> طباعة\n- מחרוזת (string)                    -> نص\n- ערך (value)                        -> قيمة\n- טיפוס (type)                       -> نوع\n- משתמש (user)                       -> مستخدم\n- שם המחלקה (class name)             -> اسم الفئة\n- תוכנית ראשית (main program)        -> البرنامج الرئيسي\n- המרה (conversion (type casting))   -> تحويل\n- אופרטור (operator)                 -> عامل\n- מחלק (divisor)                     -> المقسوم عليه\n- ביטוי בוליאני (boolean expression) -> تعبير منطقي\n- מספר (number)                      -> عدد\n- בנאי (constructor)                 -> عملية بنائية\n- סטטי (static)                      -> ثابت\n- מצביע (pointer)                    -> مؤشر\n\nInput:\n{\n  \"type\": \"multichoice\",\n  \"topic\": \"אובייקט, בנאי ומצביע\",\n  \"text\": \"לפניכם תוכנית קצרה, ושלושה משפטים עליה:\\nמשפט 1 — ‏rnd הוא מצביע לאובייקט של המחלקה ‏Random.\\nמשפט 2 — ‏Random()‎ הוא הבנאי של המחלקה.\\nמשפט 3 — ‏nextInt היא שיטה סטטית, ולכן אפשר לכתוב ‏Random.nextInt(5)‎.\\nאילו מהמשפטים נכונים?\",\n  \"code\": \"public static void main(String [] args) {\\n    Random rnd = new Random();\\n}\",\n  \"options\": [\n    \"משפטים 1 ו-2 בלבד\",\n    \"כל שלושת המשפטים\",\n    \"משפט 1 בלבד\",\n    \"משפטים 2 ו-3 בלבד\"\n  ],\n  \"answer\": 0,\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"שם הבנאי זהה לשם המחלקה, והמשתנה ‏rnd הוא המצביע לאובייקט שנוצר. ‏nextInt אינה סטטית, ולכן מפעילים אותה רק על אובייקט.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"rnd.nextInt(5)       // ok: object method\\nRandom.nextInt(5)    // error: non-static method\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- שיטה סטטית (static method)         -> عملية ثابتة\n- שיטה (method)                      -> عملية\n- לולאה (loop)                       -> حلقة\n- השמה (assignment)                  -> تعويض\n- מספר שלם (integer)                 -> عدد صحيح\n- מספר ממשי (real number)            -> عدد حقيقي\n- משתנה (variable)                   -> متغير\n- מחלקה (class)                      -> فئة\n- פלט (output)                       -> مخرجات\n- קלט (input)                        -> مدخلات\n- תנאי (condition)                   -> شرط\n- הדפסה (print)                      -> طباعة\n- מחרוזת (string)                    -> نص\n- ערך (value)                        -> قيمة\n- טיפוס (type)                       -> نوع\n- משתמש (user)                       -> مستخدم\n- תוכנית ראשית (main program)        -> البرنامج الرئيسي\n- המרה (conversion (type casting))   -> تحويل\n- טווח (range)                       -> نطاق\n- אופרטור (operator)                 -> عامل\n- ביטוי בוליאני (boolean expression) -> تعبير منطقي\n- מספר (number)                      -> عدد\n- גדול (greater)                     -> أكبر\n\nInput:\n{\n  \"type\": \"multichoice\",\n  \"topic\": \"הזזת טווח\",\n  \"text\": \"מה הערך הקטן ביותר ומה הערך הגדול ביותר שיכולים להתקבל במשתנה ‏x?\",\n  \"code\": \"public static void main(String [] args) {\\n    Random rnd = new Random();\\n    int x = rnd.nextInt(15) - 7;\\n    System.out.println(x);\\n}\",\n  \"options\": [\n    {\n      \"type\": \"code\",\n      \"text\": \"min = -7\\nmax = 7\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"min = -7\\nmax = 8\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"min = -7\\nmax = 15\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"min = 0\\nmax = 7\"\n    }\n  ],\n  \"answer\": 0,\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"השיטה מגרילה מ-0 עד 14, והחיסור מזיז את כל הטווח שבעה צעדים כלפי מטה. רוחב הטווח נשאר 15 ערכים.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"rnd.nextInt(15)        // 0 ... 14\\nmin: x = 0 - 7;        // -7\\nmax: x = 14 - 7;       // 7\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- שיטה סטטית (static method)         -> عملية ثابتة\n- שיטה (method)                      -> عملية\n- לולאה (loop)                       -> حلقة\n- השמה (assignment)                  -> تعويض\n- מספר שלם (integer)                 -> عدد صحيح\n- מספר ממשי (real number)            -> عدد حقيقي\n- משתנה (variable)                   -> متغير\n- מחלקה (class)                      -> فئة\n- תוכנית (program)                   -> برنامج\n- פלט (output)                       -> مخرجات\n- קלט (input)                        -> مدخلات\n- תנאי (condition)                   -> شرط\n- הדפסה (print)                      -> طباعة\n- מחרוזת (string)                    -> نص\n- ערך (value)                        -> قيمة\n- טיפוס (type)                       -> نوع\n- משתמש (user)                       -> مستخدم\n- תוכנית ראשית (main program)        -> البرنامج الرئيسي\n- המרה (conversion (type casting))   -> تحويل\n- טווח (range)                       -> نطاق\n- אופרטור (operator)                 -> عامل\n- כפל (multiplication)               -> ضرب\n- ביטוי בוליאני (boolean expression) -> تعبير منطقي\n- מספר (number)                      -> عدد\n- אקראי (random)                     -> عشوائي\n\nInput:\n{\n  \"type\": \"gapselect\",\n  \"topic\": \"טווח עם כפל\",\n  \"text\": \"השלימו את התוכנית כך שתגריל ותדפיס מספר זוגי אקראי בין 10 ל-20, כולל שני הערכים. כל המספרים הזוגיים בטווח צריכים להיות אפשריים:\",\n  \"codeLines\": [\n    \"import java.util.Random;\",\n    \"public class Even {\",\n    \"    public static void main(String [] args) {\",\n    \"        Random rnd = new Random();\",\n    \"        int x = [[1]] + rnd.nextInt([[2]]) * [[3]];\",\n    \"        System.out.println(\\\"x = \\\" + x);\",\n    \"    }\",\n    \"}\"\n  ],\n  \"gaps\": [\n    {\n      \"id\": 1,\n      \"options\": [\n        \"10\",\n        \"0\",\n        \"20\",\n        \"5\"\n      ],\n      \"answer\": \"10\"\n    },\n    {\n      \"id\": 2,\n      \"options\": [\n        \"6\",\n        \"5\",\n        \"10\",\n        \"11\"\n      ],\n      \"answer\": \"6\"\n    },\n    {\n      \"id\": 3,\n      \"options\": [\n        \"2\",\n        \"1\",\n        \"3\",\n        \"10\"\n      ],\n      \"answer\": \"2\"\n    }\n  ],\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"בטווח יש שישה מספרים זוגיים, ולכן מגרילים מ-0 עד 5. הכפל ב-2 יוצר קפיצות זוגיות, והתוספת מזיזה את ההתחלה ל-10.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"rnd.nextInt(6)         // 0 ... 5\\nrnd.nextInt(6) * 2     // 0, 2, ... 10\\nx = 10 + ...           // 10, 12, ... 20\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- שיטה סטטית (static method)         -> عملية ثابتة\n- שיטה (method)                      -> عملية\n- לולאה (loop)                       -> حلقة\n- השמה (assignment)                  -> تعويض\n- שגיאת קומפילציה (compile error)    -> خطأ في الترجمة\n- מספר שלם (integer)                 -> عدد صحيح\n- מספר ממשי (real number)            -> عدد حقيقي\n- משתנה (variable)                   -> متغير\n- מחלקה (class)                      -> فئة\n- תוכנית (program)                   -> برنامج\n- פלט (output)                       -> مخرجات\n- קלט (input)                        -> مدخلات\n- תנאי (condition)                   -> شرط\n- הדפסה (print)                      -> طباعة\n- מחרוזת (string)                    -> نص\n- ערך (value)                        -> قيمة\n- טיפוס (type)                       -> نوع\n- משתמש (user)                       -> مستخدم\n- תוכנית ראשית (main program)        -> البرنامج الرئيسي\n- המרה (conversion (type casting))   -> تحويل\n- אופרטור (operator)                 -> عامل\n- ביטוי בוליאני (boolean expression) -> تعبير منطقي\n- מספר (number)                      -> عدد\n\nInput:\n{\n  \"type\": \"multichoice\",\n  \"topic\": \"‏replace בלי הצבה\",\n  \"text\": \"מה יהיה פלט התוכנית הבאה?\",\n  \"code\": \"public static void main(String [] args) {\\n    String s = \\\"cookie\\\";\\n    s.replace('o', '0');\\n    System.out.println(s);\\n}\",\n  \"options\": [\n    \"cookie\",\n    \"c00kie\",\n    \"c0okie\",\n    \"שגיאת קומפילציה — אין הצבה של הערך המוחזר\"\n  ],\n  \"answer\": 0,\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"השיטה ‏replace אינה משנה את המחרוזת שעליה הופעלה, אלא מחזירה מחרוזת חדשה. כאן הערך המוחזר לא נשמר, ולכן הוא אובד.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"s.replace('o', '0');        // returns c00kie, lost\\ns = s.replace('o', '0');    // s = c00kie\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- שיטה סטטית (static method)         -> عملية ثابتة\n- שיטה (method)                      -> عملية\n- לולאה (loop)                       -> حلقة\n- השמה (assignment)                  -> تعويض\n- מספר שלם (integer)                 -> عدد صحيح\n- מספר ממשי (real number)            -> عدد حقيقي\n- משתנה (variable)                   -> متغير\n- מחלקה (class)                      -> فئة\n- תוכנית (program)                   -> برنامج\n- פלט (output)                       -> مخرجات\n- קלט (input)                        -> مدخلات\n- תנאי (condition)                   -> شرط\n- ביטוי (expression)                 -> تعبير\n- הדפסה (print)                      -> طباعة\n- מחרוזת (string)                    -> نص\n- ערך (value)                        -> قيمة\n- טיפוס (type)                       -> نوع\n- משתמש (user)                       -> مستخدم\n- תוכנית ראשית (main program)        -> البرنامج الرئيسي\n- המרה (conversion (type casting))   -> تحويل\n- תווים (characters)                 -> رموز\n- אופרטור (operator)                 -> عامل\n- ביטוי בוליאני (boolean expression) -> تعبير منطقي\n- מספר (number)                      -> عدد\n\nInput:\n{\n  \"type\": \"multichoice\",\n  \"topic\": \"תו או ערך מספרי\",\n  \"text\": \"מה יהיה פלט התוכנית הבאה?\",\n  \"code\": \"public static void main(String [] args) {\\n    String s = \\\"lemon\\\";\\n    System.out.println(s.charAt(0));\\n    System.out.println(s.charAt(0) + s.charAt(4));\\n    System.out.println(s.charAt(0) + \\\"\\\" + s.charAt(4));\\n}\",\n  \"options\": [\n    {\n      \"type\": \"code\",\n      \"text\": \"l\\n218\\nln\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"l\\nln\\nln\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"108\\n218\\nln\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"l\\n218\\n218\"\n    }\n  ],\n  \"answer\": 0,\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"תו בודד מודפס כתו. חיבור של שני תווים הוא חיבור מספרי של ערכי ה-‏ASCII שלהם, אבל מחרוזת ריקה ביניהם הופכת את הביטוי לשרשור.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"s.charAt(0)                         // 'l'\\ns.charAt(0) + s.charAt(4)           // 108 + 110 = 218\\ns.charAt(0) + \\\"\\\" + s.charAt(4)      // \\\"l\\\" + 'n' = \\\"ln\\\"\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- אינדקס (index)                     -> مكان\n- שיטה סטטית (static method)         -> عملية ثابتة\n- שיטה (method)                      -> عملية\n- לולאה (loop)                       -> حلقة\n- השמה (assignment)                  -> تعويض\n- מספר שלם (integer)                 -> عدد صحيح\n- מספר ממשי (real number)            -> عدد حقيقي\n- משתנה (variable)                   -> متغير\n- מחלקה (class)                      -> فئة\n- תוכנית (program)                   -> برنامج\n- פלט (output)                       -> مخرجات\n- קלט (input)                        -> مدخلات\n- תנאי (condition)                   -> شرط\n- הדפסה (print)                      -> طباعة\n- מחרוזת (string)                    -> نص\n- ערך (value)                        -> قيمة\n- טיפוס (type)                       -> نوع\n- משתמש (user)                       -> مستخدم\n- תוכנית ראשית (main program)        -> البرنامج الرئيسي\n- המרה (conversion (type casting))   -> تحويل\n- אופרטור (operator)                 -> عامل\n- מחלק (divisor)                     -> المقسوم عليه\n- ביטוי בוליאני (boolean expression) -> تعبير منطقي\n- מספר (number)                      -> عدد\n- תיעוד (documentation)              -> توثيق\n\nInput:\n{\n  \"type\": \"multichoice\",\n  \"topic\": \"קריאת ‏API: ‏indexOf\",\n  \"text\": \"לפניכם קטע מתיעוד ה-‏API של השיטה ‏indexOf במחלקה ‏String, ומתחתיו תוכנית שמשתמשת בה. מה יהיה פלט התוכנית?\",\n  \"code\": \"public int indexOf(int ch)\\nReturns the index within this string of the first occurrence of\\nthe specified character, or -1 if the character does not occur.\\n\\npublic static void main(String [] args) {\\n    String s = \\\"pencil\\\";\\n    System.out.println(\\\"a = \\\" + s.indexOf('c'));\\n    System.out.println(\\\"b = \\\" + s.indexOf('k'));\\n}\",\n  \"options\": [\n    {\n      \"type\": \"code\",\n      \"text\": \"a = 3\\nb = -1\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"a = 3\\nb = 0\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"a = 4\\nb = -1\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"a = 3\\nb = 6\"\n    }\n  ],\n  \"answer\": 0,\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"האינדקסים מתחילים ב-0. כשהתו אינו מופיע מוחזר -1, ערך שאינו יכול להיות אינדקס, ולא 0 שהוא אינדקס תקין.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"String: p e n c i l\\nindex:  0 1 2 3 4 5\\ns.indexOf('c')    // 3\\ns.indexOf('k')    // -1, not found\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- אינדקס (index)                     -> مكان\n- אורך (length)                      -> طول\n- שיטה סטטית (static method)         -> عملية ثابتة\n- שיטה (method)                      -> عملية\n- לולאה (loop)                       -> حلقة\n- השמה (assignment)                  -> تعويض\n- מספר שלם (integer)                 -> عدد صحيح\n- מספר ממשי (real number)            -> عدد حقيقي\n- משתנה (variable)                   -> متغير\n- מחלקה (class)                      -> فئة\n- תוכנית (program)                   -> برنامج\n- פלט (output)                       -> مخرجات\n- קלט (input)                        -> مدخلات\n- תנאי (condition)                   -> شرط\n- הדפסה (print)                      -> طباعة\n- מחרוזת (string)                    -> نص\n- ערך (value)                        -> قيمة\n- טיפוס (type)                       -> نوع\n- משתמש (user)                       -> مستخدم\n- תוכנית ראשית (main program)        -> البرنامج الرئيسي\n- המרה (conversion (type casting))   -> تحويل\n- ריצה (execution (run))             -> تشغيل\n- תוצאה (result)                     -> نتيجة\n- אופרטור (operator)                 -> عامل\n- ביטוי בוליאני (boolean expression) -> تعبير منطقي\n- מספר (number)                      -> عدد\n\nInput:\n{\n  \"type\": \"multichoice\",\n  \"topic\": \"גבולות האינדקס\",\n  \"text\": \"בתוכנית הבאה הוגדרה מחרוזת. איזו מהשורות הבאות, אם תיכתב במקום ההערה, תגרום לשגיאה בזמן ריצה?\",\n  \"code\": \"public static void main(String [] args) {\\n    String s = \\\"planet\\\";\\n    // new line here\\n}\",\n  \"options\": [\n    \"char c = s.charAt(6);\",\n    \"String t = s.substring(6);\",\n    \"String t = s.substring(0, 6);\",\n    \"String t = s.substring(3, 3);\"\n  ],\n  \"answer\": 0,\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"במחרוזת באורך 6 האינדקס האחרון הוא 5, ולכן ‏charAt(6)‎ נכשלת. ב-‏substring מותר להגיע עד האורך, והתוצאה עשויה להיות מחרוזת ריקה.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"s.charAt(6)          // runtime error\\ns.substring(6)       // \\\"\\\" (empty)\\ns.substring(3, 3)    // \\\"\\\" (empty)\\ns.substring(0, 6)    // planet\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- אינדקס (index)                     -> مكان\n- שיטה סטטית (static method)         -> عملية ثابتة\n- שיטה (method)                      -> عملية\n- לולאה (loop)                       -> حلقة\n- השמה (assignment)                  -> تعويض\n- מספר שלם (integer)                 -> عدد صحيح\n- מספר ממשי (real number)            -> عدد حقيقي\n- משתנה (variable)                   -> متغير\n- מחלקה (class)                      -> فئة\n- תוכנית (program)                   -> برنامج\n- פלט (output)                       -> مخرجات\n- קלט (input)                        -> مدخلات\n- תנאי (condition)                   -> شرط\n- הדפסה (print)                      -> طباعة\n- מחרוזת (string)                    -> نص\n- ערך (value)                        -> قيمة\n- טיפוס (type)                       -> نوع\n- משתמש (user)                       -> مستخدم\n- תוכנית ראשית (main program)        -> البرنامج الرئيسي\n- המרה (conversion (type casting))   -> تحويل\n- אופרטור (operator)                 -> عامل\n- דיוק (precision)                   -> دقة\n- הפלט (the output)                  -> المخرجات\n- לעצור (to stop)                    -> إيقاف\n- ביטוי בוליאני (boolean expression) -> تعبير منطقي\n- מספר (number)                      -> عدد\n\nInput:\n{\n  \"type\": \"gapselect\",\n  \"topic\": \"אינדקס סיום שאינו נכלל\",\n  \"text\": \"להלן הפלט של התוכנית:\",\n  \"output\": \"first = ket\\nlast = ball\",\n  \"text2\": \"השלימו את התוכנית כך שתיצור את הפלט המבוקש:\",\n  \"codeLines\": [\n    \"public static void main(String [] args) {\",\n    \"    String s = \\\"basketball\\\";\",\n    \"    String a = s.substring([[1]], [[2]]);\",\n    \"    String b = s.substring([[3]]);\",\n    \"    System.out.println(\\\"first = \\\" + a);\",\n    \"    System.out.println(\\\"last = \\\" + b);\",\n    \"}\"\n  ],\n  \"gaps\": [\n    {\n      \"id\": 1,\n      \"options\": [\n        \"3\",\n        \"2\",\n        \"4\",\n        \"0\"\n      ],\n      \"answer\": \"3\"\n    },\n    {\n      \"id\": 2,\n      \"options\": [\n        \"6\",\n        \"5\",\n        \"7\",\n        \"3\"\n      ],\n      \"answer\": \"6\"\n    },\n    {\n      \"id\": 3,\n      \"options\": [\n        \"6\",\n        \"5\",\n        \"7\",\n        \"10\"\n      ],\n      \"answer\": \"6\"\n    }\n  ],\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"התו באינדקס הסיום אינו נכלל, ולכן כדי לעצור אחרי ‏t באינדקס 5 כותבים 6. זה בדיוק האינדקס שבו מתחילה המילה ‏ball.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"String: b a s k e t b a l l\\nindex:  0 1 2 3 4 5 6 7 8 9\\ns.substring(3, 6)    // ket\\ns.substring(6)       // ball\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- שיטה סטטית (static method)         -> عملية ثابتة\n- שיטה (method)                      -> عملية\n- לולאה (loop)                       -> حلقة\n- השמה (assignment)                  -> تعويض\n- מספר שלם (integer)                 -> عدد صحيح\n- מספר ממשי (real number)            -> عدد حقيقي\n- משתנה (variable)                   -> متغير\n- מחלקה (class)                      -> فئة\n- תוכנית (program)                   -> برنامج\n- פלט (output)                       -> مخرجات\n- קלט (input)                        -> مدخلات\n- תנאי (condition)                   -> شرط\n- הדפסה (print)                      -> طباعة\n- מחרוזת (string)                    -> نص\n- ערך (value)                        -> قيمة\n- טיפוס (type)                       -> نوع\n- משתמש (user)                       -> مستخدم\n- סוג (type)                         -> نوع\n- תוכנית ראשית (main program)        -> البرنامج الرئيسي\n- המרה (conversion (type casting))   -> تحويل\n- אופרטור (operator)                 -> عامل\n- הפלט (the output)                  -> المخرجات\n- ביטוי בוליאני (boolean expression) -> تعبير منطقي\n- מספר (number)                      -> عدد\n- פרמטר (parameter)                  -> برامتر\n\nInput:\n{\n  \"type\": \"cloze\",\n  \"topic\": \"הצבת ‏replace ו-‏length\",\n  \"text\": \"בראש התוכנית מופיעה, בהערה, דוגמת הרצה שלה. השלימו את התוכנית כך שתתקמפל ותיצור את הפלט שבדוגמה:\",\n  \"codeLines\": [\n    {\n      \"before\": \"// sample run:\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"//   Enter a word\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"//   mississippi\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"//   result = m1ss1ss1pp1\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"//   length = 11\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"import java.util.Scanner;\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"public class Digits {\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"    public static void main(String [] args) {\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        Scanner scan = new Scanner(System.in);\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        System.out.println(\\\"Enter a word\\\");\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        String word = scan.next();\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        \",\n      \"blank\": {\n        \"options\": [\n          \"word = word.replace('i', '1');\",\n          \"word.replace('i', '1');\",\n          \"word = word.replace('1', 'i');\",\n          \"word = word.replace('i', 1);\"\n        ],\n        \"answer\": \"word = word.replace('i', '1');\"\n      },\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        int len = word.\",\n      \"blank\": {\n        \"options\": [\n          \"length();\",\n          \"length() - 1;\",\n          \"length;\",\n          \"size();\"\n        ],\n        \"answer\": \"length();\"\n      },\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        System.out.println(\\\"result = \\\" + word);\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        System.out.println(\\\"length = \\\" + len);\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"    }\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"}\",\n      \"blank\": null,\n      \"after\": \"\"\n    }\n  ],\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"את המחרוזת שמחזירה ‏replace יש להציב בחזרה במשתנה. הפרמטר השני הוא התו '1' ולא המספר 1, ו-‏length נכתבת עם סוגריים.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"word = word.replace('i', '1');    // m1ss1ss1pp1\\nint len = word.length();          // 11\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "messages": [
+    {
+     "role": "user",
+     "content": "You are a professional translator from Hebrew to Arabic,\nspecializing in programming education for high school students.\n\nTranslate the following JSON question object from Hebrew to Arabic.\n\nSTRICT RULES:\n- Keep all fields with type \"code\" UNCHANGED — do not translate code\n- Translate: topic, text, options (array items), explanation items with type \"he\"\n- Keep the exact same JSON structure\n- Arabic must be natural and appropriate for high school students\n- Return ONLY valid JSON, no markdown, no explanation\n\nMANDATORY COMPUTER SCIENCE GLOSSARY — always use these exact Arabic translations (English is given only to disambiguate):\n- אינדקס (index)                        -> مكان\n- אורך (length)                         -> طول\n- שיטה סטטית (static method)            -> عملية ثابتة\n- שיטה (method)                         -> عملية\n- לולאה (loop)                          -> حلقة\n- השמה (assignment)                     -> تعويض\n- מספר שלם (integer)                    -> عدد صحيح\n- מספר ממשי (real number)               -> عدد حقيقي\n- משתנה (variable)                      -> متغير\n- מחלקה (class)                         -> فئة\n- תוכנית (program)                      -> برنامج\n- פלט (output)                          -> مخرجات\n- קלט (input)                           -> مدخلات\n- תנאי (condition)                      -> شرط\n- הדפסה (print)                         -> طباعة\n- מחרוזת (string)                       -> نص\n- ערך (value)                           -> قيمة\n- טיפוס (type)                          -> نوع\n- קולט (receiver (sensor/input device)) -> جهاز استقبال\n- משתמש (user)                          -> مستخدم\n- תוכנית ראשית (main program)           -> البرنامج الرئيسي\n- המרה (conversion (type casting))      -> تحويل\n- טווח (range)                          -> نطاق\n- אופרטור (operator)                    -> عامل\n- ביטוי בוליאני (boolean expression)    -> تعبير منطقي\n- מספר (number)                         -> عدد\n- פרמטר (parameter)                     -> برامتر\n- אקראי (random)                        -> عشوائي\n\nInput:\n{\n  \"type\": \"cloze\",\n  \"topic\": \"תו אקראי מתוך מילה\",\n  \"text\": \"התוכנית קולטת מילה, ומדפיסה תו אחד מתוכה שנבחר באופן אקראי. כל תו במילה צריך להיות אפשרי, בכל אורך של מילה. השלימו את התוכנית:\",\n  \"codeLines\": [\n    {\n      \"before\": \"import java.util.Scanner;\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"import java.util.Random;\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"public class Pick {\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"    public static void main(String [] args) {\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        Scanner scan = new Scanner(System.in);\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        Random rnd = new Random();\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        System.out.println(\\\"Enter a word\\\");\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        String word = scan.next();\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        int i = rnd.nextInt(\",\n      \"blank\": {\n        \"options\": [\n          \"word.length()\",\n          \"word.length() - 1\",\n          \"word.length() + 1\",\n          \"6\"\n        ],\n        \"answer\": \"word.length()\"\n      },\n      \"after\": \");\"\n    },\n    {\n      \"before\": \"        char c = word.\",\n      \"blank\": {\n        \"options\": [\n          \"charAt(i);\",\n          \"substring(i);\",\n          \"charAt(i + 1);\",\n          \"charAt(0);\"\n        ],\n        \"answer\": \"charAt(i);\"\n      },\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"        System.out.println(\\\"letter = \\\" + c);\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"    }\",\n      \"blank\": null,\n      \"after\": \"\"\n    },\n    {\n      \"before\": \"}\",\n      \"blank\": null,\n      \"after\": \"\"\n    }\n  ],\n  \"explanation\": [\n    {\n      \"type\": \"he\",\n      \"text\": \"האינדקסים התקינים הם מ-0 עד האורך פחות 1, ובדיוק זה הטווח של ‏nextInt עם האורך כפרמטר. ‏charAt מחזירה את התו באינדקס שהוגרל.\"\n    },\n    {\n      \"type\": \"code\",\n      \"text\": \"rnd.nextInt(word.length())        // 0 ... length - 1\\nrnd.nextInt(word.length() - 1)    // last char never chosen\\nrnd.nextInt(word.length() + 1)    // may cause runtime error\"\n    }\n  ]\n}"
+    }
+   ],
+   "reasoning_effort": "low"
+  }
+ ]
+}

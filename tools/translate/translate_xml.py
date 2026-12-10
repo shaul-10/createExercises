@@ -1,210 +1,62 @@
 """
-translate_xml_04.py
--------------------
-(supersedes translate_xml.py and translate_xml_03.py)
-Translates Moodle XML question files from Hebrew to Arabic (or any target language)
-using the OpenAI API.
-
-Changes from v03
+translate_xml.py
 ----------------
-Three fixes, all for one root cause: a segment beginning with a newline was sent
-as "[3] \n<text>", which the model read as an empty item 3 and returned "[3] "
-with nothing in it. The empty string was then written over the question text.
-Two questions in Vars_2.1 lost their entire body this way, with no error.
-7. Whitespace is collapsed before numbering, so every item is a single line.
-8. An empty result is treated as a failure: that segment is retried on its own,
-   and only if the retry also fails is the Hebrew kept, with a visible WARNING.
-   An empty string is never written into the output.
-9. restore_edges() puts the original leading/trailing whitespace back after
-   translation, fixing text glued to inline tags ("الفئةVars08_TripFuelCost.java").
+Translates Moodle XML question files (writing exercises) from Hebrew to Arabic,
+using the OpenAI API through the shared translation core (core_link.py).
 
-Changes from v1
----------------
-1. `openai` is imported lazily, so --help and --dry-run work without the package.
-2. --key is optional; falls back to the OPENAI_API_KEY environment variable.
-3. --input accepts several files in one run.
-4. load_glossary handles the shared master CSV format:
-   utf-8-sig BOM, "# hebrew,english,arabic,approved" header, '#' comment rows,
-   2/3/4 column rows, and the `approved` column.
-5. The glossary is no longer substituted into the Hebrew text before sending.
-   Instead, the terms relevant to the current question are sent to the model as a
-   mandatory glossary block (see CLAUDE_GLOSSARY_FILTERING_PORT.md sections 3-5).
-   Filtering unit = one CDATA block = one question.
-   The old behaviour is still available via --legacy-glossary.
-6. Token usage and an estimated cost are accumulated and printed at the end.
+What is translated: plain Hebrew text in the CDATA of each question.
+What is kept: HTML tags, <pre> blocks (code, run examples), lines with -> or -->,
+@@PLUGINFILE@@ references, and the attached Java files (outside CDATA).
+
+How (unchanged from translate_xml_04):
+- One CDATA block = one question. The glossary is filtered once per question, on
+  all its Hebrew text, and the same subset is used for every call of that question.
+- The Hebrew segments are sent numbered ([1] text), up to BATCH_SIZE per call.
+  Whitespace is collapsed first, so every item is one line.
+- An empty answer is a failure: that segment is retried alone, and if it fails
+  again the Hebrew is kept with a visible WARNING. An empty string is never written.
+- restore_edges() puts back the original leading / trailing whitespace.
+
+From core (v2): model (TRANSLATE_MODEL), temperature or reasoning_effort, retry on
+rate limits, token usage and cost, glossary loading and filtering, Arabic
+punctuation (؟ -> ?). The base set of terms is EXERCISE_CORE_TERMS (core_link.py).
+
+New compared with translate_xml_04:
+- A segment that still contains Hebrew after translation is retried alone, like an
+  empty one; if Hebrew is still left, the translation is kept with a WARNING.
+- The API key comes only from OPENAI_API_KEY (no --key). A preflight call checks
+  the model before the run. --dry-run prints a cost estimate.
+- --legacy-glossary was removed.
 
 Output: <name>_ar.xml  ("_heb" in the input name is replaced, not appended to)
 
-Requirements:
-    pip install openai
-
 Usage:
-    python3 translate_xml_04.py --input questions.xml
-    python3 translate_xml_04.py --input a.xml b.xml c.xml --glossary glossary.csv
-    python3 translate_xml_04.py --input *.xml --glossary glossary.csv --dry-run
+    python3 translate_xml.py --input questions_heb.xml --dry-run
+    python3 translate_xml.py --input a_heb.xml b_heb.xml
+    python3 translate_xml.py --input a_heb.xml --glossary other_glossary.csv
 """
 
 import argparse
-import csv
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import core_link
+from core_link import core
 
 # ──────────────────────────────────────────────
 # 0. Configuration
 # ──────────────────────────────────────────────
 
-MODEL = "gpt-4.1"
+# Used only by classic models (core decides; reasoning models get reasoning_effort).
 TEMPERATURE = 0.1
 BATCH_SIZE = 20
 
-# Master switch for the always-sent core term set.
-# See CLAUDE_GLOSSARY_FILTERING_PORT.md section 4.
-# Start with True to establish a quality baseline; try False afterwards on the
-# same input file, so the comparison is clean.
-USE_CORE_GLOSSARY = True
-
-# This script has no DEFAULT_GLOSSARY, so the core set is defined explicitly.
-# IMPORTANT: only the Hebrew column comes from this constant. The Arabic value is
-# always taken from the live glossary CSV, so a reviewed translation always wins.
-# Terms listed here that are absent from the CSV are simply skipped.
-CORE_TERMS_HE = [
-    "תוכנית ראשית", "מחלקה", "שיטה סטטית", "שיטה", "משתנה", "טיפוס",
-    "מספר שלם", "מספר ממשי", "מספר", "ערך", "השמה", "אופרטור",
-    "קלט", "פלט", "קליטה", "הדפסה", "המרה", "תנאי", "ביטוי בוליאני",
-    "לולאה", "מחרוזת", "תו", "פסוקית", "משתמש", "שאלה",
-]
-
-# Estimated pricing, USD per 1M tokens. VERIFY against the provider's current
-# pricing page before trusting the printed figure — it is an estimate only.
-PRICE_IN_PER_1M = 2.00
-PRICE_OUT_PER_1M = 8.00
-
-USAGE = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
-
-# Hebrew final letters (sofit) mapped to their regular forms. Needed because
-# "משתנים" does NOT contain "משתנה" as a substring in the general case, and
-# "מערכים" does not contain "מערך" — the final kaf and regular kaf are different
-# Unicode characters. Both sides are normalized before comparison.
-HEBREW_FINALS = str.maketrans("ךםןףץ", "כמנפצ")
-
-# Single-letter Hebrew prefixes that may precede a glossary term.
-HEBREW_PREFIXES = "בלכמוהש"
-
 
 # ──────────────────────────────────────────────
-# 1. Glossary
+# 1. Glossary block in the prompt
 # ──────────────────────────────────────────────
-def load_glossary(path):
-    """
-    Load the shared master glossary CSV.
-
-    Handles: utf-8-sig (Excel BOM), a header line starting with '#', further '#'
-    comment rows, CRLF line endings, and rows with 2, 3 or 4 columns.
-
-    2 columns -> hebrew, arabic
-    3 columns -> hebrew, english, arabic          (approved assumed True)
-    4 columns -> hebrew, english, arabic, approved
-
-    Returns: list of {"hebrew": str, "arabic": str}, original file order preserved.
-    """
-    glossary = []
-    if not path:
-        return glossary
-    try:
-        with open(path, newline="", encoding="utf-8-sig") as f:
-            for row in csv.reader(f):
-                if not row:
-                    continue
-                first = row[0].strip()
-                if not first or first.startswith("#"):
-                    continue                       # header / comment / Excel #NAME? junk
-                if len(row) >= 4:
-                    he, ar, approved = row[0], row[2], row[3]
-                elif len(row) == 3:
-                    he, ar, approved = row[0], row[2], "TRUE"
-                elif len(row) == 2:
-                    he, ar, approved = row[0], row[1], "TRUE"
-                else:
-                    continue
-                he, ar = he.strip(), ar.strip()
-                if not he or not ar:
-                    continue
-                if approved.strip().upper() in ("FALSE", "0", "NO"):
-                    continue
-                glossary.append({"hebrew": he, "arabic": ar})
-    except FileNotFoundError:
-        print(f"Warning: glossary file not found: {path}")
-        return []
-
-    if not glossary:
-        print(f"Warning: glossary loaded 0 usable terms from {path} — check the file format")
-        return []
-
-    print(f"Loaded {len(glossary)} approved glossary terms from {path}")
-    short = [e["hebrew"] for e in glossary if len(e["hebrew"]) <= 3]
-    if short:
-        print(f"  Note: {len(short)} very short terms may over-match: {', '.join(short[:12])}")
-    return glossary
-
-
-def normalize_he(text):
-    """Convert Hebrew final letters to their regular form, for matching only."""
-    return text.translate(HEBREW_FINALS)
-
-
-def term_in_text(term, norm_text):
-    """
-    True if `term` appears in `norm_text` at a word start, optionally after a
-    single Hebrew prefix letter (ב ל כ מ ו ה ש) or a prefix + ה.
-
-    This avoids the worst mid-word false positives of plain substring matching
-    (e.g. "מחלק" inside "התחלקות"). Suffixes are still allowed, so plural and
-    possessive forms match. See CLAUDE_GLOSSARY_FILTERING_PORT.md pitfall 2.
-    """
-    t = normalize_he(term)
-    if not t:
-        return False
-    pattern = r'(?<![\u0590-\u05FF])[' + HEBREW_PREFIXES + r']?[\u05D4]?' + re.escape(t)
-    return re.search(pattern, norm_text) is not None
-
-
-def core_glossary(glossary):
-    """
-    The subset of the live glossary considered core: always sent regardless of
-    whether it matches the text. Hebrew terms come from CORE_TERMS_HE, but the
-    Arabic values come from the live glossary, never from the constant.
-    """
-    core_he = set(CORE_TERMS_HE)
-    return [e for e in glossary if e["hebrew"] in core_he]
-
-
-def filter_glossary(text, glossary):
-    """
-    Return only the glossary entries relevant to `text`: every entry whose Hebrew
-    term appears in the text (after final-letter normalization on both sides,
-    matched at a word start), plus the core set when USE_CORE_GLOSSARY is on.
-
-    Matching is on the whole multi-word term, so compounds like "שיטה סטטית" are
-    still found. Output preserves the original glossary order, so prompts stay
-    stable across calls and remain diffable.
-    """
-    if not glossary:
-        return []
-    norm_text = normalize_he(text)
-
-    keep_he = {e["hebrew"] for e in glossary if term_in_text(e["hebrew"], norm_text)}
-    if USE_CORE_GLOSSARY:
-        keep_he |= {e["hebrew"] for e in core_glossary(glossary)}
-
-    seen, result = set(), []
-    for e in glossary:
-        if e["hebrew"] in keep_he and e["hebrew"] not in seen:
-            seen.add(e["hebrew"])
-            result.append(e)
-    return result
-
-
 def glossary_prompt_block(entries):
     """Format a glossary subset for the system prompt."""
     if not entries:
@@ -212,20 +64,6 @@ def glossary_prompt_block(entries):
     lines = "\n".join(f"{e['hebrew']} = {e['arabic']}" for e in entries)
     return ("\n\nMANDATORY GLOSSARY — use exactly these translations for these terms:\n"
             + lines)
-
-
-def apply_glossary(text, glossary):
-    """
-    Legacy behaviour (--legacy-glossary): substitute Arabic into the Hebrew text
-    before sending it to the model.
-
-    Kept only for comparison runs. It has no word boundaries and no final-letter
-    normalization, so on real unit-2 material it corrupts words from the inside
-    (e.g. "הפלט" -> "ה" + Arabic). Prefer the filtered-prompt mode.
-    """
-    for e in glossary:
-        text = text.replace(e["hebrew"], e["arabic"])
-    return text
 
 
 # ──────────────────────────────────────────────
@@ -269,31 +107,18 @@ def _split_non_pre(text, segments):
 
 
 # ──────────────────────────────────────────────
-# 3. Translate with GPT
+# 3. Translate with the model
 # ──────────────────────────────────────────────
-def translate_batch(client, texts, target_lang, glossary_subset, legacy_glossary=False):
-    """
-    Send a batch of Hebrew strings to the model and return the translations in order.
-    `glossary_subset` is already filtered for the question this batch belongs to.
-    """
-    if not texts:
-        return []
-
+def build_messages(texts, target_lang, glossary_subset):
+    """The chat messages for one batch of Hebrew segments."""
     # Collapse internal whitespace so every item is a single line. A segment that
     # begins with a newline would otherwise be sent as "[3] \n<text>", which the
     # model reads as an empty item 3 followed by unnumbered text — and returns
     # "[3] " with nothing in it. The original edge whitespace is put back later by
     # restore_edges(); whitespace inside HTML text is not significant anyway.
     cleaned = [re.sub(r'\s+', ' ', t).strip() for t in texts]
-
-    if legacy_glossary:
-        texts_for_api = [apply_glossary(t, glossary_subset) for t in cleaned]
-        glossary_block = ""
-    else:
-        texts_for_api = list(cleaned)
-        glossary_block = glossary_prompt_block(glossary_subset)
-
-    numbered = "\n".join(f"[{i+1}] {t}" for i, t in enumerate(texts_for_api))
+    glossary_block = glossary_prompt_block(glossary_subset)
+    numbered = "\n".join(f"[{i+1}] {t}" for i, t in enumerate(cleaned))
 
     lang_names = {"ar": "Arabic", "en": "English", "fr": "French"}
     lang_name = lang_names.get(target_lang, target_lang)
@@ -314,22 +139,25 @@ Rules:
 - Return ONLY the numbered translations, one per line, in the same format: [1] translation
 - Do not add explanations or extra text{glossary_block}"""
 
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": numbered},
-        ],
-        temperature=TEMPERATURE,
-    )
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": numbered},
+    ]
 
-    USAGE["calls"] += 1
-    usage = getattr(response, "usage", None)
-    if usage is not None:
-        USAGE["prompt_tokens"] += getattr(usage, "prompt_tokens", 0) or 0
-        USAGE["completion_tokens"] += getattr(usage, "completion_tokens", 0) or 0
 
-    result_text = response.choices[0].message.content.strip()
+def translate_batch(client, texts, target_lang, glossary_subset):
+    """
+    Send a batch of Hebrew strings to the model and return (results, failed, leftover).
+    `glossary_subset` is already filtered for the question this batch belongs to.
+    failed:   indexes with an empty or missing answer (the Hebrew is kept for now)
+    leftover: indexes whose answer still contains Hebrew letters
+    """
+    if not texts:
+        return [], [], []
+
+    response = core.call_llm_with_retry(
+        client, build_messages(texts, target_lang, glossary_subset), TEMPERATURE)
+    result_text = (response.choices[0].message.content or "").strip()
 
     result_map = {}
     for line in result_text.split("\n"):
@@ -339,15 +167,19 @@ Rules:
 
     # A missing OR empty result means the segment was not translated. Never let an
     # empty string through: that silently deletes the question text.
-    results, failed = [], []
+    results, failed, leftover = [], [], []
     for i in range(len(texts)):
         value = result_map.get(i, "")
         if value.strip():
+            if target_lang == "ar":
+                value = core.normalize_arabic_punctuation(value)
             results.append(value)
+            if core.has_leftover_hebrew(value):
+                leftover.append(i)
         else:
             results.append(texts[i])          # keep Hebrew for now
             failed.append(i)
-    return results, failed
+    return results, failed, leftover
 
 
 # ──────────────────────────────────────────────
@@ -369,51 +201,60 @@ def restore_edges(original, translated):
     return lead + translated.strip() + trail
 
 
-def translate_cdata(client, cdata_content, target_lang, glossary,
-                    legacy_glossary=False, dry_run=False, stats=None):
-    """Translate all Hebrew text segments in a CDATA block."""
+def question_plan(cdata_content, glossary):
+    """Segments of one question, the indexes and texts to translate, and its glossary."""
     segments = split_html_into_segments(cdata_content)
-
-    hebrew_pattern = re.compile(r'[\u0590-\u05FF]')
     real_indices = [i for i, (translatable, text) in enumerate(segments)
-                    if translatable and hebrew_pattern.search(text)]
+                    if translatable and core.has_hebrew_letters(text)]
     real_texts = [segments[i][1] for i in real_indices]
+    # Filter the glossary ONCE per question, on all its Hebrew text combined, and
+    # reuse that subset for every batch — so a question stays internally consistent.
+    question_glossary = core_link.filter_terms(" ".join(real_texts), glossary) if real_texts else []
+    return segments, real_indices, real_texts, question_glossary
 
+
+def translate_cdata(client, cdata_content, target_lang, glossary, dry_run=False, stats=None):
+    """Translate all Hebrew text segments in a CDATA block."""
+    segments, real_indices, real_texts, question_glossary = question_plan(cdata_content, glossary)
     if not real_texts:
         return cdata_content
 
-    # Filter the glossary ONCE per question, on all its Hebrew text combined, and
-    # reuse that subset for every batch — so a question stays internally consistent.
-    # See CLAUDE_GLOSSARY_FILTERING_PORT.md section 5.1.
-    question_glossary = filter_glossary(" ".join(real_texts), glossary)
-
-    n_calls = (len(real_texts) + BATCH_SIZE - 1) // BATCH_SIZE
+    batches = [real_texts[s:s + BATCH_SIZE] for s in range(0, len(real_texts), BATCH_SIZE)]
     if stats is not None:
         stats["segments"] += len(real_texts)
-        stats["calls"] += n_calls
-        stats["glossary_terms"] += len(question_glossary) * n_calls
+        stats["calls"] += len(batches)
+        stats["glossary_terms"] += len(question_glossary) * len(batches)
+        for batch in batches:
+            msgs = build_messages(batch, target_lang, question_glossary)
+            stats["est_in"] += sum(core_link.estimate_tokens(m["content"]) for m in msgs)
+            stats["est_out"] += round(core_link.estimate_tokens(msgs[1]["content"]) * 1.3)
 
-    print(f"    {len(real_texts)} segments, {n_calls} call(s), "
-          f"{len(question_glossary)}/{len(glossary)} glossary terms")
+    print(f"    {len(real_texts)} segments, {len(batches)} call(s), "
+          f"{len(question_glossary)} glossary terms")
 
     if dry_run:
         return cdata_content
 
     translated_texts = []
-    for start in range(0, len(real_texts), BATCH_SIZE):
-        batch = real_texts[start:start + BATCH_SIZE]
-        out, failed = translate_batch(client, batch, target_lang,
-                                      question_glossary, legacy_glossary)
-        # Retry anything that came back empty, one segment per call. A lone segment
-        # cannot be confused with its neighbours, so this almost always succeeds.
-        for i in failed:
-            retry_out, retry_failed = translate_batch(client, [batch[i]], target_lang,
-                                                      question_glossary, legacy_glossary)
-            if retry_failed:
-                print(f"    WARNING: segment not translated, kept in Hebrew: "
-                      f"{batch[i].strip()[:60]}...")
-            else:
-                out[i] = retry_out[0]
+    for batch in batches:
+        out, failed, leftover = translate_batch(client, batch, target_lang, question_glossary)
+        # Retry anything that came back empty or still in Hebrew, one segment per call.
+        # A lone segment cannot be confused with its neighbours.
+        for i in failed + leftover:
+            r_out, r_failed, r_left = translate_batch(client, [batch[i]], target_lang,
+                                                      question_glossary)
+            if r_failed:
+                if i in failed:
+                    print(f"    WARNING: segment not translated, kept in Hebrew: "
+                          f"{batch[i].strip()[:60]}...")
+                    if stats is not None:
+                        stats["warnings"] += 1
+                continue                       # leftover case: keep the first answer
+            out[i] = r_out[0]
+            if r_left:
+                print(f"    WARNING: Hebrew left in the translation: {out[i][:60]}...")
+                if stats is not None:
+                    stats["warnings"] += 1
         translated_texts.extend(out)
 
     translated_texts = [restore_edges(o, t) for o, t in zip(real_texts, translated_texts)]
@@ -436,7 +277,7 @@ def build_output_path(input_path, lang):
 
 
 def translate_xml_file(input_path, output_path, client, target_lang, glossary,
-                       legacy_glossary=False, dry_run=False, stats=None):
+                       dry_run=False, stats=None):
     print(f"\nReading: {input_path}")
     with open(input_path, "r", encoding="utf-8") as f:
         xml_text = f.read()
@@ -449,13 +290,12 @@ def translate_xml_file(input_path, output_path, client, target_lang, glossary,
     for i, (start, end, content) in enumerate(cdata_blocks):
         print(f"  Question {i+1}/{len(cdata_blocks)}:")
         translated_content = translate_cdata(client, content, target_lang, glossary,
-                                             legacy_glossary, dry_run, stats)
+                                             dry_run, stats)
         new_cdata = f"<![CDATA[{translated_content}]]>"
         result = result[:start + offset] + new_cdata + result[end + offset:]
         offset += len(new_cdata) - (end - start)
 
     if dry_run:
-        print("Dry run: no file written")
         return
 
     with open(output_path, "w", encoding="utf-8") as f:
@@ -470,25 +310,19 @@ def main():
     parser = argparse.ArgumentParser(
         description="Translate Moodle XML question files from Hebrew to Arabic.",
         epilog="Example:\n"
-               "  python3 translate_xml_04.py --input Vars_2.1_codeQuestions_heb.xml \\\n"
-               "                              --glossary glossary.csv\n"
-               "The API key may be given with --key or via the OPENAI_API_KEY "
-               "environment variable.",
+               "  python3 translate_xml.py --input useObject_3.3_codeQ_heb.xml --dry-run\n"
+               "The API key is read from OPENAI_API_KEY; the model from TRANSLATE_MODEL\n"
+               "(default in core.py).",
         formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--input", required=True, nargs="+",
                         help="One or more input XML files")
-    parser.add_argument("--key", default=None,
-                        help="OpenAI API key (default: $OPENAI_API_KEY)")
     parser.add_argument("--lang", default="ar",
                         help="Target language code (default: ar)")
     parser.add_argument("--glossary", default=None,
-                        help="Glossary CSV (hebrew,english,arabic,approved)")
-    parser.add_argument("--legacy-glossary", action="store_true",
-                        help="Substitute glossary terms into the text instead of "
-                             "sending them in the prompt (v1 behaviour, not recommended)")
+                        help=f"Glossary CSV (default: {core_link.GLOSSARY_PATH})")
     parser.add_argument("--dry-run", action="store_true",
-                        help="Report segment, call and glossary counts without "
-                             "calling the API or writing files")
+                        help="Report segments, calls, glossary terms and a cost estimate "
+                             "without calling the API or writing files")
     args = parser.parse_args()
 
     missing = [p for p in args.input if not os.path.exists(p)]
@@ -498,51 +332,36 @@ def main():
             print(f"  {p}")
         sys.exit(1)
 
-    glossary = load_glossary(args.glossary)
-    if args.legacy_glossary and glossary:
-        print("Warning: --legacy-glossary substitutes terms mid-word and can corrupt "
-              "Hebrew words. Use for comparison runs only.")
+    core_link.run_header()
+    glossary = core_link.load_glossary(args.glossary)
+    client = None if args.dry_run else core_link.make_client()
 
-    client = None
-    if not args.dry_run:
-        api_key = args.key or os.environ.get("OPENAI_API_KEY")
-        if not api_key:
-            print("Error: no API key. Pass --key or set OPENAI_API_KEY.")
-            sys.exit(1)
-        try:
-            from openai import OpenAI
-        except ImportError:
-            print("Error: the 'openai' package is not installed. Run: pip install openai")
-            print("       (--help and --dry-run work without it.)")
-            sys.exit(1)
-        client = OpenAI(api_key=api_key)
-
-    stats = {"segments": 0, "calls": 0, "glossary_terms": 0}
+    stats = {"segments": 0, "calls": 0, "glossary_terms": 0, "warnings": 0,
+             "est_in": 0, "est_out": 0}
     outputs = []
     for path in args.input:
         out = build_output_path(path, args.lang)
-        translate_xml_file(path, out, client, args.lang, glossary,
-                           args.legacy_glossary, args.dry_run, stats)
+        translate_xml_file(path, out, client, args.lang, glossary, args.dry_run, stats)
         outputs.append(out)
 
     print("\n" + "=" * 60)
     print(f"Files:    {len(args.input)}")
     print(f"Segments: {stats['segments']}")
-    print(f"API calls: {stats['calls']}")
+    print(f"Calls:    {stats['calls']} (+ retries)")
     if stats["calls"]:
-        print(f"Avg glossary terms per call: {stats['glossary_terms'] / stats['calls']:.1f} "
-              f"of {len(glossary)}")
+        print(f"Avg glossary terms per call: {stats['glossary_terms'] / stats['calls']:.1f}")
     if args.dry_run:
+        core_link.print_estimate(stats["est_in"], stats["est_out"])
         print("\nDry run — nothing sent, nothing written.")
         return
 
-    cost = (USAGE["prompt_tokens"] / 1_000_000 * PRICE_IN_PER_1M
-            + USAGE["completion_tokens"] / 1_000_000 * PRICE_OUT_PER_1M)
-    print(f"Tokens:   {USAGE['prompt_tokens']} in / {USAGE['completion_tokens']} out")
-    print(f"Estimated cost: ${cost:.2f}  (estimate — verify current {MODEL} pricing)")
+    core_link.print_cost()
+    if stats["warnings"]:
+        print(f"\n{stats['warnings']} WARNING(s) above — check those segments.")
     print("\nDone. Translated files:")
     for o in outputs:
         print(f"  {o}")
+    print("Next: python3 verify_translate_xml_results.py <heb.xml> <ar.xml>")
 
 
 if __name__ == "__main__":

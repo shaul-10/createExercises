@@ -2,7 +2,7 @@
 verify_translate_xml_results.py
 -------------------------------
 Structural verification of a Moodle XML question file translated by
-translate_xml_04.py, against its Hebrew source.
+translate_xml.py (tools/translate), against its Hebrew source.
 
 WHAT IT DOES
     Compares the translated file to the Hebrew original and confirms that the
