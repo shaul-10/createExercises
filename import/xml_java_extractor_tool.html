@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>חילוץ קבצי Java מ-XML</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap');
+
+:root {
+  --purple:      #7F77DD;
+  --purple-dark: #3C3489;
+  --purple-light:#EEEDFE;
+  --green:       #27AE60;
+  --green-light: #E8F8EE;
+  --bg:          #F0F2FB;
+  --card:        #FFFFFF;
+  --code-bg:     #1e1e2e;
+  --code-text:   #cdd6f4;
+  --border:      #E2E4F3;
+  --radius:      12px;
+  --shadow:      0 4px 20px rgba(63,52,137,0.10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Heebo', sans-serif; background: var(--bg); color: #1a1a2e; min-height: 100vh; direction: rtl; }
+
+.header {
+  background: var(--purple-dark); color: #fff;
+  padding: 18px 32px; display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 2px 12px rgba(60,52,137,0.3);
+}
+.header .icon { font-size: 1.6rem; }
+.header h1 { font-size: 1.2rem; font-weight: 700; }
+.header p  { font-size: 0.8rem; opacity: 0.7; }
+
+#drop-section { max-width: 640px; margin: 50px auto; padding: 0 20px; }
+.drop-zone {
+  border: 2.5px dashed var(--purple); border-radius: var(--radius);
+  background: var(--card); padding: 50px 32px; text-align: center;
+  cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow);
+}
+.drop-zone:hover, .drop-zone.dragover { background: var(--purple-light); border-color: var(--purple-dark); }
+.drop-zone .di { font-size: 2.8rem; margin-bottom: 14px; }
+.drop-zone h2 { font-size: 1.1rem; color: var(--purple-dark); margin-bottom: 6px; }
+.drop-zone p  { font-size: 0.85rem; color: #7a7a99; margin-bottom: 18px; }
+.btn { background: var(--purple); color: #fff; border: none; border-radius: 8px;
+  padding: 9px 24px; font-family: 'Heebo', sans-serif; font-size: 0.9rem;
+  font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.btn:hover { background: var(--purple-dark); }
+.btn-green { background: var(--green); }
+.btn-green:hover { background: #1e8449; }
+#file-input { display: none; }
+
+#toolbar {
+  display: none; background: var(--card);
+  border-bottom: 1px solid var(--border); padding: 10px 28px;
+  align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.badge { background: var(--purple-light); color: var(--purple-dark);
+  border-radius: 20px; padding: 3px 12px; font-size: 0.8rem; font-weight: 600; }
+.btn-sm { background: transparent; border: 1.5px solid var(--purple); color: var(--purple);
+  border-radius: 7px; padding: 5px 14px; font-family: 'Heebo', sans-serif;
+  font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-sm:hover { background: var(--purple); color: #fff; }
+.btn-sm.green { border-color: var(--green); color: var(--green); }
+.btn-sm.green:hover { background: var(--green); color: #fff; }
+.spacer { margin-right: auto; }
+
+#main { display: none; max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+
+.file-card {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-bottom: 20px; overflow: hidden;
+  border-right: 5px solid var(--purple);
+  animation: fadeUp 0.25s ease both;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+.file-header {
+  background: var(--purple-light); padding: 10px 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.file-num { font-weight: 700; color: var(--purple-dark); font-size: 0.88rem; min-width: 28px; }
+.file-name { font-weight: 600; color: var(--purple-dark); font-size: 0.95rem;
+  direction: ltr; font-family: 'Courier New', monospace; }
+.dl-btn { margin-right: auto; background: var(--green); color: #fff; border: none;
+  border-radius: 7px; padding: 5px 16px; font-family: 'Heebo', sans-serif;
+  font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.dl-btn:hover { background: #1e8449; }
+
+.code-wrap { position: relative; }
+.copy-btn {
+  position: absolute; top: 10px; left: 12px;
+  background: rgba(127,119,221,0.8); color: #fff; border: none; border-radius: 6px;
+  padding: 3px 12px; font-size: 0.75rem; cursor: pointer; transition: all 0.2s; z-index: 2;
+}
+.copy-btn:hover { background: var(--purple-dark); }
+pre.java {
+  background: var(--code-bg); color: var(--code-text);
+  padding: 16px 18px 16px 80px; font-family: 'Courier New', monospace;
+  font-size: 0.82rem; direction: ltr; text-align: left;
+  overflow-x: auto; line-height: 1.65; white-space: pre; margin: 0;
+}
+
+/* syntax */
+.kw { color: #cba6f7; } .cm { color: #585b70; font-style: italic; }
+.str { color: #a6e3a1; } .num { color: #fab387; }
+
+.error-box { background: #fce8e8; border: 1.5px solid #c0392b; border-radius: 10px;
+  padding: 14px 18px; color: #c0392b; font-size: 0.88rem; margin: 16px 0; display: none; }
+
+.summary { text-align: center; color: #7a7a99; font-size: 0.8rem; margin-top: 28px;
+  padding-top: 16px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="icon">☕</div>
+  <div>
+    <h1>חילוץ קבצי Java מ-XML</h1>
+    <p>טוען קובץ Moodle XML ומחלץ את כל קבצי ה-Java לצפייה והורדה</p>
+  </div>
+</div>
+
+<div id="drop-section">
+  <div class="drop-zone" id="drop-zone">
+    <div class="di">📂</div>
+    <h2>גרור קובץ XML לכאן</h2>
+    <p>או לחץ לבחירה מהמחשב</p>
+    <button class="btn" onclick="document.getElementById('file-input').click()">בחר קובץ XML</button>
+    <input type="file" id="file-input" accept=".xml">
+  </div>
+  <div class="error-box" id="error-box"></div>
+</div>
+
+<div id="toolbar">
+  <span class="badge" id="tb-file"></span>
+  <span class="badge" id="tb-count"></span>
+  <button class="btn-sm green" onclick="downloadAll()">⬇ הורד את כולם (ZIP)</button>
+  <button class="btn-sm spacer" onclick="reset()">⟵ קובץ אחר</button>
+</div>
+
+<div id="main">
+  <div id="cards"></div>
+  <div class="summary">* כלי זה לצפייה והורדה בלבד</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+let extractedFiles = []; // [{name, src}]
+let xmlFileName = '';    // שם קובץ ה-XML
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function highlight(code) {
+  const KW = ['public','private','protected','static','void','int','double','boolean',
+    'String','return','if','else','for','while','new','class','true','false','null',
+    'this','final','long','char','float','byte','short'];
+  let out = esc(code);
+  out = out.replace(/(\/\/[^\n]*)/g, '<span class="cm">$1</span>');
+  out = out.replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="cm">$1</span>');
+  out = out.replace(/(&quot;.*?&quot;)/g, '<span class="str">$1</span>');
+  KW.forEach(k => {
+    out = out.replace(new RegExp(`\\b(${k})\\b(?![^<]*</)`, 'g'), '<span class="kw">$1</span>');
+  });
+  return out;
+}
+
+function b64decode(s) {
+  try {
+    return decodeURIComponent(
+      atob(s.trim()).split('').map(c => '%' + c.charCodeAt(0).toString(16).padStart(2,'0')).join('')
+    );
+  } catch { return atob(s.trim()); }
+}
+
+function loadXml(file) {
+  if (!file?.name.endsWith('.xml')) { showErr('יש לבחור קובץ .xml'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const doc = new DOMParser().parseFromString(e.target.result, 'application/xml');
+      if (doc.querySelector('parsererror')) throw new Error('שגיאת XML בקובץ');
+      extractedFiles = [];
+      doc.querySelectorAll('file[encoding="base64"]').forEach(el => {
+        const name = el.getAttribute('name') || 'file.java';
+        const src  = b64decode(el.textContent);
+        extractedFiles.push({ name, src });
+      });
+      if (!extractedFiles.length) throw new Error('לא נמצאו קבצי Java בקובץ');
+      hideErr();
+      xmlFileName = file.name;
+      render(file.name);
+    } catch(err) { showErr(err.message); }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function render(fileName) {
+  document.getElementById('tb-file').textContent  = '📄 ' + fileName;
+  document.getElementById('tb-count').textContent = extractedFiles.length + ' קבצי Java';
+  document.getElementById('drop-section').style.display = 'none';
+  document.getElementById('toolbar').style.display      = 'flex';
+  document.getElementById('main').style.display         = 'block';
+
+  const cards = document.getElementById('cards');
+  cards.innerHTML = '';
+  extractedFiles.forEach((f, i) => {
+    const div = document.createElement('div');
+    div.className = 'file-card';
+    div.style.animationDelay = `${i * 0.05}s`;
+    div.innerHTML = `
+      <div class="file-header">
+        <span class="file-num">${i+1}.</span>
+        <span class="file-name">${esc(f.name)}</span>
+        <button class="dl-btn" onclick="downloadOne(${i})">⬇ הורד</button>
+      </div>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(${i}, this)">העתק</button>
+        <pre class="java">${highlight(f.src)}</pre>
+      </div>`;
+    cards.appendChild(div);
+  });
+}
+
+function downloadOne(i) {
+  const f = extractedFiles[i];
+  const blob = new Blob([f.src], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = f.name;
+  a.click();
+}
+
+async function downloadAll() {
+  if (!extractedFiles.length) return;
+  const zip = new JSZip();
+  extractedFiles.forEach(f => zip.file(f.name, f.src));
+  const blob = await zip.generateAsync({type:'blob'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = xmlFileName.replace(/\.xml$/i, '') + '_javaFiles.zip';
+  a.click();
+}
+
+function copyCode(i, btn) {
+  navigator.clipboard.writeText(extractedFiles[i].src).then(() => {
+    btn.textContent = '✓ הועתק';
+    setTimeout(() => btn.textContent = 'העתק', 2000);
+  });
+}
+
+function showErr(msg) { const b=document.getElementById('error-box'); b.textContent='⚠️ '+msg; b.style.display='block'; }
+function hideErr()    { document.getElementById('error-box').style.display='none'; }
+
+function reset() {
+  document.getElementById('drop-section').style.display = 'block';
+  document.getElementById('toolbar').style.display      = 'none';
+  document.getElementById('main').style.display         = 'none';
+  document.getElementById('file-input').value = '';
+  extractedFiles = [];
+  xmlFileName = '';
+  hideErr();
+}
+
+const dz = document.getElementById('drop-zone');
+document.getElementById('file-input').addEventListener('change', e => loadXml(e.target.files[0]));
+dz.addEventListener('click',    () => document.getElementById('file-input').click());
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave',() => dz.classList.remove('dragover'));
+dz.addEventListener('drop',     e => { e.preventDefault(); dz.classList.remove('dragover'); loadXml(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>

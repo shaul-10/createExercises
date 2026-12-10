@@ -1,0 +1,24 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Java build output
+*.class
+
+# Secrets
+.env
+*.env
+
+# Publish repo: separate git, cloned inside
+publish/
+
+# Temporary
+work/
+outputs.json
+*.tmp
+*~
+
+# Windows download markers
+*:Zone.Identifier

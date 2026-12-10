@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מחולל דף תרגילים — XML ל-HTML</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --purple:      #7F77DD;
+  --purple-dark: #3C3489;
+  --purple-light:#EEEDFE;
+  --green:       #27AE60;
+  --bg:          #F0F2FB;
+  --card:        #FFFFFF;
+  --text:        #1a1a2e;
+  --text-muted:  #7a7a99;
+  --border:      #E2E4F3;
+  --radius:      14px;
+  --shadow:      0 4px 20px rgba(63,52,137,0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  direction: rtl;
+}
+
+.app-header {
+  background: var(--purple-dark);
+  color: #fff;
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 16px rgba(60,52,137,0.3);
+}
+.app-header .logo {
+  width: 40px; height: 40px;
+  background: var(--purple);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.app-header h1 { font-size: 1.2rem; font-weight: 700; }
+.app-header p  { font-size: 0.8rem; opacity: 0.72; margin-top: 2px; }
+
+/* ---------- DROP ZONE ---------- */
+#drop-section { max-width: 680px; margin: 60px auto; padding: 0 20px; }
+.drop-zone {
+  border: 2.5px dashed var(--purple);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 56px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: var(--shadow);
+}
+.drop-zone:hover, .drop-zone.dragover {
+  background: var(--purple-light);
+  border-color: var(--purple-dark);
+  transform: translateY(-2px);
+}
+.drop-zone .icon { font-size: 3rem; margin-bottom: 16px; }
+.drop-zone h2 { font-size: 1.15rem; color: var(--purple-dark); margin-bottom: 8px; }
+.drop-zone p  { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 20px; }
+
+button {
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.18s;
+}
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: var(--purple); color: #fff; border: none;
+  padding: 10px 26px; font-size: 0.94rem;
+}
+.btn-primary:hover { background: var(--purple-dark); }
+.btn-ghost {
+  background: transparent; border: 1.5px solid var(--purple);
+  color: var(--purple-dark); padding: 7px 16px; font-size: 0.85rem;
+}
+.btn-ghost:hover { background: var(--purple-light); }
+#file-input { display: none; }
+
+/* ---------- WORKSPACE ---------- */
+#workspace { display: none; }
+
+#toolbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.badge {
+  background: var(--purple-light); color: var(--purple-dark);
+  border-radius: 20px; padding: 3px 12px;
+  font-weight: 600; font-size: 0.8rem;
+}
+.spacer { flex: 1; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  padding: 20px 24px 40px;
+  align-items: start;
+}
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+}
+.panel h2 {
+  font-size: 0.98rem; color: var(--purple-dark);
+  margin-bottom: 14px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--purple-light);
+}
+.field { margin-bottom: 14px; }
+.field label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  color: var(--text-muted); margin-bottom: 5px;
+}
+.field input[type=text] {
+  width: 100%; padding: 8px 11px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: 'Heebo', sans-serif; font-size: 0.9rem;
+  background: #fbfbff;
+}
+.field input[type=text]:focus { border-color: var(--purple); background:#fff; }
+.field select {
+  width: 100%; padding: 8px 11px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: 'Heebo', sans-serif; font-size: 0.9rem;
+  background: #fbfbff; color: var(--text); cursor: pointer;
+}
+.field select:focus { border-color: var(--purple); background: #fff; }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.check-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.85rem; margin-bottom: 14px;
+}
+
+.q-list { max-height: 460px; overflow-y: auto; margin-top: 4px; }
+.q-row {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.q-row:last-child { border-bottom: none; }
+.q-idx {
+  background: var(--purple-light); color: var(--purple-dark);
+  border-radius: 50%; width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700;
+}
+.q-title { font-size: 0.82rem; line-height: 1.35; }
+.q-sub { font-size: 0.72rem; color: var(--text-muted); }
+.lvl-editor {
+  grid-column: 1 / -1;
+  display: flex; gap: 6px; align-items: center;
+  margin: 4px 0 2px;
+}
+.lvl-editor input[type=text] {
+  flex: 1; padding: 5px 9px; font-size: 0.78rem;
+  border: 1.5px dashed var(--border); border-radius: 6px;
+  font-family: 'Heebo', sans-serif; background: #fbfbff;
+}
+.lvl-editor input[type=color] {
+  width: 34px; height: 28px; padding: 0; border: 1px solid var(--border);
+  border-radius: 6px; background: none; cursor: pointer;
+}
+
+.preview-wrap {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-height: 600px;
+  display: flex; flex-direction: column;
+}
+.preview-bar {
+  padding: 9px 18px; border-bottom: 1px solid var(--border);
+  font-size: 0.82rem; color: var(--text-muted);
+  display: flex; align-items: center; gap: 8px;
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+#preview-frame { width: 100%; flex: 1; min-height: 620px; border: none; background: #f0f4f8; }
+
+#error-box {
+  display: none;
+  background: #fdecec; color: #c0392b;
+  border: 1px solid #f5c6c6; border-radius: 10px;
+  padding: 12px 16px; margin: 16px 24px; font-size: 0.88rem;
+}
+.hint { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="logo">☕</div>
+  <div>
+    <h1>מחולל דף תרגילים</h1>
+    <p>טוען XML של שאלות ומייצר דף HTML עצמאי עם קישורי הורדה פעילים</p>
+  </div>
+</div>
+
+<div id="error-box"></div>
+
+<section id="drop-section">
+  <div class="drop-zone" id="drop-zone">
+    <div class="icon">📂</div>
+    <h2>גררו לכאן קובץ XML של שאלות</h2>
+    <p>הקובץ נשאר במחשב שלכם — הכל מתבצע בדפדפן</p>
+    <button class="btn-primary" type="button">בחירת קובץ</button>
+    <input type="file" id="file-input" accept=".xml">
+  </div>
+</section>
+
+<div id="workspace">
+  <div id="toolbar">
+    <span class="badge" id="file-badge">—</span>
+    <span class="badge" id="count-badge">—</span>
+    <div class="spacer"></div>
+    <button class="btn-ghost" id="btn-split">חלוקה מהירה ל-3 רמות</button>
+    <button class="btn-ghost" id="btn-clear-levels">ניקוי רמות</button>
+    <button class="btn-ghost" id="btn-reset">טעינת קובץ אחר</button>
+    <button class="btn-primary" id="btn-export">שמירת דף HTML</button>
+  </div>
+
+  <div class="layout">
+    <aside class="panel">
+      <h2>הגדרות הדף</h2>
+
+      <div class="field">
+        <label for="in-title">כותרת הדף</label>
+        <input type="text" id="in-title" placeholder="לדוגמה: תרגילי כתיבה – משתנים">
+      </div>
+      <div class="field">
+        <label for="in-subtitle">שורת משנה</label>
+        <input type="text" id="in-subtitle" placeholder="לדוגמה: יחידה 2, פרק 2.1">
+      </div>
+
+      <div class="field-pair">
+        <div class="field">
+          <label for="in-width">רוחב העמוד</label>
+          <select id="in-width">
+            <option value="820">צר</option>
+            <option value="980" selected>בינוני</option>
+            <option value="1200">רחב</option>
+            <option value="100%">מלוא המסך</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="in-codetheme">ערכת צבעים לקוד</label>
+          <select id="in-codetheme">
+            <option value="dark" selected>כהה</option>
+            <option value="light">בהיר</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="in-showcode">
+        <label for="in-showcode" style="margin:0; color:var(--text); font-weight:500;">
+          הצגת שלד הקוד בדף עצמו
+        </label>
+      </div>
+
+      <h2 style="margin-top:22px;">רמות קושי</h2>
+      <div class="q-list" id="q-list"></div>
+      <p class="hint">
+        מלאו שם רמה בשורה שממנה מתחילה רמה חדשה. שורות ריקות ממשיכות את הרמה הקודמת.
+      </p>
+    </aside>
+
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <span class="dot"></span>
+        <span>תצוגה מקדימה חיה — זה בדיוק הדף שיישמר</span>
+      </div>
+      <iframe id="preview-frame" title="תצוגה מקדימה"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   מצב
+   ============================================================ */
+let QUESTIONS = [];      // {name, htmlText, fileName, b64, javaSrc, titleHe}
+let LEVELS    = {};      // index -> {label, color}
+let SRC_NAME  = '';
+
+const LEVEL_COLORS = ['#27ae60', '#e67e22', '#c0392b', '#8e44ad', '#16a085'];
+
+/* ============================================================
+   עזר
+   ============================================================ */
+function b64decode(b64) {
+  const bin = atob((b64 || '').replace(/\s+/g, ''));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder('utf-8').decode(bytes);
+}
+function escHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+/* ------------------------------------------------------------------
+   צביעת קוד Java
+   מעבר יחיד: כל קטע נתפס פעם אחת בלבד, ולכן מילת מפתח בתוך הערה
+   או בתוך מחרוזת אינה נצבעת שוב.
+   בלוק ה-JavaDoc שבראש הקובץ נשאר ללא צבע — צובעים רק מכאן והלאה.
+   ------------------------------------------------------------------ */
+const JAVA_KEYWORDS = [
+  'abstract','assert','boolean','break','byte','case','catch','char','class','const',
+  'continue','default','do','double','else','enum','extends','final','finally','float',
+  'for','goto','if','implements','import','instanceof','int','interface','long','native',
+  'new','package','private','protected','public','return','short','static','strictfp',
+  'super','switch','synchronized','this','throw','throws','transient','try','void',
+  'volatile','while','true','false','null'
+];
+
+const JAVA_TYPES = [
+  'String','StringBuilder','Scanner','System','Math','Integer','Double','Boolean',
+  'Character','Object','Long','Float','Byte','Short','Random'
+];
+
+const JAVA_RE = new RegExp(
+  '(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*)' +                 // 1 — הערות
+  '|(&quot;(?:[^&\\n]|&(?!quot;))*&quot;|\'(?:\\\\.|[^\'\\n])\')' + // 2 — מחרוזות ותווים
+  '|\\b(class|new)(\\s+)([A-Za-z_$][\\w$]*)' +               // 3,4,5 — שם מחלקה
+  '|\\b(' + JAVA_KEYWORDS.join('|') + ')\\b' +               // 6 — מילות מפתח
+  '|\\b(' + JAVA_TYPES.join('|') + ')\\b' +                  // 7 — טיפוסים מוכרים
+  '|\\b(\\d+(?:\\.\\d+)?)\\b',                               // 8 — מספרים
+  'g'
+);
+
+function highlightCode(escaped) {
+  return escaped.replace(JAVA_RE, (m, cm, str, clsKw, gap, clsName, kw, type, num) => {
+    if (cm)      return '<span class="j-cm">' + cm + '</span>';
+    if (str)     return '<span class="j-str">' + str + '</span>';
+    if (clsName) return '<span class="j-kw">' + clsKw + '</span>' + gap +
+                        '<span class="j-type">' + clsName + '</span>';
+    if (kw)      return '<span class="j-kw">' + kw + '</span>';
+    if (type)    return '<span class="j-type">' + type + '</span>';
+    if (num)     return '<span class="j-num">' + num + '</span>';
+    return m;
+  });
+}
+
+function highlightJava(src) {
+  const esc = escHtml(src);
+  // הפרדת בלוק ה-JavaDoc הפותח — הוא נשאר בצבע הטקסט הרגיל
+  const head = esc.match(/^\s*\/\*[\s\S]*?\*\/[ \t]*\r?\n?/);
+  if (head) return head[0] + highlightCode(esc.slice(head[0].length));
+  return highlightCode(esc);
+}
+
+function showError(msg) {
+  const b = document.getElementById('error-box');
+  b.textContent = '⚠️ ' + msg;
+  b.style.display = 'block';
+}
+function hideError() { document.getElementById('error-box').style.display = 'none'; }
+
+/* ============================================================
+   פענוח ה-XML
+   ============================================================ */
+function extractQuestions(xmlStr) {
+  const doc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+  const err = doc.querySelector('parsererror');
+  if (err) throw new Error('הקובץ אינו XML תקין: ' + err.textContent.slice(0, 120));
+
+  const out = [];
+  doc.querySelectorAll('question').forEach(q => {
+    if ((q.getAttribute('type') || '') === 'category') return;
+
+    // תמיכה גם ב-<name> וגם בגרסה המקוצרת <n>
+    const nameEl = q.querySelector('name text') || q.querySelector('n text');
+    const name   = nameEl ? nameEl.textContent.trim() : '';
+
+    const qtEl = q.querySelector('questiontext text');
+    const htmlText = qtEl ? qtEl.textContent : '';
+
+    const fileEl  = q.querySelector('questiontext file') || q.querySelector('file');
+    const fileName = fileEl ? (fileEl.getAttribute('name') || '') : '';
+    const b64      = fileEl ? (fileEl.textContent || '').trim() : '';
+
+    let javaSrc = '';
+    if (b64) { try { javaSrc = b64decode(b64); } catch (e) { javaSrc = ''; } }
+
+    // הכותרת העברית נלקחת מתגית h4 שבתוך גוף השאלה
+    let titleHe = '';
+    const m = htmlText.match(/<h4[^>]*>([\s\S]*?)<\/h4>/i);
+    if (m) titleHe = m[1].replace(/<[^>]+>/g, '').trim();
+
+    out.push({ name, htmlText, fileName, b64, javaSrc, titleHe });
+  });
+
+  if (!out.length) throw new Error('לא נמצאו שאלות בקובץ');
+  return out;
+}
+
+/* ============================================================
+   בניית הדף המיוצא
+   ============================================================ */
+function buildDocument() {
+  const title    = document.getElementById('in-title').value.trim();
+  const subtitle = document.getElementById('in-subtitle').value.trim();
+  const showCode = document.getElementById('in-showcode').checked;
+  const widthVal = document.getElementById('in-width').value;
+  const pageMax  = widthVal === '100%' ? '100%' : widthVal + 'px';
+  const codeDark = document.getElementById('in-codetheme').value === 'dark';
+
+  // תוכן עניינים
+  let toc = '';
+  QUESTIONS.forEach((q, i) => {
+    const label = q.titleHe || q.name || ('שאלה ' + (i + 1));
+    toc += `<a href="#q${i + 1}">${escHtml(label)}</a>\n`;
+  });
+
+  // כרטיסים
+  let body = '';
+  QUESTIONS.forEach((q, i) => {
+    const lvl = LEVELS[i];
+    if (lvl && lvl.label) {
+      body += `\n<div class="level-divider" style="background:${lvl.color};">${escHtml(lvl.label)}</div>\n`;
+    }
+
+    // החלפת ה-placeholder של Moodle בעוגן שיקבל כתובת חיה בזמן טעינה
+    let inner = q.htmlText;
+    if (q.fileName) {
+      inner = inner.split('@@PLUGINFILE@@/' + q.fileName).join('#dl-' + i);
+    }
+    inner = inner.split('@@PLUGINFILE@@/').join('#dl-' + i);
+    // סימון פסקת ההורדה לעיצוב
+    inner = inner.replace(/<p( dir="rtl")?([^>]*)>\s*(הורידו)/,
+                          '<p class="download-p" dir="rtl"$2>$3');
+
+    let codeBlock = '';
+    if (showCode && q.javaSrc) {
+      codeBlock = `
+    <details class="code-details">
+      <summary>הצגת שלד הקוד</summary>
+      <pre class="java-src">${highlightJava(q.javaSrc)}</pre>
+    </details>`;
+    }
+
+    body += `
+<div class="question-card" id="q${i + 1}">
+  <div class="card-header">
+    <div class="q-badge">${i + 1}</div>
+    <div class="card-titles">
+      <h3>${escHtml(q.titleHe || q.name)}</h3>
+      ${q.name ? `<span class="q-en">${escHtml(q.name)}</span>` : ''}
+    </div>
+  </div>
+  <div class="card-body">
+${inner}${codeBlock}
+  </div>
+</div>
+`;
+  });
+
+  // מפת הקבצים המוטמעים — מפוענחת לכתובות הורדה בזמן טעינת הדף
+  const files = QUESTIONS.map(q => ({ n: q.fileName || '', b: q.b64 || '' }));
+
+  return `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escHtml(title)}</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root { --page-max: ${pageMax}; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f4f8;
+    color: #1a1a2e;
+    direction: rtl;
+  }
+
+  .wrap {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, #1F4E79 0%, #2E75B6 100%);
+    color: white;
+    padding: 38px 0 30px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  }
+  .page-header h1 { font-size: 2rem; margin-bottom: 6px; }
+  .page-header p  { font-size: 1rem; opacity: 0.85; }
+
+  .toc {
+    background: white;
+    margin: 28px 0 0;
+    border-radius: 10px;
+    padding: 24px 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .toc h2 {
+    font-size: 1.1rem; color: #1F4E79; margin-bottom: 16px;
+    border-bottom: 2px solid #2E75B6; padding-bottom: 8px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 6px 24px;
+  }
+  .toc a {
+    color: #2E75B6; text-decoration: none;
+    font-size: 0.9rem; padding: 3px 0; display: block;
+  }
+  .toc a:hover { color: #1F4E79; text-decoration: underline; }
+
+  .level-divider {
+    margin: 36px 0 0;
+    padding: 10px 20px;
+    background: #2E75B6;
+    color: white;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+  }
+
+  .question-card {
+    background: white;
+    margin: 16px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    overflow: hidden;
+    border-top: 4px solid #2E75B6;
+  }
+  .question-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+
+  .card-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 24px;
+    background: #f7faff;
+    border-bottom: 1px solid #e8f0fb;
+  }
+  .q-badge {
+    background: #1F4E79; color: white;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 0.9rem; flex-shrink: 0;
+  }
+  .card-titles h3 { font-size: 1rem; color: #1F4E79; }
+  .card-titles .q-en {
+    font-size: 0.74rem; color: #7a8ba0;
+    direction: ltr; display: inline-block;
+  }
+
+  .card-body { padding: 20px 28px 24px; }
+
+  /* ניטרול הכותרות שבתוך גוף השאלה — הן מוצגות בראש הכרטיס */
+  .card-body > h3, .card-body > h4 { display: none; }
+  .card-body p  { font-size: 0.95rem; line-height: 1.7; margin-bottom: 10px; }
+  .card-body strong { color: #1a1a2e; }
+
+  .card-body pre {
+    background: #f4f6f8;
+    border: 1px solid #d8e4f0;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    margin: 10px 0 14px;
+    white-space: pre;
+  }
+
+  .card-body a { color: #2E75B6; font-weight: bold; }
+
+  .card-body .download-p {
+    background: #f0f7ff;
+    border-right: 4px solid #2E75B6;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+
+  .code-details { margin-top: 6px; }
+  .code-details summary {
+    cursor: pointer; color: #2E75B6; font-size: 0.88rem;
+    font-weight: bold; padding: 6px 0;
+  }
+  .code-details pre.java-src {
+    background: #1e1e2e; color: #cdd6f4; border-color: #313244;
+  }
+  body.code-light .code-details pre.java-src {
+    background: #fbfcfd; color: #24292f; border-color: #d8e4f0;
+  }
+
+  /* צביעת תחביר — רק בשלד הקוד, לא ב-JavaDoc ולא בבלוקי הפלט */
+  .java-src .j-kw   { color: #cba6f7; }
+  .java-src .j-type { color: #89b4fa; }
+  .java-src .j-str  { color: #a6e3a1; }
+  .java-src .j-num  { color: #fab387; }
+  .java-src .j-cm   { color: #7f849c; font-style: italic; }
+
+  body.code-light .java-src .j-kw   { color: #cf222e; }
+  body.code-light .java-src .j-type { color: #953800; }
+  body.code-light .java-src .j-str  { color: #0a3069; }
+  body.code-light .java-src .j-num  { color: #0550ae; }
+  body.code-light .java-src .j-cm   { color: #6e7781; font-style: italic; }
+
+  /* סרגל התאמה אישית */
+  .header-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 18px; flex-wrap: wrap;
+  }
+  .view-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .view-controls .vc-label {
+    font-size: 0.74rem; opacity: 0.75; margin-left: 2px;
+  }
+  .view-controls button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.45);
+    color: #fff;
+    border-radius: 6px;
+    padding: 4px 11px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .view-controls button:hover { background: rgba(255,255,255,0.18); }
+  .view-controls button.on {
+    background: rgba(255,255,255,0.26);
+    border-color: rgba(255,255,255,0.9);
+    font-weight: bold;
+  }
+  .view-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .vc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.35); margin: 0 6px; }
+
+  a:focus-visible { outline: 3px solid #1F4E79; outline-offset: 2px; }
+
+  footer { text-align: center; padding: 28px; color: #888; font-size: 0.85rem; }
+
+  @media print {
+    body { background: #fff; }
+    .view-controls { display: none; }
+    .question-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    .toc { break-after: page; }
+  }
+</style>
+</head>
+<body class="${codeDark ? '' : 'code-light'}">
+
+<div class="page-header">
+  <div class="wrap header-row">
+    <div>
+      <h1>${escHtml(title)}</h1>
+      <p>${escHtml(subtitle)}</p>
+    </div>
+    <div class="view-controls">
+      <span class="vc-label">רוחב</span>
+      <button type="button" data-w="820">צר</button>
+      <button type="button" data-w="980">בינוני</button>
+      <button type="button" data-w="1200">רחב</button>
+      <button type="button" data-w="100%">מלא</button>
+      ${showCode ? `<span class="vc-sep"></span>
+      <span class="vc-label">קוד</span>
+      <button type="button" data-theme="dark">כהה</button>
+      <button type="button" data-theme="light">בהיר</button>` : ''}
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="toc">
+    <h2>תוכן עניינים</h2>
+    <div class="toc-grid">
+${toc}    </div>
+  </div>
+${body}
+</main>
+<footer>הקבצים מוטמעים בדף — ההורדה פועלת גם ללא חיבור לאינטרנט</footer>
+
+<script id="embedded-files" type="application/json">${JSON.stringify(files)}<\/script>
+<script>
+(function () {
+  var files = JSON.parse(document.getElementById('embedded-files').textContent);
+  files.forEach(function (f, i) {
+    if (!f.b) return;
+    var bin = atob(f.b.replace(/\\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+    var url = URL.createObjectURL(new Blob([bytes], { type: 'text/plain;charset=utf-8' }));
+    document.querySelectorAll('a[href="#dl-' + i + '"]').forEach(function (a) {
+      a.href = url;
+      if (!a.getAttribute('download')) a.setAttribute('download', f.n);
+    });
+  });
+})();
+
+/* סרגל התאמה אישית — רוחב עמוד וערכת צבעים לקוד */
+(function () {
+  var KEY = 'javaExercisesViewPrefs';
+  var DEFAULT_WIDTH = '${widthVal}';
+  var DEFAULT_LIGHT = ${codeDark ? 'false' : 'true'};
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function save(p) {
+    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* לא זמין — לא נורא */ }
+  }
+
+  var prefs = read();
+  var width = prefs.width || DEFAULT_WIDTH;
+  var light = typeof prefs.light === 'boolean' ? prefs.light : DEFAULT_LIGHT;
+
+  var widthBtns = document.querySelectorAll('.view-controls button[data-w]');
+  var themeBtns = document.querySelectorAll('.view-controls button[data-theme]');
+
+  function applyWidth(w) {
+    width = w;
+    document.documentElement.style.setProperty('--page-max', w === '100%' ? '100%' : w + 'px');
+    widthBtns.forEach(function (b) { b.classList.toggle('on', b.dataset.w === w); });
+  }
+  function applyTheme(isLight) {
+    light = isLight;
+    document.body.classList.toggle('code-light', isLight);
+    themeBtns.forEach(function (b) {
+      var active = (b.dataset.theme === 'light') === isLight;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  widthBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyWidth(b.dataset.w);
+      save({ width: width, light: light });
+    });
+  });
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(b.dataset.theme === 'light');
+      save({ width: width, light: light });
+    });
+  });
+
+  applyWidth(width);
+  applyTheme(light);
+})();
+<\/script>
+</body>
+</html>`;
+}
+
+/* ============================================================
+   ממשק
+   ============================================================ */
+function renderQuestionList() {
+  const list = document.getElementById('q-list');
+  list.innerHTML = '';
+
+  QUESTIONS.forEach((q, i) => {
+    const row = document.createElement('div');
+    row.className = 'q-row';
+
+    const lvl = LEVELS[i] || { label: '', color: LEVEL_COLORS[0] };
+
+    row.innerHTML = `
+      <div class="lvl-editor">
+        <input type="text" data-lvl="${i}" value="${escHtml(lvl.label)}"
+               placeholder="שם רמה חדשה מכאן (אופציונלי)">
+        <input type="color" data-color="${i}" value="${lvl.color}">
+      </div>
+      <div class="q-idx">${i + 1}</div>
+      <div>
+        <div class="q-title">${escHtml(q.titleHe || q.name)}</div>
+        <div class="q-sub">${escHtml(q.fileName || 'אין קובץ מצורף')}</div>
+      </div>`;
+    list.appendChild(row);
+  });
+
+  list.querySelectorAll('input[data-lvl]').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const i = +e.target.dataset.lvl;
+      const color = list.querySelector(`input[data-color="${i}"]`).value;
+      if (e.target.value.trim()) LEVELS[i] = { label: e.target.value, color };
+      else delete LEVELS[i];
+      refreshPreview();
+    });
+  });
+  list.querySelectorAll('input[data-color]').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const i = +e.target.dataset.color;
+      if (LEVELS[i]) { LEVELS[i].color = e.target.value; refreshPreview(); }
+    });
+  });
+}
+
+function refreshPreview() {
+  document.getElementById('preview-frame').srcdoc = buildDocument();
+}
+
+function quickSplit() {
+  LEVELS = {};
+  const n = QUESTIONS.length;
+  const a = Math.max(1, Math.round(n / 3));
+  const b = Math.max(a + 1, Math.round((2 * n) / 3));
+  LEVELS[0]     = { label: 'רמה 1 – בסיסי',  color: LEVEL_COLORS[0] };
+  if (a < n) LEVELS[a] = { label: 'רמה 2 – ביניים', color: LEVEL_COLORS[1] };
+  if (b < n) LEVELS[b] = { label: 'רמה 3 – מתקדם', color: LEVEL_COLORS[2] };
+  renderQuestionList();
+  refreshPreview();
+}
+
+function loadFile(file) {
+  if (!file) return;
+  if (!file.name.toLowerCase().endsWith('.xml')) {
+    showError('הקובץ חייב להיות בסיומת ‎.xml'); return;
+  }
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      QUESTIONS = extractQuestions(e.target.result);
+      LEVELS = {};
+      SRC_NAME = file.name.replace(/\.xml$/i, '');
+      hideError();
+
+      document.getElementById('file-badge').textContent  = '📄 ' + file.name;
+      document.getElementById('count-badge').textContent = QUESTIONS.length + ' שאלות';
+      document.getElementById('in-title').value    = 'תרגילי כתיבה';
+      document.getElementById('in-subtitle').value =
+        'Java א – מבוא למדעי המחשב  |  ' + QUESTIONS.length + ' שאלות ברמת קושי עולה';
+
+      document.getElementById('drop-section').style.display = 'none';
+      document.getElementById('workspace').style.display     = 'block';
+
+      renderQuestionList();
+      refreshPreview();
+    } catch (err) {
+      showError(err.message);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function exportHtml() {
+  const blob = new Blob([buildDocument()], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = SRC_NAME + '.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ---------- אירועים ---------- */
+document.getElementById('file-input').addEventListener('change', e => loadFile(e.target.files[0]));
+
+const dz = document.getElementById('drop-zone');
+dz.addEventListener('click', () => document.getElementById('file-input').click());
+dz.addEventListener('dragover',  e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('dragover');
+  loadFile(e.dataTransfer.files[0]);
+});
+
+['in-title', 'in-subtitle'].forEach(id =>
+  document.getElementById(id).addEventListener('input', refreshPreview));
+['in-showcode', 'in-width', 'in-codetheme'].forEach(id =>
+  document.getElementById(id).addEventListener('change', refreshPreview));
+
+document.getElementById('btn-split').addEventListener('click', quickSplit);
+document.getElementById('btn-clear-levels').addEventListener('click', () => {
+  LEVELS = {}; renderQuestionList(); refreshPreview();
+});
+document.getElementById('btn-export').addEventListener('click', exportHtml);
+document.getElementById('btn-reset').addEventListener('click', () => {
+  document.getElementById('drop-section').style.display = 'block';
+  document.getElementById('workspace').style.display     = 'none';
+  document.getElementById('file-input').value = '';
+  hideError();
+});
+</script>
+</body>
+</html>

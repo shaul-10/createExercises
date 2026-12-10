@@ -1,0 +1,514 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "كائن، باني ومؤشر",
+      "text": "أمامكم برنامج قصير، وثلاث جمل عنه:\nالجملة 1 — ‏rnd هو مؤشر لكائن من الفئة ‏Random.\nالجملة 2 — ‏Random()‎ هو الباني للفئة.\nالجملة 3 — ‏nextInt هي دالة ساكنة، ولذلك يمكن كتابة ‏Random.nextInt(5)‎.\nأي من الجمل صحيحة؟",
+      "code": "public static void main(String [] args) {\n    Random rnd = new Random();\n}",
+      "options": [
+        "الجمل 1 و-2 فقط",
+        "كل الجمل الثلاث",
+        "الجملة 1 فقط",
+        "الجمل 2 و-3 فقط"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "اسم الباني مطابق لاسم الفئة، والمتغير ‏rnd هو المؤشر للكائن الذي تم إنشاؤه. ‏nextInt ليست ساكنة، ولذلك يتم تشغيلها فقط على كائن."
+        },
+        {
+          "type": "code",
+          "text": "rnd.nextInt(5)       // ok: object method\nRandom.nextInt(5)    // error: non-static method"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "إزاحة النطاق",
+      "text": "ما هي القيمة الأصغر والقيمة الأكبر التي يمكن أن يحصل عليها المتغير ‏x؟",
+      "code": "public static void main(String [] args) {\n    Random rnd = new Random();\n    int x = rnd.nextInt(15) - 7;\n    System.out.println(x);\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "min = -7\nmax = 7"
+        },
+        {
+          "type": "code",
+          "text": "min = -7\nmax = 8"
+        },
+        {
+          "type": "code",
+          "text": "min = -7\nmax = 15"
+        },
+        {
+          "type": "code",
+          "text": "min = 0\nmax = 7"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الدالة تقوم بتوليد أرقام عشوائية من 0 إلى 14، والطرح يزيح النطاق بأكمله سبع خطوات إلى الأسفل. عرض النطاق يبقى 15 قيمة."
+        },
+        {
+          "type": "code",
+          "text": "rnd.nextInt(15)        // 0 ... 14\nmin: x = 0 - 7;        // -7\nmax: x = 14 - 7;       // 7"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "نطاق مع ضرب",
+      "text": "أكمل البرنامج بحيث يقوم بتوليد وطباعة عدد زوجي عشوائي بين 10 و-20، بما في ذلك القيمتين. يجب أن تكون جميع الأعداد الزوجية في النطاق ممكنة:",
+      "codeLines": [
+        "import java.util.Random;",
+        "public class Even {",
+        "    public static void main(String [] args) {",
+        "        Random rnd = new Random();",
+        "        int x = [[1]] + rnd.nextInt([[2]]) * [[3]];",
+        "        System.out.println(\"x = \" + x);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "10",
+            "0",
+            "20",
+            "5"
+          ],
+          "answer": "10"
+        },
+        {
+          "id": 2,
+          "options": [
+            "6",
+            "5",
+            "10",
+            "11"
+          ],
+          "answer": "6"
+        },
+        {
+          "id": 3,
+          "options": [
+            "2",
+            "1",
+            "3",
+            "10"
+          ],
+          "answer": "2"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "في النطاق يوجد ستة أعداد زوجية، لذلك يتم التوليد من 0 إلى 5. الضرب في 2 يخلق قفزات زوجية، والإضافة تحرك البداية إلى 10."
+        },
+        {
+          "type": "code",
+          "text": "rnd.nextInt(6)         // 0 ... 5\nrnd.nextInt(6) * 2     // 0, 2, ... 10\nx = 10 + ...           // 10, 12, ... 20"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏replace بدون إسناد",
+      "text": "ما هو ناتج البرنامج التالي؟",
+      "code": "public static void main(String [] args) {\n    String s = \"cookie\";\n    s.replace('o', '0');\n    System.out.println(s);\n}",
+      "options": [
+        "cookie",
+        "c00kie",
+        "c0okie",
+        "خطأ في الترجمة — لا يوجد إسناد للقيمة المعادة"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الدالة ‏replace لا تغير السلسلة التي تم تشغيلها عليها، بل تعيد سلسلة جديدة. هنا لم يتم حفظ القيمة المعادة، لذلك تضيع."
+        },
+        {
+          "type": "code",
+          "text": "s.replace('o', '0');        // returns c00kie, lost\ns = s.replace('o', '0');    // s = c00kie"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "حرف أو قيمة رقمية",
+      "text": "ما هو ناتج البرنامج التالي؟",
+      "code": "public static void main(String [] args) {\n    String s = \"lemon\";\n    System.out.println(s.charAt(0));\n    System.out.println(s.charAt(0) + s.charAt(4));\n    System.out.println(s.charAt(0) + \"\" + s.charAt(4));\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "l\n218\nln"
+        },
+        {
+          "type": "code",
+          "text": "l\nln\nln"
+        },
+        {
+          "type": "code",
+          "text": "108\n218\nln"
+        },
+        {
+          "type": "code",
+          "text": "l\n218\n218"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "حرف فردي يُطبع كحرف. جمع حرفين هو جمع رقمي لقيم ASCII الخاصة بهما، لكن سلسلة فارغة بينهما تحول التعبير إلى دمج."
+        },
+        {
+          "type": "code",
+          "text": "s.charAt(0)                         // 'l'\ns.charAt(0) + s.charAt(4)           // 108 + 110 = 218\ns.charAt(0) + \"\" + s.charAt(4)      // \"l\" + 'n' = \"ln\""
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "استدعاء ‏API: ‏indexOf",
+      "text": "أمامكم مقطع من توثيق ‏API للدالة ‏indexOf في الفئة ‏String، وتحته برنامج يستخدمها. ما هو ناتج البرنامج؟",
+      "code": "public int indexOf(int ch)\nReturns the index within this string of the first occurrence of\nthe specified character, or -1 if the character does not occur.\n\npublic static void main(String [] args) {\n    String s = \"pencil\";\n    System.out.println(\"a = \" + s.indexOf('c'));\n    System.out.println(\"b = \" + s.indexOf('k'));\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "a = 3\nb = -1"
+        },
+        {
+          "type": "code",
+          "text": "a = 3\nb = 0"
+        },
+        {
+          "type": "code",
+          "text": "a = 4\nb = -1"
+        },
+        {
+          "type": "code",
+          "text": "a = 3\nb = 6"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الفهارس تبدأ من 0. عندما لا يظهر الحرف يتم إرجاع -1، وهو قيمة لا يمكن أن تكون فهرسًا، وليس 0 الذي هو فهرس صحيح."
+        },
+        {
+          "type": "code",
+          "text": "String: p e n c i l\nindex:  0 1 2 3 4 5\ns.indexOf('c')    // 3\ns.indexOf('k')    // -1, not found"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "حدود الفهرس",
+      "text": "في البرنامج التالي تم تعريف سلسلة. أي من السطور التالية، إذا كُتبت مكان التعليق، ستسبب خطأ في وقت التشغيل؟",
+      "code": "public static void main(String [] args) {\n    String s = \"planet\";\n    // new line here\n}",
+      "options": [
+        "char c = s.charAt(6);",
+        "String t = s.substring(6);",
+        "String t = s.substring(0, 6);",
+        "String t = s.substring(3, 3);"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "في سلسلة بطول 6 الفهرس الأخير هو 5، لذلك ‏charAt(6)‎ تفشل. في ‏substring يُسمح بالوصول حتى الطول، والنتيجة قد تكون سلسلة فارغة."
+        },
+        {
+          "type": "code",
+          "text": "s.charAt(6)          // runtime error\ns.substring(6)       // \"\" (empty)\ns.substring(3, 3)    // \"\" (empty)\ns.substring(0, 6)    // planet"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "فهرس نهاية غير مشمول",
+      "text": "إليك ناتج البرنامج:",
+      "output": "first = ket\nlast = ball",
+      "text2": "أكمل البرنامج بحيث ينتج النتيجة المطلوبة:",
+      "codeLines": [
+        "public static void main(String [] args) {",
+        "    String s = \"basketball\";",
+        "    String a = s.substring([[1]], [[2]]);",
+        "    String b = s.substring([[3]]);",
+        "    System.out.println(\"first = \" + a);",
+        "    System.out.println(\"last = \" + b);",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "3",
+            "2",
+            "4",
+            "0"
+          ],
+          "answer": "3"
+        },
+        {
+          "id": 2,
+          "options": [
+            "6",
+            "5",
+            "7",
+            "3"
+          ],
+          "answer": "6"
+        },
+        {
+          "id": 3,
+          "options": [
+            "6",
+            "5",
+            "7",
+            "10"
+          ],
+          "answer": "6"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الحرف في فهرس النهاية غير مشمول، لذلك للتوقف بعد الحرف t في الفهرس 5 نكتب 6. هذا هو بالضبط الفهرس الذي تبدأ فيه الكلمة ball."
+        },
+        {
+          "type": "code",
+          "text": "String: b a s k e t b a l l\nindex:  0 1 2 3 4 5 6 7 8 9\ns.substring(3, 6)    // ket\ns.substring(6)       // ball"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "استبدال ‏replace و-‏length",
+      "text": "في بداية البرنامج يظهر، في تعليق، مثال تشغيل له. أكمل البرنامج بحيث يتم تجميعه وينتج المخرجات الموجودة في المثال:",
+      "codeLines": [
+        {
+          "before": "// sample run:",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "//   Enter a word",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "//   mississippi",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "//   result = m1ss1ss1pp1",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "//   length = 11",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "import java.util.Scanner;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class Digits {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Scanner scan = new Scanner(System.in);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"Enter a word\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        String word = scan.next();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "word = word.replace('i', '1');",
+              "word.replace('i', '1');",
+              "word = word.replace('1', 'i');",
+              "word = word.replace('i', 1);"
+            ],
+            "answer": "word = word.replace('i', '1');"
+          },
+          "after": ""
+        },
+        {
+          "before": "        int len = word.",
+          "blank": {
+            "options": [
+              "length();",
+              "length() - 1;",
+              "length;",
+              "size();"
+            ],
+            "answer": "length();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"result = \" + word);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"length = \" + len);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يجب إعادة تعيين السلسلة التي يعيدها ‏replace مرة أخرى في المتغير. المعامل الثاني هو الحرف '1' وليس الرقم 1، و-‏length تكتب مع أقواس."
+        },
+        {
+          "type": "code",
+          "text": "word = word.replace('i', '1');    // m1ss1ss1pp1\nint len = word.length();          // 11"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "حرف عشوائي من كلمة",
+      "text": "البرنامج يستقبل كلمة ويطبع حرفًا واحدًا منها يتم اختياره بشكل عشوائي. يجب أن يكون كل حرف في الكلمة ممكنًا، بغض النظر عن طول الكلمة. أكمل البرنامج:",
+      "codeLines": [
+        {
+          "before": "import java.util.Scanner;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "import java.util.Random;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class Pick {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Scanner scan = new Scanner(System.in);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Random rnd = new Random();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"Enter a word\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        String word = scan.next();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int i = rnd.nextInt(",
+          "blank": {
+            "options": [
+              "word.length()",
+              "word.length() - 1",
+              "word.length() + 1",
+              "6"
+            ],
+            "answer": "word.length()"
+          },
+          "after": ");"
+        },
+        {
+          "before": "        char c = word.",
+          "blank": {
+            "options": [
+              "charAt(i);",
+              "substring(i);",
+              "charAt(i + 1);",
+              "charAt(0);"
+            ],
+            "answer": "charAt(i);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"letter = \" + c);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الفهارس الصحيحة هي من 0 إلى الطول ناقص 1، وهذا بالضبط هو النطاق لـ nextInt مع الطول كمعامل. charAt تعيد الحرف في الفهرس الذي تم اختياره."
+        },
+        {
+          "type": "code",
+          "text": "rnd.nextInt(word.length())        // 0 ... length - 1\nrnd.nextInt(word.length() - 1)    // last char never chosen\nrnd.nextInt(word.length() + 1)    // may cause runtime error"
+        }
+      ]
+    }
+  ]
+}

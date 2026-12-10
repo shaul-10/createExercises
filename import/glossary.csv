@@ -1,0 +1,419 @@
+﻿# hebrew,english,arabic,approved
+מערך,array,مصفوفة,TRUE
+אינדקס,index,مكان,TRUE
+איבר,element,عنصر,TRUE
+אורך,length,طول,TRUE
+שיטה סטטית,static method,عملية ثابتة,TRUE
+שיטה,method,عملية,TRUE
+לולאה,loop,حلقة,TRUE
+חריגה,exception,استثناء,TRUE
+ערך ברירת מחדל,default value,القيمة الافتراضية,TRUE
+קבוע,constant,ثابت,TRUE
+הצהרה,declaration,تعريف,TRUE
+השמה,assignment,تعويض,TRUE
+סוגריים מסולסלים,curly braces,أقواس مزخرفة,TRUE
+סוגריים מרובעים,square brackets,أقواس مربعة,TRUE
+שגיאת קומפילציה,compile error,خطأ في الترجمة,TRUE
+שגיאת ריצה,runtime error,خطأ أثناء التشغيل,TRUE
+זיכרון,memory,ذاكرة,TRUE
+כתובת,address,عنوان,TRUE
+מספר שלם,integer,عدد صحيح,TRUE
+מספר ממשי,real number,عدد حقيقي,TRUE
+סכום,sum,مجموع,TRUE
+ממוצע,average,معدل,TRUE
+מקסימום,maximum,أكبر قيمة,TRUE
+מינימום,minimum,أصغر قيمة,TRUE
+ספירה,count,عدّ,TRUE
+משתנה,variable,متغير,TRUE
+פונקציה,function,عملية,TRUE
+מחלקה,class,فئة,TRUE
+אובייקט,object,كائن,TRUE
+תוכנית,program,برنامج,TRUE
+קומפיילר,compiler,مترجم,TRUE
+פלט,output,مخرجات,TRUE
+קלט,input,مدخلات,TRUE
+תנאי,condition,شرط,TRUE
+ביטוי,expression,تعبير,TRUE
+פעולה אריתמטית,arithmetic op,عملية حسابية,TRUE
+הדפסה,print,طباعة,TRUE
+מחרוזת,string,نص,TRUE
+בוליאני,boolean,منطقي,TRUE
+ערך,value,قيمة,TRUE
+טיפוס,type,نوع,TRUE
+סביבת עבודה,development environment,بيئة تطوير,TRUE
+BlueJ,BlueJ,BlueJ,TRUE
+יחידה מרכזית,central unit,وحدة مركزية,TRUE
+מחשב,computer,حاسوب,TRUE
+אלגוריתם,algorithm,خوارزمية,TRUE
+שפה עילית,high-level language,لغة عالية المستوى,TRUE
+שפת מכונה,machine language,لغة الآلة,TRUE
+מתכנת,programmer,مبرمج,TRUE
+הידור,compilation,ترجمة,TRUE
+מערכות,systems,أنظمة,TRUE
+תור,queue,دور,TRUE
+מנהל,manager,مدير,TRUE
+כרטיס,card (smart card),بطاقة (ذكية),TRUE
+עיבוד,processing,معالجة,TRUE
+קולט,receiver (sensor/input device),جهاز استقبال,TRUE
+פולט,emit (output/return),جهاز  يُخرج,TRUE
+זמן ההגעה המשוער,estimated arrival time (ETA),وقت الوصول المتوقع,TRUE
+חישוב,computation,حساب,TRUE
+בסיס נתונים,database,قاعدة بيانات,TRUE
+קליטת נתונים,data acquisition,ادخال البيانات,TRUE
+נתונים,data,بيانات,TRUE
+משתמש,user,مستخدم,TRUE
+מבקש השירות,service requester,طالب الخدمة,TRUE
+תוצר,product (result/output),ناتج,TRUE
+רצף הפקודות,sequence of instructions,تسلسل الاوامر,TRUE
+רכיב,component,مكون,TRUE
+יחידת העיבוד המרכזית,Central Processing Unit,وحدة المعالجة المركزية,TRUE
+CPU,CPU,CPU,TRUE
+לטעון תוכנה,to load software,تحميل البرمجيات,TRUE
+רצף של פעולות,sequence of operations,تسلسل العمليات,TRUE
+פקודות בסיסיות,basic instructions,اوامر أساسية,TRUE
+לבצע,execute,تنفيذ,TRUE
+להשוות,compare,مقارنة,TRUE
+מזהה,identifier,معرّف,TRUE
+קוד מספרי,numeric code,رمز رقمي,TRUE
+אפסים ואחדים,zeros and ones (binary digits),أصفار وآحاد,TRUE
+שפת תכנות,programming language,لغة برمجة,TRUE
+Java,Java,Java,TRUE
+תחביר,syntax,قواعد,TRUE
+תוצאת הקומפילציה,compilation result,ناتج الترجمة,TRUE
+רצף פעולות העיבוד,sequence of processing operations,تسلسل عمليات المعالجة,TRUE
+מימוש,implementation,تنفيذ,TRUE
+תרגיל,exercise,تمرين,TRUE
+משוואה,equation,معادلة,TRUE
+קלט הבעיה,problem input,مدخلات المسألة,TRUE
+פלט הבעיה,problem output,مخرجات المسألة,TRUE
+החסרת,subtraction,طرح,TRUE
+אגף המשוואה,side of the equation,طرف المعادلة,TRUE
+חלוקה,division,قسمة,TRUE
+הגדרת הבעיה,problem definition,تعريف المسألة,TRUE
+פתרון לבעיה,problem solution,حل المسألة,TRUE
+תהליך,process,عملية,TRUE
+מבוא,introduction,مقدمة,TRUE
+מריץ,run (execute),يشغّل (ينفذ),TRUE
+עריכת הקוד,code editing,تحرير الكود,TRUE
+ארגון הקוד,code organization,تنظيم الكود,TRUE
+אינדנטציה,indentation,المحاذاة (المسافة البادئة),TRUE
+קוד פד,Code Pad,لوحة الكود,TRUE
+לשונית,tab,لسان تبويب,TRUE
+תיקייה,folder (directory),مجلد,TRUE
+קובץ,file,ملف,TRUE
+סוג,type,نوع,TRUE
+שם המחלקה,class name,اسم الفئة,TRUE
+תיקיית הפרויקט,project folder,مجلد المشروع,TRUE
+קובץ ה-Java,Java file,ملف جافا,TRUE
+קוד התוכנית,program code,كود البرنامج,TRUE
+קובץ הרצת התוכנית,program execution file,ملف تشغيل البرنامج,TRUE
+חלון הפרויקט,project window,نافذة المشروع,TRUE
+טרמינל,terminal,الشاشة,TRUE
+פעולה,operation (action),عملية (إجراء),TRUE
+יצירת מחלקה,class creation,إنشاء فئة,TRUE
+הפעלת קומפילציה,triggering compilation,تشغيل الترجمة,TRUE
+מחיקת מחלקה,class deletion,حذف فئة,TRUE
+הרצת תוכניות,program execution,تشغيل البرامج,TRUE
+הרצת פקודות,command execution,تنفيذ الأوامر,TRUE
+הערות למתכנת,programmer comments,تعليقات للمبرمج,TRUE
+הערות למשתמש,user comments,تعليقات للمستخدم,TRUE
+עריכה,editing,تحرير,TRUE
+חיפוש,search,بحث,TRUE
+החלפה,replace,استبدال,TRUE
+השלמה אוטומטית,autocompletion,الإكمال التلقائي,TRUE
+חלון ה-Terminal,Terminal window,نافذة الشاشة,TRUE
+שגיאות קומפילציה,compilation errors,أخطاء الترجمة,TRUE
+העורך,editor,محرر,TRUE
+מסמן,marks (highlights),يحدد (يبرز),TRUE
+הערת קומפיילר,compiler warning,تحذير المترجم,TRUE
+תג שם,tag name,اسم الوسم,TRUE
+תוכנית ראשית,main program,البرنامج الرئيسي,TRUE
+מבנה האות,letter structure (glyph shape),بنية الحرف,TRUE
+רווח,space (whitespace),مسافة,TRUE
+כוכביות,asterisks,نجوم (علامة *),TRUE
+אבני היסוד,fundamentals (building blocks),أساسيات,TRUE
+זרימה של תוכנית,program flow,تسلسل البرنامج,TRUE
+מבוא למדעי המחשב,introduction to computer science,مقدمة في علوم الحاسوب,TRUE
+מדעי המחשב,computer science,علوم الحاسوب,TRUE
+תרשים זרימה,flowchart,مخطط انسيابي,TRUE
+התפצלויות,branches (branching),تفرعات,TRUE
+משתנים מיידיים,primitive variables,متغيرات أولية,TRUE
+פרימיטיביים,primitives,أنواع أولية,TRUE
+זרימת התוכנית,program flow,تسلسل البرنامج,TRUE
+אובייקט המחרוזת,String object,كائن النص,TRUE
+משתנה מיידי תו,char primitive variable,متغير أولي من نوع رمز,TRUE
+מפת נושאי היחידה,unit topic map,خريطة مواضيع الوحدة,TRUE
+הגדרה,definition,تعريف,TRUE
+המרה,conversion (type casting),تحويل,TRUE
+להקליד,to type (to enter via keyboard),إدخال,TRUE
+ריצה,execution (run),تشغيل,TRUE
+פעולות,operations (actions),عمليات,TRUE
+סוגי משתנים,variable types,أنواع المتغيرات,TRUE
+נוהל השמות,naming convention,اتفاقية التسمية,TRUE
+תוכן המשתנה,variable content,محتوى المتغير,TRUE
+תא זיכרון,memory cell,خلية ذاكرة,TRUE
+טמפרטורה,temperature,درجة الحرارة,TRUE
+סנסור,sensor,مستشعر,TRUE
+נתונים סטטיים,static data,بيانات ثابتة,TRUE
+מימוש התוכנית,program implementation,تنفيذ البرنامج,TRUE
+ניצור,we will create,سننشئ,TRUE
+הצהרה על התוכנית הראשית,main program declaration,تصريح على البرنامج الرئيسي,TRUE
+לא מוגדר,undefined,غير معرّف,TRUE
+שם משתנה,variable name,اسم المتغير,TRUE
+בסיס בינארי,binary base,الميزان الثنائي,TRUE
+מספר בינארי,binary number,عدد ثنائي,TRUE
+משתנה שלם,integer variable,متغير عدد صحيح,TRUE
+מתקמפלת,is being compiled,يتم ترجمته,TRUE
+הדפסת התוצאה,printing the result,طباعة النتيجة,TRUE
+תוצאה,result,نتيجة,TRUE
+אלמנטים,elements,عناصر,TRUE
+פקודת,command (statement),أمر,TRUE
+תוצאות הריצה,execution results,نتائج التشغيل,TRUE
+נקודה עשרונית,decimal point,فاصلة عشرية,TRUE
+סוגים,types,أنواع,TRUE
+ברירת המחדל,default,الافتراضي,TRUE
+סוג המשתנה,variable type,نوع المتغير,TRUE
+ערך המשתנה,variable value,قيمة المتغير,TRUE
+מבנה הפקודה,command structure (statement structure),بنية الأمر,TRUE
+דוגמאות,examples,أمثلة,TRUE
+משתנים נוספים,additional variables,متغيرات إضافية,TRUE
+מילים שמורות,reserved words,كلمات محجوزة,TRUE
+אותיות לועזיות,Latin letters,أحرف لاتينية,TRUE
+טרפז שווה שוקיים,isosceles trapezoid,شبه منحرف متساوي الساقين,TRUE
+שטח,area,مساحة,TRUE
+שלבי פתרון,solution steps,خطوات الحل,TRUE
+תכנון הפלט,output design,تصميم المخرجات,TRUE
+משתנים,variables,متغيرات,TRUE
+הערכת מורה,teacher assessment,تقييم المعلم,TRUE
+ציון מתכונת,preliminary grade (mock exam grade),علامة الامتحان التجريبي,TRUE
+ציון מבחן,exam grade,علامة الامتحان,TRUE
+טווח,range,نطاق,TRUE
+הצהרה על משתנה,variable declaration,تعريف متغير,TRUE
+ציון שמו,specifying its name,تحديد اسمه,TRUE
+צירוף,concatenation,دمج,TRUE
+חלקי הדפסה,print parts (print fragments),أجزاء الطباعة,TRUE
+קבלת נתונים,data input (data reception),استقبال البيانات,TRUE
+תווים,characters,رموز,TRUE
+חילוק,division (operation),قسمة,TRUE
+שארית,remainder,الباقي,TRUE
+מודולו,modulo,مودولو,TRUE
+כתיבה מקוצרת,shorthand notation,صياغة مختصرة,TRUE
+הגדלה,increment,زيادة,TRUE
+הקטנה,decrement,تنقيص,TRUE
+השמת ערך,value assignment,إسناد قيمة,TRUE
+אגף שמאלי,left-hand side,الطرف الأيسر,TRUE
+אגף ימני,right-hand side,الطرف الأيمن,TRUE
+פעולת השמה,assignment operation,عملية الإسناد,TRUE
+נתבונן,let's examine (let's look at),لننظر,TRUE
+ממשיים,real numbers,أعداد حقيقية,TRUE
+אריתמטיות,arithmetic,حسابية,TRUE
+חלק שלם,integer part,الجزء الصحيح,TRUE
+חלק שבור,fractional part,الجزء الكسري,TRUE
+חילוק בשלמים,integer division,قسمة صحيحة,TRUE
+נכליל,generalize,نعمم,TRUE
+אופרנד,operand,معامل,TRUE
+התוצאות,the results,النتائج,TRUE
+סדר הפעולות האריתמטיות,order of operations,ترتيب العمليات الحسابية,TRUE
+המנה,the quotient,الناتج,TRUE
+אחוז,percent,نسبة مئوية,TRUE
+אופרטור,operator,عامل,TRUE
+קיצור,"shortcut (abbreviation, shorthand)",اختصار,TRUE
+לשער,"to predict (to guess, to estimate)",يخمن,TRUE
+מחזור 24,24-hour format,تنسيق 24 ساعة,TRUE
+מחזור 12,12-hour format,تنسيق 12 ساعة,TRUE
+חיפוש לינארי,linear search,بحث خطي,TRUE
+פתרון אפשרי,possible solution,حل ممكن,TRUE
+המרה מפורשת,explicit casting,التحويل الصريح,TRUE
+המרה אוטומטית,implicit casting,التحويل التلقائي,TRUE
+מחלק,divisor,المقسوم عليه,TRUE
+משלם,payer,دافع,TRUE
+המרה לממשי,conversion to real (number),تحويل إلى عدد حقيقي,TRUE
+ביטוי בשלמים,integer expression,تعبير عددي صحيح,TRUE
+סכמת מבנה,structure schema (schematic structure),مخطط البنية,TRUE
+חלוקה עשרונית,decimal division,قسمة عشرية,TRUE
+דיוק,precision,دقة,TRUE
+איבוד דיוק,loss of precision,فقدان الدقة,TRUE
+היררכיית ההכלה,containment hierarchy,تسلسل الاحتواء الهرمي,TRUE
+טווח ערכי,value range,نطاق القيم,TRUE
+מכיל,contains (in the sense of set inclusion),يحتوي,TRUE
+טבלת טווחי הערכים,value range table,جدول نطاق القيم,TRUE
+הכלה,containment (inclusion),احتواء,TRUE
+סכנה,"risk (danger, in context: risk of data loss)",خطر,TRUE
+הפלט,the output,المخرجات,TRUE
+שערו,"estimate (guess, predict)",توقّع,TRUE
+נקודה,point (in context: decimal point),نقطة عشرية,TRUE
+ספרות,digits,منازل,TRUE
+לעגל,to round,تقريب,TRUE
+כפל,multiplication,ضرب,TRUE
+מיקום הנקודה,point position,مكان النقطة,TRUE
+נזיז את הנקודה,shift the decimal point,تحريك النقطة العشرية,TRUE
+חלק השלם,the integer part,الجزء الصحيح,TRUE
+עיגול,rounding,تقريب,TRUE
+מעוגלת,rounded,مقربة,TRUE
+פקודת ההמרה,conversion command,أمر التحويل,TRUE
+קבלת נתונים מהמשתמש,receiving data from the user,استقبال البيانات من المستخدم,TRUE
+לקבל,receive,استقبال,TRUE
+נחזור,we will return,سنعود,TRUE
+נעדכן,we will update,سنحدث,TRUE
+שינוי הטמפרטורות,temperature change,تغيير درجة الحرارة,TRUE
+שינוי הנתונים,data modification,تعديل البيانات,TRUE
+ריצה מחדש,rerun,إعادة التشغيل,TRUE
+לעצור,to stop,إيقاف,TRUE
+להזין,to enter,إدخال,TRUE
+סורק,Scanner,ماسح,TRUE
+יצירת אובייקט של המחלקה Scanner,creating an object of the Scanner class,إنشاء كائن من فئة الماسح,TRUE
+לא מוצא,cannot find,لا يمكن العثور على,TRUE
+מיקום המחלקה,class location,موقع الفئة,TRUE
+פקודת ייבוא,import statement,أمر الاستيراد,TRUE
+ייבוא,import,استيراد,TRUE
+פקודה המאפשרת למשתמש להכניס את המספר שבחר,command allowing the user to enter the chosen number,أمر يسمح للمستخدم بإدخال الرقم المختار,TRUE
+ייבוא של המחלקה Scanner,import of the Scanner class,استيراد فئة الماسح,TRUE
+נרחיב,expand,نوسع,TRUE
+קבלת נתונים ברצף,sequential data input,إدخال البيانات بالتسلسل,TRUE
+הופרדו,separated,مفصولة,TRUE
+בסיסים,bases,قواعد,TRUE
+לבקש,to ask,أن يطلب,TRUE
+לבחור,to choose,أن يختار,TRUE
+הנחה,discount,تخفيض,TRUE
+מחיר,price,سعر,TRUE
+מוצר,product,منتج,TRUE
+קלוט,input,مدخلات,TRUE
+פקודת הייבוא,import command,أمر الاستيراد,TRUE
+בקרת זרימה,flow control,التحكم في التدفق,TRUE
+לעצב,design,تصميم,TRUE
+ביצוע מותנה,conditional execution,تنفيذ مشروط,TRUE
+ביצוע מותנה בסיסי,basic conditional execution,تنفيذ مشروط أساسي,TRUE
+ביטוי בוליאני,boolean expression,تعبير منطقي,TRUE
+לעדכן,to update,تحديث,TRUE
+יום חם,hot day,يوم حار,TRUE
+בקרת זרימה של תכנית,program flow control,التحكم في تدفق البرنامج,TRUE
+נוסיף,we will add,سنضيف,TRUE
+בדיקה,test,فحص,TRUE
+ביצוע מותנה בקוד,conditional execution in code,تنفيذ مشروط في الكود,TRUE
+תנאי התקיים,condition is met,تحقق الشرط,TRUE
+בלוק הפעולות,block of operations,كتلة العمليات,TRUE
+מדלגת,skips,يتخطى,TRUE
+פעולת תנאי,conditional operation,عملية شرطية,TRUE
+שליטה על הזרימה,control of flow,التحكم في التدفق,TRUE
+אופרטור יחס,relational operator,عامل المقارنة,TRUE
+אופרטורים של יחס,relational operators,عوامل المقارنة,TRUE
+שלילה של התנאי,negation of the condition,نفي الشرط,TRUE
+משימה חדשה,new task,مهمة جديدة,TRUE
+הודעה,message,رسالة,TRUE
+לא מתקיים,not met,غير متحقق,TRUE
+אחרת,else,وإلا,TRUE
+בלוק פעולות לביצוע,block of operations to execute,كتلة عمليات للتنفيذ,TRUE
+פקודה,command,أمر,TRUE
+מספר,number,عدد,TRUE
+גדול,greater,أكبر,TRUE
+קיימים,existing,موجودين,TRUE
+תנאי מורכב,compound condition,شرط مركب,TRUE
+טבלת אמת,truth table,جدول الصدق,TRUE
+אופרטור שלילה,negation operator,عامل النفي,TRUE
+אופרטור לוגי,logical operator,عامل منطقي,TRUE
+תנאי מקונן,nested conditional,شرط متداخل,TRUE
+מבנה תנאי,conditional structure,بنية شرطية,TRUE
+נתיב,execution path,مسار التنفيذ,TRUE
+שיבוץ מחרוזת,string interpolation,استيفاء السلسلة النصية,TRUE
+שורה חדשה,newline,سطر جديد,TRUE
+הודעת שגיאה,error message,رسالة خطأ,TRUE
+תו לבן,whitespace character,محرف أبيض,TRUE
+גרשיים,single quotation marks,علامتا اقتباس,TRUE
+סיסמה,password,كلمة المرور,TRUE
+חשבון משתמש,user account,حساب المستخدم,TRUE
+כניסה לחשבון,login,تسجيل الدخول,TRUE
+תוכנית דמו,demo program,برنامج توضيحي,TRUE
+תכונה,attribute / property,صفة,TRUE
+בנאי,constructor,عملية بنائية,TRUE
+פרמטר,parameter,برامتر,TRUE
+אתחול,initialization,تهيئة,TRUE
+הצבעה כפולה,aliasing,التأشير المزدوج,TRUE
+ערך מוחזר,return value,القيمة المُعادة,TRUE
+מערך ריק,empty array,مصفوفة فارغة,TRUE
+מספר סידורי,serial number,رقم تسلسلي,TRUE
+מספר הופעות,frequency,التكرار,TRUE
+הופעה ראשונה,first occurrence,أول ظهور,TRUE
+ניתוח קוד,code analysis,تحليل الشفرة,TRUE
+מספר השורה,line number,رقم السطر,TRUE
+מחלקות מובנות,built-in classes,فئات مدمجة,TRUE
+התקנה,installation,تثبيت,TRUE
+תיעוד,documentation,توثيق,TRUE
+יכולת,capability,قدرة,TRUE
+יצירת אובייקט,object instantiation,إنشاء كائن,TRUE
+הצפנה,encryption,التشفير,TRUE
+פענוח,decryption,فك التشفير,TRUE
+שיטת אובייקט,object method,عملية كائن,TRUE
+הרשאה,access modifier,مُحدِّد الوصول,TRUE
+קריאה לשיטה,method call,استدعاء العملية,TRUE
+מחלקה מתמטית,Math class,فئة رياضية,TRUE
+קטע קוד,code snippet,مقطع كود,TRUE
+שכפול קוד,code duplication,تكرار الكود,TRUE
+סטטי,static,ثابت,TRUE
+פומבי,public,عام,TRUE
+מצביע,pointer,مؤشر,TRUE
+אקראי,random,عشوائي,TRUE
+מופע,instance,مثيل,TRUE
+הגרלה,random generation,توليد عشوائي,TRUE
+מחלקה מורכבת,composite class,فئة مركّبة,TRUE
+מחלקה בסיסית,basic class,فئة أساسية,TRUE
+אובייקט מורכב,composite object,كائن مركّب,TRUE
+תכונה שהיא אובייקט,object-type attribute,صفة من نوع كائن,TRUE
+תכונות בסיסיות,primitive attributes,صفات أساسية,TRUE
+חוקיות,validity (object validity),صلاحية,TRUE
+תקינות,integrity / correctness,صواب,TRUE
+שיטות אחזור,getters (accessor methods),عمليات الاسترجاع,TRUE
+שיטות קובעות,setters (mutator methods),عمليات التعيين,TRUE
+ממשק משתמש,user interface (API),واجهة المستخدم,TRUE
+ממשק תכנות יישומים,API (Application Programming Interface),واجهة برمجة التطبيقات,TRUE
+הוראות שימוש,usage instructions (API docs),تعليمات الاستخدام,TRUE
+תגית,tag (Javadoc tag),وسم,TRUE
+תמונת הזיכרון,memory diagram (snapshot),صورة الذاكرة,TRUE
+מבנה סכמתי,schematic structure,مخطط البنية,TRUE
+זיכרון התוכנית,program memory (stack),ذاكرة البرنامج,TRUE
+זיכרון האובייקטים,object memory (heap),ذاكرة الكائنات,TRUE
+מחסנית,stack,راصة,TRUE
+ערימה,heap,كومة,TRUE
+אופרטור טרינארי,ternary operator,العامل الثلاثي,TRUE
+אופרטור סימן שאלה,question-mark operator (?:),عامل علامة الاستفهام,TRUE
+בנאי העתקה,copy constructor,عملية بنائية للنسخ,TRUE
+כפיל,duplicate (object copy),نسخة مطابقة,TRUE
+העמסה,overloading,التحميل الزائد,TRUE
+חתימה,method signature,توقيع,TRUE
+הצהרת השיטה,method declaration,تعريف العملية,TRUE
+סוג הערך המוחזר,return type,نوع القيمة المُعادة,TRUE
+כימוס,encapsulation,التغليف,TRUE
+הסתרת התכונות,attribute hiding (information hiding),إخفاء الصفات,TRUE
+הרשאות הגישה,access modifiers,مُحدِّدات الوصول,TRUE
+פרטיות,privacy (private access),الخصوصية,TRUE
+ציבורי,public,عام,TRUE
+שיטה פרטית,private method,عملية خاصة,TRUE
+תכנות מונחה עצמים,object-oriented programming (OOP),برمجة موجهة الكائنات,TRUE
+מומחית,expert (class as expert),خبيرة,TRUE
+האובייקט הנוכחי,current object (this),الكائن الحالي,TRUE
+האובייקט הנשאל,queried object,الكائن المُستعلَم عنه,TRUE
+אובייקט הפרמטר,parameter object,كائن البرامتر,TRUE
+השוואה בין אובייקטים,comparing objects,المقارنة بين الكائنات,TRUE
+השוואה,comparison,مقارنة,TRUE
+שוויון,equality,مساواة,TRUE
+יחסים בין אובייקטים,relations between objects,العلاقات بين الكائنات,TRUE
+שיטות היחס,relational methods,عمليات العلاقة,TRUE
+יחס כרונולוגי,chronological relation,علاقة زمنية,TRUE
+צד המשתמש,user side,جانب المستخدم,TRUE
+צד המחלקה,class side,جانب الفئة,TRUE
+קוד חוזרני,repetitive code,شفرة متكررة,TRUE
+הפניה לבנאי,constructor chaining (call to existing constructor),استدعاء عملية بنائية,TRUE
+קובץ הרצה,executable file (.class),ملف تشغيل,TRUE
+סיומת,file extension,امتداد الملف,TRUE
+בדיקות אוטומטיות,automated tests,فحوصات اوتوماتيكية,TRUE
+בדיקה אוטומטית,automated test,فحص اوتوماتي,TRUE
+בדיקות תוכנה,software testing,فحوصات البرمجيات,TRUE
+בודקי תוכנה,software testers,فاحصو البرمجيات,TRUE
+טסט,test,اختبار,TRUE
+תוכנית הבדיקות,test program,برنامج الفحوصات,TRUE
+טבלת הבדיקות,test table,جدول الفحوصات,TRUE
+תוצאה צפויה,expected result,النتيجة المتوقعة,TRUE
+בדיקת נכונות,correctness testing,فحص الصحة,TRUE
+התמודדות עם טעויות,error handling,التعامل مع الأخطاء,TRUE
+הטווח החוקי,valid range,النطاق الصالح,TRUE
+קצוות הטווח,range boundaries (edge cases),حدود النطاق,TRUE
+הנדסת תוכנה,software engineering,هندسة البرمجيات,TRUE

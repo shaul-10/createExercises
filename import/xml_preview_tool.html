@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>כלי תצוגה מקדימה — תרגילי כתיבה XML</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --purple:      #7F77DD;
+  --purple-dark: #3C3489;
+  --purple-light:#EEEDFE;
+  --green:       #27AE60;
+  --green-light: #E8F8EE;
+  --bg:          #F0F2FB;
+  --card:        #FFFFFF;
+  --text:        #1a1a2e;
+  --text-muted:  #7a7a99;
+  --border:      #E2E4F3;
+  --code-bg:     #1e1e2e;
+  --code-text:   #cdd6f4;
+  --radius:      14px;
+  --shadow:      0 4px 20px rgba(63,52,137,0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  direction: rtl;
+}
+
+.app-header {
+  background: var(--purple-dark);
+  color: #fff;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 16px rgba(60,52,137,0.3);
+}
+.app-header .logo {
+  width: 40px; height: 40px;
+  background: var(--purple);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.app-header h1 { font-size: 1.25rem; font-weight: 700; }
+.app-header p  { font-size: 0.82rem; opacity: 0.7; margin-top: 2px; }
+
+/* DROP ZONE */
+#drop-section {
+  max-width: 680px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+.drop-zone {
+  border: 2.5px dashed var(--purple);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 56px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: var(--shadow);
+}
+.drop-zone:hover, .drop-zone.dragover {
+  background: var(--purple-light);
+  border-color: var(--purple-dark);
+  transform: translateY(-2px);
+}
+.drop-zone .icon { font-size: 3rem; margin-bottom: 16px; }
+.drop-zone h2 { font-size: 1.2rem; color: var(--purple-dark); margin-bottom: 8px; }
+.drop-zone p  { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px; }
+
+.btn-upload {
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-upload:hover { background: var(--purple-dark); }
+#file-input { display: none; }
+
+/* TOOLBAR */
+#toolbar {
+  display: none;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 32px;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.file-badge {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+.btn-new {
+  background: transparent;
+  border: 1.5px solid var(--purple);
+  color: var(--purple);
+  border-radius: 8px;
+  padding: 6px 18px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-new:hover { background: var(--purple); color: #fff; }
+.btn-new.green { border-color: #27AE60; color: #27AE60; }
+.btn-new.green:hover { background: #27AE60; color: #fff; }
+
+/* QUESTIONS */
+#questions-section {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.question-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+  overflow: hidden;
+  border-right: 5px solid var(--purple);
+  animation: slideIn 0.3s ease both;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-header {
+  background: var(--purple-light);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.q-number { font-weight: 700; color: var(--purple-dark); font-size: 0.9rem; }
+.q-name {
+  background: var(--purple);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2px 14px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  direction: ltr;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  border-bottom: 2px solid var(--border);
+  background: #fafbff;
+}
+.tab-btn {
+  padding: 10px 24px;
+  border: none;
+  background: transparent;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  color: var(--purple-dark);
+  border-bottom-color: var(--purple);
+  background: var(--card);
+}
+.tab-btn:hover:not(.active) { color: var(--purple); }
+
+.tab-content { display: none; padding: 20px; }
+.tab-content.active { display: block; }
+
+/* Question HTML preview — styled to match Moodle */
+.q-html-preview {
+  direction: rtl;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #1a1a1a;
+  font-family: 'Heebo', Arial, sans-serif;
+  background: #fff;
+  padding: 4px 0;
+}
+.q-html-preview h3 { margin-bottom: 10px; }
+.q-html-preview h4 { color: #1a1a1a; margin-bottom: 8px; font-size: 1rem; font-weight: 700; }
+.q-html-preview p  { margin-bottom: 10px; text-align: right; }
+.q-html-preview pre {
+  background: #f4f4f4;
+  color: #333;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.88rem;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  margin: 10px 0;
+  white-space: pre;
+}
+.q-html-preview code {
+  background: #f0f0f0;
+  color: #333;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+.q-html-preview strong { font-weight: 700; }
+.q-html-preview a { color: #0066cc; text-decoration: underline; }
+
+/* Java code */
+.java-code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.84rem;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+/* syntax highlight */
+.kw  { color: #cba6f7; }
+.cm  { color: #6c7086; font-style: italic; }
+.str { color: #a6e3a1; }
+.ann { color: #fab387; }
+
+.copy-btn {
+  float: left;
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+}
+.copy-btn:hover { background: var(--purple-dark); }
+
+/* Error */
+.error-box {
+  background: #fce8e8;
+  border: 1.5px solid #C0392B;
+  border-radius: 10px;
+  padding: 16px 20px;
+  color: #C0392B;
+  font-size: 0.9rem;
+  margin: 20px 0;
+  display: none;
+}
+.summary-bar {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="logo">📝</div>
+  <div>
+    <h1>כלי תצוגה מקדימה — תרגילי כתיבה XML</h1>
+    <p>העלה קובץ XML של Moodle לצפייה בשאלות לפני ייבוא</p>
+  </div>
+</div>
+
+<div id="drop-section">
+  <div class="drop-zone" id="drop-zone">
+    <div class="icon">📂</div>
+    <h2>גרור קובץ XML לכאן</h2>
+    <p>או לחץ לבחירת קובץ מהמחשב</p>
+    <button class="btn-upload" onclick="document.getElementById('file-input').click()">
+      בחר קובץ XML
+    </button>
+    <input type="file" id="file-input" accept=".xml">
+  </div>
+  <div class="error-box" id="error-box"></div>
+</div>
+
+<div id="toolbar">
+  <span class="file-badge" id="file-name-badge"></span>
+  <span class="file-badge" id="q-count-badge"></span>
+  <button class="btn-new green" onclick="exportHtml()">⬇ ייצוא HTML</button>
+  <button class="btn-new" onclick="resetTool()">⟵ קובץ אחר</button>
+</div>
+
+<div id="questions-section">
+  <div id="questions-container"></div>
+  <div class="summary-bar">* כלי זה לבדיקה בלבד — אינו משנה את הקובץ</div>
+</div>
+
+<script>
+// ── Simple Java syntax highlighter ──
+function highlightJava(code) {
+  const keywords = ['public','private','static','void','int','double','boolean','String',
+    'return','if','else','for','while','new','class','true','false','null','this'];
+  let out = escHtml(code);
+  // comments
+  out = out.replace(/(\/\/[^\n]*)/g, '<span class="cm">$1</span>');
+  out = out.replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="cm">$1</span>');
+  // strings
+  out = out.replace(/(&quot;[^&]*?&quot;)/g, '<span class="str">$1</span>');
+  // keywords (only outside spans)
+  keywords.forEach(kw => {
+    out = out.replace(new RegExp(`\\b(${kw})\\b(?![^<]*>)`, 'g'), '<span class="kw">$1</span>');
+  });
+  return out;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function b64decode(str) {
+  try { return atob(str); } catch(e) { return str; }
+}
+
+function parseXml(xmlStr) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xmlStr, 'application/xml');
+  const err = doc.querySelector('parsererror');
+  if (err) throw new Error('שגיאת XML: ' + err.textContent.slice(0,120));
+  return doc;
+}
+
+function extractQuestions(doc) {
+  const qs = [];
+  doc.querySelectorAll('question').forEach(q => {
+    const name = q.querySelector('name text')?.textContent || '';
+    const htmlText = q.querySelector('questiontext text')?.textContent || '';
+    const fileEl = q.querySelector('file');
+    const fileName = fileEl?.getAttribute('name') || '';
+    const fileB64 = fileEl?.textContent?.trim() || '';
+    const javaSrc = fileB64 ? b64decode(fileB64) : '';
+    qs.push({ name, htmlText, fileName, javaSrc });
+  });
+  return qs;
+}
+
+function renderQuestions(questions, fileName) {
+  document.getElementById('file-name-badge').textContent = '📄 ' + fileName;
+  document.getElementById('q-count-badge').textContent = questions.length + ' שאלות';
+
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+
+  questions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.style.animationDelay = `${idx * 0.05}s`;
+
+    const tabId = `q${idx}`;
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="q-number">שאלה ${idx + 1} מתוך ${questions.length}</span>
+        <span class="q-name">${escHtml(q.name)}</span>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('${tabId}','desc',this)">📋 תיאור השאלה</button>
+        <button class="tab-btn" onclick="switchTab('${tabId}','java',this)">☕ קוד Java</button>
+      </div>
+      <div id="${tabId}-desc" class="tab-content active">
+        <div class="q-html-preview">${q.htmlText}</div>
+      </div>
+      <div id="${tabId}-java" class="tab-content">
+        <button class="copy-btn" onclick="copyJava(this, '${tabId}')">העתק</button>
+        <div class="java-code" id="${tabId}-javacode">${highlightJava(q.javaSrc)}</div>
+      </div>`;
+
+    container.appendChild(card);
+  });
+
+  document.getElementById('drop-section').style.display   = 'none';
+  document.getElementById('toolbar').style.display        = 'flex';
+  document.getElementById('questions-section').style.display = 'block';
+}
+
+function switchTab(qId, tab, btn) {
+  const card = btn.closest('.question-card');
+  card.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`${qId}-${tab}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+function copyJava(btn, tabId) {
+  const code = document.getElementById(tabId + '-javacode').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ הועתק';
+    setTimeout(() => btn.textContent = 'העתק', 2000);
+  });
+}
+
+function loadFile(file) {
+  if (!file || !file.name.endsWith('.xml')) {
+    showError('יש לבחור קובץ XML בלבד'); return;
+  }
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const doc = parseXml(e.target.result);
+      const qs  = extractQuestions(doc);
+      if (!qs.length) throw new Error('לא נמצאו שאלות בקובץ');
+      hideError();
+      renderQuestions(qs, file.name);
+    } catch(err) {
+      showError(err.message);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function showError(msg) {
+  const b = document.getElementById('error-box');
+  b.textContent = '⚠️ ' + msg;
+  b.style.display = 'block';
+}
+function hideError() { document.getElementById('error-box').style.display = 'none'; }
+
+function exportHtml() {
+  const qs = document.querySelectorAll('.q-html-preview');
+  if (!qs.length) return;
+
+  let body = '';
+  qs.forEach((el, i) => {
+    body += `
+      <div style="border:1px solid #ddd; border-radius:8px; padding:24px 28px;
+                  margin-bottom:32px; background:#fff; font-family:Arial,sans-serif;
+                  font-size:15px; line-height:1.7; direction:rtl;">
+        ${el.innerHTML}
+      </div>`;
+  });
+
+  const html = `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>תרגילי כתיבה — ${document.getElementById('file-name-badge').textContent.replace('📄 ','')}</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#f5f5f5;
+         padding:32px; max-width:860px; margin:0 auto; }
+  pre  { background:#f4f4f4; padding:8px 12px; border-radius:4px;
+         font-family:'Courier New',monospace; direction:ltr;
+         text-align:left; overflow-x:auto; }
+  a    { color:#0066cc; }
+  h4   { color:#1a1a1a; }
+</style>
+</head>
+<body>${body}</body>
+</html>`;
+
+  const fname = document.getElementById('file-name-badge')
+    .textContent.replace('📄 ','').replace('.xml','') + '_preview.html';
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  a.click();
+}
+
+function resetTool() {
+  document.getElementById('drop-section').style.display      = 'block';
+  document.getElementById('toolbar').style.display           = 'none';
+  document.getElementById('questions-section').style.display = 'none';
+  document.getElementById('file-input').value = '';
+  hideError();
+}
+
+document.getElementById('file-input').addEventListener('change', e => loadFile(e.target.files[0]));
+
+const dz = document.getElementById('drop-zone');
+dz.addEventListener('click', () => document.getElementById('file-input').click());
+dz.addEventListener('dragover',  e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); loadFile(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
