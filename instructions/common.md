@@ -99,8 +99,10 @@ pdftoppm -r 80 -png "N.X.pdf" slides/p                          # תמונה ל�
 
 **מינוח וסגנון קוד:**
 - **"הצהרה" ולא "חתימה"** בכל טקסט עברי. חתימה = שם + פרמטרים; הצהרה = המשפט המלא.
-- **`public` בכל הצהרה** — `public static double max(double a, double b)`, גם `public void println(double x)`,
-  גם בהסברים ובפתרונות. חריג יחיד: שיטת עזר `private` בשאלות כתיבה (`writing_exercises.md`).
+- **`public` בכל הצהרה של שיטה ובנאי** — `public static double max(double a, double b)`, גם
+  `public void println(double x)`, גם בהסברים ובפתרונות. חריגים: שיטת עזר `private` בשאלות כתיבה
+  (`writing_exercises.md`), ותכונות של מחלקה — לפי `unitN_shared.md` (ביחידה שבה כותבים מחלקות,
+  תכונות הן בדרך כלל `private`).
 - **סוגריים מסולסלים בכל `if` ו-`else`**, גם לפקודה אחת. `else` נכתב `} else {`.
 - **`main` תמיד** `public static void main(String [] args) {` — עם רווח.
 - **"מספר ממשי"** ולא "מספר לא שלם" או "שבור".
@@ -154,6 +156,9 @@ pdftoppm -r 80 -png "N.X.pdf" slides/p                          # תמונה ל�
 של מספרים שליליים שונים בין השפות: `-7 % 3` הוא `-1` ב-Java ו-`2` בפייתון.
 
 - **סביבה:** Java 17. `java File.java` מריץ קובץ מקור יחיד.
+- **כמה מחלקות:** בקובץ מקור יחיד מותרות כמה מחלקות, אבל **המחלקה הראשונה בקובץ חייבת להכיל
+  את `main`** — אחרת `can't find main(String[]) method` (אומת ב-Java 17). רק אחת מהן `public`.
+  כשהמחלקות בקבצים נפרדים, כמו אצל התלמיד: `javac *.java` בתיקייה זמנית, ואחר כך `java Tester`.
 - **`unset JAVA_TOOL_OPTIONS`** לפני כל הרצה (או `os.environ.pop` בפייתון) — אחרת כל הרצה
   מדפיסה `Picked up...`.
 - **קלט מדומה:** `java File.java < input.txt`, או `new Scanner("25\nDavid\n")` בקוד הבדיקה.
