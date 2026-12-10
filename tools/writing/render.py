@@ -1,8 +1,13 @@
-"""Render every question HTML in Chromium (RTL page, as in Moodle) and save a screenshot."""
-import json, os
+"""Render every question HTML in Chromium (RTL page, as in Moodle) and save a screenshot
+to <chapter>/work/render/. Run build.py first (it writes htmls.json). Needs Playwright.
+
+Usage: python3 tools/writing/render.py <chapter folder>"""
+import json, os, sys
 from playwright.sync_api import sync_playwright
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chapter
+HERE, _ = chapter.load()
 htmls = json.load(open(os.path.join(HERE, "htmls.json")))
 out = os.path.join(HERE, "work", "render")
 os.makedirs(out, exist_ok=True)

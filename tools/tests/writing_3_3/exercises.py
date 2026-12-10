@@ -18,8 +18,25 @@ random: dict(call, expect) - the call is run with every possible sequence of nex
         the set of results must equal expect (a set of strings).
 api: documentation snippets (shown under "מתוך התיעוד:" and "Documentation:").
 Hebrew text: body, rules, body2. JavaDoc text: jd (English lines).
+
+This file is also the regression test of the writing tools: tools/tests/test_writing.sh
+rebuilds the XML from it and compares it with units/unit3/3.3/examples/.
 """
 from itertools import product
+
+CHAPTER = dict(
+    name="useObject_3.3_codeQ",
+    title_he="פרק 3.3 (useObject)",
+    topic_he="שיטות של אובייקט",
+    topic_en="object methods",
+    javadoc_title="Object Methods",
+    class_prefix="UseObject",
+    allowed_methods={"length", "charAt", "substring", "replace", "equals", "nextInt", "next",
+                     "nextLine", "nextDouble", "println", "print", "sqrt", "abs", "pow", "min",
+                     "max", "floor"},
+    forbid_loops=True,
+    forbidden=["Math.round"],
+)
 
 
 def c(code):
@@ -383,3 +400,16 @@ EX = [
          random_main=True,
          random_runs=[[11, 6], [2, 12], [9, 9]]),
 ]
+
+# ---------------------------------------------------------------- program checks
+CARD = {1: "A", 11: "J", 12: "Q", 13: "K"}
+
+
+def check_highcard(trace, text):
+    p, c = trace[0] + 1, trace[1] + 1
+    res = "You win" if p > c else ("Computer wins" if p < c else "Tie")
+    want = f"Your card: {CARD.get(p, str(p))}\nComputer card: {CARD.get(c, str(c))}\n{res}"
+    return text == want
+
+
+MAIN_CHECK = {"UseObject13_HighCard": check_highcard}

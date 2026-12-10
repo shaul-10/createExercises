@@ -1,13 +1,21 @@
-"""Checklist verification for useObject_3.3_codeQ_heb.xml (section 8 of the instructions)."""
+"""Checklist verification of a chapter's <name>_heb.xml (instructions/writing_exercises.md).
+Run run_all.py and build.py first.
+
+Usage: python3 tools/writing/verify.py <chapter folder>
+Chapter-specific rules come from CHAPTER in exercises.py: class_prefix, allowed_methods,
+forbid_loops, forbidden."""
 import base64, json, os, re, subprocess, sys
 import xml.etree.ElementTree as ET
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-from exercises import EX
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chapter
+HERE, CH = chapter.load()
+EX, C = CH.EX, CH.CHAPTER
+import javagen
+javagen.JAVADOC_TITLE = C["javadoc_title"]
 from javagen import example_lines, api_lines
 
-xml_path = os.path.join(HERE, "useObject_3.3_codeQ_heb.xml")
+xml_path = os.path.join(HERE, C["name"] + "_heb.xml")
 outputs = json.load(open(os.path.join(HERE, "outputs.json")))
 root = ET.parse(xml_path).getroot()
 errs = []
@@ -15,14 +23,15 @@ HEB = re.compile("[\u0590-\u05ff]")
 ARABIC = re.compile("[\u0600-\u06ff]")
 INVIS = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 P_TAG = r"<(?:p|li|h4)(?:\s[^>]*)?>(.*?)</(?:p|li|h4)>"
-# methods allowed in 3.3 without a documentation snippet
-BASE_ALLOWED = {"length", "charAt", "substring", "replace", "equals", "nextInt", "next", "nextLine",
-                "nextDouble", "println", "print", "sqrt", "abs", "pow", "min", "max", "floor"}
+# methods allowed in this chapter without a documentation snippet
+BASE_ALLOWED = set(C["allowed_methods"])
 
 raw = open(xml_path, encoding="utf-8").read()
-for bad, msg in (("<n>", "<n> tag found"), ("Math.round", "Math.round mentioned")):
+if "<n>" in raw:
+    errs.append("<n> tag found")
+for bad in C["forbidden"]:
     if bad in raw:
-        errs.append(msg)
+        errs.append(f"{bad} mentioned")
 if INVIS.search(raw):
     errs.append("invisible direction characters found")
 if ARABIC.search(raw):
@@ -39,9 +48,9 @@ levels = {}
 for n, (q, ex) in enumerate(zip(qs, EX), 1):
     cls = ex["cls"]
     levels[ex["level"]] = levels.get(ex["level"], 0) + 1
-    if q.find("name/text").text != f"Q{n} – object methods – {ex['en']}":
+    if q.find("name/text").text != f"Q{n} – {C['topic_en']} – {ex['en']}":
         errs.append(f"Q{n}: bad name")
-    if not re.fullmatch(rf"UseObject{n:02d}_[A-Z]\w+", cls):
+    if not re.fullmatch(rf"{C['class_prefix']}{n:02d}_[A-Z]\w+", cls):
         errs.append(f"Q{n}: class name / number")
     qt = q.find("questiontext")
     f = qt.find("file")
@@ -181,10 +190,11 @@ for n, (q, ex) in enumerate(zip(qs, EX), 1):
         if "חתימה" in stripped or "שבור" in stripped:
             errs.append(f"Q{n}: terminology")
     # reference solution rules
-    if re.search(r"\b(for|while|do)\b", code):
+    if C["forbid_loops"] and re.search(r"\b(for|while|do)\b", code):
         errs.append(f"Q{n}: loop in solution")
-    if "Math.round" in code:
-        errs.append(f"Q{n}: Math.round in solution")
+    for bad in C["forbidden"]:
+        if bad in code:
+            errs.append(f"Q{n}: {bad} in solution")
     for m in re.finditer(r"\b(if|else)\b", code):
         tail = code[m.end():]
         if m.group(1) == "if":

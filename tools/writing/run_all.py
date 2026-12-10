@@ -1,4 +1,6 @@
-"""Compile and run every exercise (version for 3.3).
+"""Compile and run every exercise of a chapter.
+
+Usage: python3 tools/writing/run_all.py <chapter folder>
 
 Form A: the skeleton must print X FAIL in every test (except tests whose expected value
         equals the skeleton's default return value; a check of a random value always
@@ -10,13 +12,18 @@ Random: the solution is compiled again with a stand-in Random (fake/Random.java)
         expected set (every value reachable, and only valid values). For a program
         (random_main) every combination is run and checked, and the sample runs shown in
         the question are taken from these runs.
-Results go to outputs.json.
+        The check of each program run is MAIN_CHECK[class] in the chapter's exercises.py.
+Results go to <chapter>/outputs.json.
 """
 import json, os, re, shutil, subprocess, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-from exercises import EX
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TOOLS)
+import chapter
+HERE, CH = chapter.load()
+EX, MAIN_CHECK = CH.EX, CH.MAIN_CHECK
+import javagen
+javagen.JAVADOC_TITLE = CH.CHAPTER["javadoc_title"]
 from javagen import source, check_class
 
 env = dict(os.environ)
@@ -43,11 +50,11 @@ sol_dir, skel_dir, in_dir, enum_dir = (os.path.join(WORK, d) for d in ("sol", "s
 for ex in EX:
     open(os.path.join(sol_dir, ex["cls"] + ".java"), "w").write(source(ex, True, []))
     open(os.path.join(skel_dir, ex["cls"] + ".java"), "w").write(source(ex, False, []))
-javac([os.path.join(sol_dir, ex["cls"] + ".java") for ex in EX] + [os.path.join(HERE, "Run.java")], sol_dir)
+javac([os.path.join(sol_dir, ex["cls"] + ".java") for ex in EX] + [os.path.join(TOOLS, "Run.java")], sol_dir)
 javac([os.path.join(skel_dir, ex["cls"] + ".java") for ex in EX], skel_dir)
 
 # ------------------------------------------------------------ stand-in Random
-shutil.copy(os.path.join(HERE, "fake", "Random.java"), enum_dir)
+shutil.copy(os.path.join(TOOLS, "fake", "Random.java"), enum_dir)
 enum_files = [os.path.join(enum_dir, "Random.java")]
 for ex in EX:
     if ex.get("random"):
@@ -96,17 +103,9 @@ for ex in EX:
         enum_files.append(os.path.join(enum_dir, h + ".java"))
 javac(enum_files, enum_dir)
 
-CARD = {1: "A", 11: "J", 12: "Q", 13: "K"}
-
-
-def check_highcard(trace, text):
-    p, c = trace[0] + 1, trace[1] + 1
-    res = "You win" if p > c else ("Computer wins" if p < c else "Tie")
-    want = f"Your card: {CARD.get(p, str(p))}\nComputer card: {CARD.get(c, str(c))}\n{res}"
-    return text == want
-
-
-MAIN_CHECK = {"UseObject13_HighCard": check_highcard}
+for ex in EX:
+    if ex.get("random_main") and ex["cls"] not in MAIN_CHECK:
+        sys.exit(f"{ex['cls']} has random_main but no MAIN_CHECK entry in exercises.py")
 
 out, ok = {}, True
 for ex in EX:

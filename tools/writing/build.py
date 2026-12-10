@@ -1,15 +1,21 @@
-"""Build useObject_3.3_codeQ_heb.xml from exercises.py and the real run outputs.
-The HTML structure, headings and <pre> style are the same as writeStatic_3.2_codeQ_heb.xml."""
+"""Build <name>_heb.xml from the chapter's exercises.py and the real run outputs.
+Run run_all.py first (it writes outputs.json).
+
+Usage: python3 tools/writing/build.py <chapter folder>
+The HTML structure, headings and <pre> style are the same as in units 3.2 and 3.3."""
 import base64, json, os, sys
 import xml.etree.ElementTree as ET
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-from exercises import EX
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chapter
+HERE, CH = chapter.load()
+EX, C = CH.EX, CH.CHAPTER
+import javagen
+javagen.JAVADOC_TITLE = C["javadoc_title"]
 from javagen import source, example_lines, api_lines
 
 OUTPUTS = json.load(open(os.path.join(HERE, "outputs.json")))
-XML_NAME = "useObject_3.3_codeQ_heb.xml"
+XML_NAME = C["name"] + "_heb.xml"
 
 PRE = '<pre style="text-align: left; direction: ltr; background:#f4f4f4; padding:8px; border-radius:4px;">'
 P = '<p dir="rtl" style="text-align: right;">'
@@ -25,7 +31,7 @@ def para(text):
 
 def html_question(n, ex, runs):
     many = len(ex["methods"]) > 1
-    parts = [ICON, "", f'<h4 dir="rtl" style="text-align: right;">שאלה {n} – שיטות של אובייקט – {ex["he"]}</h4>', ""]
+    parts = [ICON, "", f'<h4 dir="rtl" style="text-align: right;">שאלה {n} – {C["topic_he"]} – {ex["he"]}</h4>', ""]
     parts += [P + ("כתבו שתי שיטות סטטיות:" if many else "כתבו שיטה סטטית:") + "</p>",
               PRE + "\n".join(m["decl"] for m in ex["methods"]) + "</pre>", ""]
     if ex.get("parts"):
@@ -88,7 +94,7 @@ def build():
         out.append(f"<!-- {ex['cls']}.java -->")
         out.append(f"""<question type="description">
     <name>
-      <text>Q{n} – object methods – {ex['en']}</text>
+      <text>Q{n} – {C['topic_en']} – {ex['en']}</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[{html}]]></text>

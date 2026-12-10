@@ -1,7 +1,9 @@
 """Generate the Java skeleton (given to the student) and the reference solution from one
 definition, so that both files have exactly the same JavaDoc and tester.
 
-Version for 3.3 (useObject). New compared with 3.2:
+JAVADOC_TITLE is set by the calling tool from CHAPTER["javadoc_title"].
+
+Features (added in 3.3):
 - imports: list of classes to import ("Random", "Scanner").
 - a test may be a dict (kind "check"): the value is stored in a variable first, because a
   method that draws a random value returns a different value in every call. The tester
@@ -14,6 +16,7 @@ Version for 3.3 (useObject). New compared with 3.2:
 
 BAR = "    // " + "=" * 60
 IND = "    "
+JAVADOC_TITLE = None
 
 
 def title_words(cls):
@@ -78,7 +81,8 @@ def method_block(m, solution):
 
 def javadoc(ex, runs=None, demos=None):
     ms = ex["methods"]
-    lines = ["/**", f" * Exercise: Object Methods – {title_words(ex['cls'])}", " *",
+    assert JAVADOC_TITLE, "javagen.JAVADOC_TITLE is not set"
+    lines = ["/**", f" * Exercise: {JAVADOC_TITLE} – {title_words(ex['cls'])}", " *",
              " * Write a static method:" if len(ms) == 1 else " * Write two static methods:"]
     lines += [" *   " + m["decl"] for m in ms]
     lines.append(" *")

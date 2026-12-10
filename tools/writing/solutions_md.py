@@ -1,16 +1,24 @@
-"""Write useObject_3.3_codeQ_solutions.md: reference solution and real run output per exercise."""
-import json, os, sys
+"""Write <name>_solutions.md: reference solution and real run output per exercise.
+Run run_all.py first (it writes outputs.json).
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-from exercises import EX
+Usage: python3 tools/writing/solutions_md.py <chapter folder>"""
+import json, os, re, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chapter
+HERE, CH = chapter.load()
+EX, C = CH.EX, CH.CHAPTER
+
+env = dict(os.environ); env.pop("JAVA_TOOL_OPTIONS", None)
+ver = subprocess.run(["java", "-version"], capture_output=True, text=True, env=env).stderr
+JAVA = re.search(r'version "(\d+)', ver).group(1)
 
 outputs = json.load(open(os.path.join(HERE, "outputs.json")))
 LEVEL = {"basic": "בסיסי", "intermediate": "ביניים", "advanced": "מתקדם"}
 FORM = {"A": "א׳ – שיטה וטסטר", "B": "ב׳ – שיטה ותוכנית ראשית"}
 
-md = ["# פתרונות עזר — שאלות כתיבה, פרק 3.3 (useObject)", "",
-      "כל הפתרונות הורצו ב-Java 21. בצורה א׳ מופיע פלט הטסטר עם הפתרון (כל הטסטים `V PASS`). "
+md = [f"# פתרונות עזר — שאלות כתיבה, {C['title_he']}", "",
+      f"כל הפתרונות הורצו ב-Java {JAVA}. בצורה א׳ מופיע פלט הטסטר עם הפתרון (כל הטסטים `V PASS`). "
       "בצורה ב׳ מופיע התמליל של כל ריצה, כפי שהופק בעטיפת ההד. "
       "בשיטה שמגרילה, הערכים בפלט הטסטר הם מריצה אחת, והם משתנים מריצה לריצה. "
       "בנוסף, הפתרון הורץ עם תחליף ל-`Random` על כל צירופי הערכים של `nextInt`, וקבוצת התוצאות "
@@ -38,5 +46,6 @@ for n, ex in enumerate(EX, 1):
         for i, run in enumerate(outputs[ex["cls"]], 1):
             note = f" (ערכי `nextInt`: {run['choices']})" if run.get("choices") else ""
             md += [f"ריצה {i}{note}:", "", "```", run["output"], "```", ""]
-open(os.path.join(HERE, "useObject_3.3_codeQ_solutions.md"), "w").write("\n".join(md))
-print("written")
+path = os.path.join(HERE, C["name"] + "_solutions.md")
+open(path, "w").write("\n".join(md))
+print("written", path)
