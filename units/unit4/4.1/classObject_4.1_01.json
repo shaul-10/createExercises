@@ -1,0 +1,433 @@
+{
+  "level": "01",
+  "topic": "מחלקות ואובייקטים — תכונות, בנאי ו-‏toString",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "חלקי המחלקה",
+      "text": "לפניכם המחלקה ‏Song.\nמה מגדירה השורה המסומנת בהערה ‏line ‏A?",
+      "code": "public class Song {\n    private String _title;\n    private int _seconds;\n\n    public Song(String title, int seconds) {    // line A\n        _title = title;\n        _seconds = seconds;\n    }\n\n    public String toString() {\n        return _title + \" (\" + _seconds + \" sec)\";\n    }\n}",
+      "options": [
+        "בנאי — באמצעותו נוצר אובייקט של המחלקה",
+        "תכונה של המחלקה",
+        "שיטה שמחזירה ערך מסוג ‏Song",
+        "אובייקט של המחלקה ‏Song"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שם הבנאי זהה לשם המחלקה ואין לו סוג מוחזר. הבנאי מקבל את הערכים ומבצע השמה שלהם לתכונות."
+        },
+        {
+          "type": "code",
+          "text": "new Song(\"Imagine\", 183)    // runs the constructor"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הגדרת תכונות",
+      "text": "המחלקה ‏Book מייצגת ספר בחנות. לכל ספר יש שם, מספר עמודים ומחיר בשקלים, למשל 59.90.\nאיזו הגדרת תכונות מתאימה למחלקה?",
+      "code": null,
+      "options": [
+        {
+          "type": "code",
+          "text": "private String _title;\nprivate int _pages;\nprivate double _price;"
+        },
+        {
+          "type": "code",
+          "text": "private String _title;\nprivate double _pages;\nprivate int _price;"
+        },
+        {
+          "type": "code",
+          "text": "private int _title;\nprivate int _pages;\nprivate double _price;"
+        },
+        {
+          "type": "code",
+          "text": "private String _title;\nprivate String _pages;\nprivate String _price;"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "לכל תכונה בוחרים סוג לפי המידע שהיא שומרת: שם הוא מחרוזת, מספר עמודים הוא מספר שלם, ומחיר הוא מספר ממשי."
+        },
+        {
+          "type": "code",
+          "text": "_pages = 412;      // int\n_price = 59.9;     // double"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מחלקה ואובייקט",
+      "text": "כמה מחלקות מוגדרות בקוד הבא, וכמה אובייקטים נוצרים בו?",
+      "code": "public class Dog {\n    private String _name;\n    private int _age;\n\n    public Dog(String name, int age) {\n        _name = name;\n        _age = age;\n    }\n\n    public String toString() {\n        return _name + \", age \" + _age;\n    }\n}\n\npublic class DogTester {\n    public static void main(String [] args) {\n        Dog d1 = new Dog(\"Rex\", 3);\n        Dog d2 = new Dog(\"Luna\", 5);\n        Dog d3 = new Dog(\"Max\", 2);\n        System.out.println(\"first: \" + d1);\n        System.out.println(\"last: \" + d3);\n    }\n}",
+      "options": [
+        "שתי מחלקות ושלושה אובייקטים",
+        "מחלקה אחת ושלושה אובייקטים",
+        "שתי מחלקות ושני אובייקטים",
+        "שלוש מחלקות ושלושה אובייקטים"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המחלקות הן ‏Dog ו-‏DogTester. כל ‏new יוצר אובייקט חדש של ‏Dog, גם אם הוא לא מודפס."
+        },
+        {
+          "type": "code",
+          "text": "new Dog(...)    // x 3 objects"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הצהרת הבנאי",
+      "text": "לפניכם תחילת המחלקה ‏Song.\nאיזו מהשורות הבאות היא הצהרה של בנאי למחלקה?",
+      "code": "public class Song {\n    private String _title;\n    private int _seconds;\n\n    // constructor here\n}",
+      "options": [
+        "public Song(String title, int seconds) {",
+        "public void Song(String title, int seconds) {",
+        "public song(String title, int seconds) {",
+        "public Song(_title, _seconds) {"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שם הבנאי זהה בדיוק לשם המחלקה, ואין לו סוג מוחזר — גם לא ‏void. לכל פרמטר כותבים סוג ושם."
+        },
+        {
+          "type": "code",
+          "text": "public Song(String title, int seconds) {"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הצגת אובייקט",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": "public class Rectangle {\n    private int _width;\n    private int _height;\n\n    public Rectangle(int width, int height) {\n        _width = width;\n        _height = height;\n    }\n\n    public String toString() {\n        return _width + \" x \" + _height;\n    }\n}\n\npublic class RectangleTester {\n    public static void main(String [] args) {\n        Rectangle r1 = new Rectangle(4, 7);\n        Rectangle r2 = new Rectangle(10, 3);\n        System.out.println(\"r1 = \" + r1);\n        System.out.println(\"r2 = \" + r2.toString());\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "r1 = 4 x 7\nr2 = 10 x 3"
+        },
+        {
+          "type": "code",
+          "text": "r1 = 7 x 4\nr2 = 3 x 10"
+        },
+        {
+          "type": "code",
+          "text": "r1 = 4 x 7\nr2 = 4 x 7"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "לכל אובייקט ערכים משלו. ‏toString מופעלת אוטומטית בשרשור, ואפשר גם לזמן אותה במפורש — התוצאה זהה."
+        },
+        {
+          "type": "code",
+          "text": "\"r1 = \" + r1             // r1.toString() runs\n\"r2 = \" + r2.toString()  // same result"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הדפסת אובייקט",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": "public class Car {\n    private String _plate;\n    private String _maker;\n\n    public Car(String plate, String maker) {\n        _plate = plate;\n        _maker = maker;\n    }\n}\n\npublic class CarTester {\n    public static void main(String [] args) {\n        Car c1 = new Car(\"123-22-203\", \"Toyota\");\n        System.out.println(\"car: \" + c1);\n    }\n}",
+      "options": [
+        "המחרוזת ‏car: ואחריה שם המחלקה ‏Car, הסימן @ וכתובת האובייקט בזיכרון",
+        {
+          "type": "code",
+          "text": "car: 123-22-203 Toyota"
+        },
+        {
+          "type": "code",
+          "text": "car: c1"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "במחלקה ‏Car אין ‏toString, ולכן ‏Java לא יודעת איך להציג את התכונות. מודפסים שם המחלקה וכתובת."
+        },
+        {
+          "type": "code",
+          "text": "car: Car@251a69d7    // the address changes"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "אופרטור טרינרי",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": "public static void main(String [] args) {\n    int age1 = 9;\n    int age2 = 12;\n    int fee1 = age1 < 12 ? 20 : 35;\n    int fee2 = age2 < 12 ? 20 : 35;\n    System.out.println(\"fee1 = \" + fee1);\n    System.out.println(\"fee2 = \" + fee2);\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "fee1 = 20\nfee2 = 35"
+        },
+        {
+          "type": "code",
+          "text": "fee1 = 35\nfee2 = 20"
+        },
+        {
+          "type": "code",
+          "text": "fee1 = 20\nfee2 = 20"
+        },
+        {
+          "type": "code",
+          "text": "fee1 = 35\nfee2 = 35"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כשהתנאי מתקיים, ערך הביטוי הוא הערך שאחרי ?, ואחרת הערך שאחרי :. הגיל 12 אינו קטן מ-12."
+        },
+        {
+          "type": "code",
+          "text": "age1 < 12    // true  -> 20\nage2 < 12    // false -> 35"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "יצירת אובייקט",
+      "text": "כל אחת מהשורות הבאות נכתבת במקום ההערה ‏new ‏line ‏here.\nאיזו שורה תגרום לשגיאת קומפילציה?",
+      "code": "public class Player {\n    private String _name;\n    private int _score;\n\n    public Player(String name, int score) {\n        _name = name;\n        _score = score;\n    }\n\n    public String toString() {\n        return _name + \": \" + _score + \" points\";\n    }\n}\n\npublic class PlayerTester {\n    public static void main(String [] args) {\n        Player p1 = new Player(\"Dana\", 120);\n        // new line here\n    }\n}",
+      "options": [
+        "Player p2 = Player(\"Avi\", 95);",
+        "Player p2 = new Player(\"Avi\", 95);",
+        "System.out.println(p1);",
+        "System.out.println(p1.toString());"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "יצירת אובייקט מפעילה את הבנאי, ולשם כך חובה לכתוב ‏new. בלי ‏new, ‏Java מחפשת שיטה בשם ‏Player."
+        },
+        {
+          "type": "code",
+          "text": "Player p2 = new Player(\"Avi\", 95);"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "בנאי ויצירת אובייקט",
+      "text": "השלימו את הבנאי ואת יצירת האובייקט כך שהתוכנית תדפיס את הפלט:",
+      "output": "d1: Rex, age 3",
+      "codeLines": [
+        "public class Dog {",
+        "    private String _name;",
+        "    private int _age;",
+        "",
+        "    public [[1]]([[2]] name, int age) {",
+        "        _name = name;",
+        "        _age = age;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \", age \" + _age;",
+        "    }",
+        "}",
+        "",
+        "public class DogTester {",
+        "    public static void main(String [] args) {",
+        "        Dog d1 = new Dog([[3]]);",
+        "        System.out.println(\"d1: \" + d1);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "Dog",
+            "void",
+            "dog",
+            "DogTester"
+          ],
+          "answer": "Dog"
+        },
+        {
+          "id": 2,
+          "options": [
+            "String",
+            "int",
+            "char",
+            "double"
+          ],
+          "answer": "String"
+        },
+        {
+          "id": 3,
+          "options": [
+            "\"Rex\", 3",
+            "3, \"Rex\"",
+            "\"Rex\"",
+            "Rex, 3"
+          ],
+          "answer": "\"Rex\", 3"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שם הבנאי כשם המחלקה, וסוג הפרמטר כסוג התכונה. בזימון שולחים ערך לכל פרמטר, באותו סדר ובאותו סוג."
+        },
+        {
+          "type": "code",
+          "text": "public Dog(String name, int age)\nnew Dog(\"Rex\", 3)"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "כתיבת ‏toString",
+      "text": "השלימו את המחלקה ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "output": "Dune - 412 pages",
+      "codeLines": [
+        {
+          "before": "public class Book {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _pages;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Book(String title, int pages) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _title = title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _pages = pages;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_title + \" - \" + _pages + \" pages\";",
+              "title + \" - \" + pages + \" pages\";",
+              "\"_title - _pages pages\";",
+              "_title + \" - \" + _pages;"
+            ],
+            "answer": "_title + \" - \" + _pages + \" pages\";"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class BookTester {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Book b1 = new Book(\"Dune\", 412);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(",
+          "blank": {
+            "options": [
+              "b1);",
+              "\"b1\");",
+              "Book);",
+              "b1.toString);"
+            ],
+            "answer": "b1);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏toString בונה מחרוזת מהתכונות, כי הפרמטרים של הבנאי קיימים רק בתוכו. בהדפסה כותבים את שם האובייקט."
+        },
+        {
+          "type": "code",
+          "text": "_title + \" - \" + _pages + \" pages\"  // Dune - 412 pages\nSystem.out.println(b1);  // toString runs"
+        }
+      ]
+    }
+  ]
+}
