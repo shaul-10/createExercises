@@ -20,6 +20,10 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "/home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/writing/render.py *",
+      "/home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/tests/test_html.py *"
+    ],
     "network": {
       "allowedDomains": [
         "api.openai.com",
