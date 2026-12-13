@@ -1,0 +1,807 @@
+{
+  "level": "01",
+  "topic": "השוואה בין אובייקטים — == ו-‏equals, מצביעים והצבעה כפולה",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "== בין אובייקטים",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Coin {\n    private int _value;\n    private int _year;\n\n    public Coin(int value, int year) {\n        _value = value;\n        _year = year;\n    }\n\n    public String toString() {\n        return _value + \" shekels, \" + _year;\n    }\n}",
+        "public class CoinUser {\n    public static void main(String [] args) {\n        Coin c1 = new Coin(5, 2020);\n        Coin c2 = new Coin(5, 2020);\n        System.out.println(\"c1: \" + c1);\n        System.out.println(\"c2: \" + c2);\n        if (c1 == c2) {\n            System.out.println(\"same\");\n        } else {\n            System.out.println(\"different\");\n        }\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "c1: 5 shekels, 2020\nc2: 5 shekels, 2020\ndifferent"
+        },
+        {
+          "type": "code",
+          "text": "c1: 5 shekels, 2020\nc2: 5 shekels, 2020\nsame"
+        },
+        {
+          "type": "code",
+          "text": "c1: Coin@1b6d3586\nc2: Coin@4554617c\ndifferent"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל ‏new יוצר אובייקט נפרד בכתובת משלו. האופרטור == משווה את הכתובות ולא את התוכן, ולכן התנאי אינו מתקיים."
+        },
+        {
+          "type": "code",
+          "text": "c1 == c2    // two addresses: false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "== אחרי השמה",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Coin {\n    private int _value;\n    private int _year;\n\n    public Coin(int value, int year) {\n        _value = value;\n        _year = year;\n    }\n\n    public String toString() {\n        return _value + \" shekels, \" + _year;\n    }\n}",
+        "public class CoinUser {\n    public static void main(String [] args) {\n        Coin c1 = new Coin(5, 2020);\n        Coin c2 = c1;\n        System.out.println(\"c1: \" + c1);\n        System.out.println(\"c2: \" + c2);\n        if (c1 == c2) {\n            System.out.println(\"same\");\n        } else {\n            System.out.println(\"different\");\n        }\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "c1: 5 shekels, 2020\nc2: 5 shekels, 2020\nsame"
+        },
+        {
+          "type": "code",
+          "text": "c1: 5 shekels, 2020\nc2: 5 shekels, 2020\ndifferent"
+        },
+        {
+          "type": "code",
+          "text": "c1: Coin@1b6d3586\nc2: Coin@4554617c\ndifferent"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ההשמה ‏c2 = c1 מעתיקה את הכתובת, ונוצר רק אובייקט אחד. שני המשתנים מצביעים עליו, ולכן == מחזיר ‏true."
+        },
+        {
+          "type": "code",
+          "text": "Coin c2 = c1;    // same address\nc1 == c2         // true"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הצהרת ‏equals",
+      "text": "איזו מהשורות הבאות צריכה להיכתב במקום ההערה ‏header here כדי שהתוכנית תתקמפל ותדפיס את הפלט?",
+      "output": "l1 & l2 are equals",
+      "code": [
+        "public class Lamp {\n    private int _watts;\n    private int _hours;\n\n    public Lamp(int watts, int hours) {\n        _watts = watts;\n        _hours = hours;\n    }\n\n    // header here\n        if (_watts == other._watts && _hours == other._hours) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class LampUser {\n    public static void main(String [] args) {\n        Lamp l1 = new Lamp(60, 1000);\n        Lamp l2 = new Lamp(60, 1000);\n        if (l1.equals(l2)) {\n            System.out.println(\"l1 & l2 are equals\");\n        }\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "public boolean equals(Lamp other) {"
+        },
+        {
+          "type": "code",
+          "text": "public void equals(Lamp other) {"
+        },
+        {
+          "type": "code",
+          "text": "public equals(Lamp other) {"
+        },
+        {
+          "type": "code",
+          "text": "public boolean equals(other) {"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השיטה עונה על שאלה של כן או לא, ולכן מחזירה ‏boolean. הפרמטר הוא האובייקט להשוואה, עם הסוג ‏Lamp ועם שם."
+        },
+        {
+          "type": "code",
+          "text": "public boolean equals(Lamp other) {"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "גישה לתכונה ‏private",
+      "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
+      "code": [
+        "public class Parrot {\n    private int _age;\n    private int _weight;\n\n    public Parrot(int age, int weight) {\n        _age = age;\n        _weight = weight;\n    }\n\n    public int getAge() {\n        return _age;\n    }\n\n    public boolean equals(Parrot other) {\n        if (_age == other._age && _weight == other._weight) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class ParrotUser {\n    public static void main(String [] args) {\n        Parrot p1 = new Parrot(4, 350);\n        Parrot p2 = new Parrot(4, 420);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "boolean b = p1._age == p2._age;"
+        },
+        {
+          "type": "code",
+          "text": "boolean b = p1.getAge() == p2.getAge();"
+        },
+        {
+          "type": "code",
+          "text": "boolean b = p1.equals(p2);"
+        },
+        {
+          "type": "code",
+          "text": "boolean b = p1 == p2;"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "התכונה _age פרטית, ולכן מחוץ למחלקה ‏Parrot אין אליה גישה. מבחוץ משווים דרך שיטות ‏public, והשוואת מצביעים ב-== מותרת תמיד."
+        },
+        {
+          "type": "code",
+          "text": "p1._age    // error: _age has private access in Parrot"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מצביע וכתובת",
+      "text": "נניח שהאובייקט של ‏c1 נוצר בכתובת 31570, והאובייקט של ‏c2 בכתובת 58214.\nמה שמור במשתנה ‏c3 בסוף התוכנית, וכמה אובייקטים יש בזיכרון האובייקטים?",
+      "code": [
+        "public class Cup {\n    private int _volume;\n\n    public Cup(int volume) {\n        _volume = volume;\n    }\n\n    public int getVolume() {\n        return _volume;\n    }\n}",
+        "public class CupUser {\n    public static void main(String [] args) {\n        Cup c1 = new Cup(250);\n        Cup c2 = new Cup(330);\n        Cup c3 = c1;\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "c3 = 31570\nobjects = 2"
+        },
+        {
+          "type": "code",
+          "text": "c3 = 31570\nobjects = 3"
+        },
+        {
+          "type": "code",
+          "text": "c3 = 250\nobjects = 3"
+        },
+        {
+          "type": "code",
+          "text": "c3 = 250\nobjects = 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "אובייקט נוצר רק ב-‏new, וכאן יש שניים. במשתנה מסוג מחלקה שמורה כתובת, וההשמה מעתיקה ל-‏c3 את הכתובת של ‏c1."
+        },
+        {
+          "type": "code",
+          "text": "Cup c3 = c1;    // c3 = 31570, no new object"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הצבעה כפולה (‏aliasing)",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Lock {\n    private int _code;\n\n    public Lock(int code) {\n        _code = code;\n    }\n\n    public int getCode() {\n        return _code;\n    }\n\n    public void setCode(int code) {\n        _code = code;\n    }\n}",
+        "public class LockUser {\n    public static void main(String [] args) {\n        Lock k1 = new Lock(1234);\n        Lock k2 = k1;\n        k2.setCode(4321);\n        System.out.println(\"k1 code: \" + k1.getCode());\n        System.out.println(\"k2 code: \" + k2.getCode());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "k1 code: 4321\nk2 code: 4321"
+        },
+        {
+          "type": "code",
+          "text": "k1 code: 1234\nk2 code: 4321"
+        },
+        {
+          "type": "code",
+          "text": "k1 code: 1234\nk2 code: 1234"
+        },
+        {
+          "type": "code",
+          "text": "k1 code: 4321\nk2 code: 1234"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏k1 ו-‏k2 מצביעים על אותו אובייקט, כי נוצר רק אחד. שינוי דרך אחד המצביעים נראה גם דרך השני."
+        },
+        {
+          "type": "code",
+          "text": "Lock k2 = k1;       // one object, two pointers\nk2.setCode(4321);   // k1 sees 4321 too"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "השוואה בצד המשתמש",
+      "text": "השלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "s1, s2: same seat\ns1, s3: different seats",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Seat {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _row;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _number;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Seat(int row, int number) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _row = row;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _number = number;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getRow() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _row;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getNumber() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _number;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class SeatUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Seat s1 = new Seat(7, 12);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Seat s2 = new Seat(7, 12);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Seat s3 = new Seat(8, 12);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "s1.getRow() == s2.getRow() &&",
+              "s1 == s2 &&",
+              "s1.getRow() == s2.getNumber() &&",
+              "s1.getRow() != s2.getRow() &&"
+            ],
+            "answer": "s1.getRow() == s2.getRow() &&"
+          },
+          "after": " s1.getNumber() == s2.getNumber()) {"
+        },
+        {
+          "before": "            System.out.println(\"s1, s2: same seat\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            System.out.println(\"s1, s2: different seats\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "s1.getRow() == s3.getRow() &&",
+              "s1.getRow() == s3.getRow() ||",
+              "s1.getRow() != s3.getRow() &&",
+              "s1.getRow() == s1.getRow() &&"
+            ],
+            "answer": "s1.getRow() == s3.getRow() &&"
+          },
+          "after": " s1.getNumber() == s3.getNumber()) {"
+        },
+        {
+          "before": "            System.out.println(\"s1, s3: same seat\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            System.out.println(\"s1, s3: different seats\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המשתמש משווה את התוכן דרך ‏getters: שורה עם שורה ומספר עם מספר. המושבים שווים רק כששני התנאים מתקיימים, ולכן &&."
+        },
+        {
+          "type": "code",
+          "text": "s1.getRow() == s3.getRow()    // 7 == 8: false"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "התנאי ב-‏equals",
+      "text": "השלימו את השיטה כך שהתוכנית תדפיס את הפלט:",
+      "output": "d2: true\nd3: false\nd4: false\nd5: false",
+      "code": null,
+      "codeLines": [
+        "public class Domino {",
+        "    private int _left;",
+        "    private int _right;",
+        "",
+        "    public Domino(int left, int right) {",
+        "        _left = left;",
+        "        _right = right;",
+        "    }",
+        "",
+        "    public boolean equals(Domino other) {",
+        "        if ([[1]] == [[2]] && [[3]] == other._right) {",
+        "            return true;",
+        "        } else {",
+        "            return false;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class DominoUser {",
+        "    public static void main(String [] args) {",
+        "        Domino d1 = new Domino(3, 5);",
+        "        System.out.println(\"d2: \" + d1.equals(new Domino(3, 5)));",
+        "        System.out.println(\"d3: \" + d1.equals(new Domino(5, 3)));",
+        "        System.out.println(\"d4: \" + d1.equals(new Domino(4, 5)));",
+        "        System.out.println(\"d5: \" + d1.equals(new Domino(3, 6)));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_left",
+            "left",
+            "_right",
+            "other._right"
+          ],
+          "answer": "_left"
+        },
+        {
+          "id": 2,
+          "options": [
+            "other._left",
+            "_left",
+            "other._right",
+            "left"
+          ],
+          "answer": "other._left"
+        },
+        {
+          "id": 3,
+          "options": [
+            "_right",
+            "right",
+            "other._left",
+            "_left"
+          ],
+          "answer": "_right"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "משווים כל תכונה של הנשאל לאותה תכונה של הפרמטר. התכונה של הנשאל נכתבת בלי שם, ושל הפרמטר עם ‏other ונקודה."
+        },
+        {
+          "type": "code",
+          "text": "_left == other._left    // asked object vs parameter"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "מבנה השיטה ‏equals",
+      "text": "השלימו את השיטה כך שהתוכנית תדפיס את הפלט:",
+      "output": "r1 vs r2: true\nr1 vs r3: false\nr1 vs r4: false",
+      "code": null,
+      "codeLines": [
+        "public class Ring {",
+        "    private int _size;",
+        "    private int _weight;",
+        "",
+        "    public Ring(int size, int weight) {",
+        "        _size = size;",
+        "        _weight = weight;",
+        "    }",
+        "",
+        "    public boolean equals(Ring other) {",
+        "        if (_size == other._size [[1]] _weight == other._weight) {",
+        "            return [[2]];",
+        "        } else {",
+        "            return [[3]];",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class RingUser {",
+        "    public static void main(String [] args) {",
+        "        Ring r1 = new Ring(17, 4);",
+        "        Ring r2 = new Ring(17, 4);",
+        "        Ring r3 = new Ring(17, 6);",
+        "        Ring r4 = new Ring(19, 4);",
+        "        System.out.println(\"r1 vs r2: \" + r1.equals(r2));",
+        "        System.out.println(\"r1 vs r3: \" + r1.equals(r3));",
+        "        System.out.println(\"r1 vs r4: \" + r1.equals(r4));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "&&",
+            "||",
+            "==",
+            "+"
+          ],
+          "answer": "&&"
+        },
+        {
+          "id": 2,
+          "options": [
+            "true",
+            "false",
+            "\"true\"",
+            "1"
+          ],
+          "answer": "true"
+        },
+        {
+          "id": 3,
+          "options": [
+            "false",
+            "true",
+            "\"false\"",
+            "0"
+          ],
+          "answer": "false"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הטבעות שוות רק כששתי התכונות שוות, ולכן &&. כשהתנאי מתקיים מחזירים ‏true, ובכל מקרה אחר ‏false."
+        },
+        {
+          "type": "code",
+          "text": "17 == 17 || 4 == 6    // true: wrong for r3"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "מחלקה ומשתמש",
+      "text": "השלימו את המחלקה ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "output": "k1 & k2 are equals\nk1 & k3 are Not equals",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Kite {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Kite(int length, int width) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _length = length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _width = width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(Kite other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "_length == other._length && _width == other._width",
+              "_length == other._width && _width == other._length",
+              "_length == other._length || _width == other._width",
+              "other._length == other._length && other._width == other._width"
+            ],
+            "answer": "_length == other._length && _width == other._width"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            return true;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return false;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class KiteUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Kite k1 = new Kite(90, 60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Kite k2 = new Kite(90, 60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Kite k3 = ",
+          "blank": {
+            "options": [
+              "new Kite(90, 45);",
+              "new Kite(90, 60);",
+              "k1;",
+              "k2;"
+            ],
+            "answer": "new Kite(90, 45);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "k1.equals(k2)",
+              "k1 == k2",
+              "k1.equals(k3)",
+              "k1 = k2"
+            ],
+            "answer": "k1.equals(k2)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            System.out.println(\"k1 & k2 are equals\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            System.out.println(\"k1 & k2 are Not equals\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (k1.equals(k3)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            System.out.println(\"k1 & k3 are equals\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            System.out.println(\"k1 & k3 are Not equals\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ב-‏equals משווים כל תכונה לאותה תכונה של הפרמטר. k1 ו-‏k2 הם שני אובייקטים, ולכן התוכן שלהם משווה ב-‏equals ולא ב-==."
+        },
+        {
+          "type": "code",
+          "text": "k1 == k2         // false: two objects\nk1.equals(k2)    // true: same content"
+        }
+      ]
+    }
+  ]
+}
