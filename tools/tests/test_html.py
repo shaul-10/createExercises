@@ -136,7 +136,7 @@ def quiz_builder_frames(page):
     quiz.click("button.lang-btn >> nth=0")          # start the Hebrew quiz
     seen = []
     for k in range(3):   # questions are shown one at a time
-        quiz.wait_for_selector("#app-he .code-block", timeout=5000)
+        quiz.wait_for_selector("#app-he .code-file", timeout=5000)   # frames: code-/gap-code-/cloze-block
         seen.append([f.inner_text() for f in quiz.query_selector_all("#app-he .code-file")])
         opt = quiz.query_selector("#app-he .opt")
         if opt:
