@@ -232,6 +232,17 @@ body {
   line-height: 1.6;
 }
 
+/* file name above a frame, when a question has several classes */
+.code-file {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--purple-dark);
+  direction: ltr;
+  text-align: left;
+  margin: 0 2px 3px;
+}
+
 .options { list-style: none; margin-bottom: 16px; }
 .options li {
   display: flex;
@@ -479,6 +490,33 @@ function isCodeOption(opt) {
          /^-?\d+$/.test(clean) === false && /^[a-zA-Z]/.test(clean);
 }
 
+/* ── code frames: every class in a frame of its own ──
+   code: a string, or an array of strings (one per class).
+   codeLines: an element "---" starts a new frame (gapselect and cloze).
+   With more than one frame, the file name (from the first "class X") is shown above each. */
+const FRAME_MARK = '---';
+
+function frameTitle(raw) {
+  const m = /\bclass\s+([A-Za-z_]\w*)/.exec(raw);
+  return m ? m[1] + '.java' : '';
+}
+
+function codeFrame(inner, raw, many) {
+  const t = many ? frameTitle(raw) : '';
+  return (t ? `<div class="code-file">${escapeHtml(t)}</div>` : '') + `<div class="code-block">${inner}</div>`;
+}
+
+function renderFrames(items, renderLine, rawOf) {
+  const frames = [[]], raws = [[]];
+  items.forEach(line => {
+    if (line === FRAME_MARK) { frames.push([]); raws.push([]); return; }
+    frames[frames.length - 1].push(renderLine(line));
+    raws[raws.length - 1].push(rawOf(line));
+  });
+  const many = frames.length > 1;
+  return frames.map((f, k) => codeFrame(f.join('\n'), raws[k].join('\n'), many)).join('');
+}
+
 function escapeHtml(s) {
   return String(s)
     .replace(/&/g, '&amp;')
@@ -516,7 +554,7 @@ function renderGapselectPreview(q) {
   const gapMap = {};
   (q.gaps || []).forEach(g => { gapMap[g.id] = g; });
 
-  const codeHtml = (q.codeLines || []).map(line => {
+  const codeHtml = renderFrames(q.codeLines || [], line => {
     const replaced = escapeHtml(line).replace(/\[\[(\d+)\]\]/g, (_, id) => {
       const gap = gapMap[parseInt(id)];
       return gap
@@ -524,7 +562,7 @@ function renderGapselectPreview(q) {
         : `[[${id}]]`;
     });
     return replaced;
-  }).join('\n');
+  }, line => line);
 
   const gapsTable = (q.gaps || []).map(g => {
     const opts = g.options.map(o =>
@@ -534,20 +572,20 @@ function renderGapselectPreview(q) {
   }).join('');
 
   return `
-    <div class="code-block">${codeHtml}</div>
+    ${codeHtml}
     <div class="gaps-table">${gapsTable}</div>`;
 }
 
 /* ── cloze: קוד עם התשובות מסומנות + אפשרויות לכל חור ── */
 function renderClozePreview(q) {
-  const codeHtml = (q.codeLines || []).map(line => {
+  const codeHtml = renderFrames(q.codeLines || [], line => {
     if (!line.blank) {
       return escapeHtml(line.before || '') + escapeHtml(line.after || '');
     }
     return escapeHtml(line.before || '') +
       `<span class="gap-answer">${escapeHtml(line.blank.answer)}</span>` +
       escapeHtml(line.after || '');
-  }).join('\n');
+  }, line => (line.before || '') + (line.after || ''));
 
   const blanks = (q.codeLines || []).filter(l => l.blank);
   const gapsTable = blanks.map((l, i) => {
@@ -558,7 +596,7 @@ function renderClozePreview(q) {
   }).join('');
 
   return `
-    <div class="code-block">${codeHtml}</div>
+    ${codeHtml}
     <div class="gaps-table">${gapsTable}</div>`;
 }
 
@@ -616,7 +654,8 @@ function renderQuestions(data) {
         <div class="q-text">${escapeHtml(q.text || '').replace(/\n/g, '<br>')}</div>
         ${outputHtml}
         ${text2Html}
-        ${q.code ? `<div class="code-block">${escapeHtml(q.code)}</div>` : ''}
+        ${(Array.isArray(q.code) ? q.code : (q.code ? [q.code] : []))
+            .map((c, k, all) => codeFrame(escapeHtml(c), c, all.length > 1)).join('')}
         ${bodyHtml}
         ${explanationHtml ? `
           <div class="explanation">

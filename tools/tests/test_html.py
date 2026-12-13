@@ -1,8 +1,12 @@
 """
 Smoke test of the HTML tools in Chromium (Playwright). No API calls.
 
-    venv/bin/python tools/tests/test_html.py
+    /home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/tests/test_html.py
+    ... test_html.py --root <worktree>     # test the tools of another checkout
 
+Chromium cannot start inside the sandbox, so this exact command (main checkout path)
+is listed in sandbox.excludedCommands in .claude/settings.json. --root lets that copy
+test the tools of a worktree before they are merged.
 Each tool is opened from disk, the 3.3 example files are loaded into it, and the test
 checks that the page shows them, that the main button produces its file, and that no
 JavaScript error was raised. Needs Playwright with Chromium (see tools/README.md).
@@ -17,6 +21,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
+if "--root" in sys.argv:
+    ROOT = Path(sys.argv[sys.argv.index("--root") + 1]).resolve()
+print(f"tools: {ROOT / 'tools'}")
 TOOLS = ROOT / "tools"
 EX = ROOT / "units/unit3/3.3/examples"
 XML = EX / "useObject_3.3_codeQ_heb.xml"
@@ -98,6 +105,54 @@ def json_preview(page):
     page.wait_for_function(f"document.body.innerText.includes({json.dumps(TOPIC_HE)})", timeout=5000)
 
 
+FRAMES = ROOT / "tools/tests/fixtures/frames_he.json"   # several classes, one frame each
+
+
+def json_preview_frames(page):
+    page.set_input_files("#file-input", str(FRAMES))
+    page.wait_for_selector(".question-card", timeout=5000)
+    cards = page.query_selector_all(".question-card")
+    assert len(cards) == 3, f"{len(cards)} cards"
+    for k, card in enumerate(cards, 1):
+        blocks = card.query_selector_all(".code-block")
+        files = [f.inner_text() for f in card.query_selector_all(".code-file")]
+        assert len(blocks) == 2, f"question {k}: {len(blocks)} code frames, not 2"
+        assert files == ["Dog.java", "DogUser.java"], f"question {k}: file names {files}"
+    assert page.query_selector_all(".gap-answer"), "gap answers not shown"
+    return "3 question types, 2 frames each, file names shown"
+
+
+def quiz_builder_frames(page):
+    page.set_input_files("#fi-html", str(TOOLS / "closed/java_quiz_template.html"))
+    page.set_input_files("#fi-he", str(FRAMES))
+    page.wait_for_selector("#gen-btn:not([disabled])", timeout=5000)
+    out = download(page, lambda: page.click("#gen-btn"))
+    quiz = page.context.browser.new_page()
+    errs = []
+    quiz.on("pageerror", lambda e: errs.append(str(e)))
+    quiz.route("**/fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/css"))
+    quiz.goto(out.as_uri())
+    quiz.wait_for_load_state("load")
+    quiz.click("button.lang-btn >> nth=0")          # start the Hebrew quiz
+    seen = []
+    for k in range(3):   # questions are shown one at a time
+        quiz.wait_for_selector("#app-he .code-block", timeout=5000)
+        seen.append([f.inner_text() for f in quiz.query_selector_all("#app-he .code-file")])
+        opt = quiz.query_selector("#app-he .opt")
+        if opt:
+            opt.click()
+        else:
+            for sel in quiz.query_selector_all("#app-he select"):
+                sel.select_option(index=1)
+            quiz.click("#app-he .gap-check-btn")
+        if k < 2:
+            quiz.click("#app-he .next-btn")
+    quiz.close()
+    assert not errs, f"built quiz: JavaScript error: {errs[0]}"
+    assert all(s == ["Dog.java", "DogUser.java"] for s in seen), f"frames per question: {seen}"
+    return "built quiz shows 2 frames in all 3 question types"
+
+
 def quiz_builder(page):
     page.set_input_files("#fi-html", str(TOOLS / "closed/java_quiz_template.html"))
     page.set_input_files("#fi-he", str(JSON_HE))
@@ -105,7 +160,7 @@ def quiz_builder(page):
     page.wait_for_selector("#gen-btn:not([disabled])", timeout=5000)
     out = download(page, lambda: page.click("#gen-btn"))
     # the built quiz must open without errors and show the first question
-    quiz = page.context.new_page()
+    quiz = page.context.browser.new_page()
     errs = []
     quiz.on("pageerror", lambda e: errs.append(str(e)))
     quiz.route("**/fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/css"))
@@ -147,6 +202,8 @@ with sync_playwright() as p:
     # java_quiz_template.html is filled by quiz_builder_tool; the built quiz is opened there
     check(browser, "quiz_builder_tool + java_quiz_template", "closed/quiz_builder_tool.html", quiz_builder)
     check(browser, "json_updater_from_excel", "translate/json_updater_from_excel.html", json_updater)
+    check(browser, "frames: quiz_json_preview_tool", "closed/quiz_json_preview_tool.html", json_preview_frames)
+    check(browser, "frames: quiz_builder_tool + template", "closed/quiz_builder_tool.html", quiz_builder_frames)
     browser.close()
 
 failed = sum(ok is False for _, ok in results)
