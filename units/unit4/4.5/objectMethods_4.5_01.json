@@ -259,13 +259,13 @@
       "topic": "שיטת ‏void מול שיטה מחזירה",
       "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
       "code": [
-        "public class Thermostat {\n    private int _degrees;\n\n    public Thermostat(int degrees) {\n        _degrees = degrees;\n    }\n\n    public void raise() {\n        _degrees++;\n    }\n\n    public Thermostat getRaised() {\n        return new Thermostat(_degrees + 1);\n    }\n}",
-        "public class ThermostatUser {\n    public static void main(String [] args) {\n        Thermostat t = new Thermostat(21);\n        // new line here\n    }\n}"
+        "public class Radiator {\n    private int _degrees;\n\n    public Radiator(int degrees) {\n        _degrees = degrees;\n    }\n\n    public void raise() {\n        _degrees++;\n    }\n\n    public Radiator getRaised() {\n        return new Radiator(_degrees + 1);\n    }\n}",
+        "public class RadiatorUser {\n    public static void main(String [] args) {\n        Radiator t = new Radiator(21);\n        // new line here\n    }\n}"
       ],
       "options": [
         {
           "type": "code",
-          "text": "Thermostat t2 = t.raise();"
+          "text": "Radiator t2 = t.raise();"
         },
         {
           "type": "code",
@@ -277,7 +277,7 @@
         },
         {
           "type": "code",
-          "text": "Thermostat t2 = t.getRaised();"
+          "text": "Radiator t2 = t.getRaised();"
         }
       ],
       "answer": 0,
@@ -288,7 +288,7 @@
         },
         {
           "type": "code",
-          "text": "public void raise()              // returns nothing\npublic Thermostat getRaised()    // returns a new object"
+          "text": "public void raise()              // returns nothing\npublic Radiator getRaised()    // returns a new object"
         }
       ]
     },

@@ -13,9 +13,9 @@
 - **03** — `getNext(int)` מלאה, `getNext(int, int)` דרכה · ערך שלילי וברירות מחדל של הבנאי, תיקון `+ 24*60` ·
   התאמת זימון לפלט · איתור תקלה · העמסה עם סדר סוגים שונה · מעקב ארוך עם 4.2–4.4 · לכל היותר שאלה
   מילולית אחת.
-- ענפים של 4.2–4.4 לא נמצאו ב-git (13.12.2026) — נבדקו חזרות רק מול 4.1 ו-`unit4_shared.md` סעיף 5.
+- ענפי 4.2–4.4 נמצאו אחרי מקבץ 01 (`elastic-fermat`, `keen-burnell`, `practical-khayyam`) — שמות נבדקו מולם.
 
 ### מקבץ 01 — `objectMethods_4.5_01.json`
-- **מחלקות:** `Weight`, `Money`, `Speaker`, `Page`, `Thermostat`, `Distance`, `GameScore`, `Shop`, `Channel`, `Day`.
+- **מחלקות:** `Weight`, `Money`, `Speaker`, `Page`, `Radiator` (במקום `Thermostat`, שנוצל ב-4.2), `Distance`, `GameScore`, `Shop`, `Channel`, `Day`.
 - **אימות:** כל הקוד הורץ ב-Java (מסגרת לקובץ, `javac`). כוח גס: 3 — 16, 6 — 20, 9 — 64, 10 — 16 צירופים;
   בכל אחת צירוף יחיד מפיק את הפלט. 8 — כל זוג הצהרות קומפל בנפרד, רק 1 ו-3 נכשל. `validate.py` עבר.
