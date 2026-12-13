@@ -11,7 +11,17 @@
   `// API only - the code is not given`; מתחתיה מסגרת `<Class>User`.
 - **`getNext` עם שלילי:** בכל שאלה עם פער שלילי — התיעוד בשאלה מגדיר במפורש את ההתנהגות; לא נשענים על `Time`.
 
-### מקבץ 01 — טבלה מאושרת, JSON טרם נכתב
+### מקבץ 01 — `classAPI_4.6_01.json` (נמסר 13.12.2026)
+- **נבנה מסקריפט:** המימושים המלאים (עם JavaDoc) הם המקור, ומסגרות ה-API נגזרות מהם — גוף ← `{ ... }`,
+  רכיבי `private` מוסרים. כך התיעוד שבשאלה זהה בדיוק למחלקה שהורצה.
+- **`@` בטקסט עברי:** `validate.py` דורש RLM צמוד לאות, כלומר `@‏param`, ובשתי הצורות ה-`@` נדבק לצד
+  הלא נכון ברינדור RTL. לכן בטקסט עברי (topic, הסבר) — "התג ‏param" בלי `@`; עם `@` — רק בקוד ובאפשרויות קוד.
+- **שאלה 9:** קטע דף התיעוד הרצוי ב-`output`.
+- **אימות:** 1 — דף javadoc (אין `validWatts`, `_watts`) · 2, 3 — javadoc לכל אפשרות, רק הנכונה מייצרת את הדף ·
+  4 — `invalid use of @return`, javac מקמפל · 5 — רק `Drone.class` מאפשר הרצה · 6, 7 — הרצה · 8 — 64 צירופים,
+  10 — 256, 9 — 16 (תוכן הדף); בכל אחת פתרון יחיד.
+
+#### התכנון שאושר
 1. MC `Lamp` — איזה רכיב לא ב-API (`private boolean validWatts`).
 2. MC `Cake` — איזו הערה מעל `getPrice` מופיעה בדף: `/** ... */` (אומת ב-javadoc: `/* */`, `//`, `/* @return */` — לא מופיעות).
 3. MC `Kettle` — דף (`Version: v-1.2 2026`, `Author: Noa Cohen`; javadoc מציג Version לפני Author) ← איזו הערה. מסיחים: תגים מוחלפים, `@param`/`@return` על מחלקה (שגיאת doclint, לא מוצג), `/* */`. אפשרויות בצורה דחוסה (`/** A kettle...` בשורה הראשונה, `*/` בסוף שורה) — שורה של סימנים בלבד עלולה להתהפך באפשרות.
@@ -24,3 +34,7 @@
 10. gapselect `Thermostat(22)`, `raise`, `lower`, `getDegrees`, `toString` ← `set to 24 C` / `degrees 21`. חור 1: `th.raise(2)`, `th.lower(2)`, `th.raise(24)`, `th.getDegrees() + 2`; חור 2: `th`, `th.getDegrees()`, `"th"`, `th.raise(2)` (לא `th.toString()` — פתרון כפול); חור 3: `th.lower(3)`, `th.lower(21)`, `th.raise(3)`, `th.getDegrees() - 3` (לא `th.raise(-3)` — פתרון כפול); חור 4: `th.getDegrees()`, `th`, `th.getDegrees`, `th.lower(1)`. 256 צירופים.
 
 - **כלי אימות:** `javadoc -quiet -Xdoclint:all,-missing -author -version -d doc X.java` — זמין, מאמת שאלות על הערות.
+
+### הצעה לשיחת הכלים
+- `validate.py`: לקבל RLM לפני `@` בתחילת צירוף לטיני (`‏@param`), כדי שאפשר יהיה לכתוב תגי JavaDoc
+  בטקסט עברי. עד אז — בלי `@` בטקסט עברי.
