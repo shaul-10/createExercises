@@ -1,0 +1,1156 @@
+{
+  "level": "03",
+  "topic": "חוקיות האובייקט — תכנון, תוכנית בדיקה ואיתור תקלה",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "תוכנית בדיקה",
+      "text": "מה יהיה הפלט של תוכנית הבדיקה?",
+      "code": [
+        "public class Pool {\n    public static final int DEF_LENGTH = 25;\n    public static final int DEF_LANES = 6;\n    private int _length;\n    private int _lanes;\n\n    public Pool(int length, int lanes) {\n        if (validLength(length)) {\n            _length = length;\n        } else {\n            _length = DEF_LENGTH;\n        }\n        if (validLanes(lanes)) {\n            _lanes = lanes;\n        } else {\n            _lanes = DEF_LANES;\n        }\n    }\n\n    public void setLength(int length) {\n        if (validLength(length)) {\n            _length = length;\n        }\n    }\n\n    public void setLanes(int lanes) {\n        if (validLanes(lanes)) {\n            _lanes = lanes;\n        }\n    }\n\n    private boolean validLength(int length) {\n        if (10 <= length && length <= 50) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n\n    private boolean validLanes(int lanes) {\n        if (4 <= lanes && lanes <= 10) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n\n    public String toString() {\n        return _length + \" m, \" + _lanes + \" lanes\";\n    }\n}",
+        "public class PoolUser {\n    public static void main(String [] args) {\n        // Good Path\n        Pool p1 = new Pool(50, 8);\n        p1.setLanes(10);\n        System.out.println(\"p1 = \" + p1);\n        // Bad Path\n        Pool p2 = new Pool(60, 3);\n        System.out.println(\"p2 = \" + p2);\n        p2.setLength(5);\n        p2.setLanes(12);\n        System.out.println(\"p2 = \" + p2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "p1 = 50 m, 10 lanes\np2 = 25 m, 6 lanes\np2 = 25 m, 6 lanes"
+        },
+        {
+          "type": "code",
+          "text": "p1 = 50 m, 10 lanes\np2 = 25 m, 6 lanes\np2 = 5 m, 12 lanes"
+        },
+        {
+          "type": "code",
+          "text": "p1 = 50 m, 10 lanes\np2 = 60 m, 3 lanes\np2 = 60 m, 3 lanes"
+        },
+        {
+          "type": "code",
+          "text": "p1 = 50 m, 8 lanes\np2 = 25 m, 6 lanes\np2 = 25 m, 6 lanes"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הערכים 50 ו-10 הם קצות הטווח, ולכן חוקיים. הבנאי מציב ברירות מחדל לבקשות שגויות, וה-‏setters מתעלמים מבקשות שגויות."
+        },
+        {
+          "type": "code",
+          "text": "new Pool(60, 3)   // both invalid -> 25 m, 6 lanes\np2.setLength(5);  // invalid -> no change\np2.setLanes(12);  // invalid -> no change"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "התאמת קלט לפלט",
+      "text": "איזה קלט יגרום לתוכנית להדפיס את השורה הבאה?",
+      "output": "rows 20, seats 12",
+      "code": [
+        "public class Hall {\n    public static final int DEF_ROWS = 20;\n    public static final int DEF_SEATS = 15;\n    private int _rows;\n    private int _seats;\n\n    public Hall(int rows, int seats) {\n        if (5 <= rows && rows <= 40) {\n            _rows = rows;\n        } else {\n            _rows = DEF_ROWS;\n        }\n        if (10 <= seats && seats <= 30) {\n            _seats = seats;\n        } else {\n            _seats = DEF_SEATS;\n        }\n    }\n\n    public String toString() {\n        return \"rows \" + _rows + \", seats \" + _seats;\n    }\n}",
+        "import java.util.Scanner;\n\npublic class HallUser {\n    public static void main(String [] args) {\n        Scanner scan = new Scanner(System.in);\n        System.out.print(\"rows and seats: \");\n        int rows = scan.nextInt();\n        int seats = scan.nextInt();\n        Hall h = new Hall(rows, seats);\n        System.out.println(h);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "rows and seats: 45 12"
+        },
+        {
+          "type": "code",
+          "text": "rows and seats: 12 45"
+        },
+        {
+          "type": "code",
+          "text": "rows and seats: 20 35"
+        },
+        {
+          "type": "code",
+          "text": "rows and seats: 12 20"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שורות 45 אינן חוקיות, ולכן מתקבלת ברירת המחדל 20. ‏12 מושבים בטווח ומתקבלים. בשאר הקלטים אחד הערכים שונה מהפלט."
+        },
+        {
+          "type": "code",
+          "text": "45 -> invalid -> DEF_ROWS = 20\n12 -> valid    -> seats 12"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "שיטת עזר לתכונה ממשית",
+      "text": "משקל המזוודה הוא מספר ממשי בין 0.0 ל-23.0 כולל. השלימו את שיטת העזר כך שהתוכנית תדפיס את הפלט:",
+      "output": "suitcase 18.5 kg\nsuitcase 18.5 kg\nsuitcase 20.0 kg",
+      "codeLines": [
+        {
+          "before": "public class Suitcase {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final double DEF_WEIGHT = 20.0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private double _weight;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Suitcase(double weight) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (validWeight(weight)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _weight = weight;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _weight = DEF_WEIGHT;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setWeight(double weight) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (validWeight(weight)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _weight = weight;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    ",
+          "blank": {
+            "options": [
+              "private boolean validWeight(double weight) {",
+              "private boolean validWeight(int weight) {",
+              "private void validWeight(double weight) {",
+              "private double validWeight(double weight) {"
+            ],
+            "answer": "private boolean validWeight(double weight) {"
+          },
+          "after": ""
+        },
+        {
+          "before": "        if (0.0 <= weight && weight <= 23.0) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            ",
+          "blank": {
+            "options": [
+              "return true;",
+              "return false;",
+              "return weight;",
+              "_weight = weight;"
+            ],
+            "answer": "return true;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            ",
+          "blank": {
+            "options": [
+              "return false;",
+              "return true;",
+              "return weight;",
+              "_weight = DEF_WEIGHT;"
+            ],
+            "answer": "return false;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"suitcase \" + _weight + \" kg\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class SuitcaseUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Suitcase s1 = new Suitcase(18.5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        s1.setWeight(30.0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Suitcase s2 = new Suitcase(-2.0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שיטת העזר בודקת בקשה ממשית ועונה כן או לא, ולכן הפרמטר ‏double והערך המוחזר ‏boolean. בבקשה חוקית היא מחזירה ‏true."
+        },
+        {
+          "type": "code",
+          "text": "validWeight(18.5)   // true  -> accepted\nvalidWeight(30.0)   // false -> no change\nvalidWeight(-2.0)   // false -> DEF_WEIGHT"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "השלמת תוכנית בדיקה",
+      "text": "הפנס דולק בין 1 ל-48 שעות, וברירת המחדל היא 12. השלימו את תוכנית הבדיקה כך שתדפיס את הפלט:",
+      "output": "hours 12\nhours 30\nhours 30",
+      "codeLines": [
+        "public class Lantern {",
+        "    public static final int DEF_HOURS = 12;",
+        "    private int _hours;",
+        "",
+        "    public Lantern(int hours) {",
+        "        if (1 <= hours && hours <= 48) {",
+        "            _hours = hours;",
+        "        } else {",
+        "            _hours = DEF_HOURS;",
+        "        }",
+        "    }",
+        "",
+        "    public int getHours() {",
+        "        return _hours;",
+        "    }",
+        "",
+        "    public void setHours(int hours) {",
+        "        if (1 <= hours && hours <= 48) {",
+        "            _hours = hours;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class LanternUser {",
+        "    public static void main(String [] args) {",
+        "        Lantern l = new Lantern([[1]]);",
+        "        System.out.println(\"hours \" + l.getHours());",
+        "        l.setHours([[2]]);",
+        "        System.out.println(\"hours \" + l.getHours());",
+        "        l.setHours([[3]]);",
+        "        System.out.println(\"hours \" + l.getHours());",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "49",
+            "1",
+            "48",
+            "30"
+          ],
+          "answer": "49"
+        },
+        {
+          "id": 2,
+          "options": [
+            "30",
+            "300",
+            "3",
+            "-30"
+          ],
+          "answer": "30"
+        },
+        {
+          "id": 3,
+          "options": [
+            "-30",
+            "1",
+            "48",
+            "24"
+          ],
+          "answer": "-30"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השורה הראשונה מראה ברירת מחדל, ולכן הבנאי קיבל בקשה לא חוקית. השורה האחרונה לא השתנתה, ולכן גם הבקשה האחרונה לא חוקית."
+        },
+        {
+          "type": "code",
+          "text": "new Lantern(49)   // 49 > 48 -> DEF_HOURS\nl.setHours(30);   // valid   -> 30\nl.setHours(-30);  // invalid -> no change"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "בדיקה שחושפת באג",
+      "text": "לפי המפרט, האחוז הוא מספר שלם בין 0 ל-100 כולל, וברירת המחדל היא 50. במחלקה יש באג.\nאיזה אובייקט, אם ניצור ונדפיס אותו, יחשוף את הבאג?",
+      "code": [
+        "public class Gauge {\n    private int _percent;\n\n    public Gauge(int percent) {\n        if (0 < percent && percent <= 100) {\n            _percent = percent;\n        } else {\n            _percent = 50;\n        }\n    }\n\n    public String toString() {\n        return \"gauge \" + _percent + \"%\";\n    }\n}"
+      ],
+      "options": [
+        "new Gauge(0)",
+        "new Gauge(100)",
+        "new Gauge(101)",
+        "new Gauge(50)"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "לפי המפרט 0 חוקי, אבל התנאי ‏0 < percent דוחה אותו ומציב 50. בדיקות של קצות הטווח חושפות טעויות כאלה."
+        },
+        {
+          "type": "code",
+          "text": "new Gauge(0)     // expected: gauge 0%   actual: gauge 50%\nnew Gauge(101)   // gauge 50% in both"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "חוקיות של מחרוזת",
+      "text": "כינוי של שחקן הוא באורך 3 עד 10 תווים, כולל. השלימו את המחלקה כך שהתוכנית תדפיס את הפלט:",
+      "output": "player guest\nplayer Ann\nplayer Ann",
+      "codeLines": [
+        {
+          "before": "public class Gamer {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final String DEF_NICK = \"guest\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _nick;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Gamer(String nick) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "validNick(nick)",
+              "validNick(\"nick\")",
+              "nick.validNick()",
+              "validNick(DEF_NICK)"
+            ],
+            "answer": "validNick(nick)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _nick = nick;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _nick = DEF_NICK;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setNick(String nick) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (validNick(nick)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _nick = nick;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private boolean validNick(String nick) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "3 <= nick.length() && nick.length() <= 10",
+              "3 < nick.length() && nick.length() < 10",
+              "3 <= nick.length && nick.length <= 10",
+              "3 <= nick.length() || nick.length() <= 10"
+            ],
+            "answer": "3 <= nick.length() && nick.length() <= 10"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            return true;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return false;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"player \" + _nick;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class GamerUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Gamer g1 = new Gamer(\"Bo\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Gamer g2 = new Gamer(\"Ann\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(g1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(g2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        g2.setNick(\"Superplayer\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(g2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "החוקיות נבדקת לפי ‏length()‎ של הבקשה. ‏Bo קצר מדי, ‏Ann בדיוק בגבול, ו-‏Superplayer ארוך מדי, ולכן נדחה."
+        },
+        {
+          "type": "code",
+          "text": "\"Bo\".length()           // 2  -> DEF_NICK\n\"Ann\".length()          // 3  -> valid\n\"Superplayer\".length()  // 11 -> no change"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "טרינרי ב-‏toString",
+      "text": "המאוורר פועל במהירות 0 עד 5, כולל. במהירות 0 הוא כבוי. השלימו את המחלקה כך שהתוכנית תדפיס את הפלט:",
+      "output": "fan speed 3\nfan off\nfan off",
+      "codeLines": [
+        "public class Fan {",
+        "    public static final int MAX_SPEED = 5;",
+        "    private int _speed;",
+        "",
+        "    public Fan(int speed) {",
+        "        if (0 <= speed && speed <= MAX_SPEED) {",
+        "            _speed = speed;",
+        "        } else {",
+        "            _speed = 0;",
+        "        }",
+        "    }",
+        "",
+        "    public void setSpeed(int speed) {",
+        "        if ([[1]]) {",
+        "            _speed = speed;",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"fan \" + [[2]];",
+        "    }",
+        "}",
+        "---",
+        "public class FanUser {",
+        "    public static void main(String [] args) {",
+        "        Fan f = new Fan(3);",
+        "        System.out.println(f);",
+        "        f.setSpeed(0);",
+        "        System.out.println(f);",
+        "        f.setSpeed(9);",
+        "        System.out.println(f);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "0 <= speed && speed <= MAX_SPEED",
+            "0 < speed && speed <= MAX_SPEED",
+            "0 <= speed || speed <= MAX_SPEED",
+            "0 <= _speed && _speed <= MAX_SPEED"
+          ],
+          "answer": "0 <= speed && speed <= MAX_SPEED"
+        },
+        {
+          "id": 2,
+          "options": [
+            "(_speed == 0 ? \"off\" : \"speed \" + _speed)",
+            "(_speed > 0 ? \"off\" : \"speed \" + _speed)",
+            "_speed == 0 ? \"off\" : \"speed \" + _speed",
+            "(_speed == 0 ? \"speed \" + _speed : \"off\")"
+          ],
+          "answer": "(_speed == 0 ? \"off\" : \"speed \" + _speed)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏0 היא מהירות חוקית, ולכן ‏setSpeed(0)‎ מתקבלת, ו-9 נדחית. בשרשור הטרינרי חייב סוגריים, כי ‏+ קודם לו."
+        },
+        {
+          "type": "code",
+          "text": "f.setSpeed(0);   // valid   -> _speed = 0 -> \"off\"\nf.setSpeed(9);   // invalid -> no change"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "איתור תקלה",
+      "text": "התוכנית צריכה להדפיס את הפלט הבא, אבל היא מדפיסה פעמיים ‏crew 2.\nאיזה שינוי יתקן אותה?",
+      "output": "crew 5\ncrew 2",
+      "code": [
+        "public class Sailboat {\n    public static final int DEF_CREW = 2;\n    private int _crew;\n\n    public Sailboat(int crew) {\n        if (validCrew(_crew)) {\n            _crew = crew;\n        } else {\n            _crew = DEF_CREW;\n        }\n    }\n\n    private boolean validCrew(int crew) {\n        if (1 <= crew && crew <= 12) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n\n    public String toString() {\n        return \"crew \" + _crew;\n    }\n}",
+        "public class SailboatUser {\n    public static void main(String [] args) {\n        Sailboat s1 = new Sailboat(5);\n        Sailboat s2 = new Sailboat(20);\n        System.out.println(s1);\n        System.out.println(s2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "// in the constructor:\nif (validCrew(crew)) {"
+        },
+        {
+          "type": "code",
+          "text": "// in the else block:\n_crew = crew;"
+        },
+        {
+          "type": "code",
+          "text": "// in validCrew:\nif (0 <= crew && crew <= 12) {"
+        },
+        {
+          "type": "code",
+          "text": "// the constant:\npublic static final int DEF_CREW = 5;"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי בודק את התכונה ‏_crew, שעדיין 0, במקום את הבקשה ‏crew. לכן הבדיקה תמיד נכשלת, ותמיד נבחרת ברירת המחדל."
+        },
+        {
+          "type": "code",
+          "text": "validCrew(_crew)   // _crew is still 0 -> false\nvalidCrew(crew)    // 5 -> true, 20 -> false"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "מחלקה לפי מפרט",
+      "text": "מספר החזה של רץ הוא בין 1 ל-5000 כולל, וברירת המחדל היא 1000. בקשה לשינוי שאינה חוקית נדחית.\nהשלימו את המחלקה כך שהתוכנית תדפיס את הפלט:",
+      "output": "Maya #5000\nTom #1000\nMaya #5000\nTom #42",
+      "codeLines": [
+        "public class Runner {",
+        "    [[1]]",
+        "    private String _name;",
+        "    private int _bib;",
+        "",
+        "    public Runner(String name, int bib) {",
+        "        _name = name;",
+        "        if (validBib(bib)) {",
+        "            _bib = bib;",
+        "        } else {",
+        "            _bib = DEF_BIB;",
+        "        }",
+        "    }",
+        "",
+        "    public void setBib(int bib) {",
+        "        if ([[2]]) {",
+        "            [[3]]",
+        "        }",
+        "    }",
+        "",
+        "    private boolean validBib(int bib) {",
+        "        if ([[4]]) {",
+        "            return true;",
+        "        } else {",
+        "            return false;",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \" #\" + _bib;",
+        "    }",
+        "}",
+        "---",
+        "public class RunnerUser {",
+        "    public static void main(String [] args) {",
+        "        Runner r1 = new Runner(\"Maya\", 5000);",
+        "        Runner r2 = new Runner(\"Tom\", 0);",
+        "        System.out.println(r1);",
+        "        System.out.println(r2);",
+        "        r1.setBib(-7);",
+        "        r2.setBib(42);",
+        "        System.out.println(r1);",
+        "        System.out.println(r2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "public static final int DEF_BIB = 1000;",
+            "public static final int DEF_BIB = 5000;",
+            "public static final int DEF_BIB = \"1000\";",
+            "public static final DEF_BIB = 1000;"
+          ],
+          "answer": "public static final int DEF_BIB = 1000;"
+        },
+        {
+          "id": 2,
+          "options": [
+            "validBib(bib)",
+            "validBib(_bib)",
+            "bib <= 5000",
+            "validBib(DEF_BIB)"
+          ],
+          "answer": "validBib(bib)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "_bib = bib;",
+            "bib = _bib;",
+            "_bib = DEF_BIB;",
+            "_bib = validBib(bib);"
+          ],
+          "answer": "_bib = bib;"
+        },
+        {
+          "id": 4,
+          "options": [
+            "1 <= bib && bib <= 5000",
+            "1 <= bib || bib <= 5000",
+            "1 < bib && bib < 5000",
+            "1 <= _bib && _bib <= 5000"
+          ],
+          "answer": "1 <= bib && bib <= 5000"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "תנאי החוקיות כתוב פעם אחת, ב-‏validBib, והבנאי וה-‏setter שולחים לה את הבקשה. ה-‏setter מתעלם מבקשה לא חוקית."
+        },
+        {
+          "type": "code",
+          "text": "new Runner(\"Tom\", 0)   // invalid -> DEF_BIB\nr1.setBib(-7);         // invalid -> no change\nr2.setBib(42);         // valid   -> 42"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "תכונות שתלויות זו בזו",
+      "text": "במחנה יש גיל מינימלי וגיל מקסימלי, שניהם בין 6 ל-18. הגיל המינימלי לא גדול מהמקסימלי.\nהשלימו את המחלקה כך שהתוכנית תדפיס את הפלט:",
+      "output": "ages 6 to 18\nages 15 to 18\nages 15 to 16",
+      "codeLines": [
+        {
+          "before": "public class Camp {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_AGE = 6;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_AGE = 18;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minAge;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _maxAge;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Camp(int minAge, int maxAge) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (MIN_AGE <= minAge && minAge <= MAX_AGE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minAge = minAge;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minAge = MIN_AGE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "_minAge <= maxAge &&",
+              "minAge <= maxAge &&",
+              "maxAge <= _minAge &&",
+              "_maxAge <= maxAge &&"
+            ],
+            "answer": "_minAge <= maxAge &&"
+          },
+          "after": " maxAge <= MAX_AGE) {"
+        },
+        {
+          "before": "            _maxAge = maxAge;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _maxAge = MAX_AGE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMinAge(int minAge) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (MIN_AGE <= minAge && ",
+          "blank": {
+            "options": [
+              "minAge <= _maxAge",
+              "minAge <= MAX_AGE",
+              "minAge <= maxAge",
+              "_minAge <= _maxAge"
+            ],
+            "answer": "minAge <= _maxAge"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _minAge = minAge;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMaxAge(int maxAge) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (_minAge <= maxAge && maxAge <= MAX_AGE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _maxAge = maxAge;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"ages \" + _minAge + \" to \" + _maxAge;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class CampUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Camp c = new Camp(4, 5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(c);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        c.setMinAge(15);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        c.setMaxAge(12);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(c);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        c.setMaxAge(16);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        c.setMinAge(17);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(c);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבקשה נבדקת מול התכונה האחרת של האובייקט, אחרי שכבר נקבעה. בבנאי ‏_minAge כבר 6, ולכן הבקשה 5 לגיל המקסימלי נדחית."
+        },
+        {
+          "type": "code",
+          "text": "new Camp(4, 5)    // _minAge = 6; 5 < 6 -> _maxAge = 18\nc.setMaxAge(12);  // 12 < 15 -> no change\nc.setMinAge(17);  // 17 > 16 -> no change"
+        }
+      ]
+    }
+  ]
+}
