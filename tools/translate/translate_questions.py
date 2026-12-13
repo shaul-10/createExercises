@@ -20,6 +20,9 @@ New compared with translate_questions_06:
 - The API key comes only from OPENAI_API_KEY. A preflight call checks the model.
 - --dry-run prints the plan and a cost estimate without calling the API.
 - An answer that still contains Hebrew is reported.
+- The code is copied back from the Hebrew after translation (keep_code): code, also
+  as an array of frames, codeLines with "---" frame marks, gaps, output, code blocks
+  of the explanation. The model cannot change it.
 
 Output (next to the input file):
     <name>_ar.json       {"questionsAr": [...]}  — for the quiz builder
@@ -146,10 +149,30 @@ def translate_question(client, question: dict, glossary: list) -> dict:
     return map_strings(ar_q, core.normalize_arabic_punctuation)
 
 
+CODE_FIELDS = ("code", "codeLines", "gaps", "output")
+
+
+def keep_code(he_q: dict, ar_q: dict) -> dict:
+    """
+    Puts the code back from the Hebrew question, whatever the model returned:
+    code (a string, or an array of frames), codeLines (with "---" frame marks), gaps,
+    output, and explanation blocks of type "code" (by position).
+    """
+    ar_q = dict(ar_q)
+    for key in CODE_FIELDS:
+        if key in he_q:
+            ar_q[key] = he_q[key]
+    he_exp, ar_exp = he_q.get("explanation"), ar_q.get("explanation")
+    if isinstance(he_exp, list) and isinstance(ar_exp, list) and len(he_exp) == len(ar_exp):
+        ar_q["explanation"] = [h if isinstance(h, dict) and h.get("type") == "code" else a
+                               for h, a in zip(he_exp, ar_exp)]
+    return ar_q
+
+
 def translate_one(client, question, glossary, full_glossary=False, include_unapproved=False):
     """Translate one question. Returns (ar_question, n_terms, problems)."""
     active = question_terms(question, glossary, full_glossary, include_unapproved)
-    ar_q = translate_question(client, question, active)
+    ar_q = keep_code(question, translate_question(client, question, active))
     problems = check_glossary_usage(glossary, question, ar_q)
     if core.has_leftover_hebrew(collect_text(ar_q)):
         problems = ["HEBREW LEFT"] + problems
