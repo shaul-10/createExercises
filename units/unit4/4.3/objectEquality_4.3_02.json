@@ -1,0 +1,960 @@
+{
+  "level": "02",
+  "topic": "השוואה בין אובייקטים — ‏equals עם כמה תכונות, ‏aliasing ו-‏setters",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "== על תוכן זהה",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Bottle {\n    private String _brand;\n    private double _liters;\n\n    public Bottle(String brand, double liters) {\n        _brand = brand;\n        _liters = liters;\n    }\n\n    public boolean equals(Bottle other) {\n        if (_brand.equals(other._brand) && _liters == other._liters) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class BottleUser {\n    public static void main(String [] args) {\n        Bottle b1 = new Bottle(\"Eden\", 1.5);\n        Bottle b2 = new Bottle(\"Eden\", 1.5);\n        if (b1 == b2) {\n            System.out.println(\"same bottle\");\n        } else {\n            System.out.println(\"different bottles\");\n        }\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "different bottles"
+        },
+        {
+          "type": "code",
+          "text": "same bottle"
+        },
+        "אין פלט — התוכנית לא מתקמפלת",
+        "הפלט תלוי בכתובות שבהן נוצרו האובייקטים"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שני ‏new יוצרים שני אובייקטים בשתי כתובות שונות, תמיד. האופרטור == משווה כתובות, ולכן התוצאה ‏false אף שהתוכן זהה."
+        },
+        {
+          "type": "code",
+          "text": "b1 == b2    // two objects: always false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "ההשוואה ב-‏equals",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Bottle {\n    private String _brand;\n    private double _liters;\n\n    public Bottle(String brand, double liters) {\n        _brand = brand;\n        _liters = liters;\n    }\n\n    public boolean equals(Bottle other) {\n        if (_brand.equals(other._brand) && _liters == other._liters) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class BottleUser {\n    public static void main(String [] args) {\n        Bottle b1 = new Bottle(\"Eden\", 1.5);\n        Bottle b2 = new Bottle(\"Eden\", 1.5);\n        if (b1.equals(b2)) {\n            System.out.println(\"same bottle\");\n        } else {\n            System.out.println(\"different bottles\");\n        }\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "same bottle"
+        },
+        {
+          "type": "code",
+          "text": "different bottles"
+        },
+        "אין פלט — התוכנית לא מתקמפלת",
+        "הפלט תלוי בכתובות שבהן נוצרו האובייקטים"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השיטה ‏equals משווה את התוכן: את המותג ב-‏equals של ‏String ואת הנפח ב-==. שתי התכונות שוות, ולכן מוחזר ‏true."
+        },
+        {
+          "type": "code",
+          "text": "\"Eden\".equals(\"Eden\")    // true\n1.5 == 1.5                // true"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "גישה לתכונות של הפרמטר",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Medal {\n    private int _grams;\n    private int _year;\n\n    public Medal(int grams, int year) {\n        _grams = grams;\n        _year = year;\n    }\n\n    public boolean equals(Medal other) {\n        if (_grams == other._grams && _year == other._year) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class MedalUser {\n    public static void main(String [] args) {\n        Medal m1 = new Medal(30, 2024);\n        Medal m2 = new Medal(30, 2020);\n        Medal m3 = new Medal(30, 2024);\n        System.out.println(\"m1 vs m2: \" + m1.equals(m2));\n        System.out.println(\"m1 vs m3: \" + m1.equals(m3));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "m1 vs m2: false\nm1 vs m3: true"
+        },
+        {
+          "type": "code",
+          "text": "m1 vs m2: false\nm1 vs m3: false"
+        },
+        {
+          "type": "code",
+          "text": "m1 vs m2: true\nm1 vs m3: true"
+        },
+        "אין פלט — _grams פרטית, ואין אליה גישה דרך ‏other"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ההרשאה ‏private חוסמת גישה מחוץ למחלקה. השיטה ‏equals כתובה בתוך ‏Medal, ולכן מותר לה לגשת גם לתכונות של ‏other."
+        },
+        {
+          "type": "code",
+          "text": "other._grams    // allowed: inside class Medal"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "‏equals עם שלוש תכונות",
+      "text": "השלימו את השיטה כך שהתוכנית תדפיס את הפלט:",
+      "output": "h2: true\nh3: false\nh4: false\nh5: false",
+      "code": null,
+      "codeLines": [
+        "public class Hotel {",
+        "    private String _city;",
+        "    private double _price;",
+        "    private int _rooms;",
+        "",
+        "    public Hotel(String city, double price, int rooms) {",
+        "        _city = city;",
+        "        _price = price;",
+        "        _rooms = rooms;",
+        "    }",
+        "",
+        "    public boolean equals(Hotel other) {",
+        "        if ([[1]] && [[2]] [[3]] _rooms == other._rooms) {",
+        "            return true;",
+        "        } else {",
+        "            return false;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class HotelUser {",
+        "    public static void main(String [] args) {",
+        "        String part = \"Aviv\";",
+        "        Hotel h1 = new Hotel(\"Tel Aviv\", 450.0, 120);",
+        "        Hotel h2 = new Hotel(\"Tel \" + part, 450.0, 120);",
+        "        Hotel h3 = new Hotel(\"Tel Aviv\", 450.0, 80);",
+        "        Hotel h4 = new Hotel(\"Haifa\", 450.0, 120);",
+        "        Hotel h5 = new Hotel(\"Tel Aviv\", 390.0, 120);",
+        "        System.out.println(\"h2: \" + h1.equals(h2));",
+        "        System.out.println(\"h3: \" + h1.equals(h3));",
+        "        System.out.println(\"h4: \" + h1.equals(h4));",
+        "        System.out.println(\"h5: \" + h1.equals(h5));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_city.equals(other._city)",
+            "_city == other._city",
+            "_city.equals(_city)",
+            "other._city.equals(other._city)"
+          ],
+          "answer": "_city.equals(other._city)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_price == other._price",
+            "_price = other._price",
+            "other._price == other._price",
+            "_price == _price"
+          ],
+          "answer": "_price == other._price"
+        },
+        {
+          "id": 3,
+          "options": [
+            "&&",
+            "||",
+            "==",
+            "+"
+          ],
+          "answer": "&&"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "מחרוזת היא אובייקט, ולכן משווים אותה ב-‏equals. השם של ‏h2 נבנה בזמן ריצה, ו-== על הכתובות היה מחזיר ‏false."
+        },
+        {
+          "type": "code",
+          "text": "_city == other._city         // addresses: false for h2\n_city.equals(other._city)    // content: true"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "תנאי הפוך",
+      "text": "בשיטה ‏equals הזו התנאי בודק אם יש הבדל בין התגים.\nהשלימו אותה כך שהתוכנית תדפיס את הפלט:",
+      "output": "b2: true\nb3: false\nb4: false",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Badge {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _level;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _stars;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Badge(int level, int stars) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _level = level;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _stars = stars;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(Badge other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (_level != other._level ",
+          "blank": {
+            "options": [
+              "|| _stars != other._stars",
+              "&& _stars != other._stars",
+              "|| _stars == other._stars",
+              "&& _stars == other._stars"
+            ],
+            "answer": "|| _stars != other._stars"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            return ",
+          "blank": {
+            "options": [
+              "false;",
+              "true;",
+              "\"false\";",
+              "0;"
+            ],
+            "answer": "false;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return ",
+          "blank": {
+            "options": [
+              "true;",
+              "false;",
+              "\"true\";",
+              "1;"
+            ],
+            "answer": "true;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class BadgeUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Badge b1 = new Badge(2, 3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b2: \" + b1.equals(new Badge(2, 3)));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b3: \" + b1.equals(new Badge(2, 5)));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b4: \" + b1.equals(new Badge(4, 3)));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבדל בתכונה אחת מספיק כדי שהתגים לא יהיו שווים, ולכן || ו-‏false. רק כששום תכונה אינה שונה מגיעים ל-‏else ומחזירים ‏true."
+        },
+        {
+          "type": "code",
+          "text": "2 != 2 || 5 != 3    // true: b3 is different"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מעקב: ‏aliasing, == ו-‏equals",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Cake {\n    private int _layers;\n\n    public Cake(int layers) {\n        _layers = layers;\n    }\n\n    public int getLayers() {\n        return _layers;\n    }\n\n    public void setLayers(int layers) {\n        _layers = layers;\n    }\n\n    public boolean equals(Cake other) {\n        if (_layers == other._layers) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class CakeUser {\n    public static void main(String [] args) {\n        Cake a = new Cake(3);\n        Cake b = new Cake(3);\n        Cake c = b;\n        c.setLayers(4);\n        System.out.println(\"a equals b: \" + a.equals(b));\n        System.out.println(\"b == c: \" + (b == c));\n        System.out.println(\"a equals c: \" + a.equals(c));\n        System.out.println(\"b layers: \" + b.getLayers());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a equals b: false\nb == c: true\na equals c: false\nb layers: 4"
+        },
+        {
+          "type": "code",
+          "text": "a equals b: true\nb == c: false\na equals c: false\nb layers: 3"
+        },
+        {
+          "type": "code",
+          "text": "a equals b: true\nb == c: true\na equals c: false\nb layers: 3"
+        },
+        {
+          "type": "code",
+          "text": "a equals b: false\nb == c: false\na equals c: false\nb layers: 4"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏b ו-‏c מצביעים על אותו אובייקט, ולכן השינוי דרך ‏c משנה גם את ‏b. לאובייקט של ‏a נשארו 3 שכבות."
+        },
+        {
+          "type": "code",
+          "text": "Cake c = b;        // b == c\nc.setLayers(4);    // b has 4, a has 3"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏aliasing ו-‏setter",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Fan {\n    public static final int MIN_SPEED = 1;\n    public static final int MAX_SPEED = 5;\n    public static final int DEF_SPEED = 1;\n\n    private int _speed;\n\n    public Fan(int speed) {\n        if (speed >= MIN_SPEED && speed <= MAX_SPEED) {\n            _speed = speed;\n        } else {\n            _speed = DEF_SPEED;\n        }\n    }\n\n    public int getSpeed() {\n        return _speed;\n    }\n\n    public void setSpeed(int speed) {\n        if (speed >= MIN_SPEED && speed <= MAX_SPEED) {\n            _speed = speed;\n        }\n    }\n\n    public boolean equals(Fan other) {\n        if (_speed == other._speed) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class FanUser {\n    public static void main(String [] args) {\n        Fan f1 = new Fan(2);\n        Fan f2 = f1;\n        f2.setSpeed(7);\n        System.out.println(\"f1 speed: \" + f1.getSpeed());\n        f2.setSpeed(3);\n        System.out.println(\"f1 speed: \" + f1.getSpeed());\n        Fan f3 = new Fan(3);\n        System.out.println(\"f1 == f3: \" + (f1 == f3));\n        System.out.println(\"f1 equals f3: \" + f1.equals(f3));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "f1 speed: 2\nf1 speed: 3\nf1 == f3: false\nf1 equals f3: true"
+        },
+        {
+          "type": "code",
+          "text": "f1 speed: 7\nf1 speed: 3\nf1 == f3: false\nf1 equals f3: true"
+        },
+        {
+          "type": "code",
+          "text": "f1 speed: 2\nf1 speed: 2\nf1 == f3: false\nf1 equals f3: false"
+        },
+        {
+          "type": "code",
+          "text": "f1 speed: 2\nf1 speed: 3\nf1 == f3: true\nf1 equals f3: true"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏f1 ו-‏f2 הם אותו מאוורר. הבקשה 7 אינה חוקית והמהירות נשארת 2, והבקשה 3 נראית גם דרך ‏f1. f3 הוא אובייקט אחר עם אותו תוכן."
+        },
+        {
+          "type": "code",
+          "text": "f2.setSpeed(7);    // ignored: speed 2\nf2.setSpeed(3);    // f1 speed 3"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "השלמת ‏aliasing לפי פלט",
+      "text": "השלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "c1: 9\nc2: 5\nc1 == c3: true",
+      "code": null,
+      "codeLines": [
+        "public class Card {",
+        "    private int _value;",
+        "",
+        "    public Card(int value) {",
+        "        _value = value;",
+        "    }",
+        "",
+        "    public int getValue() {",
+        "        return _value;",
+        "    }",
+        "",
+        "    public void setValue(int value) {",
+        "        _value = value;",
+        "    }",
+        "}",
+        "---",
+        "public class CardUser {",
+        "    public static void main(String [] args) {",
+        "        Card c1 = new Card(5);",
+        "        Card c2 = new Card(5);",
+        "        Card c3 = [[1]];",
+        "        [[2]].setValue(9);",
+        "        System.out.println(\"c1: \" + c1.getValue());",
+        "        System.out.println(\"c2: \" + c2.getValue());",
+        "        System.out.println(\"c1 == c3: \" + (c1 == c3));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "c1",
+            "c2",
+            "new Card(5)",
+            "new Card(9)"
+          ],
+          "answer": "c1"
+        },
+        {
+          "id": 2,
+          "options": [
+            "c3",
+            "c2",
+            "new Card(5)",
+            "Card"
+          ],
+          "answer": "c3"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏c1 == c3 הוא ‏true רק כש-‏c3 מקבל את הכתובת של ‏c1. אז השינוי דרך ‏c3 משנה את הקלף של ‏c1, ו-‏c2 לא משתנה."
+        },
+        {
+          "type": "code",
+          "text": "Card c3 = c1;        // same object\nc3.setValue(9);      // c1 is 9"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "חוקיות ו-‏equals",
+      "text": "השלימו את המחלקה כך שהתוכנית תדפיס את הפלט:",
+      "output": "set 8: true\nset 9: true\nset 1: true",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Tent {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_PERSONS = 1;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_PERSONS = 8;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_PERSONS = 2;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _persons;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Tent(int persons) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (validPersons(persons)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _persons = persons;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _persons = DEF_PERSONS;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setPersons(int persons) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "validPersons(persons)",
+              "validPersons(_persons)",
+              "!validPersons(persons)",
+              "persons == _persons"
+            ],
+            "answer": "validPersons(persons)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _persons = persons;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private boolean validPersons(int persons) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "persons >= MIN_PERSONS && persons <= MAX_PERSONS",
+              "persons > MIN_PERSONS && persons < MAX_PERSONS",
+              "persons >= MIN_PERSONS || persons <= MAX_PERSONS",
+              "persons >= MIN_PERSONS && persons < MAX_PERSONS"
+            ],
+            "answer": "persons >= MIN_PERSONS && persons <= MAX_PERSONS"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            return true;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return false;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(Tent other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (_persons == other._persons) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return true;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return false;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class TentUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Tent t1 = new Tent(8);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Tent t2 = new Tent(4);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        t2.setPersons(8);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"set 8: \" + t1.equals(t2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        t2.setPersons(9);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"set 9: \" + t1.equals(t2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Tent t3 = new Tent(1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        t2.setPersons(1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"set 1: \" + t3.equals(t2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הגבולות 1 ו-8 חוקיים, ולכן <= ו->=. הבקשה 9 אינה חוקית, ה-‏setter מתעלם ממנה, והאוהלים נשארים שווים."
+        },
+        {
+          "type": "code",
+          "text": "t2.setPersons(9);    // ignored: t2 still 8"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "== מול ‏equals",
+      "text": "השלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "p1 == p2: false\np1 equals p2: true\np2 == p3: true",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Pen {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _color;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private double _width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Pen(String color, double width) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _color = color;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _width = width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(Pen other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (_color.equals(other._color) && _width == other._width) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return true;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return false;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class PenUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Pen p1 = new Pen(\"blue\", 0.5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Pen p2 = ",
+          "blank": {
+            "options": [
+              "new Pen(\"blue\", 0.5);",
+              "p1;",
+              "new Pen(\"blue\", 0.7);",
+              "new Pen(\"red\", 0.5);"
+            ],
+            "answer": "new Pen(\"blue\", 0.5);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        Pen p3 = ",
+          "blank": {
+            "options": [
+              "p2;",
+              "p1;",
+              "new Pen(\"blue\", 0.5);",
+              "\"p2\";"
+            ],
+            "answer": "p2;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"p1 == p2: \" + (p1 == p2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"p1 equals p2: \" + p1.equals(p2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"p2 == p3: \" + (p2 == p3));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏p2 צריך להיות אובייקט חדש עם אותו תוכן כמו ‏p1, כדי ש-== ייתן ‏false ו-‏equals ייתן ‏true. p3 מקבל את הכתובת של ‏p2."
+        },
+        {
+          "type": "code",
+          "text": "Pen p2 = new Pen(\"blue\", 0.5);    // new object\nPen p3 = p2;                      // same address"
+        }
+      ]
+    }
+  ]
+}
