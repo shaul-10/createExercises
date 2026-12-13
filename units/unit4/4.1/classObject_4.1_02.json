@@ -262,7 +262,7 @@
     },
     {
       "type": "cloze",
-      "topic": "אפס מוביל ב-‏toString",
+      "topic": "טרינרי ואפס מוביל ב-‏toString",
       "text": "השלימו את ‏toString כך שהתוכנית תדפיס את הפלט:",
       "output": "train 9:05\ntrain 14:30\ntrain 7:10",
       "codeLines": [
@@ -317,40 +317,17 @@
           "after": ""
         },
         {
-          "before": "        String m = \"\" + _minutes;",
-          "blank": null,
-          "after": ""
-        },
-        {
-          "before": "        if (",
+          "before": "        String m = ",
           "blank": {
             "options": [
-              "_minutes < 10",
-              "_minutes <= 10",
-              "_minutes > 10",
-              "minutes < 10"
+              "(_minutes < 10 ? \"0\" : \"\")",
+              "(_minutes < 10 ? \"\" : \"0\")",
+              "(_minutes <= 10 ? \"0\" : \"\")",
+              "_minutes < 10 ? \"0\" : \"\""
             ],
-            "answer": "_minutes < 10"
+            "answer": "(_minutes < 10 ? \"0\" : \"\")"
           },
-          "after": ") {"
-        },
-        {
-          "before": "            m = ",
-          "blank": {
-            "options": [
-              "\"0\" + m;",
-              "m + \"0\";",
-              "\"0\";",
-              "0;"
-            ],
-            "answer": "\"0\" + m;"
-          },
-          "after": ""
-        },
-        {
-          "before": "        }",
-          "blank": null,
-          "after": ""
+          "after": " + _minutes;"
         },
         {
           "before": "        return ",
@@ -415,18 +392,18 @@
       "explanation": [
         {
           "type": "he",
-          "text": "רק דקות קטנות מ-10 מקבלות אפס לפני המספר. בשורת ‏return משתמשים במחרוזת ‏m שנבנתה, ולא בתכונה עצמה."
+          "text": "כשהדקות קטנות מ-10, הטרינרי מחזיר אפס שמצורף לפני הדקות. בלי הסוגריים, השרשור עם ‏_minutes מתבצע לפני הטרינרי."
         },
         {
           "type": "code",
-          "text": "_minutes = 5    ->  m = \"05\"\n_minutes = 10   ->  m = \"10\"    // 10 < 10 is false"
+          "text": "_minutes = 5    ->  \"0\" + 5   ->  \"05\"\n_minutes = 10   ->  \"\" + 10   ->  \"10\""
         }
       ]
     },
     {
       "type": "multichoice",
       "topic": "זימון ‏toString",
-      "text": "כל אחת מהשורות הבאות נכתבת במקום ההערה ‏new line here.\nאיזו מהשורות הבאות תיצור שגיאת קומפילציה?",
+      "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
       "code": [
         "public class Parcel {\n    private String _city;\n    private int _weight;\n\n    public Parcel(String city, int weight) {\n        _city = city;\n        _weight = weight;\n    }\n\n    public String toString() {\n        return _city + \", \" + _weight + \" kg\";\n    }\n}",
         "public class ParcelUser {\n    public static void main(String [] args) {\n        Parcel p1 = new Parcel(\"Haifa\", 3);\n        // new line here\n    }\n}"
@@ -527,7 +504,7 @@
         "    }",
         "",
         "    public String toString() {",
-        "        return _code + [[1]] + _seats + \" seats\";",
+        "        return [[1]] + \" seats\";",
         "    }",
         "}",
         "---",
@@ -542,12 +519,14 @@
         {
           "id": 1,
           "options": [
-            "\": \"",
-            "\":\"",
-            "\" : \"",
-            "\", \""
+            "_code + \": \" + _seats",
+            "code + \": \" + seats",
+            "_code + \":\" + _seats",
+            "\"_code: \" + _seats",
+            "_code + \" : \" + _seats",
+            "_seats + \": \" + _code"
           ],
-          "answer": "\": \""
+          "answer": "_code + \": \" + _seats"
         },
         {
           "id": 2,
@@ -573,7 +552,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "המפריד נקבע לפי הפלט: נקודתיים ורווח. הערכים לבנאי נשלחים לפי הסדר והסוג, ובהדפסה כותבים את שם האובייקט."
+          "text": "ב-‏toString משתמשים בתכונות, והמפריד נקבע לפי הפלט: נקודתיים ורווח. הערכים לבנאי נשלחים לפי הסדר והסוג, ובהדפסה כותבים את שם האובייקט."
         },
         {
           "type": "code",

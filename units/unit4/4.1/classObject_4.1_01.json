@@ -220,7 +220,7 @@
     {
       "type": "multichoice",
       "topic": "יצירת אובייקט",
-      "text": "כל אחת מהשורות הבאות נכתבת במקום ההערה ‏new line here.\nאיזו מהשורות הבאות תיצור שגיאת קומפילציה?",
+      "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
       "code": [
         "public class Player {\n    private String _name;\n    private int _score;\n\n    public Player(String name, int score) {\n        _name = name;\n        _score = score;\n    }\n\n    public String toString() {\n        return _name + \": \" + _score + \" points\";\n    }\n}",
         "public class PlayerUser {\n    public static void main(String [] args) {\n        Player p1 = new Player(\"Dana\", 120);\n        // new line here\n    }\n}"
