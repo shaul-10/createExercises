@@ -297,7 +297,8 @@ System.out.println("lottoNumber() ==> between 1 and 37    Actual: " + num1
 
 ## 7. כלים ואימות
 
-הכלים ב-`tools/writing/` (הנתיבים והפקודות — `tools/README.md`). כל פרק כותב רק את קובץ התרגילים
+הכלים ב-`tools/writing/`; כל כלי מקבל את תיקיית הפרק (`python3 tools/writing/run_all.py units/unitN/N.X`).
+כל פרק כותב רק את קובץ התרגילים
 שלו (`exercises.py` בתיקיית הפרק): שיטות, פתרונות, טסטים, טקסט עברי ו-JavaDoc. השלד ופתרון העזר
 נוצרים מאותה הגדרה, כך שה-JavaDoc והטסטר זהים בשניהם.
 

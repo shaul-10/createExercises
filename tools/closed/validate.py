@@ -16,7 +16,8 @@ What it checks, per question:
 - every line of output / explanation code / code option has a Latin letter (or one word)
 - main, when present: public static void main(String [] args) {
 - a line starting with if / else / } else ends with {
-- RLM (U+200F) before every Latin word in Hebrew text (topic, text, text2, options)
+- one RLM (U+200F) at the start of every Latin run in Hebrew text (topic, text, text2,
+  options); a run is Latin words joined by spaces/ASCII punctuation, e.g. "‏line A"
 - LRM (U+200E) after a call like Math.abs(x) in Hebrew text
 - Hebrew explanation blocks: 15-25 words (outside 12-30: error; 12-14 or 26-30: warning)
 
