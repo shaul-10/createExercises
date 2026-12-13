@@ -5,7 +5,7 @@
     {
       "type": "multichoice",
       "topic": "חלקי המחלקה",
-      "text": "לפניכם המחלקה ‏Song.\nמה מגדירה השורה המסומנת בהערה ‏line ‏A?",
+      "text": "לפניכם המחלקה ‏Song.\nמה מגדירה השורה המסומנת בהערה ‏line A?",
       "code": "public class Song {\n    private String _title;\n    private int _seconds;\n\n    public Song(String title, int seconds) {    // line A\n        _title = title;\n        _seconds = seconds;\n    }\n\n    public String toString() {\n        return _title + \" (\" + _seconds + \" sec)\";\n    }\n}",
       "options": [
         "בנאי — באמצעותו נוצר אובייקט של המחלקה",
@@ -144,7 +144,7 @@
       "text": "מה יהיה הפלט של התוכנית הבאה?",
       "code": "public class Car {\n    private String _plate;\n    private String _maker;\n\n    public Car(String plate, String maker) {\n        _plate = plate;\n        _maker = maker;\n    }\n}\n\npublic class CarTester {\n    public static void main(String [] args) {\n        Car c1 = new Car(\"123-22-203\", \"Toyota\");\n        System.out.println(\"car: \" + c1);\n    }\n}",
       "options": [
-        "המחרוזת ‏car: ואחריה שם המחלקה ‏Car, הסימן @ וכתובת האובייקט בזיכרון",
+        "המחרוזת ‏car:‎ ואחריה שם המחלקה ‏Car, הסימן @ וכתובת האובייקט בזיכרון",
         {
           "type": "code",
           "text": "car: 123-22-203 Toyota"
@@ -194,7 +194,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "כשהתנאי מתקיים, ערך הביטוי הוא הערך שאחרי ?, ואחרת הערך שאחרי :. הגיל 12 אינו קטן מ-12."
+          "text": "כשהתנאי מתקיים, ערך הביטוי הוא הערך שאחרי סימן השאלה, ואחרת הערך שאחרי הנקודתיים. הגיל 12 אינו קטן מ-12."
         },
         {
           "type": "code",
@@ -205,7 +205,7 @@
     {
       "type": "multichoice",
       "topic": "יצירת אובייקט",
-      "text": "כל אחת מהשורות הבאות נכתבת במקום ההערה ‏new ‏line ‏here.\nאיזו שורה תגרום לשגיאת קומפילציה?",
+      "text": "כל אחת מהשורות הבאות נכתבת במקום ההערה ‏new line here.\nאיזו שורה תגרום לשגיאת קומפילציה?",
       "code": "public class Player {\n    private String _name;\n    private int _score;\n\n    public Player(String name, int score) {\n        _name = name;\n        _score = score;\n    }\n\n    public String toString() {\n        return _name + \": \" + _score + \" points\";\n    }\n}\n\npublic class PlayerTester {\n    public static void main(String [] args) {\n        Player p1 = new Player(\"Dana\", 120);\n        // new line here\n    }\n}",
       "options": [
         "Player p2 = Player(\"Avi\", 95);",
