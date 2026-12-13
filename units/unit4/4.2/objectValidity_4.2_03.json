@@ -91,6 +91,11 @@
           "after": ""
         },
         {
+          "before": "    public static final double MAX_WEIGHT = 23.0;",
+          "blank": null,
+          "after": ""
+        },
+        {
           "before": "    public static final double DEF_WEIGHT = 20.0;",
           "blank": null,
           "after": ""
@@ -189,7 +194,7 @@
           "after": ""
         },
         {
-          "before": "        if (0.0 <= weight && weight <= 23.0) {",
+          "before": "        if (0.0 <= weight && weight <= MAX_WEIGHT) {",
           "blank": null,
           "after": ""
         },
@@ -410,7 +415,7 @@
       "topic": "בדיקה שחושפת באג",
       "text": "לפי המפרט, האחוז הוא מספר שלם בין 0 ל-100 כולל, וברירת המחדל היא 50. במחלקה יש באג.\nאיזה אובייקט, אם ניצור ונדפיס אותו, יחשוף את הבאג?",
       "code": [
-        "public class Gauge {\n    private int _percent;\n\n    public Gauge(int percent) {\n        if (0 < percent && percent <= 100) {\n            _percent = percent;\n        } else {\n            _percent = 50;\n        }\n    }\n\n    public String toString() {\n        return \"gauge \" + _percent + \"%\";\n    }\n}"
+        "public class Gauge {\n    public static final int DEF_PERCENT = 50;\n    private int _percent;\n\n    public Gauge(int percent) {\n        if (0 < percent && percent <= 100) {\n            _percent = percent;\n        } else {\n            _percent = DEF_PERCENT;\n        }\n    }\n\n    public String toString() {\n        return \"gauge \" + _percent + \"%\";\n    }\n}"
       ],
       "options": [
         "new Gauge(0)",
@@ -673,13 +678,14 @@
       "codeLines": [
         "public class Fan {",
         "    public static final int MAX_SPEED = 5;",
+        "    public static final int DEF_SPEED = 1;",
         "    private int _speed;",
         "",
         "    public Fan(int speed) {",
         "        if (0 <= speed && speed <= MAX_SPEED) {",
         "            _speed = speed;",
         "        } else {",
-        "            _speed = 0;",
+        "            _speed = DEF_SPEED;",
         "        }",
         "    }",
         "",

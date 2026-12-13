@@ -7,7 +7,7 @@
       "topic": "תנאי חוקיות עם ||",
       "text": "הבנאי אמור לקבל רק הגדלה בין 10 ל-300. מה יהיה הפלט של התוכנית?",
       "code": [
-        "public class Telescope {\n    private int _zoom;\n\n    public Telescope(int zoom) {\n        if (zoom >= 10 || zoom <= 300) {\n            _zoom = zoom;\n        } else {\n            _zoom = 50;\n        }\n    }\n\n    public String toString() {\n        return \"zoom x\" + _zoom;\n    }\n}",
+        "public class Telescope {\n    public static final int MIN_ZOOM = 10;\n    public static final int MAX_ZOOM = 300;\n    public static final int DEF_ZOOM = 50;\n    private int _zoom;\n\n    public Telescope(int zoom) {\n        if (zoom >= MIN_ZOOM || zoom <= MAX_ZOOM) {\n            _zoom = zoom;\n        } else {\n            _zoom = DEF_ZOOM;\n        }\n    }\n\n    public String toString() {\n        return \"zoom x\" + _zoom;\n    }\n}",
         "public class TelescopeUser {\n    public static void main(String [] args) {\n        Telescope t1 = new Telescope(500);\n        Telescope t2 = new Telescope(4);\n        System.out.println(t1);\n        System.out.println(t2);\n    }\n}"
       ],
       "options": [
@@ -36,7 +36,7 @@
         },
         {
           "type": "code",
-          "text": "500 >= 10   // true -> accepted\n4 <= 300    // true -> accepted"
+          "text": "500 >= MIN_ZOOM   // true -> accepted\n4 <= MAX_ZOOM     // true -> accepted"
         }
       ]
     },
@@ -200,7 +200,7 @@
       "topic": "שיטת עזר פרטית",
       "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
       "code": [
-        "public class Greenhouse {\n    private int _humidity;\n\n    public Greenhouse(int humidity) {\n        if (validHumidity(humidity)) {\n            _humidity = humidity;\n        } else {\n            _humidity = 60;\n        }\n    }\n\n    public int getHumidity() {\n        return _humidity;\n    }\n\n    public void setHumidity(int humidity) {\n        if (validHumidity(humidity)) {\n            _humidity = humidity;\n        }\n    }\n\n    private boolean validHumidity(int humidity) {\n        if (20 <= humidity && humidity <= 90) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class Greenhouse {\n    public static final int MIN_HUMIDITY = 20;\n    public static final int MAX_HUMIDITY = 90;\n    public static final int DEF_HUMIDITY = 60;\n    private int _humidity;\n\n    public Greenhouse(int humidity) {\n        if (validHumidity(humidity)) {\n            _humidity = humidity;\n        } else {\n            _humidity = DEF_HUMIDITY;\n        }\n    }\n\n    public int getHumidity() {\n        return _humidity;\n    }\n\n    public void setHumidity(int humidity) {\n        if (validHumidity(humidity)) {\n            _humidity = humidity;\n        }\n    }\n\n    private boolean validHumidity(int humidity) {\n        if (MIN_HUMIDITY <= humidity && humidity <= MAX_HUMIDITY) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
         "public class GreenhouseUser {\n    public static void main(String [] args) {\n        Greenhouse g = new Greenhouse(70);\n        // new line here\n    }\n}"
       ],
       "options": [
@@ -238,7 +238,7 @@
       "topic": "תכונה ציבורית",
       "text": "מה יהיה הפלט של התוכנית הבאה?",
       "code": [
-        "public class Ferry {\n    public char _deck;\n\n    public Ferry(char deck) {\n        if ('A' <= deck && deck <= 'E') {\n            _deck = deck;\n        } else {\n            _deck = 'A';\n        }\n    }\n\n    public void setDeck(char deck) {\n        if ('A' <= deck && deck <= 'E') {\n            _deck = deck;\n        }\n    }\n\n    public String toString() {\n        return \"deck \" + _deck;\n    }\n}",
+        "public class Ferry {\n    public static final char MIN_DECK = 'A';\n    public static final char MAX_DECK = 'E';\n    public static final char DEF_DECK = 'A';\n    public char _deck;\n\n    public Ferry(char deck) {\n        if (MIN_DECK <= deck && deck <= MAX_DECK) {\n            _deck = deck;\n        } else {\n            _deck = DEF_DECK;\n        }\n    }\n\n    public void setDeck(char deck) {\n        if (MIN_DECK <= deck && deck <= MAX_DECK) {\n            _deck = deck;\n        }\n    }\n\n    public String toString() {\n        return \"deck \" + _deck;\n    }\n}",
         "public class FerryUser {\n    public static void main(String [] args) {\n        Ferry f = new Ferry('C');\n        f.setDeck('Z');\n        System.out.println(f);\n        f._deck = 'Z';\n        System.out.println(f);\n    }\n}"
       ],
       "options": [
@@ -619,6 +619,11 @@
           "after": ""
         },
         {
+          "before": "    public static final int DEF_CAPACITY = 500;",
+          "blank": null,
+          "after": ""
+        },
+        {
           "before": "    private int _capacity;",
           "blank": null,
           "after": ""
@@ -654,7 +659,7 @@
           "after": ""
         },
         {
-          "before": "            _capacity = 500;",
+          "before": "            _capacity = DEF_CAPACITY;",
           "blank": null,
           "after": ""
         },
