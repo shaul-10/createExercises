@@ -1,0 +1,860 @@
+{
+  "level": "02",
+  "topic": "מחלקות ואובייקטים — נקודת המבט של המשתמש ומעקב",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "כמה אובייקטים מאותה מחלקה",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Movie {\n    private String _title;\n    private int _year;\n\n    public Movie(String title, int year) {\n        _title = title;\n        _year = year;\n    }\n\n    public String toString() {\n        return _title + \" (\" + _year + \")\";\n    }\n}",
+        "public class MovieUser {\n    public static void main(String [] args) {\n        Movie m1 = new Movie(\"Up\", 2009);\n        Movie m2 = new Movie(\"Coco\", 2017);\n        System.out.println(m2);\n        System.out.println(m1);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Coco (2017)\nUp (2009)"
+        },
+        {
+          "type": "code",
+          "text": "Up (2009)\nCoco (2017)"
+        },
+        {
+          "type": "code",
+          "text": "Coco 2017\nUp 2009"
+        },
+        {
+          "type": "code",
+          "text": "Coco (2017)\nCoco (2017)"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "לכל אובייקט ערכים משלו. הסדר בפלט נקבע לפי סדר ההדפסות, והרווח והסוגריים מגיעים מהמחרוזת ש-‏toString בונה."
+        },
+        {
+          "type": "code",
+          "text": "m2  ->  Coco (2017)\nm1  ->  Up (2009)"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "זימון הבנאי לפי סדר הפרמטרים",
+      "text": "השלימו את התוכנית ‏PhoneUser כך שתיצור שני טלפונים ותדפיס את הפלט:",
+      "output": "Galaxy, 128 GB, 3200 NIS\nPixel, 256 GB, 4100 NIS",
+      "codeLines": [
+        {
+          "before": "public class Phone {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _model;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _storage;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _price;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Phone(String model, int storage, int price) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _model = model;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _storage = storage;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _price = price;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _model + \", \" + _storage + \" GB, \" + _price + \" NIS\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class PhoneUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Phone p1 = new Phone(",
+          "blank": {
+            "options": [
+              "\"Galaxy\", 128, 3200);",
+              "\"Galaxy\", 3200, 128);",
+              "128, 3200, \"Galaxy\");",
+              "\"Galaxy\", \"128\", 3200);"
+            ],
+            "answer": "\"Galaxy\", 128, 3200);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        Phone p2 = ",
+          "blank": {
+            "options": [
+              "new Phone(\"Pixel\", 256, 4100);",
+              "Phone(\"Pixel\", 256, 4100);",
+              "new Phone(\"Pixel\", 4100, 256);",
+              "new Phone(Pixel, 256, 4100);"
+            ],
+            "answer": "new Phone(\"Pixel\", 256, 4100);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(p1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(p2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הערכים נשלחים לפי סדר הפרמטרים בבנאי: שם הדגם, נפח ואחר כך מחיר. החלפת שני מספרים מתקמפלת, אבל הפלט שגוי."
+        },
+        {
+          "type": "code",
+          "text": "public Phone(String model, int storage, int price)\nnew Phone(\"Pixel\", 256, 4100);"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "השמות בבנאי",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Frame {\n    private int _width;\n    private int _height;\n\n    public Frame(int width, int height) {\n        _width = height;\n        _height = width;\n    }\n\n    public String toString() {\n        return \"width \" + _width + \", height \" + _height;\n    }\n}",
+        "public class FrameUser {\n    public static void main(String [] args) {\n        Frame f = new Frame(30, 50);\n        System.out.println(f);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "width 50, height 30"
+        },
+        {
+          "type": "code",
+          "text": "width 30, height 50"
+        },
+        {
+          "type": "code",
+          "text": "width 50, height 50"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי מקבל את 30 בפרמטר ‏width ואת 50 בפרמטר ‏height, אבל מבצע השמה הפוכה לתכונות. לכן הערכים מתחלפים."
+        },
+        {
+          "type": "code",
+          "text": "width = 30, height = 50\n_width = height;    // 50\n_height = width;    // 30"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שרשור מחרוזת ב-‏toString",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Exam {\n    private String _name;\n    private int _theory;\n    private int _practice;\n\n    public Exam(String name, int theory, int practice) {\n        _name = name;\n        _theory = theory;\n        _practice = practice;\n    }\n\n    public String toString() {\n        return _name + \": \" + _theory + _practice;\n    }\n}",
+        "public class ExamUser {\n    public static void main(String [] args) {\n        Exam e = new Exam(\"Yael\", 40, 50);\n        System.out.println(e);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Yael: 4050"
+        },
+        {
+          "type": "code",
+          "text": "Yael: 90"
+        },
+        {
+          "type": "code",
+          "text": "Yael: 40 50"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הביטוי מחושב משמאל לימין. אחרי המחרוזת כל + הוא שרשור, ולכן המספרים מצורפים זה לזה ולא מחוברים."
+        },
+        {
+          "type": "code",
+          "text": "\"Yael: \" + 40    // \"Yael: 40\"\n\"Yael: 40\" + 50  // \"Yael: 4050\"\n_name + \": \" + (_theory + _practice)   // Yael: 90"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "טרינרי ואפס מוביל ב-‏toString",
+      "text": "השלימו את ‏toString כך שהתוכנית תדפיס את הפלט:",
+      "output": "train 9:05\ntrain 14:30\ntrain 7:10",
+      "codeLines": [
+        {
+          "before": "public class Clock {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minutes;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Clock(int hours, int minutes) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hours = hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minutes = minutes;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        String m = ",
+          "blank": {
+            "options": [
+              "(_minutes < 10 ? \"0\" : \"\")",
+              "(_minutes < 10 ? \"\" : \"0\")",
+              "(_minutes <= 10 ? \"0\" : \"\")",
+              "_minutes < 10 ? \"0\" : \"\""
+            ],
+            "answer": "(_minutes < 10 ? \"0\" : \"\")"
+          },
+          "after": " + _minutes;"
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_hours + \":\" + m;",
+              "_hours + \":\" + _minutes;",
+              "_hours + ':' + m;",
+              "\"_hours:\" + m;"
+            ],
+            "answer": "_hours + \":\" + m;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ClockUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"train \" + new Clock(9, 5));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"train \" + new Clock(14, 30));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"train \" + new Clock(7, 10));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כשהדקות קטנות מ-10, הטרינרי מחזיר אפס שמצורף לפני הדקות. בלי הסוגריים, השרשור עם ‏_minutes מתבצע לפני הטרינרי."
+        },
+        {
+          "type": "code",
+          "text": "_minutes = 5    ->  \"0\" + 5   ->  \"05\"\n_minutes = 10   ->  \"\" + 10   ->  \"10\""
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "זימון ‏toString",
+      "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
+      "code": [
+        "public class Parcel {\n    private String _city;\n    private int _weight;\n\n    public Parcel(String city, int weight) {\n        _city = city;\n        _weight = weight;\n    }\n\n    public String toString() {\n        return _city + \", \" + _weight + \" kg\";\n    }\n}",
+        "public class ParcelUser {\n    public static void main(String [] args) {\n        Parcel p1 = new Parcel(\"Haifa\", 3);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        "System.out.println(p1.toString);",
+        "System.out.println(p1);",
+        "String s = p1.toString();",
+        "String s = \"\" + p1;"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏toString היא שיטה, ובזימון שיטה חובה לכתוב סוגריים. בשרשור או בהדפסה של האובייקט, ‏toString מופעלת אוטומטית."
+        },
+        {
+          "type": "code",
+          "text": "p1.toString()    // method call\n\"\" + p1          // toString runs"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "טרינרי בתוך ‏toString",
+      "text": "השלימו את ‏toString ואת יצירת החדר השני כך שהתוכנית תדפיס את הפלט:",
+      "output": "Room 12: double\nRoom 5: single",
+      "codeLines": [
+        "public class Room {",
+        "    private int _number;",
+        "    private int _beds;",
+        "",
+        "    public Room(int number, int beds) {",
+        "        _number = number;",
+        "        _beds = beds;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"Room \" + _number + \": \" + [[1]];",
+        "    }",
+        "}",
+        "---",
+        "public class RoomUser {",
+        "    public static void main(String [] args) {",
+        "        Room r1 = new Room(12, 2);",
+        "        Room r2 = new Room([[2]]);",
+        "        System.out.println(r1);",
+        "        System.out.println(r2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "(_beds == 1 ? \"single\" : \"double\")",
+            "_beds == 1 ? \"single\" : \"double\"",
+            "(_beds == 2 ? \"single\" : \"double\")",
+            "_beds + (_beds == 1 ? \"single\" : \"double\")"
+          ],
+          "answer": "(_beds == 1 ? \"single\" : \"double\")"
+        },
+        {
+          "id": 2,
+          "options": [
+            "5, 1",
+            "1, 5",
+            "5, 2",
+            "\"5\", 1"
+          ],
+          "answer": "5, 1"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בלי סוגריים, ‏Java משרשרת קודם את המחרוזת עם ‏_beds ואחר כך משווה מחרוזת למספר, וזו שגיאת קומפילציה. הסוגריים מחשבים קודם את הטרינרי."
+        },
+        {
+          "type": "code",
+          "text": "\"Room 12: \" + (_beds == 1 ? \"single\" : \"double\")\nr2: _beds == 1   // true -> single"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "נקודת המבט של המשתמש",
+      "text": "השלימו את המחלקה ואת התוכנית כך שתיצור את הטיסה ‏LY315 עם 180 מקומות ותדפיס את הפלט:",
+      "output": "LY315: 180 seats",
+      "codeLines": [
+        "public class Flight {",
+        "    private String _code;",
+        "    private int _seats;",
+        "",
+        "    public Flight(String code, int seats) {",
+        "        _code = code;",
+        "        _seats = seats;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return [[1]] + \" seats\";",
+        "    }",
+        "}",
+        "---",
+        "public class FlightUser {",
+        "    public static void main(String [] args) {",
+        "        Flight f = new Flight([[2]]);",
+        "        System.out.println([[3]]);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_code + \": \" + _seats",
+            "code + \": \" + seats",
+            "_code + \":\" + _seats",
+            "\"_code: \" + _seats",
+            "_code + \" : \" + _seats",
+            "_seats + \": \" + _code"
+          ],
+          "answer": "_code + \": \" + _seats"
+        },
+        {
+          "id": 2,
+          "options": [
+            "\"LY315\", 180",
+            "180, \"LY315\"",
+            "LY315, 180",
+            "\"LY315\", \"180\""
+          ],
+          "answer": "\"LY315\", 180"
+        },
+        {
+          "id": 3,
+          "options": [
+            "f",
+            "\"f\"",
+            "Flight",
+            "f.toString"
+          ],
+          "answer": "f"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ב-‏toString משתמשים בתכונות, והמפריד נקבע לפי הפלט: נקודתיים ורווח. הערכים לבנאי נשלחים לפי הסדר והסוג, ובהדפסה כותבים את שם האובייקט."
+        },
+        {
+          "type": "code",
+          "text": "new Flight(\"LY315\", 180)\nSystem.out.println(f);    // f.toString() runs"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "השלמת בנאי ו-‏toString",
+      "text": "השלימו את המחלקה ‏Recipe כך שהתוכנית תתקמפל ותדפיס את הפלט:",
+      "output": "Pasta: 20 min, 4 servings",
+      "codeLines": [
+        {
+          "before": "public class Recipe {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minutes;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _servings;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Recipe(String name, int minutes, int servings) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _name = name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minutes = ",
+          "blank": {
+            "options": [
+              "minutes;",
+              "servings;",
+              "\"minutes\";",
+              "Minutes;"
+            ],
+            "answer": "minutes;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _servings = ",
+          "blank": {
+            "options": [
+              "servings;",
+              "minutes;",
+              "\"servings\";",
+              "int servings;"
+            ],
+            "answer": "servings;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_name + \": \" + _minutes + \" min, \" + _servings + \" servings\";",
+              "_name + \": \" + minutes + \" min, \" + servings + \" servings\";",
+              "\"_name: _minutes min, _servings servings\";",
+              "_name + \": \" + _minutes + \" min, \" + _servings;"
+            ],
+            "answer": "_name + \": \" + _minutes + \" min, \" + _servings + \" servings\";"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class RecipeUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Recipe r = new Recipe(\"Pasta\", 20, 4);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(r);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל תכונה מקבלת את הפרמטר המתאים לה. ב-‏toString משתמשים בתכונות, כי הפרמטרים של הבנאי קיימים רק בתוכו."
+        },
+        {
+          "type": "code",
+          "text": "_minutes = minutes;     // 20\n_servings = servings;   // 4"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "שני אובייקטים בתוכנית המשתמש",
+      "text": "השלימו את התוכנית ‏TreeUser כך שתדפיס את הפלט:",
+      "output": "Pine, 20 m\nOak, 12 m",
+      "codeLines": [
+        {
+          "before": "public class Tree {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _kind;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _height;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Tree(String kind, int height) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _kind = kind;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _height = height;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _kind + \", \" + _height + \" m\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class TreeUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Tree t1 = new Tree(\"Oak\", 12);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Tree t2 = ",
+          "blank": {
+            "options": [
+              "new Tree(\"Pine\", 20);",
+              "Tree(\"Pine\", 20);",
+              "new Tree(Pine, 20);",
+              "new Tree(\"Pine\");"
+            ],
+            "answer": "new Tree(\"Pine\", 20);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(",
+          "blank": {
+            "options": [
+              "t2);",
+              "t1);",
+              "\"t2\");",
+              "Tree);"
+            ],
+            "answer": "t2);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(",
+          "blank": {
+            "options": [
+              "t1);",
+              "t2);",
+              "\"t1\");",
+              "t1.toString);"
+            ],
+            "answer": "t1);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל ‏new יוצר אובייקט נפרד עם ערכים משלו. סדר השורות בפלט נקבע לפי סדר ההדפסות, ולא לפי סדר היצירה."
+        },
+        {
+          "type": "code",
+          "text": "t2  ->  Pine, 20 m\nt1  ->  Oak, 12 m"
+        }
+      ]
+    }
+  ]
+}
