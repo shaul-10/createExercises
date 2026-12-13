@@ -39,8 +39,10 @@
 
 ### מקבץ 02 — `objectEquality_4.3_02.json`
 - **מחלקות:** `Bottle` (`Eden`, 1.5 — מזווגות `==` / `equals`), `Medal` (`other._grams`), `Hotel` (`"Tel " + part`
-  בזמן ריצה, כדי ש-`==` על מחרוזות ייתן false), `Badge` (תנאי הפוך `!=` ו-`||`), `Cake`, `Fan` (1–5, setter
-  שמתעלם), `Card`, `Tent` (1–8, `validPersons`), `Pen`.
+  בזמן ריצה, כדי ש-`==` על מחרוזות ייתן false), `Badge` (תנאי הפוך `!=` ו-`||`), `Cake`, `Heater` (1–5, setter
+  שמתעלם), `Card`, `Raft` (1–8, `validPersons`), `Pen`.
+- **שמות שהתנגשו עם 4.2:** `Fan` ו-`Tent` נוצלו ב-4.2 (ענף `claude/elastic-fermat-b6905e`), והוחלפו
+  ב-`Heater` וב-`Raft`. שאלות 7 ו-9 אומתו מחדש (9 — 16 צירופים, פתרון יחיד).
 - **`Card`:** בחור השני אין `c1` — `c1.setValue` שקול ל-`c3.setValue` כש-`c3 = c1` (פתרון כפול).
 - **כיווניות:** מילה לטינית אחרי סימן פיסוק שבא אחרי עברית (`מעקב: aliasing`, `(aliasing)`) — `validate.py`
   לא דורש RLM, אבל נוסף RLM בכל זאת. מקבץ 01 נבנה מחדש עם התיקון (שאלה 6, `topic`).

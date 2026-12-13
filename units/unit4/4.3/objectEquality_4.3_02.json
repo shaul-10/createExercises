@@ -398,36 +398,36 @@
       "topic": "‏aliasing ו-‏setter",
       "text": "מה יהיה הפלט של התוכנית הבאה?",
       "code": [
-        "public class Fan {\n    public static final int MIN_SPEED = 1;\n    public static final int MAX_SPEED = 5;\n    public static final int DEF_SPEED = 1;\n\n    private int _speed;\n\n    public Fan(int speed) {\n        if (speed >= MIN_SPEED && speed <= MAX_SPEED) {\n            _speed = speed;\n        } else {\n            _speed = DEF_SPEED;\n        }\n    }\n\n    public int getSpeed() {\n        return _speed;\n    }\n\n    public void setSpeed(int speed) {\n        if (speed >= MIN_SPEED && speed <= MAX_SPEED) {\n            _speed = speed;\n        }\n    }\n\n    public boolean equals(Fan other) {\n        if (_speed == other._speed) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
-        "public class FanUser {\n    public static void main(String [] args) {\n        Fan f1 = new Fan(2);\n        Fan f2 = f1;\n        f2.setSpeed(7);\n        System.out.println(\"f1 speed: \" + f1.getSpeed());\n        f2.setSpeed(3);\n        System.out.println(\"f1 speed: \" + f1.getSpeed());\n        Fan f3 = new Fan(3);\n        System.out.println(\"f1 == f3: \" + (f1 == f3));\n        System.out.println(\"f1 equals f3: \" + f1.equals(f3));\n    }\n}"
+        "public class Heater {\n    public static final int MIN_LEVEL = 1;\n    public static final int MAX_LEVEL = 5;\n    public static final int DEF_LEVEL = 1;\n\n    private int _level;\n\n    public Heater(int level) {\n        if (level >= MIN_LEVEL && level <= MAX_LEVEL) {\n            _level = level;\n        } else {\n            _level = DEF_LEVEL;\n        }\n    }\n\n    public int getLevel() {\n        return _level;\n    }\n\n    public void setLevel(int level) {\n        if (level >= MIN_LEVEL && level <= MAX_LEVEL) {\n            _level = level;\n        }\n    }\n\n    public boolean equals(Heater other) {\n        if (_level == other._level) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class HeaterUser {\n    public static void main(String [] args) {\n        Heater h1 = new Heater(2);\n        Heater h2 = h1;\n        h2.setLevel(7);\n        System.out.println(\"h1 level: \" + h1.getLevel());\n        h2.setLevel(3);\n        System.out.println(\"h1 level: \" + h1.getLevel());\n        Heater h3 = new Heater(3);\n        System.out.println(\"h1 == h3: \" + (h1 == h3));\n        System.out.println(\"h1 equals h3: \" + h1.equals(h3));\n    }\n}"
       ],
       "options": [
         {
           "type": "code",
-          "text": "f1 speed: 2\nf1 speed: 3\nf1 == f3: false\nf1 equals f3: true"
+          "text": "h1 level: 2\nh1 level: 3\nh1 == h3: false\nh1 equals h3: true"
         },
         {
           "type": "code",
-          "text": "f1 speed: 7\nf1 speed: 3\nf1 == f3: false\nf1 equals f3: true"
+          "text": "h1 level: 7\nh1 level: 3\nh1 == h3: false\nh1 equals h3: true"
         },
         {
           "type": "code",
-          "text": "f1 speed: 2\nf1 speed: 2\nf1 == f3: false\nf1 equals f3: false"
+          "text": "h1 level: 2\nh1 level: 2\nh1 == h3: false\nh1 equals h3: false"
         },
         {
           "type": "code",
-          "text": "f1 speed: 2\nf1 speed: 3\nf1 == f3: true\nf1 equals f3: true"
+          "text": "h1 level: 2\nh1 level: 3\nh1 == h3: true\nh1 equals h3: true"
         }
       ],
       "answer": 0,
       "explanation": [
         {
           "type": "he",
-          "text": "‏f1 ו-‏f2 הם אותו מאוורר. הבקשה 7 אינה חוקית והמהירות נשארת 2, והבקשה 3 נראית גם דרך ‏f1. f3 הוא אובייקט אחר עם אותו תוכן."
+          "text": "‏h1 ו-‏h2 הם אותו תנור. הבקשה 7 אינה חוקית והעוצמה נשארת 2, והבקשה 3 נראית גם דרך ‏h1. h3 הוא אובייקט אחר עם אותו תוכן."
         },
         {
           "type": "code",
-          "text": "f2.setSpeed(7);    // ignored: speed 2\nf2.setSpeed(3);    // f1 speed 3"
+          "text": "h2.setLevel(7);    // ignored: level 2\nh2.setLevel(3);    // h1 level 3"
         }
       ]
     },
@@ -507,7 +507,7 @@
       "code": null,
       "codeLines": [
         {
-          "before": "public class Tent {",
+          "before": "public class Raft {",
           "blank": null,
           "after": ""
         },
@@ -542,7 +542,7 @@
           "after": ""
         },
         {
-          "before": "    public Tent(int persons) {",
+          "before": "    public Raft(int persons) {",
           "blank": null,
           "after": ""
         },
@@ -668,7 +668,7 @@
           "after": ""
         },
         {
-          "before": "    public boolean equals(Tent other) {",
+          "before": "    public boolean equals(Raft other) {",
           "blank": null,
           "after": ""
         },
@@ -709,7 +709,7 @@
         },
         "---",
         {
-          "before": "public class TentUser {",
+          "before": "public class RaftUser {",
           "blank": null,
           "after": ""
         },
@@ -719,47 +719,47 @@
           "after": ""
         },
         {
-          "before": "        Tent t1 = new Tent(8);",
+          "before": "        Raft r1 = new Raft(8);",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        Tent t2 = new Tent(4);",
+          "before": "        Raft r2 = new Raft(4);",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        t2.setPersons(8);",
+          "before": "        r2.setPersons(8);",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        System.out.println(\"set 8: \" + t1.equals(t2));",
+          "before": "        System.out.println(\"set 8: \" + r1.equals(r2));",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        t2.setPersons(9);",
+          "before": "        r2.setPersons(9);",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        System.out.println(\"set 9: \" + t1.equals(t2));",
+          "before": "        System.out.println(\"set 9: \" + r1.equals(r2));",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        Tent t3 = new Tent(1);",
+          "before": "        Raft r3 = new Raft(1);",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        t2.setPersons(1);",
+          "before": "        r2.setPersons(1);",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        System.out.println(\"set 1: \" + t3.equals(t2));",
+          "before": "        System.out.println(\"set 1: \" + r3.equals(r2));",
           "blank": null,
           "after": ""
         },
@@ -777,11 +777,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "הגבולות 1 ו-8 חוקיים, ולכן <= ו->=. הבקשה 9 אינה חוקית, ה-‏setter מתעלם ממנה, והאוהלים נשארים שווים."
+          "text": "הגבולות 1 ו-8 חוקיים, ולכן <= ו->=. הבקשה 9 אינה חוקית, ה-‏setter מתעלם ממנה, והרפסודות נשארים שווים."
         },
         {
           "type": "code",
-          "text": "t2.setPersons(9);    // ignored: t2 still 8"
+          "text": "r2.setPersons(9);    // ignored: r2 still 8"
         }
       ]
     },
