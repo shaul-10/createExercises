@@ -119,7 +119,13 @@ def json_preview_frames(page):
         assert len(blocks) == 2, f"question {k}: {len(blocks)} code frames, not 2"
         assert files == ["Dog.java", "DogUser.java"], f"question {k}: file names {files}"
     assert page.query_selector_all(".gap-answer"), "gap answers not shown"
-    return "3 question types, 2 frames each, file names shown"
+    # gap options: one per line, not wrapped (request of chapter 4.1)
+    for row in page.query_selector_all(".gap-row"):
+        boxes = [o.bounding_box() for o in row.query_selector_all(".gap-opt")]
+        tops = [b["y"] for b in boxes]
+        assert tops == sorted(tops) and len(set(tops)) == len(tops), "gap options not one per line"
+        assert all(b["height"] < 30 for b in boxes), "a gap option is wrapped"
+    return "3 question types, 2 frames each, file names shown, gap options one per line"
 
 
 def quiz_builder_frames(page):

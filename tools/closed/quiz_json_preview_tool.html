@@ -376,9 +376,10 @@ body {
   margin-bottom: 16px;
   font-size: 0.86rem;
 }
+/* one row per gap; every option on a line of its own, full width, not wrapped */
 .gaps-table .gap-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   padding: 6px 12px;
   border: 1px solid var(--border);
@@ -393,12 +394,22 @@ body {
   color: var(--purple);
   min-width: 34px;
 }
+.gap-row .gap-opts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  overflow-x: auto;
+}
 .gap-row .gap-opt {
   padding: 1px 10px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: #fafbff;
+  white-space: pre;
 }
+.gap-row .gap-opt.correct-opt::after { content: "  \2713"; }
 .gap-row .gap-opt.correct-opt {
   background: var(--green-light);
   border-color: var(--green);
@@ -568,7 +579,7 @@ function renderGapselectPreview(q) {
     const opts = g.options.map(o =>
       `<span class="gap-opt${o === g.answer ? ' correct-opt' : ''}">${escapeHtml(o)}</span>`
     ).join(' ');
-    return `<div class="gap-row"><span class="gap-id">[${g.id}]</span> ${opts}</div>`;
+    return `<div class="gap-row"><span class="gap-id">[${g.id}]</span><div class="gap-opts">${opts}</div></div>`;
   }).join('');
 
   return `
@@ -592,7 +603,7 @@ function renderClozePreview(q) {
     const opts = l.blank.options.map(o =>
       `<span class="gap-opt${o === l.blank.answer ? ' correct-opt' : ''}">${escapeHtml(o)}</span>`
     ).join(' ');
-    return `<div class="gap-row"><span class="gap-id">[${i + 1}]</span> ${opts}</div>`;
+    return `<div class="gap-row"><span class="gap-id">[${i + 1}]</span><div class="gap-opts">${opts}</div></div>`;
   }).join('');
 
   return `
