@@ -46,6 +46,36 @@
 - **אימות:** 1, 5, 9 — הרצה; 4 — כל אפשרות, רק `validBooks` נכשלת (`has private access in Shelf`); 3 — 16 צירופים
   (דף javadoc + הרצת `new Pool(9)`); 2, 6, 7, 8 — 16 צירופים; 10 — 64; בכל אחת פתרון יחיד.
 
+### מקבץ 03 — `classAPI_4.6_03.json` (נמסר 13.12.2026)
+- 6 שאלות השלמה (5, 7, 8 cloze; 6, 9, 10 gapselect), 4 MC, בלי שאלה מילולית.
+- **מחלקות:** `Bike` (`@return` שמתאר גם את המקרה החריג), `Tent` (מימוש `people > 1` מול התיעוד 1–8 ←
+  `new Tent(1)`), `Alarm` (ברירת מחדל לכל רכיב בנפרד; קלט `25 30 10` ← `alarm 07:40`), `Wallet` (מעקב; `pay` שווה
+  ליתרה מותר), `HourMinute` (תיקון `getLater(0, diff)` ← `getLater(diff, 0)`), `Battery` (`Math.max`/`Math.min`,
+  `<` מול `<=`), `Release` (`next` אחרי minor 9 ← `v3.0`, `equals` מול `==`), `TimePoint` (שתי נסיעות, שרשור
+  `getLater(...).getLater(...)`, `minutesTo` ← `wait 90`), `ClockFace` (משמרת 22:00 + 9 ← `07:00 +1` עם `before`),
+  `Slot` (שיטה סטטית `earlier` וזימון מקונן).
+- **נפסלו מראש:** `getLater(0, diff * 60)` (5), `new Release(3, 0)` ו-`r2.equals(r1.next())` (7),
+  `dep2.getLater(4, 40)` (8), `earlier(s1, s3)` ו-`a.before(a)` (10) — כולם פתרון כפול.
+- **תוקן בכוח הגס (6):** בבדיקה אחת של `isLow` בגבול 20, גם `_charge > LOW_LEVEL` נתן `false` — נוספה בדיקה
+  של `isLow` בטעינה 0.
+- **כיווניות:** קריאה עם ארגומנט בתוך הסבר עברי (`end.before(start)`) נכשלת ב-`validate.py` (מילה אחרי `(`
+  בלי RLM) — ניסוח במילים, והקריאה בבלוק הקוד.
+- **אימות:** 1 — כל תיאור מול השיטה ב-Java על `hours` מ-5- עד 10 · 2 — כל זימון מול מימוש לפי התיעוד ·
+  3 — כל קלט ב-stdin · 4 — הרצה · 5 — 4 צירופים (והשורה שבהערה אכן מדפיסה `11:19`) · 6, 7, 8, 10 — 64 · 9 — 16;
+  בכל אחת פתרון יחיד.
+
+### מצב הפרק (13.12.2026)
+- שלושת המקבצים של השאלות הסגורות נמסרו. **הפרק נעצר כאן** (`unit4_shared.md` סעיף 4.9); שאלות הכתיבה —
+  אחרי שהשאלות הסגורות של כל היחידה יושלמו.
+- **שמות שנוצלו בפרק:** `Lamp`, `Cake`, `Kettle`, `Speaker`, `Drone`, `Bottle`, `Elevator`, `Fan`, `Scoreboard`,
+  `Thermostat`, `Oven`, `Printer`, `Pool`, `Shelf`, `Microwave`, `Watch`, `Locker`, `Dimmer`, `Aquarium`, `Moment`,
+  `Bike`, `Tent`, `Alarm`, `Wallet`, `HourMinute`, `Battery`, `Release`, `TimePoint`, `ClockFace`, `Slot`.
+
+### הצעה לשיחת הבקרה
+- `unit4_shared.md` סעיף 2.1 / 4.4: מסגרת API בשאלה — JavaDoc והצהרות עם `{ ... }`, ובראשה
+  `// API only - the code is not given`; לגזור אותה אוטומטית מהמימוש שהורץ.
+- `javadoc -Xdoclint` כדי לאמת שאלות על הערות תיעוד — לרשום ב-`closed_questions.md` סעיף 5.1.
+
 ### הצעה לשיחת הכלים
 - `validate.py`: לקבל RLM לפני `@` בתחילת צירוף לטיני (`‏@param`), כדי שאפשר יהיה לכתוב תגי JavaDoc
   בטקסט עברי. עד אז — בלי `@` בטקסט עברי.
