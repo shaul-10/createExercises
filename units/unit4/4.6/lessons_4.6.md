@@ -35,6 +35,17 @@
 
 - **כלי אימות:** `javadoc -quiet -Xdoclint:all,-missing -author -version -d doc X.java` — זמין, מאמת שאלות על הערות.
 
+### מקבץ 02 — `classAPI_4.6_02.json` (נמסר 13.12.2026)
+- 6 שאלות השלמה (2, 3, 7 cloze; 6, 8, 10 gapselect), 4 MC.
+- **מחלקות:** `Oven` (300 ← `DEF_DEGREES` 180), `Printer` (`setCopies` 1–99, מתעלמת; 99 כלול), `Pool` (JavaDoc לבנאי:
+  `@param depth` מול `_depth`, משפט ההתנהגות), `Shelf` (`validBooks` פרטית), `Microwave` (`@param seconds` מול `secs` —
+  מתקמפל, javadoc: `@param name not found`), `Watch` (העמסות `getLater`, 08:45 ← 10:15), `Locker` (12345 ←
+  `Locker.DEF_CODE`), `Dimmer` (מימוש לפי התיעוד, 10/11/0 ← 10/3/0), `Aquarium` (מעקב, גבול 20 כלול), `Moment`
+  (רכבת פריז–לונדון 16:20 + 2:15, פער מינוס 1 ← 17:35; התיעוד מגדיר שלילי ומעבר חצות).
+- **נפסלו מראש (פתרון כפול):** `w.getLater(90)` בשאלה 6, `l.open(1234)` בשאלה 7 — לא הוצעו.
+- **אימות:** 1, 5, 9 — הרצה; 4 — כל אפשרות, רק `validBooks` נכשלת (`has private access in Shelf`); 3 — 16 צירופים
+  (דף javadoc + הרצת `new Pool(9)`); 2, 6, 7, 8 — 16 צירופים; 10 — 64; בכל אחת פתרון יחיד.
+
 ### הצעה לשיחת הכלים
 - `validate.py`: לקבל RLM לפני `@` בתחילת צירוף לטיני (`‏@param`), כדי שאפשר יהיה לכתוב תגי JavaDoc
   בטקסט עברי. עד אז — בלי `@` בטקסט עברי.
