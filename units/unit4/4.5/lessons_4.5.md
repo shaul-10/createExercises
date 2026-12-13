@@ -19,3 +19,12 @@
 - **מחלקות:** `Weight`, `Money`, `Speaker`, `Page`, `Radiator` (במקום `Thermostat`, שנוצל ב-4.2), `Distance`, `GameScore`, `Shop`, `Channel`, `Day`.
 - **אימות:** כל הקוד הורץ ב-Java (מסגרת לקובץ, `javac`). כוח גס: 3 — 16, 6 — 20, 9 — 64, 10 — 16 צירופים;
   בכל אחת צירוף יחיד מפיק את הפלט. 8 — כל זוג הצהרות קומפל בנפרד, רק 1 ו-3 נכשל. `validate.py` עבר.
+
+### מקבץ 02 — `objectMethods_4.5_02.json`
+- **מחלקות:** `Episode`, `Stopwatch`, `Printer`, `Angle` (`FULL_CIRCLE`), `Lane` (`MIN_`/`MAX_`/`DEF_LANE`),
+  `Milestone`, `Round`, `Workout`, `Turn` (`PLAYERS`), `Step`.
+- 5 השלמה (4, 6, 8, 9, 10), 5 עם מסיחים. הרחבות: שרשור `a.getNext().getNext()` · `getNext` דרך הבנאי
+  הבודק מול `moveToNext` שכותבת ישירות (`lane 9`) · `add(int)` מול `add(double)` (`60` מול `60.0`).
+- **אימות:** כל הקוד הורץ. 3 — כל אפשרות קומפלה, רק השוני בסוג המוחזר נכשל. כוח גס: 4 — 16, 6 — 6,
+  8 — 16, 9 — 16, 10 — 16 צירופים; פתרון יחיד בכל אחת. `validate.py` עבר.
+- **מסיח שנפסל בתכנון:** `(_hour + hours) % 24` שקול ל-`total % 24` (03, `WeekTime`) — הוחלף.
