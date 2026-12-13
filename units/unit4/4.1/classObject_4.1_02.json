@@ -6,7 +6,10 @@
       "type": "multichoice",
       "topic": "כמה אובייקטים מאותה מחלקה",
       "text": "מה יהיה הפלט של התוכנית הבאה?",
-      "code": "public class Movie {\n    private String _title;\n    private int _year;\n\n    public Movie(String title, int year) {\n        _title = title;\n        _year = year;\n    }\n\n    public String toString() {\n        return _title + \" (\" + _year + \")\";\n    }\n}\n\npublic class MovieUser {\n    public static void main(String [] args) {\n        Movie m1 = new Movie(\"Up\", 2009);\n        Movie m2 = new Movie(\"Coco\", 2017);\n        System.out.println(m2);\n        System.out.println(m1);\n    }\n}",
+      "code": [
+        "public class Movie {\n    private String _title;\n    private int _year;\n\n    public Movie(String title, int year) {\n        _title = title;\n        _year = year;\n    }\n\n    public String toString() {\n        return _title + \" (\" + _year + \")\";\n    }\n}",
+        "public class MovieUser {\n    public static void main(String [] args) {\n        Movie m1 = new Movie(\"Up\", 2009);\n        Movie m2 = new Movie(\"Coco\", 2017);\n        System.out.println(m2);\n        System.out.println(m1);\n    }\n}"
+      ],
       "options": [
         {
           "type": "code",
@@ -118,11 +121,7 @@
           "blank": null,
           "after": ""
         },
-        {
-          "before": "",
-          "blank": null,
-          "after": ""
-        },
+        "---",
         {
           "before": "public class PhoneUser {",
           "blank": null,
@@ -195,7 +194,10 @@
       "type": "multichoice",
       "topic": "השמות בבנאי",
       "text": "מה יהיה הפלט של התוכנית הבאה?",
-      "code": "public class Frame {\n    private int _width;\n    private int _height;\n\n    public Frame(int width, int height) {\n        _width = height;\n        _height = width;\n    }\n\n    public String toString() {\n        return \"width \" + _width + \", height \" + _height;\n    }\n}\n\npublic class FrameUser {\n    public static void main(String [] args) {\n        Frame f = new Frame(30, 50);\n        System.out.println(f);\n    }\n}",
+      "code": [
+        "public class Frame {\n    private int _width;\n    private int _height;\n\n    public Frame(int width, int height) {\n        _width = height;\n        _height = width;\n    }\n\n    public String toString() {\n        return \"width \" + _width + \", height \" + _height;\n    }\n}",
+        "public class FrameUser {\n    public static void main(String [] args) {\n        Frame f = new Frame(30, 50);\n        System.out.println(f);\n    }\n}"
+      ],
       "options": [
         {
           "type": "code",
@@ -227,7 +229,10 @@
       "type": "multichoice",
       "topic": "שרשור מחרוזת ב-‏toString",
       "text": "מה יהיה הפלט של התוכנית הבאה?",
-      "code": "public class Exam {\n    private String _name;\n    private int _theory;\n    private int _practice;\n\n    public Exam(String name, int theory, int practice) {\n        _name = name;\n        _theory = theory;\n        _practice = practice;\n    }\n\n    public String toString() {\n        return _name + \": \" + _theory + _practice;\n    }\n}\n\npublic class ExamUser {\n    public static void main(String [] args) {\n        Exam e = new Exam(\"Yael\", 40, 50);\n        System.out.println(e);\n    }\n}",
+      "code": [
+        "public class Exam {\n    private String _name;\n    private int _theory;\n    private int _practice;\n\n    public Exam(String name, int theory, int practice) {\n        _name = name;\n        _theory = theory;\n        _practice = practice;\n    }\n\n    public String toString() {\n        return _name + \": \" + _theory + _practice;\n    }\n}",
+        "public class ExamUser {\n    public static void main(String [] args) {\n        Exam e = new Exam(\"Yael\", 40, 50);\n        System.out.println(e);\n    }\n}"
+      ],
       "options": [
         {
           "type": "code",
@@ -320,14 +325,14 @@
           "before": "        if (",
           "blank": {
             "options": [
-              "_minutes < 10) {",
-              "_minutes <= 10) {",
-              "_minutes > 10) {",
-              "minutes < 10) {"
+              "_minutes < 10",
+              "_minutes <= 10",
+              "_minutes > 10",
+              "minutes < 10"
             ],
-            "answer": "_minutes < 10) {"
+            "answer": "_minutes < 10"
           },
-          "after": ""
+          "after": ") {"
         },
         {
           "before": "            m = ",
@@ -370,11 +375,7 @@
           "blank": null,
           "after": ""
         },
-        {
-          "before": "",
-          "blank": null,
-          "after": ""
-        },
+        "---",
         {
           "before": "public class ClockUser {",
           "blank": null,
@@ -426,7 +427,10 @@
       "type": "multichoice",
       "topic": "זימון ‏toString",
       "text": "כל אחת מהשורות הבאות נכתבת במקום ההערה ‏new line here.\nאיזו מהשורות הבאות תיצור שגיאת קומפילציה?",
-      "code": "public class Parcel {\n    private String _city;\n    private int _weight;\n\n    public Parcel(String city, int weight) {\n        _city = city;\n        _weight = weight;\n    }\n\n    public String toString() {\n        return _city + \", \" + _weight + \" kg\";\n    }\n}\n\npublic class ParcelUser {\n    public static void main(String [] args) {\n        Parcel p1 = new Parcel(\"Haifa\", 3);\n        // new line here\n    }\n}",
+      "code": [
+        "public class Parcel {\n    private String _city;\n    private int _weight;\n\n    public Parcel(String city, int weight) {\n        _city = city;\n        _weight = weight;\n    }\n\n    public String toString() {\n        return _city + \", \" + _weight + \" kg\";\n    }\n}",
+        "public class ParcelUser {\n    public static void main(String [] args) {\n        Parcel p1 = new Parcel(\"Haifa\", 3);\n        // new line here\n    }\n}"
+      ],
       "options": [
         "System.out.println(p1.toString);",
         "System.out.println(p1);",
@@ -464,7 +468,7 @@
         "        return \"Room \" + _number + \": \" + [[1]];",
         "    }",
         "}",
-        "",
+        "---",
         "public class RoomUser {",
         "    public static void main(String [] args) {",
         "        Room r1 = new Room(12, 2);",
@@ -526,7 +530,7 @@
         "        return _code + [[1]] + _seats + \" seats\";",
         "    }",
         "}",
-        "",
+        "---",
         "public class FlightUser {",
         "    public static void main(String [] args) {",
         "        Flight f = new Flight([[2]]);",
@@ -682,11 +686,7 @@
           "blank": null,
           "after": ""
         },
-        {
-          "before": "",
-          "blank": null,
-          "after": ""
-        },
+        "---",
         {
           "before": "public class RecipeUser {",
           "blank": null,
@@ -800,11 +800,7 @@
           "blank": null,
           "after": ""
         },
-        {
-          "before": "",
-          "blank": null,
-          "after": ""
-        },
+        "---",
         {
           "before": "public class TreeUser {",
           "blank": null,
