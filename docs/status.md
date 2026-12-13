@@ -9,8 +9,8 @@
 | שיחה | מצב | איפה |
 |---|---|---|
 | ניהול | פעילה — משימות ההקמה (HANDOFF סעיף 7), קליטת הצעות להוראות הכלליות | `main` |
-| כלים | פעילה — מוזגה ל-`main` (2fa1530, ועוד c3d6835): גרסה אחת לכל כלי, הפרדת כלי הכתיבה, תרגום על `core` v2, בדיקת Playwright לכלי ה-HTML, `validate.py` ומסגרת לכל מחלקה בשאלות סגורות. **חסר: `tools/README.md`** | ענף `claude/tools-consolidation-maintenance-5151bc` |
-| בקרה — יחידה 4 | פעילה — `unit4_shared.md` מולא ועודכן מלקחי 4.1/01 ו-4.1/02; הודעת פתיחה לפרק 4.2 (b4387b7, מוזג) | ענף `claude/unit4-class-writing-15dda1` |
+| כלים | **משימת האיחוד הסתיימה** (13.12, מוזג 50e4d36): גרסה אחת לכל כלי, הפרדת כלי הכתיבה, תרגום על `core` v2, בדיקות רגרסיה (`test_html` 8/8, `test_translate`, `test_writing`), `validate.py`, מסגרות, `tools/README.md`. ממשיכה לתחזוקה ולבקשות של הפרקים | ענף `claude/tools-consolidation-maintenance-5151bc` |
+| בקרה — יחידה 4 | פעילה — `unit4_shared.md` מולא ועודכן מלקחי 4.1/01 ו-4.1/02; הודעות פתיחה לפרקים 4.2 (b4387b7) ו-4.3 (c4a28a5), מוזגו | ענף `claude/unit4-class-writing-15dda1` |
 | עבודה — פרק 4.1 | פעילה — מקבץ 01 נכתב ונבדק, ועודכן לפורמט המסגרות; מקבץ 02 בעבודה (6 מתוך 10, a367260) | ענף `claude/unit4-section-4-1-classes-objects-1f539e` — **עוד לא מוזג** |
 | עבודה — פרק 4.2 | נפתחת 13.12 — שאלות סגורות בלבד | — |
 
@@ -30,7 +30,7 @@
 | 4 | חומר יחידה 3 ל-`units/unit3/` | ✅ |
 | 5 | `CLAUDE.md` | ✅ |
 | 6 | פתיחת שיחת הכלים | ✅ ההודעה ב-`docs/opening_messages.md` |
-| 7 | הוראות כלליות | ✅ `common`, `closed_questions`, `writing_exercises`, `unit_shared_template` · ⏳ `translation.md` — אחרי `tools/README.md` |
+| 7 | הוראות כלליות | ✅ `common`, `closed_questions`, `writing_exercises`, `unit_shared_template` · ⏳ `translation.md` — `tools/README.md` מוכן, אפשר לכתוב |
 | 8 | יחידה 4: מצגות, `unit4_shared.md`, הודעת פתיחה לשיחת הבקרה | ✅ |
 | 9 | `HANDOFF.md` לארכיון | ⏳ בסוף ההקמה |
 
@@ -47,10 +47,6 @@
   מ-`~/.claude/settings.json`. להחליט: קומיט, או להחזיר את הקובץ למצב שבקומיט.
 
 **לשיחת הכלים:**
-- `tools/README.md` — לא קיים, וההוראות מפנות אליו. ממנו ייכתב `instructions/translation.md`.
-  לתעד בו: Playwright מתוך ארגז החול צריך `allowRead` ל-`~/.cache/ms-playwright` בהגדרות המשתמש
-  (`~/.claude/settings.json`), לא בהגדרות הפרויקט; ו-`excludedCommands` ל-`render.py` ול-`test_html.py`.
-- כלי ה-HTML — הרצה משורת הפקודה (נבדק ב-`test_html.py`; לוודא שגם יצירת הדפים עצמם רצה מסקריפט).
 - **שאלות כתיבה עם כמה מחלקות** (כמה `<file>`, `javac *.java`) — לא דחוף: שאלות הכתיבה של יחידה 4
   מתחילות רק אחרי שכל השאלות הסגורות של היחידה יושלמו. הפורמט ייקבע ביחידה 4.
 
@@ -73,4 +69,5 @@
 |---|---|---|---|---|---|
 | 4.1 | 01 ✅ · 02 בעבודה · 03 — | — | — | — | — |
 | 4.2 | בעבודה | — | — | — | — |
-| 4.3–4.12 | — | — | — | — | — |
+| 4.3 | הודעת פתיחה מוכנה | — | — | — | — |
+| 4.4–4.12 | — | — | — | — | — |
