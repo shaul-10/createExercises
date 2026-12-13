@@ -14,6 +14,9 @@ __pycache__/
 # Publish repo: separate git, cloned inside
 publish/
 
+# Git worktrees of the Claude sessions (each one is a checkout of a branch)
+.claude/worktrees/
+
 # Temporary
 work/
 outputs.json
