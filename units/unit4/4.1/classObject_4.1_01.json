@@ -64,7 +64,7 @@
       "type": "multichoice",
       "topic": "מחלקה ואובייקט",
       "text": "כמה מחלקות מוגדרות בקוד הבא, וכמה אובייקטים נוצרים בו?",
-      "code": "public class Dog {\n    private String _name;\n    private int _age;\n\n    public Dog(String name, int age) {\n        _name = name;\n        _age = age;\n    }\n\n    public String toString() {\n        return _name + \", age \" + _age;\n    }\n}\n\npublic class DogTester {\n    public static void main(String [] args) {\n        Dog d1 = new Dog(\"Rex\", 3);\n        Dog d2 = new Dog(\"Luna\", 5);\n        Dog d3 = new Dog(\"Max\", 2);\n        System.out.println(\"first: \" + d1);\n        System.out.println(\"last: \" + d3);\n    }\n}",
+      "code": "public class Dog {\n    private String _name;\n    private int _age;\n\n    public Dog(String name, int age) {\n        _name = name;\n        _age = age;\n    }\n\n    public String toString() {\n        return _name + \", age \" + _age;\n    }\n}\n\npublic class DogUser {\n    public static void main(String [] args) {\n        Dog d1 = new Dog(\"Rex\", 3);\n        Dog d2 = new Dog(\"Luna\", 5);\n        Dog d3 = new Dog(\"Max\", 2);\n        System.out.println(\"first: \" + d1);\n        System.out.println(\"last: \" + d3);\n    }\n}",
       "options": [
         "שתי מחלקות ושלושה אובייקטים",
         "מחלקה אחת ושלושה אובייקטים",
@@ -75,7 +75,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "המחלקות הן ‏Dog ו-‏DogTester. כל ‏new יוצר אובייקט חדש של ‏Dog, גם אם הוא לא מודפס."
+          "text": "המחלקות הן ‏Dog ו-‏DogUser. כל ‏new יוצר אובייקט חדש של ‏Dog, גם אם הוא לא מודפס."
         },
         {
           "type": "code",
@@ -110,7 +110,7 @@
       "type": "multichoice",
       "topic": "הצגת אובייקט",
       "text": "מה יהיה הפלט של התוכנית הבאה?",
-      "code": "public class Rectangle {\n    private int _width;\n    private int _height;\n\n    public Rectangle(int width, int height) {\n        _width = width;\n        _height = height;\n    }\n\n    public String toString() {\n        return _width + \" x \" + _height;\n    }\n}\n\npublic class RectangleTester {\n    public static void main(String [] args) {\n        Rectangle r1 = new Rectangle(4, 7);\n        Rectangle r2 = new Rectangle(10, 3);\n        System.out.println(\"r1 = \" + r1);\n        System.out.println(\"r2 = \" + r2.toString());\n    }\n}",
+      "code": "public class Rectangle {\n    private int _width;\n    private int _height;\n\n    public Rectangle(int width, int height) {\n        _width = width;\n        _height = height;\n    }\n\n    public String toString() {\n        return _width + \" x \" + _height;\n    }\n}\n\npublic class RectangleUser {\n    public static void main(String [] args) {\n        Rectangle r1 = new Rectangle(4, 7);\n        Rectangle r2 = new Rectangle(10, 3);\n        System.out.println(\"r1 = \" + r1);\n        System.out.println(\"r2 = \" + r2.toString());\n    }\n}",
       "options": [
         {
           "type": "code",
@@ -142,9 +142,12 @@
       "type": "multichoice",
       "topic": "הדפסת אובייקט",
       "text": "מה יהיה הפלט של התוכנית הבאה?",
-      "code": "public class Car {\n    private String _plate;\n    private String _maker;\n\n    public Car(String plate, String maker) {\n        _plate = plate;\n        _maker = maker;\n    }\n}\n\npublic class CarTester {\n    public static void main(String [] args) {\n        Car c1 = new Car(\"123-22-203\", \"Toyota\");\n        System.out.println(\"car: \" + c1);\n    }\n}",
+      "code": "public class Car {\n    private String _plate;\n    private String _maker;\n\n    public Car(String plate, String maker) {\n        _plate = plate;\n        _maker = maker;\n    }\n}\n\npublic class CarUser {\n    public static void main(String [] args) {\n        Car c1 = new Car(\"123-22-203\", \"Toyota\");\n        System.out.println(\"car: \" + c1);\n    }\n}",
       "options": [
-        "המחרוזת ‏car:‎ ואחריה שם המחלקה ‏Car, הסימן @ וכתובת האובייקט בזיכרון",
+        {
+          "type": "code",
+          "text": "car: Car@251a69d7    (the numbers can be different)"
+        },
         {
           "type": "code",
           "text": "car: 123-22-203 Toyota"
@@ -159,35 +162,35 @@
       "explanation": [
         {
           "type": "he",
-          "text": "במחלקה ‏Car אין ‏toString, ולכן ‏Java לא יודעת איך להציג את התכונות. מודפסים שם המחלקה וכתובת."
+          "text": "במחלקה ‏Car אין ‏toString. לכן מודפסים שם המחלקה, הסימן @ וכתובת האובייקט בזיכרון."
         },
         {
           "type": "code",
-          "text": "car: Car@251a69d7    // the address changes"
+          "text": "Car          // class name\n251a69d7     // address in memory"
         }
       ]
     },
     {
       "type": "multichoice",
-      "topic": "אופרטור טרינרי",
+      "topic": "טרינרי בתוך ‏toString",
       "text": "מה יהיה הפלט של התוכנית הבאה?",
-      "code": "public static void main(String [] args) {\n    int age1 = 9;\n    int age2 = 12;\n    int fee1 = age1 < 12 ? 20 : 35;\n    int fee2 = age2 < 12 ? 20 : 35;\n    System.out.println(\"fee1 = \" + fee1);\n    System.out.println(\"fee2 = \" + fee2);\n}",
+      "code": "public class Ticket {\n    private String _name;\n    private int _age;\n\n    public Ticket(String name, int age) {\n        _name = name;\n        _age = age;\n    }\n\n    public String toString() {\n        return _name + \": \" + (_age < 12 ? 20 : 35) + \" NIS\";\n    }\n}\n\npublic class TicketUser {\n    public static void main(String [] args) {\n        Ticket t1 = new Ticket(\"Noa\", 9);\n        Ticket t2 = new Ticket(\"Omer\", 12);\n        System.out.println(t1);\n        System.out.println(t2);\n    }\n}",
       "options": [
         {
           "type": "code",
-          "text": "fee1 = 20\nfee2 = 35"
+          "text": "Noa: 20 NIS\nOmer: 35 NIS"
         },
         {
           "type": "code",
-          "text": "fee1 = 35\nfee2 = 20"
+          "text": "Noa: 35 NIS\nOmer: 20 NIS"
         },
         {
           "type": "code",
-          "text": "fee1 = 20\nfee2 = 20"
+          "text": "Noa: 20 NIS\nOmer: 20 NIS"
         },
         {
           "type": "code",
-          "text": "fee1 = 35\nfee2 = 35"
+          "text": "Noa: 35 NIS\nOmer: 35 NIS"
         }
       ],
       "answer": 0,
@@ -198,15 +201,15 @@
         },
         {
           "type": "code",
-          "text": "age1 < 12    // true  -> 20\nage2 < 12    // false -> 35"
+          "text": "t1: _age < 12    // true  -> 20\nt2: _age < 12    // false -> 35"
         }
       ]
     },
     {
       "type": "multichoice",
       "topic": "יצירת אובייקט",
-      "text": "כל אחת מהשורות הבאות נכתבת במקום ההערה ‏new line here.\nאיזו שורה תגרום לשגיאת קומפילציה?",
-      "code": "public class Player {\n    private String _name;\n    private int _score;\n\n    public Player(String name, int score) {\n        _name = name;\n        _score = score;\n    }\n\n    public String toString() {\n        return _name + \": \" + _score + \" points\";\n    }\n}\n\npublic class PlayerTester {\n    public static void main(String [] args) {\n        Player p1 = new Player(\"Dana\", 120);\n        // new line here\n    }\n}",
+      "text": "כל אחת מהשורות הבאות נכתבת במקום ההערה ‏new line here.\nאיזו מהשורות הבאות תיצור שגיאת קומפילציה?",
+      "code": "public class Player {\n    private String _name;\n    private int _score;\n\n    public Player(String name, int score) {\n        _name = name;\n        _score = score;\n    }\n\n    public String toString() {\n        return _name + \": \" + _score + \" points\";\n    }\n}\n\npublic class PlayerUser {\n    public static void main(String [] args) {\n        Player p1 = new Player(\"Dana\", 120);\n        // new line here\n    }\n}",
       "options": [
         "Player p2 = Player(\"Avi\", 95);",
         "Player p2 = new Player(\"Avi\", 95);",
@@ -245,7 +248,7 @@
         "    }",
         "}",
         "",
-        "public class DogTester {",
+        "public class DogUser {",
         "    public static void main(String [] args) {",
         "        Dog d1 = new Dog([[3]]);",
         "        System.out.println(\"d1: \" + d1);",
@@ -259,7 +262,7 @@
             "Dog",
             "void",
             "dog",
-            "DogTester"
+            "DogUser"
           ],
           "answer": "Dog"
         },
@@ -380,7 +383,7 @@
           "after": ""
         },
         {
-          "before": "public class BookTester {",
+          "before": "public class BookUser {",
           "blank": null,
           "after": ""
         },
@@ -390,8 +393,16 @@
           "after": ""
         },
         {
-          "before": "        Book b1 = new Book(\"Dune\", 412);",
-          "blank": null,
+          "before": "        Book b1 = new Book(\"Dune\", ",
+          "blank": {
+            "options": [
+              "412);",
+              "\"412\");",
+              "412.0);",
+              "214);"
+            ],
+            "answer": "412);"
+          },
           "after": ""
         },
         {
@@ -421,11 +432,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏toString בונה מחרוזת מהתכונות, כי הפרמטרים של הבנאי קיימים רק בתוכו. בהדפסה כותבים את שם האובייקט."
+          "text": "‏toString בונה מחרוזת מהתכונות, כי הפרמטרים של הבנאי קיימים רק בתוכו. הבנאי מקבל מספר שלם, ובהדפסה כותבים את שם האובייקט."
         },
         {
           "type": "code",
-          "text": "_title + \" - \" + _pages + \" pages\"  // Dune - 412 pages\nSystem.out.println(b1);  // toString runs"
+          "text": "new Book(\"Dune\", 412);   // int, not \"412\"\nSystem.out.println(b1);    // toString runs"
         }
       ]
     }
