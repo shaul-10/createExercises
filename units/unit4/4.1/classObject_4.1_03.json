@@ -1,0 +1,874 @@
+{
+  "level": "03",
+  "topic": "מחלקות ואובייקטים — תכנון, התאמה ואיתור תקלה",
+  "questionsHe": [
+    {
+      "type": "cloze",
+      "topic": "תכנון מחלקה מתיאור",
+      "text": "לכל תלמיד יש שם, מספר תעודת זהות (למשל 012345678) וממוצע (למשל 87.5).\nהשלימו את המחלקה ‏Student כך שהתוכנית תתקמפל ותדפיס את הפלט:",
+      "output": "Dana (012345678): 87.5",
+      "codeLines": [
+        {
+          "before": "public class Student {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private ",
+          "blank": {
+            "options": [
+              "String _id;",
+              "int _id;",
+              "double _id;",
+              "char _id;"
+            ],
+            "answer": "String _id;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    private ",
+          "blank": {
+            "options": [
+              "double _average;",
+              "int _average;",
+              "String _average;",
+              "float _average;"
+            ],
+            "answer": "double _average;"
+          },
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Student(",
+          "blank": {
+            "options": [
+              "String name, String id, double average) {",
+              "String name, int id, double average) {",
+              "name, id, average) {",
+              "String _name, String _id, double _average) {"
+            ],
+            "answer": "String name, String id, double average) {"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _name = name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _id = id;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _average = average;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _name + \" (\" + _id + \"): \" + _average;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class StudentUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Student s = new Student(\"Dana\", \"012345678\", 87.5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "תעודת זהות היא מחרוזת, כי יש בה אפס מוביל ואין מחשבים איתה. ממוצע הוא מספר ממשי, וסוג כל פרמטר תואם לסוג התכונה."
+        },
+        {
+          "type": "code",
+          "text": "private String _id;        // \"012345678\"\nprivate double _average;   // 87.5"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "טרינרי לפי מפרט",
+      "text": "השלימו את ‏toString ואת יצירת הקורס השני כך שהתוכנית תדפיס את הפלט:",
+      "output": "Java: 1 hour\nMath: 3 hours",
+      "codeLines": [
+        "public class Course {",
+        "    private String _name;",
+        "    private int _hours;",
+        "",
+        "    public Course(String name, int hours) {",
+        "        _name = name;",
+        "        _hours = hours;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \": \" + _hours + [[1]];",
+        "    }",
+        "}",
+        "---",
+        "public class CourseUser {",
+        "    public static void main(String [] args) {",
+        "        Course c1 = new Course(\"Java\", 1);",
+        "        Course c2 = new Course([[2]]);",
+        "        System.out.println(c1);",
+        "        System.out.println(c2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "(_hours == 1 ? \" hour\" : \" hours\")",
+            "(_hours > 1 ? \" hour\" : \" hours\")",
+            "_hours == 1 ? \" hour\" : \" hours\"",
+            "(_hours == 1 ? \" hours\" : \" hour\")"
+          ],
+          "answer": "(_hours == 1 ? \" hour\" : \" hours\")"
+        },
+        {
+          "id": 2,
+          "options": [
+            "\"Math\", 3",
+            "3, \"Math\"",
+            "\"Math\", \"3\"",
+            "Math, 3"
+          ],
+          "answer": "\"Math\", 3"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "לשעה אחת כותבים ‏hour, ולכל מספר אחר ‏hours. הסוגריים חובה, כי בלעדיהם השרשור מתבצע לפני ההשוואה."
+        },
+        {
+          "type": "code",
+          "text": "c1: _hours == 1   // true  -> \" hour\"\nc2: _hours == 1   // false -> \" hours\""
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏toString שמדפיסה",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Item {\n    private String _name;\n    private int _price;\n\n    public Item(String name, int price) {\n        _name = name;\n        _price = price;\n    }\n\n    public String toString() {\n        System.out.println(_name + \" \" + _price);\n        return \"\";\n    }\n}",
+        "public class ItemUser {\n    public static void main(String [] args) {\n        Item a = new Item(\"Pen\", 5);\n        System.out.println(\"item: \" + a);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Pen 5\nitem: "
+        },
+        {
+          "type": "code",
+          "text": "item: Pen 5"
+        },
+        {
+          "type": "code",
+          "text": "item: \nPen 5"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כדי לבנות את המחרוזת להדפסה, ‏Java מזמנת קודם את ‏toString. היא מדפיסה שורה משלה ומחזירה מחרוזת ריקה, ורק אז מודפסת השורה של המשתמש."
+        },
+        {
+          "type": "code",
+          "text": "\"item: \" + a     // runs toString first -> prints \"Pen 5\"\n\"item: \" + \"\"    // then prints \"item: \""
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "שיטות ‏String בתוך ‏toString",
+      "text": "השלימו את המחלקה ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "output": "D. LEVI",
+      "codeLines": [
+        {
+          "before": "public class Person {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _first;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _last;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Person(String first, String last) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _first = first;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _last = last;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        String initial = ",
+          "blank": {
+            "options": [
+              "_first.charAt(0) + \".\";",
+              "_first.charAt(0);",
+              "_first.substring(1) + \".\";",
+              "first.charAt(0) + \".\";"
+            ],
+            "answer": "_first.charAt(0) + \".\";"
+          },
+          "after": ""
+        },
+        {
+          "before": "        return initial + \" \" + ",
+          "blank": {
+            "options": [
+              "_last.toUpperCase();",
+              "_last.toUpperCase;",
+              "_last.toUpper();",
+              "_last;"
+            ],
+            "answer": "_last.toUpperCase();"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class PersonUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Person p = new Person(",
+          "blank": {
+            "options": [
+              "\"Dana\", \"Levi\");",
+              "\"Levi\", \"Dana\");",
+              "Dana, Levi);",
+              "\"Dana Levi\");"
+            ],
+            "answer": "\"Dana\", \"Levi\");"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(p);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏charAt מחזירה תו, ושרשור עם מחרוזת הופך אותו למחרוזת. ‏toUpperCase היא שיטה, ולכן חובה לכתוב אחריה סוגריים."
+        },
+        {
+          "type": "code",
+          "text": "_first.charAt(0) + \".\"   // \"D.\"\n_last.toUpperCase()      // \"LEVI\""
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "קלט ויצירת אובייקט",
+      "text": "איזה קלט יגרום לתוכנית להדפיס את הפלט ‏Bob: 4 ‏nights?",
+      "code": [
+        "public class Guest {\n    private String _name;\n    private int _nights;\n\n    public Guest(String name, int nights) {\n        _name = name;\n        _nights = nights;\n    }\n\n    public String toString() {\n        return _name + \": \" + _nights + \" nights\";\n    }\n}",
+        "import java.util.Scanner;\n\npublic class GuestUser {\n    public static void main(String [] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.next();\n        int nights = in.nextInt();\n        Guest g = new Guest(name, nights);\n        System.out.println(g);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Bob 4"
+        },
+        {
+          "type": "code",
+          "text": "4 Bob"
+        },
+        {
+          "type": "code",
+          "text": "Bob is 4"
+        },
+        {
+          "type": "code",
+          "text": "\"Bob\" 4"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏next קוראת מילה אחת ו-‏nextInt קוראת מספר שלם, לפי הסדר. המירכאות שמקלידים נשמרות כחלק מהשם."
+        },
+        {
+          "type": "code",
+          "text": "Bob     ->  name\n4       ->  nights\n\"Bob\"   ->  name = \"Bob\" with quotes"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "איתור תקלה",
+      "text": "התוכנית צריכה להדפיס ‏Eilat: 31-38 (מהטמפרטורה הנמוכה לגבוהה), אבל היא מדפיסה ‏Eilat: 38-31.\nבאיזו שורה הטעות?",
+      "code": [
+        "public class Forecast {\n    private String _city;\n    private int _min;\n    private int _max;\n\n    public Forecast(String city, int min, int max) {\n        _city = city;\n        _min = min;\n        _max = max;\n    }\n\n    public String toString() {\n        return _city + \": \" + _min + \"-\" + _max;\n    }\n}",
+        "public class ForecastUser {\n    public static void main(String [] args) {\n        Forecast f = new Forecast(\"Eilat\", 38, 31);\n        System.out.println(f);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Forecast f = new Forecast(\"Eilat\", 38, 31);"
+        },
+        {
+          "type": "code",
+          "text": "_min = min;"
+        },
+        {
+          "type": "code",
+          "text": "return _city + \": \" + _min + \"-\" + _max;"
+        },
+        {
+          "type": "code",
+          "text": "public Forecast(String city, int min, int max) {"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המחלקה תקינה: הבנאי מקבל קודם את הנמוכה ואחר כך את הגבוהה. המשתמש שלח את הערכים בסדר הפוך."
+        },
+        {
+          "type": "code",
+          "text": "public Forecast(String city, int min, int max)\nnew Forecast(\"Eilat\", 31, 38);"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "השלמת מחלקה ותוכנית",
+      "text": "השלימו את המחלקה ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "output": "Line 480 to Eilat",
+      "codeLines": [
+        {
+          "before": "public class Bus {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private ",
+          "blank": {
+            "options": [
+              "int _line;",
+              "String _line;",
+              "int line;",
+              "_line;"
+            ],
+            "answer": "int _line;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    private String _dest;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public ",
+          "blank": {
+            "options": [
+              "Bus(int line, String dest) {",
+              "Bus(String dest, int line) {",
+              "bus(int line, String dest) {",
+              "Bus(int _line, String _dest) {"
+            ],
+            "answer": "Bus(int line, String dest) {"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _line = line;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _dest = dest;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "\"Line \" + _line + \" to \" + _dest;",
+              "\"Line _line to _dest\";",
+              "\"Line \" + line + \" to \" + dest;",
+              "\"Line\" + _line + \"to\" + _dest;"
+            ],
+            "answer": "\"Line \" + _line + \" to \" + _dest;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class BusUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Bus b = new Bus(",
+          "blank": {
+            "options": [
+              "480, \"Eilat\");",
+              "480, Eilat);",
+              "\"480\", \"Eilat\");",
+              "480);"
+            ],
+            "answer": "480, \"Eilat\");"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(b);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "לכל תכונה סוג וקו תחתון, הבנאי בשם המחלקה עם פרמטרים לפי סדר הזימון, ו-‏toString משרשרת תכונות עם רווחים."
+        },
+        {
+          "type": "code",
+          "text": "private int _line;\npublic Bus(int line, String dest)\nnew Bus(480, \"Eilat\")"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "תוכנית משתמש עם קלט",
+      "text": "המשתמש מקליד ‏Bob 4.\nהשלימו את התוכנית ‏PetUser כך שתדפיס את הפלט:",
+      "output": "Bob is 4",
+      "codeLines": [
+        "public class Pet {",
+        "    private String _name;",
+        "    private int _age;",
+        "",
+        "    public Pet(String name, int age) {",
+        "        _name = name;",
+        "        _age = age;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \" is \" + _age;",
+        "    }",
+        "}",
+        "---",
+        "import java.util.Scanner;",
+        "",
+        "public class PetUser {",
+        "    public static void main(String [] args) {",
+        "        Scanner in = new Scanner(System.in);",
+        "        String name = in.[[1]]();",
+        "        int age = in.[[2]]();",
+        "        Pet p = new Pet([[3]]);",
+        "        System.out.println(p);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "next",
+            "nextLine",
+            "nextInt",
+            "nextDouble"
+          ],
+          "answer": "next"
+        },
+        {
+          "id": 2,
+          "options": [
+            "nextInt",
+            "next",
+            "nextDouble",
+            "nextLine"
+          ],
+          "answer": "nextInt"
+        },
+        {
+          "id": 3,
+          "options": [
+            "name, age",
+            "age, name",
+            "\"name\", age",
+            "_name, _age"
+          ],
+          "answer": "name, age"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏next קוראת מילה ו-‏nextInt קוראת מספר שלם. את המשתנים שנקראו שולחים לבנאי לפי סדר הפרמטרים שלו."
+        },
+        {
+          "type": "code",
+          "text": "in.next()      // \"Bob\"\nin.nextInt()   // 4\nnew Pet(name, age)"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "טרינרי עם ‏length",
+      "text": "סיסמה חזקה היא סיסמה עם 8 תווים לפחות.\nהשלימו את המחלקה ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "output": "dana: strong\nomer: weak",
+      "codeLines": [
+        {
+          "before": "public class Account {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _user;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _pass;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Account(String user, String pass) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _user = user;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _pass = pass;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _user + \": \" + (",
+          "blank": {
+            "options": [
+              "_pass.length() >= 8",
+              "_pass.length() > 8",
+              "_pass.length >= 8",
+              "pass.length() >= 8"
+            ],
+            "answer": "_pass.length() >= 8"
+          },
+          "after": " ? \"strong\" : \"weak\");"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class AccountUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Account a1 = new Account(\"dana\", \"abcd1234\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Account a2 = ",
+          "blank": {
+            "options": [
+              "new Account(\"omer\", \"qwerty\");",
+              "Account(\"omer\", \"qwerty\");",
+              "new Account(\"qwerty\", \"omer\");",
+              "new Account(omer, qwerty);"
+            ],
+            "answer": "new Account(\"omer\", \"qwerty\");"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(",
+          "blank": {
+            "options": [
+              "a1);",
+              "a2);",
+              "\"a1\");",
+              "a1.toString);"
+            ],
+            "answer": "a1);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(a2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הסיסמה ‏abcd1234 באורך 8 בדיוק, ולכן התנאי צריך לכלול שוויון. ‏length היא שיטה של ‏String וחובה לכתוב אחריה סוגריים."
+        },
+        {
+          "type": "code",
+          "text": "\"abcd1234\".length()   // 8  -> strong\n\"qwerty\".length()     // 6  -> weak"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מעקב משולב",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Team {\n    private String _name;\n    private int _wins;\n    private int _losses;\n\n    public Team(String name, int wins, int losses) {\n        _name = name;\n        _wins = wins;\n        _losses = losses;\n    }\n\n    public String toString() {\n        return _name.toUpperCase() + \" \" + _wins + \"-\" + _losses + \" (\" + _wins * 3 + \" pts)\";\n    }\n}",
+        "public class TeamUser {\n    public static void main(String [] args) {\n        Team t1 = new Team(\"lions\", 5, 2);\n        Team t2 = new Team(\"bears\", 2, 5);\n        System.out.println(t2);\n        System.out.println(t1);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "BEARS 2-5 (6 pts)\nLIONS 5-2 (15 pts)"
+        },
+        {
+          "type": "code",
+          "text": "bears 2-5 (6 pts)\nlions 5-2 (15 pts)"
+        },
+        {
+          "type": "code",
+          "text": "LIONS 5-2 (15 pts)\nBEARS 2-5 (6 pts)"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הכפל מחושב לפני השרשור, ולכן מתקבל מספר הנקודות. ‏toUpperCase משנה את השם לאותיות גדולות, והפלט לפי סדר ההדפסות."
+        },
+        {
+          "type": "code",
+          "text": "_wins * 3            // 2 * 3 = 6\n\"bears\".toUpperCase()  // \"BEARS\""
+        }
+      ]
+    }
+  ]
+}
