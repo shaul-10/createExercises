@@ -17,7 +17,9 @@ What it checks, per question:
 - main, when present: public static void main(String [] args) {
 - a line starting with if / else / } else ends with {
 - one RLM (U+200F) at the start of every Latin run in Hebrew text (topic, text, text2,
-  options); a run is Latin words joined by spaces/ASCII punctuation, e.g. "‏line A"
+  options); a run is Latin words joined by spaces/ASCII punctuation, e.g. "‏line A".
+  A run may open with brackets or quotes, the RLM before them: "‏(end.before(start))".
+  A run that opens with "@" (JavaDoc tags) needs RLM+LRM: "‏‎@param"
 - LRM (U+200E) after a call like Math.abs(x) in Hebrew text
 - Hebrew explanation blocks: 15-25 words (outside 12-30: error; 12-14 or 26-30: warning)
 
@@ -40,6 +42,7 @@ RLM, LRM = "‏", "‎"
 FRAME_MARK = "---"
 MAIN = "public static void main(String [] args) {"
 CLASS = re.compile(r"\bclass\s+([A-Za-z_]\w*)")
+RUN_OPENERS = "@([{\"'"
 CALL = re.compile(r"[A-Za-z_][\w.]*\([^()\n]*\)")
 
 
@@ -87,20 +90,35 @@ def hebrew_field_checks(text, field, err, q):
     if not text or not HEB.search(text):
         return
     # One RLM at the start of every Latin run ("‏line A" is one run: words joined by
-    # spaces or ASCII punctuation, with no Hebrew between them).
+    # spaces or ASCII punctuation, with no Hebrew between them). The run may open with
+    # brackets or quotes: the mark goes before them ("‏(end.before(start))").
+    # A run that opens with "@" needs RLM+LRM ("‏‎@param"): checked in Chromium, with
+    # RLM alone the "@" is shown on the wrong side ("param@"); with LRM after it, right.
     for m in re.finditer(r"[A-Za-z][A-Za-z0-9_.]*", text):
         s = m.start()
         if s > 0 and (text[s - 1].isalnum() or text[s - 1] in "_."):
             continue            # inside a longer token
-        j = s - 1
+        p = s
+        while p > 0 and text[p - 1] in RUN_OPENERS:
+            p -= 1              # brackets, quotes, @ that open the run
+        if p < s and p > 0 and (text[p - 1].isalnum() or text[p - 1] in "_."):
+            continue            # an argument inside a call: abs(x)
+        j = p - 1
         while j >= 0 and text[j] in " \t":
             j -= 1
-        if j >= 0 and j < s - 1 and text[j].isascii() and text[j] not in "\n" and not text[j].isspace():
+        if j >= 0 and j < p - 1 and text[j].isascii() and not text[j].isspace():
             continue            # continues a Latin run after a space
-        if s == 0 or text[s - 1] != RLM:
-            err(f"{q}: {field}: Latin word without RLM before it: {m.group()!r}")
+        word = text[p:m.end()]
+        if "@" in text[p:s]:
+            if text[max(0, p - 2):p] != RLM + LRM:
+                err(f"{q}: {field}: {word!r} needs RLM+LRM before it (RLM alone shows the @ on the wrong side)")
+        elif not (p > 0 and text[p - 1] == RLM) and text[max(0, p - 2):p] != RLM + LRM:
+            err(f"{q}: {field}: Latin word without RLM before it: {word!r}")
     for m in CALL.finditer(text):
-        if text[m.end():m.end() + 1] != LRM:
+        e = m.end()
+        while e < len(text) and text[e] in ")]":
+            e += 1              # the call closes an outer bracket: the LRM may follow it
+        if text[m.end():m.end() + 1] != LRM and text[e:e + 1] != LRM:
             err(f"{q}: {field}: call without LRM after it: {m.group()!r}")
 
 
