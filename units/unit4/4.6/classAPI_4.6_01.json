@@ -64,7 +64,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "רק הערה שנפתחת בסימן /** נכנסת לדף התיעוד. הערה רגילה מיועדת למתכנת בלבד, גם כשיש בה תג כמו ‏return."
+          "text": "רק הערה שנפתחת בסימן /** נכנסת לדף התיעוד. הערה רגילה מיועדת למתכנת בלבד, גם כשיש בה תג כמו ‏‎@return."
         },
         {
           "type": "code",
@@ -74,7 +74,7 @@
     },
     {
       "type": "multichoice",
-      "topic": "התגים ‏author ו-‏version",
+      "topic": "התגים ‏‎@author ו-‏‎@version",
       "text": "דף התיעוד של המחלקה ‏Kettle מציג את הפרטים הבאים.\nאיזו הערה, שנכתבה מעל ההצהרה על המחלקה, יצרה אותו?",
       "code": "Class Kettle\n\nA kettle that boils water.\n\nVersion:\nv-1.2 2026\nAuthor:\nNoa Cohen",
       "options": [
@@ -99,7 +99,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "התג ‏author מציין את כותב המחלקה, והתג ‏version את הגרסה. התגים ‏param ו-‏return שייכים לשיטות, והערה רגילה לא נכנסת לדף."
+          "text": "התג ‏‎@author מציין את כותב המחלקה, והתג ‏‎@version את הגרסה. התגים ‏‎@param ו-‏‎@return שייכים לשיטות, והערה רגילה לא נכנסת לדף."
         },
         {
           "type": "code",
@@ -109,7 +109,7 @@
     },
     {
       "type": "multichoice",
-      "topic": "התגים ‏param ו-‏return",
+      "topic": "התגים ‏‎@param ו-‏‎@return",
       "text": "לפניכם המחלקה ‏Speaker, עם הערת התיעוד של השיטה ‏setVolume.\nאיזו מהשורות בהערה אינה מתאימה לשיטה?",
       "code": "public class Speaker {\n    private int _volume;\n\n    public Speaker() {\n        _volume = 0;\n    }\n\n    /**\n     * Sets the volume of the speaker.\n     * If the value is out of range, the volume is not changed.\n     *\n     * @param volume the new volume, between 0 and 100\n     * @return the new volume\n     */\n    public void setVolume(int volume) {\n        if (volume >= 0 && volume <= 100) {\n            _volume = volume;\n        }\n    }\n}",
       "options": [
@@ -134,7 +134,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "השיטה מוגדרת ‏void ואינה מחזירה ערך, ולכן אין לה תג ‏return. לכל פרמטר כותבים תג ‏param עם שמו."
+          "text": "השיטה מוגדרת ‏void ואינה מחזירה ערך, ולכן אין לה תג ‏‎@return. לכל פרמטר כותבים תג ‏‎@param עם שמו."
         },
         {
           "type": "code",
@@ -418,7 +418,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "אחרי התג ‏param בא שם הפרמטר כפי שהוא בהצהרה, ואחריו התיאור. התג ‏return מתאר את הערך המוחזר, ו-‏author ו-‏version שייכים למחלקה."
+          "text": "אחרי התג ‏‎@param בא שם הפרמטר כפי שהוא בהצהרה, ואחריו התיאור. התג ‏‎@return מתאר את הערך המוחזר, ו-‏‎@author ו-‏‎@version שייכים למחלקה."
         },
         {
           "type": "code",
