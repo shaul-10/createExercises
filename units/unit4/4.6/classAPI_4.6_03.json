@@ -10,26 +10,26 @@
       "options": [
         {
           "type": "code",
-          "text": "@return 15 per hour, at most 60; 0 if hours is 0 or less"
+          "text": "@return PRICE_PER_HOUR per hour, at most MAX_PRICE; 0 if hours is 0 or less"
         },
         {
           "type": "code",
-          "text": "@return 15 per hour, at most 60"
+          "text": "@return PRICE_PER_HOUR per hour, at most MAX_PRICE"
         },
         {
           "type": "code",
-          "text": "@return 15 per hour, at least 60; 0 if hours is 0 or less"
+          "text": "@return PRICE_PER_HOUR per hour, at least MAX_PRICE; 0 if hours is 0 or less"
         },
         {
           "type": "code",
-          "text": "@return 15 per hour, at most 60; -1 if hours is 0 or less"
+          "text": "@return PRICE_PER_HOUR per hour, at most MAX_PRICE; -1 if hours is 0 or less"
         }
       ],
       "answer": 0,
       "explanation": [
         {
           "type": "he",
-          "text": "השיטה מחזירה 0 כשמספר השעות אינו חיובי, ולא יותר מ-60 בכל מקרה. התיעוד צריך לתאר גם את המקרה החריג."
+          "text": "השיטה מחזירה 0 כשמספר השעות אינו חיובי, ולא יותר מ-‏MAX_PRICE. התיעוד מתאר גם את המקרה החריג, ונשען על שמות הקבועים ולא על ערכיהם."
         },
         {
           "type": "code",
@@ -107,7 +107,7 @@
         },
         {
           "type": "code",
-          "text": "new Alarm(25, 30)   // 07:30\nsnooze(10)          // 07:40\nnew Alarm(25, 90)   // 07:00"
+          "text": "new Alarm(25, 30)   // 07:30\nsnooze(10)          // 07:40"
         }
       ]
     },
