@@ -1,0 +1,841 @@
+{
+  "level": "01",
+  "topic": "מחלקה מורכבת — תכונה שהיא אובייקט, בנאי ו-‏toString",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "מהי מחלקה מורכבת",
+      "text": "המחלקה ‏DayTime נכתבה בפרויקט, והמחלקה ‏Concert משתמשת בה.\nאיזו מהתכונות הופכת את ‏Concert למחלקה מורכבת?",
+      "code": "public class Concert {\n    private String _band;\n    private DayTime _start;\n    private int _tickets;\n    private double _price;\n\n    public Concert(String band, int hour, int minute, int tickets, double price) {\n        _band = band;\n        _start = new DayTime(hour, minute);\n        _tickets = tickets;\n        _price = price;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "private DayTime _start;"
+        },
+        {
+          "type": "code",
+          "text": "private double _price;"
+        },
+        {
+          "type": "code",
+          "text": "private int _tickets;"
+        },
+        "אף אחת — כל התכונות בסיסיות"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "מחלקה מורכבת היא מחלקה שלפחות תכונה אחת שלה היא אובייקט. התכונה ‏_start היא אובייקט של המחלקה ‏DayTime."
+        },
+        {
+          "type": "code",
+          "text": "private DayTime _start;    // an object\nprivate int _tickets;      // a primitive value"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הצהרת תכונה שהיא אובייקט",
+      "text": "המחלקה ‏Cruise משתמשת במחלקה ‏DayTime.\nאיזו הצהרה, אם תיכתב במקום ההערה, תאפשר למחלקה ‏Cruise להתקמפל?",
+      "code": "public class Cruise {\n    private String _port;\n    // the declaration of _departure is written here\n\n    public Cruise(String port, int hour, int minute) {\n        _port = port;\n        _departure = new DayTime(hour, minute);\n    }\n\n    public String toString() {\n        return \"Cruise from \" + _port + \" at \" + _departure;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "private DayTime _departure;"
+        },
+        {
+          "type": "code",
+          "text": "private int _departure;"
+        },
+        {
+          "type": "code",
+          "text": "private String _departure;"
+        },
+        {
+          "type": "code",
+          "text": "private DayTime(hour, minute) _departure;"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "סוג התכונה הוא שם המחלקה של האובייקט שנשמר בה. לתכונה מסוג ‏int או ‏String אי אפשר להציב אובייקט ‏DayTime."
+        },
+        {
+          "type": "code",
+          "text": "private DayTime _departure;\n_departure = new DayTime(hour, minute);"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "גישה לתכונה של האובייקט הפנימי",
+      "text": "המחלקה ‏Match משתמשת במחלקה ‏Score.\nאיזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
+      "code": [
+        "public class Score {\n    private int _home;\n    private int _away;\n\n    public Score(int home, int away) {\n        _home = home;\n        _away = away;\n    }\n\n    public String toString() {\n        return _home + \"-\" + _away;\n    }\n}",
+        "public class Match {\n    private String _team;\n    private Score _score;\n\n    public Match(String team, int home, int away) {\n        _team = team;\n        _score = new Score(home, away);\n    }\n\n    public String toString() {\n        // new line here\n        return _team + \" \" + _score;\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "int h = _score._home;"
+        },
+        {
+          "type": "code",
+          "text": "String s = _score.toString();"
+        },
+        {
+          "type": "code",
+          "text": "Score s = new Score(2, 1);"
+        },
+        {
+          "type": "code",
+          "text": "String t = _team;"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "התכונה ‏_home היא ‏private במחלקה ‏Score, ולכן גם המחלקה ‏Match אינה ניגשת אליה. היא מבקשת מהאובייקט להציג את עצמו."
+        },
+        {
+          "type": "code",
+          "text": "_home has private access in Score"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏toString של תכונה שהיא אובייקט",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class DayTime {\n    private int _hour;\n    private int _minute;\n\n    public DayTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Lecture {\n    private String _course;\n    private DayTime _start;\n    private int _room;\n\n    public Lecture(String course, int hour, int minute, int room) {\n        _course = course;\n        _start = new DayTime(hour, minute);\n        _room = room;\n    }\n\n    public String toString() {\n        return \"Lecture \" + _course + \" at \" + _start + \" in room \" + _room;\n    }\n}",
+        "public class LectureUser {\n    public static void main(String [] args) {\n        Lecture lec = new Lecture(\"Java\", 9, 5, 12);\n        System.out.println(lec);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Lecture Java at 09:05 in room 12"
+        },
+        {
+          "type": "code",
+          "text": "Lecture Java at 9:5 in room 12"
+        },
+        {
+          "type": "code",
+          "text": "Lecture Java at DayTime@1b6d3586 in room 12    (the numbers can be different)"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בשרשור של ‏_start מופעלת אוטומטית ‏toString של ‏DayTime. היא זו שמוסיפה את האפס המוביל, לא המחלקה ‏Lecture."
+        },
+        {
+          "type": "code",
+          "text": "_start  ->  _start.toString()  ->  \"09:05\""
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "יצירת האובייקט הפנימי בבנאי",
+      "text": "השלימו את המחלקה כך שהתוכנית תדפיס את הפלט:",
+      "output": "Poster Lion, 40 x 60 cm",
+      "codeLines": [
+        "public class Size {",
+        "    private int _width;",
+        "    private int _height;",
+        "",
+        "    public Size(int width, int height) {",
+        "        _width = width;",
+        "        _height = height;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _width + \" x \" + _height;",
+        "    }",
+        "}",
+        "---",
+        "public class Poster {",
+        "    private String _title;",
+        "    private Size _size;",
+        "",
+        "    public Poster(String title, [[1]]) {",
+        "        _title = title;",
+        "        _size = [[2]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"Poster \" + _title + \", \" + _size + \" cm\";",
+        "    }",
+        "}",
+        "---",
+        "public class PosterUser {",
+        "    public static void main(String [] args) {",
+        "        Poster p = new Poster(\"Lion\", 40, 60);",
+        "        System.out.println(p);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "int width, int height",
+            "int width, height",
+            "Size size",
+            "width, height"
+          ],
+          "answer": "int width, int height"
+        },
+        {
+          "id": 2,
+          "options": [
+            "new Size(width, height)",
+            "Size(width, height)",
+            "new Size(height, width)",
+            "new Size()"
+          ],
+          "answer": "new Size(width, height)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי מקבל ערכים בסיסיים ויוצר מהם את התכונה בעזרת ‏new. סדר הארגומנטים הוא הסדר של הבנאי של ‏Size."
+        },
+        {
+          "type": "code",
+          "text": "_size = new Size(width, height);   // 40 x 60"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "כמה אובייקטים נוצרים",
+      "text": "כמה אובייקטים של המחלקות ‏Meeting ו-‏DayTime נוצרים בתוכנית בסך הכול?",
+      "code": [
+        "public class DayTime {\n    private int _hour;\n    private int _minute;\n\n    public DayTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Meeting {\n    private String _subject;\n    private DayTime _start;\n\n    public Meeting(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new DayTime(hour, minute);\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
+        "public class MeetingUser {\n    public static void main(String [] args) {\n        Meeting m1 = new Meeting(\"Budget\", 10, 30);\n        Meeting m2 = new Meeting(\"Design\", 14, 0);\n        System.out.println(m1);\n        System.out.println(m2);\n    }\n}"
+      ],
+      "options": [
+        "ארבעה",
+        "שניים",
+        "שלושה",
+        "אחד"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל זימון של הבנאי של ‏Meeting יוצר בתוכו אובייקט ‏DayTime חדש. לכן לכל פגישה יש שעת התחלה משלה."
+        },
+        {
+          "type": "code",
+          "text": "new Meeting(...)   // + new DayTime(10, 30)\nnew Meeting(...)   // + new DayTime(14, 0)"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "השלמת ‏toString",
+      "text": "השלימו את השיטה ‏toString כך שהתוכנית תדפיס את הפלט:",
+      "output": "Shuttle to Airport at 06:45, 14 seats",
+      "codeLines": [
+        {
+          "before": "public class DayTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Shuttle {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _stop;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private DayTime _dep;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _seats;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Shuttle(String stop, int hour, int minute, int seats) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _stop = stop;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _dep = new DayTime(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _seats = seats;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        String s = \"Shuttle to \" + _stop + \" at \" + ",
+          "blank": {
+            "options": [
+              "_dep;",
+              "dep;",
+              "\"_dep\";",
+              "DayTime;"
+            ],
+            "answer": "_dep;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        return s + \", \" + ",
+          "blank": {
+            "options": [
+              "_seats + \" seats\";",
+              "\"_seats seats\";",
+              "seats + \" seats\";",
+              "_seats + seats;"
+            ],
+            "answer": "_seats + \" seats\";"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ShuttleUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shuttle sh = new Shuttle(\"Airport\", 6, 45, 14);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(sh);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "התכונה ‏_dep משורשרת כמו כל תכונה, ו-‏toString שלה מופעלת אוטומטית. הפרמטרים של הבנאי אינם מוכרים בתוך ‏toString."
+        },
+        {
+          "type": "code",
+          "text": "\"Shuttle to Airport at \" + _dep   // _dep.toString() = \"06:45\""
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "שימוש במחלקה מורכבת",
+      "text": "השלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "Sunset (50 x 70)",
+      "codeLines": [
+        "public class Size {",
+        "    private int _width;",
+        "    private int _height;",
+        "",
+        "    public Size(int width, int height) {",
+        "        _width = width;",
+        "        _height = height;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _width + \" x \" + _height;",
+        "    }",
+        "}",
+        "---",
+        "public class Painting {",
+        "    private String _name;",
+        "    private Size _size;",
+        "",
+        "    public Painting(String name, int width, int height) {",
+        "        _name = name;",
+        "        _size = new Size(width, height);",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \" (\" + _size + \")\";",
+        "    }",
+        "}",
+        "---",
+        "public class PaintingUser {",
+        "    public static void main(String [] args) {",
+        "        [[1]] p = [[2]];",
+        "        System.out.println([[3]]);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "Painting",
+            "Size",
+            "String",
+            "painting"
+          ],
+          "answer": "Painting"
+        },
+        {
+          "id": 2,
+          "options": [
+            "new Painting(\"Sunset\", 50, 70)",
+            "new Painting(\"Sunset\", 70, 50)",
+            "Painting(\"Sunset\", 50, 70)",
+            "new Painting(50, 70, \"Sunset\")"
+          ],
+          "answer": "new Painting(\"Sunset\", 50, 70)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "p",
+            "\"p\"",
+            "p._size",
+            "p.Size"
+          ],
+          "answer": "p"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המשתמש מעביר לבנאי ערכים בסיסיים לפי סדר הפרמטרים, ואינו יוצר בעצמו את ‏Size. הדפסת ‏p מפעילה את ‏toString של ‏Painting."
+        },
+        {
+          "type": "code",
+          "text": "Painting p = new Painting(\"Sunset\", 50, 70);"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "השלמת מחלקה מורכבת ומשתמש",
+      "text": "השלימו את המחלקה ואת התוכנית כך שתדפיס את הפלט:",
+      "output": "Derby in Haifa: 2-1",
+      "codeLines": [
+        "public class Score {",
+        "    private int _home;",
+        "    private int _away;",
+        "",
+        "    public Score(int home, int away) {",
+        "        _home = home;",
+        "        _away = away;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _home + \"-\" + _away;",
+        "    }",
+        "}",
+        "---",
+        "public class Derby {",
+        "    private String _city;",
+        "    private Score _result;",
+        "",
+        "    public Derby(String city, int home, int away) {",
+        "        _city = city;",
+        "        _result = [[1]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"Derby in \" + _city + \": \" + [[2]];",
+        "    }",
+        "}",
+        "---",
+        "public class DerbyUser {",
+        "    public static void main(String [] args) {",
+        "        Derby d = new Derby([[3]]);",
+        "        System.out.println(d);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "new Score(home, away)",
+            "new Score(away, home)",
+            "new Score()",
+            "Score(home, away)"
+          ],
+          "answer": "new Score(home, away)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_result",
+            "_city",
+            "home + \"-\" + away",
+            "result"
+          ],
+          "answer": "_result"
+        },
+        {
+          "id": 3,
+          "options": [
+            "\"Haifa\", 2, 1",
+            "2, 1, \"Haifa\"",
+            "\"Haifa\", \"2-1\"",
+            "\"Haifa: 2-1\""
+          ],
+          "answer": "\"Haifa\", 2, 1"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המשתמש שולח שני מספרים, והבנאי של ‏Derby יוצר מהם את ‏Score. ב-‏toString משרשרים את התכונה ‏_result, כי הפרמטרים אינם מוכרים שם."
+        },
+        {
+          "type": "code",
+          "text": "new Derby(\"Haifa\", 2, 1)   // _result = new Score(2, 1)  ->  \"2-1\""
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "השלמת מחלקה מורכבת",
+      "text": "השלימו את המחלקה כך שהתוכנית תדפיס את הפלט:",
+      "output": "Pottery at 10:15 (3 hours)",
+      "codeLines": [
+        {
+          "before": "public class DayTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Workshop {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _topic;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private ",
+          "blank": {
+            "options": [
+              "DayTime _start;",
+              "int _start;",
+              "String _start;",
+              "DayTime(hour, minute) _start;"
+            ],
+            "answer": "DayTime _start;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    private int _hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Workshop(String topic, int hour, int minute, int hours) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _topic = topic;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_start = new DayTime(hour, minute);",
+              "_start = new DayTime(minute, hour);",
+              "_start = DayTime(hour, minute);",
+              "_start = new DayTime();"
+            ],
+            "answer": "_start = new DayTime(hour, minute);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _hours = hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_topic + \" at \" + _start + \" (\" + _hours + \" hours)\";",
+              "_topic + \" at \" + \"_start\" + \" (\" + _hours + \" hours)\";",
+              "_topic + \" at \" + hour + \":\" + minute + \" (\" + _hours + \" hours)\";",
+              "_topic + \" at \" + _start.toString + \" (\" + _hours + \" hours)\";"
+            ],
+            "answer": "_topic + \" at \" + _start + \" (\" + _hours + \" hours)\";"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class WorkshopUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Workshop w = new Workshop(\"Pottery\", 10, 15, 3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(w);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "התכונה מוגדרת מסוג ‏DayTime, הבנאי יוצר אותה בעזרת ‏new מהשעה והדקה בסדר הנכון, ו-‏toString משרשרת אותה."
+        },
+        {
+          "type": "code",
+          "text": "private DayTime _start;\n_start = new DayTime(hour, minute);   // 10:15"
+        }
+      ]
+    }
+  ]
+}
