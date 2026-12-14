@@ -1,0 +1,535 @@
+{
+  "level": "01",
+  "topic": "ממשק משתמש ‏API — הערות תיעוד ושימוש במחלקה",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "רכיבי ה-‏API",
+      "text": "לפניכם המחלקה ‏Lamp.\nאיזה מהרכיבים הבאים לא יופיע בדף התיעוד של המחלקה?",
+      "code": "public class Lamp {\n    public static final int MAX_WATTS = 100;\n    private int _watts;\n\n    public Lamp(int watts) {\n        if (validWatts(watts)) {\n            _watts = watts;\n        } else {\n            _watts = MAX_WATTS;\n        }\n    }\n\n    public int getWatts() {\n        return _watts;\n    }\n\n    private boolean validWatts(int watts) {\n        return watts > 0 && watts <= MAX_WATTS;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "private boolean validWatts(int watts)"
+        },
+        {
+          "type": "code",
+          "text": "public static final int MAX_WATTS"
+        },
+        {
+          "type": "code",
+          "text": "public Lamp(int watts)"
+        },
+        {
+          "type": "code",
+          "text": "public int getWatts()"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "דף התיעוד מציג רק את הרכיבים שהוגדרו ‏public. שיטת העזר והתכונה הן ‏private, ולכן הן חלק מהמימוש ולא מהממשק."
+        },
+        {
+          "type": "code",
+          "text": "private  -> hidden from the user\npublic   -> in the API"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הערת תיעוד",
+      "text": "לפניכם המחלקה ‏Cake.\nאיזו מההערות הבאות, אם תיכתב מעל השיטה ‏getPrice, תופיע בדף התיעוד של המחלקה?",
+      "code": "public class Cake {\n    private double _price;\n\n    public Cake(double price) {\n        _price = price;\n    }\n\n    public double getPrice() {\n        return _price;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "/** Returns the price. */"
+        },
+        {
+          "type": "code",
+          "text": "/* Returns the price. */"
+        },
+        {
+          "type": "code",
+          "text": "// Returns the price."
+        },
+        {
+          "type": "code",
+          "text": "/* @return the price */"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "רק הערה שנפתחת בסימן /** נכנסת לדף התיעוד. הערה רגילה מיועדת למתכנת בלבד, גם כשיש בה תג כמו ‏‎@return."
+        },
+        {
+          "type": "code",
+          "text": "/** ... */   // documentation\n/* ... */    // regular comment\n// ...       // regular comment"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "התגים ‏‎@author ו-‏‎@version",
+      "text": "דף התיעוד של המחלקה ‏Kettle מציג את הפרטים הבאים.\nאיזו הערה, שנכתבה מעל ההצהרה על המחלקה, יצרה אותו?",
+      "code": "Class Kettle\n\nA kettle that boils water.\n\nVersion:\nv-1.2 2026\nAuthor:\nNoa Cohen",
+      "options": [
+        {
+          "type": "code",
+          "text": "/** A kettle that boils water.\n * @author Noa Cohen\n * @version v-1.2 2026 */"
+        },
+        {
+          "type": "code",
+          "text": "/** A kettle that boils water.\n * @author v-1.2 2026\n * @version Noa Cohen */"
+        },
+        {
+          "type": "code",
+          "text": "/** A kettle that boils water.\n * @param Noa Cohen\n * @return v-1.2 2026 */"
+        },
+        {
+          "type": "code",
+          "text": "/* A kettle that boils water.\n * @author Noa Cohen\n * @version v-1.2 2026 */"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "התג ‏‎@author מציין את כותב המחלקה, והתג ‏‎@version את הגרסה. התגים ‏‎@param ו-‏‎@return שייכים לשיטות, והערה רגילה לא נכנסת לדף."
+        },
+        {
+          "type": "code",
+          "text": "@author  -> Author:\n@version -> Version:"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "התגים ‏‎@param ו-‏‎@return",
+      "text": "לפניכם המחלקה ‏Speaker, עם הערת התיעוד של השיטה ‏setVolume.\nאיזו מהשורות בהערה אינה מתאימה לשיטה?",
+      "code": "public class Speaker {\n    private int _volume;\n\n    public Speaker() {\n        _volume = 0;\n    }\n\n    /**\n     * Sets the volume of the speaker.\n     * If the value is out of range, the volume is not changed.\n     *\n     * @param volume the new volume, between 0 and 100\n     * @return the new volume\n     */\n    public void setVolume(int volume) {\n        if (volume >= 0 && volume <= 100) {\n            _volume = volume;\n        }\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "@return the new volume"
+        },
+        {
+          "type": "code",
+          "text": "@param volume the new volume, between 0 and 100"
+        },
+        {
+          "type": "code",
+          "text": "Sets the volume of the speaker."
+        },
+        {
+          "type": "code",
+          "text": "If the value is out of range, the volume is not changed."
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השיטה מוגדרת ‏void ואינה מחזירה ערך, ולכן אין לה תג ‏‎@return. לכל פרמטר כותבים תג ‏‎@param עם שמו."
+        },
+        {
+          "type": "code",
+          "text": "public void setVolume(int volume)   // no return value"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "המחלקה כמוצר",
+      "text": "המחלקה ‏Drone נכתבה ותועדה בפרויקט אחר.\nאיזה קובץ צריך להעתיק לתיקיית פרויקט חדש כדי להשתמש בה, בלי גישה לקוד שלה?",
+      "code": null,
+      "options": [
+        "Drone.class",
+        "Drone.java",
+        "Drone.html",
+        "DroneUser.class"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הקומפילציה יוצרת את ‏Drone.class, קובץ ההרצה של המחלקה. הוא מספיק לשימוש בה, והקוד ב-‏Drone.java נשאר אצל המתכנת שכתב אותה."
+        },
+        {
+          "type": "code",
+          "text": "Drone.java   // source code\nDrone.class  // compiled class\nDrone.html   // documentation page"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שימוש לפי ‏API",
+      "text": "המחלקה ‏Bottle מוצגת רק דרך התיעוד שלה.\nמה יהיה הפלט של התוכנית?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A water bottle with a fixed capacity, in ml.\n */\npublic class Bottle {\n    /**\n     * Constructs an empty bottle with the given capacity.\n     * @param capacity the capacity of the bottle in ml\n     */\n    public Bottle(int capacity) { ... }\n\n    /**\n     * Adds water to the bottle.\n     * @param ml the amount of water to add, in ml\n     */\n    public void fill(int ml) { ... }\n\n    /**\n     * Returns the amount of water in the bottle.\n     * @return the amount of water in ml\n     */\n    public int getAmount() { ... }\n}",
+        "public class BottleUser {\n    public static void main(String [] args) {\n        Bottle b = new Bottle(750);\n        b.fill(200);\n        b.fill(100);\n        System.out.println(\"amount \" + b.getAmount());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "amount 300"
+        },
+        {
+          "type": "code",
+          "text": "amount 100"
+        },
+        {
+          "type": "code",
+          "text": "amount 750"
+        },
+        {
+          "type": "code",
+          "text": "amount 1050"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "לפי התיעוד, הבקבוק נוצר ריק, ו-‏fill מוסיפה מים לכמות שכבר יש בו. הקיבולת 750 אינה כמות המים שבבקבוק."
+        },
+        {
+          "type": "code",
+          "text": "new Bottle(750)   // amount = 0\nfill(200)         // amount = 200\nfill(100)         // amount = 300"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "קבוע ב-‏API",
+      "text": "המחלקה ‏Elevator מוצגת רק דרך התיעוד שלה.\nאיזו מהשורות הבאות, אם תיכתב במקום ההערה ‏new line here, תדפיס את הקומה העליונה בבניין?",
+      "code": [
+        "// API only - the code is not given\n/**\n * An elevator in a building with floors from MIN_FLOOR to MAX_FLOOR.\n */\npublic class Elevator {\n    /** The lowest floor */\n    public static final int MIN_FLOOR = 0;\n    /** The highest floor */\n    public static final int MAX_FLOOR = 12;\n\n    /**\n     * Constructs an elevator at the given floor.\n     * @param floor the floor of the elevator\n     */\n    public Elevator(int floor) { ... }\n\n    /**\n     * Returns the current floor.\n     * @return the current floor\n     */\n    public int getFloor() { ... }\n}",
+        "public class ElevatorUser {\n    public static void main(String [] args) {\n        Elevator e = new Elevator(3);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "System.out.println(Elevator.MAX_FLOOR);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(MAX_FLOOR);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(e.getMaxFloor());"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(e.getFloor());"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הקבוע מוגדר ‏public static ולכן חשוף למשתמש. מחוץ למחלקה פונים אליו דרך שם המחלקה. השיטה ‏getMaxFloor אינה מופיעה ב-‏API."
+        },
+        {
+          "type": "code",
+          "text": "Elevator.MAX_FLOOR   // 12\ne.getFloor()         // 3, current floor"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "זימון לפי ‏API",
+      "text": "המחלקה ‏Fan מוצגת רק דרך התיעוד שלה.\nהשלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "speed 4",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A fan with speeds from 1 to 5.",
+        " */",
+        "public class Fan {",
+        "    /**",
+        "     * Constructs a fan with the given speed.",
+        "     * @param speed the speed of the fan (1-5)",
+        "     */",
+        "    public Fan(int speed) { ... }",
+        "",
+        "    /**",
+        "     * Raises the speed by 1. If the speed is 5, it does not change.",
+        "     */",
+        "    public void faster() { ... }",
+        "",
+        "    /**",
+        "     * Returns the speed of the fan.",
+        "     * @return the speed of the fan",
+        "     */",
+        "    public int getSpeed() { ... }",
+        "}",
+        "---",
+        "public class FanUser {",
+        "    public static void main(String [] args) {",
+        "        Fan f = [[1]];",
+        "        [[2]];",
+        "        f.faster();",
+        "        System.out.println(\"speed \" + [[3]]);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "new Fan(2)",
+            "Fan(2)",
+            "new Fan()",
+            "new Fan(1)"
+          ],
+          "answer": "new Fan(2)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "f.faster()",
+            "Fan.faster()",
+            "faster()",
+            "f.getSpeed()"
+          ],
+          "answer": "f.faster()"
+        },
+        {
+          "id": 3,
+          "options": [
+            "f.getSpeed()",
+            "f.getSpeed",
+            "f._speed",
+            "f"
+          ],
+          "answer": "f.getSpeed()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "יוצרים אובייקט עם ‏new ובנאי מה-‏API, ומזמנים שיטה דרך האובייקט, עם סוגריים. מהירות 2 ושתי הגברות נותנות 4."
+        },
+        {
+          "type": "code",
+          "text": "Fan f = new Fan(2);   // speed 2\nf.faster();           // speed 3\nf.faster();           // speed 4"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "השלמת הערת תיעוד",
+      "text": "השלימו את הערת התיעוד של השיטה ‏addPoints כך שדף התיעוד יציג את הפרטים הבאים:",
+      "output": "Parameters:\npoints - the number of points to add\nReturns:\nthe new score",
+      "codeLines": [
+        {
+          "before": "public class Scoreboard {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _score;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Adds points to the score.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     *",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * ",
+          "blank": {
+            "options": [
+              "@param points",
+              "@param int",
+              "@return points",
+              "@param addPoints"
+            ],
+            "answer": "@param points"
+          },
+          "after": " the number of points to add"
+        },
+        {
+          "before": "     * ",
+          "blank": {
+            "options": [
+              "@return the new score",
+              "@param score the new score",
+              "@version the new score",
+              "@author the new score"
+            ],
+            "answer": "@return the new score"
+          },
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int addPoints(int points) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _score = _score + points;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _score;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "אחרי התג ‏‎@param בא שם הפרמטר כפי שהוא בהצהרה, ואחריו התיאור. התג ‏‎@return מתאר את הערך המוחזר, ו-‏‎@author ו-‏‎@version שייכים למחלקה."
+        },
+        {
+          "type": "code",
+          "text": "@param points the number of points to add\n@return the new score"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "בחירת שיטה לפי ‏API",
+      "text": "המחלקה ‏Thermostat מוצגת רק דרך התיעוד שלה.\nהשלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "set to 24 C\ndegrees 21",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A thermostat that keeps a room at a set temperature.",
+        " */",
+        "public class Thermostat {",
+        "    /**",
+        "     * Constructs a thermostat set to the given degrees.",
+        "     * @param degrees the temperature to set, in degrees Celsius",
+        "     */",
+        "    public Thermostat(int degrees) { ... }",
+        "",
+        "    /**",
+        "     * Raises the set temperature.",
+        "     * @param by the number of degrees to add",
+        "     */",
+        "    public void raise(int by) { ... }",
+        "",
+        "    /**",
+        "     * Lowers the set temperature.",
+        "     * @param by the number of degrees to subtract",
+        "     */",
+        "    public void lower(int by) { ... }",
+        "",
+        "    /**",
+        "     * Returns the set temperature.",
+        "     * @return the set temperature in degrees Celsius",
+        "     */",
+        "    public int getDegrees() { ... }",
+        "",
+        "    /**",
+        "     * Returns a string in the form \"set to 22 C\".",
+        "     * @return a string that describes the thermostat",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class ThermostatUser {",
+        "    public static void main(String [] args) {",
+        "        Thermostat th = new Thermostat(22);",
+        "        [[1]];",
+        "        System.out.println([[2]]);",
+        "        [[3]];",
+        "        System.out.println(\"degrees \" + [[4]]);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "th.raise(2)",
+            "th.lower(2)",
+            "th.raise(24)",
+            "th.getDegrees() + 2"
+          ],
+          "answer": "th.raise(2)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "th",
+            "th.getDegrees()",
+            "\"th\"",
+            "th.raise(2)"
+          ],
+          "answer": "th"
+        },
+        {
+          "id": 3,
+          "options": [
+            "th.lower(3)",
+            "th.lower(21)",
+            "th.raise(3)",
+            "th.getDegrees() - 3"
+          ],
+          "answer": "th.lower(3)"
+        },
+        {
+          "id": 4,
+          "options": [
+            "th.getDegrees()",
+            "th",
+            "th.getDegrees",
+            "th.lower(1)"
+          ],
+          "answer": "th.getDegrees()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "לפי התיעוד, ‏raise מוסיפה מעלות ו-‏lower מפחיתה. הדפסת האובייקט מפעילה את ‏toString, ו-‏getDegrees מחזירה מספר בלבד."
+        },
+        {
+          "type": "code",
+          "text": "th.raise(2);   // 24\nth.lower(3);   // 21"
+        }
+      ]
+    }
+  ]
+}

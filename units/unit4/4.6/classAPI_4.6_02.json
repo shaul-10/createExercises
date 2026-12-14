@@ -1,0 +1,987 @@
+{
+  "level": "02",
+  "topic": "ממשק משתמש ‏API — קריאת תיעוד, ברירות מחדל וגבולות",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "ברירת מחדל לפי התיעוד",
+      "text": "המחלקה ‏Oven מוצגת רק דרך התיעוד שלה.\nמה יהיה הפלט של התוכנית?",
+      "code": [
+        "// API only - the code is not given\n/**\n * An oven with a set temperature, in degrees Celsius.\n */\npublic class Oven {\n    /** The lowest temperature */\n    public static final int MIN_DEGREES = 50;\n    /** The highest temperature */\n    public static final int MAX_DEGREES = 250;\n    /** Default temperature */\n    public static final int DEF_DEGREES = 180;\n\n    /**\n     * Constructs an oven with the given temperature.\n     * @param degrees the temperature, between MIN_DEGREES and MAX_DEGREES.\n     * If the value is out of range, the temperature is set to DEF_DEGREES\n     */\n    public Oven(int degrees) { ... }\n\n    /**\n     * Returns the temperature of the oven.\n     * @return the temperature in degrees Celsius\n     */\n    public int getDegrees() { ... }\n}",
+        "public class OvenUser {\n    public static void main(String [] args) {\n        Oven o = new Oven(300);\n        System.out.println(\"degrees \" + o.getDegrees());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "degrees 180"
+        },
+        {
+          "type": "code",
+          "text": "degrees 250"
+        },
+        {
+          "type": "code",
+          "text": "degrees 300"
+        },
+        {
+          "type": "code",
+          "text": "degrees 0"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "לפי התיעוד, ערך מחוץ לטווח מוחלף בברירת המחדל ‏DEF_DEGREES, ולא בגבול העליון. את ערכה מוצאים ברשימת הקבועים."
+        },
+        {
+          "type": "code",
+          "text": "new Oven(300)    // out of range\ngetDegrees()     // DEF_DEGREES = 180"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "קלט לא חוקי לשיטה",
+      "text": "המחלקה ‏Printer מוצגת רק דרך התיעוד שלה.\nהשלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "copies 99",
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A printer that prints a number of copies.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class Printer {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The largest number of copies */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_COPIES = 99;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a printer set to 1 copy.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Printer() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Sets the number of copies.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param copies the number of copies, between 1 and MAX_COPIES.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * If the value is out of range, the number of copies is not changed",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setCopies(int copies) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the number of copies.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the number of copies",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getCopies() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class PrinterUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Printer p = new Printer();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        p.setCopies(",
+          "blank": {
+            "options": [
+              "99);",
+              "100);",
+              "0);",
+              "98);"
+            ],
+            "answer": "99);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"copies \" + ",
+          "blank": {
+            "options": [
+              "p.getCopies());",
+              "p);",
+              "p.copies);",
+              "\"p.getCopies()\");"
+            ],
+            "answer": "p.getCopies());"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏MAX_COPIES הוא 99, והגבול כלול בטווח. ערך מחוץ לטווח לא משנה את מספר העותקים, ולכן 100 היה משאיר 1."
+        },
+        {
+          "type": "code",
+          "text": "p.setCopies(99);    // copies = 99\np.setCopies(100);   // ignored, copies = 1"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "תיעוד לבנאי",
+      "text": "השלימו את הערת התיעוד של הבנאי כך שתתאים לקוד, ושהפרמטר יופיע בדף התיעוד.",
+      "codeLines": [
+        {
+          "before": "public class Pool {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The largest depth */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_DEPTH = 5;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** Default depth */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_DEPTH = 2;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _depth;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a pool with the given depth, in meters.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     *",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * ",
+          "blank": {
+            "options": [
+              "@param depth",
+              "@param _depth",
+              "@return depth",
+              "@param int"
+            ],
+            "answer": "@param depth"
+          },
+          "after": " the depth of the pool, between 1 and MAX_DEPTH."
+        },
+        {
+          "before": "     * ",
+          "blank": {
+            "options": [
+              "If the value is out of range, the depth is set to DEF_DEPTH.",
+              "If the value is out of range, the depth is set to MAX_DEPTH.",
+              "If the value is out of range, the depth is set to 0.",
+              "If the value is out of range, the depth is not changed."
+            ],
+            "answer": "If the value is out of range, the depth is set to DEF_DEPTH."
+          },
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Pool(int depth) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (depth >= 1 && depth <= MAX_DEPTH) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _depth = depth;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _depth = DEF_DEPTH;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the depth of the pool.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the depth in meters",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getDepth() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _depth;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שם הפרמטר בתג ‏‎@param הוא השם שבהצהרה, לא שם התכונה. בקלט לא חוקי הבנאי מציב את ‏DEF_DEPTH, וזה מה שהמשתמש צריך לדעת."
+        },
+        {
+          "type": "code",
+          "text": "@param depth   // the parameter, not _depth\nnew Pool(9)    // depth = DEF_DEPTH = 2"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מה ‏‏private חוסם",
+      "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
+      "code": [
+        "public class Shelf {\n    public static final int MAX_BOOKS = 30;\n    private int _books;\n\n    public Shelf(int books) {\n        if (validBooks(books)) {\n            _books = books;\n        } else {\n            _books = 0;\n        }\n    }\n\n    public int getBooks() {\n        return _books;\n    }\n\n    public void addBooks(int count) {\n        if (validBooks(_books + count)) {\n            _books = _books + count;\n        }\n    }\n\n    private boolean validBooks(int books) {\n        return books >= 0 && books <= MAX_BOOKS;\n    }\n}",
+        "public class ShelfUser {\n    public static void main(String [] args) {\n        Shelf s = new Shelf(12);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "s.validBooks(5);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(Shelf.MAX_BOOKS);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(s.getBooks());"
+        },
+        {
+          "type": "code",
+          "text": "s.addBooks(2);"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏validBooks מוגדרת ‏private, ולכן אפשר לזמן אותה רק מתוך המחלקה ‏Shelf. היא שיטת עזר, ואינה חלק מה-‏API."
+        },
+        {
+          "type": "code",
+          "text": "s.validBooks(5);   // error: validBooks(int) has private access in Shelf"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הערה שגויה וקומפילציה",
+      "text": "בהערת התיעוד של הבנאי כתוב שם פרמטר שונה מהשם שבהצהרה.\nמה יקרה כשנקמפל ונריץ את התוכנית?",
+      "code": [
+        "public class Microwave {\n    private int _seconds;\n\n    /**\n     * Constructs a microwave set to the given time.\n     * @param seconds the time in seconds\n     */\n    public Microwave(int secs) {\n        _seconds = secs;\n    }\n\n    /**\n     * Returns the time of the microwave.\n     * @return the time in seconds\n     */\n    public int getSeconds() {\n        return _seconds;\n    }\n}",
+        "public class MicrowaveUser {\n    public static void main(String [] args) {\n        Microwave m = new Microwave(90);\n        System.out.println(\"time \" + m.getSeconds());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "time 90"
+        },
+        "שגיאת קומפילציה בגלל שם הפרמטר בהערה",
+        "שגיאה בזמן ריצה",
+        {
+          "type": "code",
+          "text": "time 0"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המהדר מתעלם מהערות, ולכן התוכנית מתקמפלת ורצה. הטעות תופיע רק בדף התיעוד, שבו המשתמש יראה שם פרמטר שגוי."
+        },
+        {
+          "type": "code",
+          "text": "@param seconds    // the parameter is secs\njavac   -> compiles\njavadoc -> error: @param name not found"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "בחירת העמסה מה-‏API",
+      "text": "המחלקה ‏Watch מוצגת רק דרך התיעוד שלה.\nהשלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "start 08:45\nend 10:15",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time of day on a 24-hour clock, shown as HH:MM.",
+        " */",
+        "public class Watch {",
+        "    /**",
+        "     * Constructs a watch with the given time.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public Watch(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Returns a new Watch that is the given number of minutes later.",
+        "     * After 23:59 the time continues from 00:00.",
+        "     * @param minutes the number of minutes to add (0 or more)",
+        "     * @return a new Watch, minutes later",
+        "     */",
+        "    public Watch getLater(int minutes) { ... }",
+        "",
+        "    /**",
+        "     * Returns a new Watch that is the given hours and minutes later.",
+        "     * After 23:59 the time continues from 00:00.",
+        "     * @param hours the number of hours to add (0 or more)",
+        "     * @param minutes the number of minutes to add (0 or more)",
+        "     * @return a new Watch, hours and minutes later",
+        "     */",
+        "    public Watch getLater(int hours, int minutes) { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class WatchUser {",
+        "    public static void main(String [] args) {",
+        "        Watch w = new Watch(8, 45);",
+        "        Watch end = [[1]];",
+        "        System.out.println(\"start \" + w);",
+        "        System.out.println(\"end \" + [[2]]);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "w.getLater(1, 30)",
+            "w.getLater(130)",
+            "w.getLater(30, 1)",
+            "w.getLater(1.30)"
+          ],
+          "answer": "w.getLater(1, 30)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "end",
+            "w",
+            "\"end\"",
+            "end.getLater()"
+          ],
+          "answer": "end"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ב-‏API שתי שיטות בשם ‏getLater. עם פרמטר אחד הוא מספר דקות, ועם שניים — שעות ואחר כך דקות, לפי הסדר בהצהרה."
+        },
+        {
+          "type": "code",
+          "text": "w.getLater(1, 30)   // 10:15\nw.getLater(90)      // 10:15 too\nw.getLater(130)     // 10:55"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "קבוע וברירת מחדל",
+      "text": "המחלקה ‏Locker מוצגת רק דרך התיעוד שלה.\nהשלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "open true",
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A locker that opens with a four-digit code.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class Locker {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The smallest code */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_CODE = 1000;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The largest code */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_CODE = 9999;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** Default code */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_CODE = 1234;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a locker with the given code.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param code the code, between MIN_CODE and MAX_CODE.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * If the value is out of range, the code is set to DEF_CODE",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Locker(int code) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether the given code opens the locker.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param code the code to try",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if the code is the code of the locker, false otherwise",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean open(int code) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class LockerUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Locker l = new Locker(12345);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        boolean ok = ",
+          "blank": {
+            "options": [
+              "l.open(Locker.DEF_CODE);",
+              "l.open(12345);",
+              "l.open(DEF_CODE);",
+              "l.open(Locker.MAX_CODE);"
+            ],
+            "answer": "l.open(Locker.DEF_CODE);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"open \" + ",
+          "blank": {
+            "options": [
+              "ok);",
+              "\"ok\");",
+              "l);",
+              "l.open);"
+            ],
+            "answer": "ok);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הקוד 12345 מחוץ לטווח, ולכן לפי התיעוד נקבע ‏DEF_CODE. מחוץ למחלקה פונים לקבוע דרך שם המחלקה."
+        },
+        {
+          "type": "code",
+          "text": "new Locker(12345)         // code = DEF_CODE\nl.open(Locker.DEF_CODE)   // true\nl.open(12345)             // false"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "מימוש לפי התיעוד",
+      "text": "השלימו את הבנאי של ‏Dimmer כך שיתנהג לפי הערת התיעוד, והתוכנית תדפיס את הפלט:",
+      "output": "a 10\nb 3\nc 0",
+      "codeLines": [
+        "/**",
+        " * A light dimmer with levels from MIN_LEVEL to MAX_LEVEL.",
+        " */",
+        "public class Dimmer {",
+        "    /** The lowest level */",
+        "    public static final int MIN_LEVEL = 0;",
+        "    /** The highest level */",
+        "    public static final int MAX_LEVEL = 10;",
+        "    /** Default level */",
+        "    public static final int DEF_LEVEL = 3;",
+        "    private int _level;",
+        "",
+        "    /**",
+        "     * Constructs a dimmer with the given level.",
+        "     * @param level the level, between MIN_LEVEL and MAX_LEVEL.",
+        "     * If the value is out of range, the level is set to DEF_LEVEL",
+        "     */",
+        "    public Dimmer(int level) {",
+        "        if ([[1]]) {",
+        "            _level = level;",
+        "        } else {",
+        "            [[2]];",
+        "        }",
+        "    }",
+        "",
+        "    /**",
+        "     * Returns the level of the dimmer.",
+        "     * @return the level",
+        "     */",
+        "    public int getLevel() {",
+        "        return _level;",
+        "    }",
+        "}",
+        "---",
+        "public class DimmerUser {",
+        "    public static void main(String [] args) {",
+        "        Dimmer a = new Dimmer(10);",
+        "        Dimmer b = new Dimmer(11);",
+        "        Dimmer c = new Dimmer(0);",
+        "        System.out.println(\"a \" + a.getLevel());",
+        "        System.out.println(\"b \" + b.getLevel());",
+        "        System.out.println(\"c \" + c.getLevel());",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "level >= MIN_LEVEL && level <= MAX_LEVEL",
+            "level >= MIN_LEVEL || level <= MAX_LEVEL",
+            "level > MIN_LEVEL && level < MAX_LEVEL",
+            "level >= MIN_LEVEL && level < MAX_LEVEL"
+          ],
+          "answer": "level >= MIN_LEVEL && level <= MAX_LEVEL"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_level = DEF_LEVEL",
+            "level = DEF_LEVEL",
+            "_level = MAX_LEVEL",
+            "DEF_LEVEL = _level"
+          ],
+          "answer": "_level = DEF_LEVEL"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הטווח כולל את שני הגבולות, והערך צריך לקיים את שני התנאים יחד. בקלט לא חוקי מציבים את ברירת המחדל בתכונה, לא בפרמטר."
+        },
+        {
+          "type": "code",
+          "text": "level >= MIN_LEVEL && level <= MAX_LEVEL\n_level = DEF_LEVEL;   // not level"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מעקב לפי התיעוד",
+      "text": "המחלקה ‏Aquarium מוצגת רק דרך התיעוד שלה.\nמה יהיה הפלט של התוכנית?",
+      "code": [
+        "// API only - the code is not given\n/**\n * An aquarium with up to MAX_FISH fish.\n */\npublic class Aquarium {\n    /** The largest number of fish */\n    public static final int MAX_FISH = 20;\n\n    /**\n     * Constructs an empty aquarium.\n     */\n    public Aquarium() { ... }\n\n    /**\n     * Adds fish to the aquarium.\n     * If the total would be more than MAX_FISH, no fish are added.\n     * @param count the number of fish to add\n     */\n    public void addFish(int count) { ... }\n\n    /**\n     * Removes fish from the aquarium.\n     * If count is more than the number of fish, all the fish are removed.\n     * @param count the number of fish to remove\n     */\n    public void removeFish(int count) { ... }\n\n    /**\n     * Returns the number of fish.\n     * @return the number of fish\n     */\n    public int getFish() { ... }\n}",
+        "public class AquariumUser {\n    public static void main(String [] args) {\n        Aquarium a = new Aquarium();\n        a.addFish(10);\n        a.addFish(12);\n        a.removeFish(15);\n        a.addFish(8);\n        a.addFish(12);\n        System.out.println(\"fish \" + a.getFish());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "fish 20"
+        },
+        {
+          "type": "code",
+          "text": "fish 8"
+        },
+        {
+          "type": "code",
+          "text": "fish 27"
+        },
+        {
+          "type": "code",
+          "text": "fish 18"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "התוספת השנייה נדחית כי הסך יעבור את 20. ‏removeFish מוציאה את כל הדגים, והתוספת האחרונה מגיעה בדיוק לגבול, שמותר."
+        },
+        {
+          "type": "code",
+          "text": "addFish(10);      // fish = 10\naddFish(12);      // ignored, fish = 10\nremoveFish(15);   // fish = 0\naddFish(8);       // fish = 8\naddFish(12);      // fish = 20"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "פער שעות לפי ‏API",
+      "text": "המחלקה ‏Moment מוצגת רק דרך התיעוד שלה.\nהשלימו את התוכנית כך שתדפיס את שעת ההגעה ללונדון לפי שעון לונדון:",
+      "output": "arrival 17:35",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A moment of the day on a 24-hour clock, shown as HH:MM.",
+        " */",
+        "public class Moment {",
+        "    /**",
+        "     * Constructs a moment with the given time.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public Moment(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Returns a new Moment that is the given hours and minutes later.",
+        "     * Negative values move the time backwards.",
+        "     * The time continues across midnight in both directions.",
+        "     * @param hours the number of hours to add (may be negative)",
+        "     * @param minutes the number of minutes to add (may be negative)",
+        "     * @return a new Moment",
+        "     */",
+        "    public Moment getLater(int hours, int minutes) { ... }",
+        "",
+        "    /**",
+        "     * Returns the moment as HH:MM.",
+        "     * @return the moment as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class MomentUser {",
+        "    public static void main(String [] args) {",
+        "        // train from Paris to London:",
+        "        // departure 16:20, trip 2 h 15 min, London is 1 hour behind Paris",
+        "        Moment dep = [[1]];",
+        "        Moment arr = [[2]];",
+        "        arr = [[3]];",
+        "        System.out.println(\"arrival \" + arr);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "new Moment(16, 20)",
+            "new Moment(20, 16)",
+            "Moment(16, 20)",
+            "new Moment(16.20)"
+          ],
+          "answer": "new Moment(16, 20)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "dep.getLater(2, 15)",
+            "dep.getLater(15, 2)",
+            "dep.getLater(0, 215)",
+            "dep.getLater(215)"
+          ],
+          "answer": "dep.getLater(2, 15)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "arr.getLater(-1, 0)",
+            "arr.getLater(0, -1)",
+            "dep.getLater(-1, 0)",
+            "arr.getLater(1, 0)"
+          ],
+          "answer": "arr.getLater(-1, 0)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏getLater מקבלת קודם שעות ואחר כך דקות. את משך הנסיעה מוסיפים לזמן היציאה, ואת הפער — לזמן ההגעה, עם מספר שלילי."
+        },
+        {
+          "type": "code",
+          "text": "dep.getLater(2, 15)   // 18:35, Paris time\narr.getLater(-1, 0)   // 17:35, London time"
+        }
+      ]
+    }
+  ]
+}
