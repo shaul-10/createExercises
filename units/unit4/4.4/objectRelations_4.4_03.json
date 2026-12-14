@@ -1,0 +1,867 @@
+{
+  "level": "03",
+  "topic": "יחסים בין אובייקטים — מיון שלושה אובייקטים, שלוש תכונות ושיטות יחס מורכבות",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "מעקב אחרי מיון",
+      "text": "השיטה ‏printOrder מסדרת שלוש חבילות לפי המשקל בעזרת שלושה מצביעים.\nמה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Parcel {\n    private String _label;\n    private int _weight;\n\n    public Parcel(String label, int weight) {\n        _label = label;\n        _weight = weight;\n    }\n\n    public boolean lighter(Parcel p) {\n        return _weight < p._weight;\n    }\n\n    public String toString() {\n        return _label + \" \" + _weight;\n    }\n}",
+        "public class ParcelUser {\n    public static void printOrder(Parcel a, Parcel b, Parcel c) {\n        Parcel light = a;\n        Parcel mid = b;\n        Parcel heavy = c;\n        if (b.lighter(light)) {\n            light = b;\n            mid = a;\n        }\n        if (c.lighter(light)) {\n            heavy = mid;\n            mid = light;\n            light = c;\n        } else if (c.lighter(mid)) {\n            heavy = mid;\n            mid = c;\n        }\n        System.out.println(light + \", \" + mid + \", \" + heavy);\n    }\n\n    public static void main(String [] args) {\n        printOrder(new Parcel(\"A\", 7), new Parcel(\"B\", 3), new Parcel(\"C\", 5));\n        printOrder(new Parcel(\"A\", 4), new Parcel(\"B\", 9), new Parcel(\"C\", 2));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "B 3, C 5, A 7\nC 2, A 4, B 9"
+        },
+        {
+          "type": "code",
+          "text": "B 3, A 7, C 5\nC 2, A 4, B 9"
+        },
+        {
+          "type": "code",
+          "text": "B 3, C 5, A 7\nC 2, B 9, A 4"
+        },
+        {
+          "type": "code",
+          "text": "A 7, C 5, B 3\nB 9, A 4, C 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בזימון הראשון ‏C בין שתי החבילות ונכנס לאמצע. בשני ‏C הקלה מכולן: כל מצביע זז מקום אחד, ו-‏C נכנסת ל-‏light."
+        },
+        {
+          "type": "code",
+          "text": "1: light = B 3, mid = A 7; C 5 lighter than A 7\n   heavy = A 7, mid = C 5\n2: light = A 4, mid = B 9; C 2 lighter than A 4\n   heavy = B 9, mid = A 4, light = C 2"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏before של שלוש תכונות",
+      "text": "השיטה ‏before של המחלקה ‏Birthday צריכה להחזיר ‏true אם התאריך הנוכחי מוקדם מהתאריך ‏b. יש בה טעות.\nמה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Birthday {\n    private int _day;\n    private int _month;\n    private int _year;\n\n    public Birthday(int day, int month, int year) {\n        _day = day;\n        _month = month;\n        _year = year;\n    }\n\n    public boolean before(Birthday b) {\n        return _year < b._year\n            || (_year == b._year && _month < b._month)\n            || (_year == b._year && _day < b._day);\n    }\n}",
+        "public class BirthdayUser {\n    public static void main(String [] args) {\n        Birthday b1 = new Birthday(5, 3, 2000);\n        Birthday b2 = new Birthday(20, 1, 2000);\n        Birthday b3 = new Birthday(10, 6, 1999);\n        System.out.println(\"a = \" + b1.before(b2));\n        System.out.println(\"b = \" + b2.before(b1));\n        System.out.println(\"c = \" + b1.before(b3));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a = true\nb = true\nc = false"
+        },
+        {
+          "type": "code",
+          "text": "a = false\nb = true\nc = false"
+        },
+        {
+          "type": "code",
+          "text": "a = false\nb = false\nc = false"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = false\nc = false"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בתנאי האחרון חסרה הדרישה שהחודשים שווים. לכן 5.3 נחשב לפני 20.1 באותה שנה, רק כי היום קטן יותר."
+        },
+        {
+          "type": "code",
+          "text": "a: 2000 == 2000 && 5 < 20       // true (wrong)\nb: 2000 == 2000 && 1 < 3        // true"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מצביעים אחרי מיון",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Ticket {\n    private int _row;\n\n    public Ticket(int row) {\n        _row = row;\n    }\n\n    public int getRow() {\n        return _row;\n    }\n\n    public void setRow(int row) {\n        _row = row;\n    }\n\n    public boolean closer(Ticket t) {\n        return _row < t._row;\n    }\n\n    public String toString() {\n        return \"row \" + _row;\n    }\n}",
+        "public class TicketUser {\n    public static void main(String [] args) {\n        Ticket k1 = new Ticket(12);\n        Ticket k2 = new Ticket(5);\n        Ticket front, back;\n        if (k1.closer(k2)) {\n            front = k1;\n            back = k2;\n        } else {\n            front = k2;\n            back = k1;\n        }\n        front.setRow(back.getRow() + 3);\n        System.out.println(\"k1: \" + k1);\n        System.out.println(\"k2: \" + k2);\n        System.out.println(\"front: \" + front);\n        System.out.println(\"closer: \" + front.closer(back));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "k1: row 12\nk2: row 15\nfront: row 15\ncloser: false"
+        },
+        {
+          "type": "code",
+          "text": "k1: row 12\nk2: row 5\nfront: row 15\ncloser: false"
+        },
+        {
+          "type": "code",
+          "text": "k1: row 12\nk2: row 15\nfront: row 15\ncloser: true"
+        },
+        {
+          "type": "code",
+          "text": "k1: row 15\nk2: row 5\nfront: row 15\ncloser: false"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ההשוואה לא יוצרת עותקים: ‏front מצביע על אותו אובייקט כמו ‏k2. השינוי דרכו משנה את ‏k2, והוא כבר אינו הקרוב יותר."
+        },
+        {
+          "type": "code",
+          "text": "front -> k2 (row 5), back -> k1 (row 12)\nfront.setRow(12 + 3)     // k2 = row 15\n15 < 12                  // false"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "חוקיות ויחס",
+      "text": "ציון חוקי הוא בין 0 ל-100, כולל. לציון לא חוקי הבנאי נותן את ערך ברירת המחדל ‏DEF_SCORE.\nהשלימו את המחלקה ‏Grade כך שהתוכנית תדפיס את הפלט:",
+      "output": "a = true\nb = true\nc = true\nd = false",
+      "codeLines": [
+        {
+          "before": "public class Grade {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_SCORE = 60;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _score;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Grade(int score) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "score >= 0 && score <= 100",
+              "score > 0 && score < 100",
+              "score >= 0 || score <= 100",
+              "score <= 0 && score >= 100"
+            ],
+            "answer": "score >= 0 && score <= 100"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _score = score;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _score = DEF_SCORE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean higher(Grade g) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_score > g._score;",
+              "_score >= g._score;",
+              "g._score > _score;",
+              "score > g._score;"
+            ],
+            "answer": "_score > g._score;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class GradeUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Grade g1 = new Grade(100);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Grade g2 = new Grade(105);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Grade g3 = new Grade(70);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Grade g4 = new Grade(0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Grade g5 = new Grade(60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a = \" + g1.higher(g3));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b = \" + g3.higher(g2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c = \" + g2.higher(g4));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"d = \" + g2.higher(g5));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הערך 105 אינו חוקי והופך ל-60, ולכן 70 גבוה ממנו. הערכים 100 ו-0 חוקיים, כי הגבולות כלולים. 60 מול 60 אינו גבוה."
+        },
+        {
+          "type": "code",
+          "text": "g2: 105 -> 60\nb: 70 > 60     // true\nd: 60 > 60     // false"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "יחס לפי מפרט",
+      "text": "גרסה של תוכנה בנויה משלושה מספרים, למשל ‏2.4.1. משווים קודם את ‏_major, אחר כך את ‏_minor ובסוף את ‏_patch.\nהשלימו את השיטה ‏before כך שהתוכנית תדפיס את הפלט:",
+      "output": "a = true\nb = false\nc = false\nd = true\ne = false\nf = false",
+      "codeLines": [
+        {
+          "before": "public class Version {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _major;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minor;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _patch;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Version(int major, int minor, int patch) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _major = major;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minor = minor;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _patch = patch;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean before(Version v) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _major < v._major",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            || ",
+          "blank": {
+            "options": [
+              "(_major == v._major && _minor < v._minor)",
+              "(_minor < v._minor)",
+              "(_major == v._major && _minor <= v._minor)",
+              "(_major == v._major && v._minor < _minor)"
+            ],
+            "answer": "(_major == v._major && _minor < v._minor)"
+          },
+          "after": ""
+        },
+        {
+          "before": "            || ",
+          "blank": {
+            "options": [
+              "(_major == v._major && _minor == v._minor && _patch < v._patch);",
+              "(_minor == v._minor && _patch < v._patch);",
+              "(_major == v._major && _minor == v._minor && _patch <= v._patch);",
+              "(_patch < v._patch);"
+            ],
+            "answer": "(_major == v._major && _minor == v._minor && _patch < v._patch);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class VersionUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Version v1 = new Version(2, 4, 1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Version v2 = new Version(2, 10, 0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Version v3 = new Version(3, 1, 0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Version v4 = new Version(2, 4, 7);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Version v5 = new Version(2, 4, 1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Version v6 = new Version(1, 4, 9);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a = \" + v1.before(v2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b = \" + v2.before(v1));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c = \" + v3.before(v2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"d = \" + v1.before(v4));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"e = \" + v1.before(v5));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"f = \" + v4.before(v6));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל רמה קובעת רק כשכל הרמות שמעליה שוות. לכן בכל חלק יש תנאי שוויון לרמות הקודמות, והשוואה חזקה ברמה עצמה."
+        },
+        {
+          "type": "code",
+          "text": "c: 3 < 2 false, 3 == 2 false            // false\nf: 2 < 1 false, 2 == 1 false            // false\ne: 1 < 1 false                          // equal"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "הגבוה מבין שלושה",
+      "text": "השיטה ‏printHighest מדפיסה את ההר הגבוה מבין השלושה. כשיש שוויון, מודפס ההר שהתקבל ראשון.\nהשלימו את התנאים כך שהתוכנית תדפיס את הפלט:",
+      "output": "highest: B 700\nhighest: A 800\nhighest: C 900\nhighest: A 650",
+      "codeLines": [
+        "public class Mountain {",
+        "    private String _name;",
+        "    private int _height;",
+        "",
+        "    public Mountain(String name, int height) {",
+        "        _name = name;",
+        "        _height = height;",
+        "    }",
+        "",
+        "    public boolean higher(Mountain m) {",
+        "        return _height > m._height;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \" \" + _height;",
+        "    }",
+        "}",
+        "---",
+        "public class MountainUser {",
+        "    public static void printHighest(Mountain m1, Mountain m2, Mountain m3) {",
+        "        Mountain top = m1;",
+        "        if ([[1]]) {",
+        "            top = m2;",
+        "        }",
+        "        if ([[2]]) {",
+        "            top = m3;",
+        "        }",
+        "        System.out.println(\"highest: \" + top);",
+        "    }",
+        "",
+        "    public static void main(String [] args) {",
+        "        printHighest(new Mountain(\"A\", 500), new Mountain(\"B\", 700), new Mountain(\"C\", 600));",
+        "        printHighest(new Mountain(\"A\", 800), new Mountain(\"B\", 800), new Mountain(\"C\", 300));",
+        "        printHighest(new Mountain(\"A\", 400), new Mountain(\"B\", 400), new Mountain(\"C\", 900));",
+        "        printHighest(new Mountain(\"A\", 650), new Mountain(\"B\", 300), new Mountain(\"C\", 650));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "m2.higher(top)",
+            "!top.higher(m2)",
+            "top.higher(m2)",
+            "m2.higher(m3)"
+          ],
+          "answer": "m2.higher(top)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "m3.higher(top)",
+            "!top.higher(m3)",
+            "m3.higher(m1)",
+            "top.higher(m3)"
+          ],
+          "answer": "m3.higher(top)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המצביע ‏top מצביע על ההר הגבוה עד עכשיו. מחליפים אותו רק בהר גבוה ממנו ממש, ולכן בשוויון נשאר ההר הראשון."
+        },
+        {
+          "type": "code",
+          "text": "A 800, B 800: B.higher(A)     // false -> top = A\n!A.higher(B)                  // true  -> top = B (wrong)"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "שלוש תוצאות",
+      "text": "השלימו את התנאים בשיטה ‏compare כך שהתוכנית תדפיס את הפלט:",
+      "output": "07:30 starts first\n14:15 starts later\n22:00 same start",
+      "codeLines": [
+        "public class Shift {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public Shift(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public boolean before(Shift s) {",
+        "        return _hour < s._hour || (_hour == s._hour && _minute < s._minute);",
+        "    }",
+        "",
+        "    public boolean after(Shift s) {",
+        "        return s.before(this);",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class ShiftUser {",
+        "    public static void compare(Shift s1, Shift s2) {",
+        "        if ([[1]]) {",
+        "            System.out.println(s1 + \" starts first\");",
+        "        } else if ([[2]]) {",
+        "            System.out.println(s1 + \" starts later\");",
+        "        } else {",
+        "            System.out.println(s1 + \" same start\");",
+        "        }",
+        "    }",
+        "",
+        "    public static void main(String [] args) {",
+        "        compare(new Shift(7, 30), new Shift(9, 0));",
+        "        compare(new Shift(14, 15), new Shift(14, 5));",
+        "        compare(new Shift(22, 0), new Shift(22, 0));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "s1.before(s2)",
+            "s2.before(s1)",
+            "!s1.after(s2)",
+            "s1.after(s2)"
+          ],
+          "answer": "s1.before(s2)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "s1.after(s2)",
+            "!s1.before(s2)",
+            "s1.before(s2)",
+            "s2.after(s1)"
+          ],
+          "answer": "s1.after(s2)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שני היחסים החזקים מחזירים ‏false בשוויון, ולכן הוא מגיע ל-‏else. שלילה של יחס הייתה תופסת גם את השוויון."
+        },
+        {
+          "type": "code",
+          "text": "22:00, 22:00: before false, after false  // same start\n!s1.after(s2)   // true -> starts first (wrong)"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "שיטת יחס שמחזירה מספר",
+      "text": "השיטה ‏order מחזירה מינוס 1 אם השלב הנוכחי לפני השלב ‏l, מחזירה 1 אם הוא אחריו, ומחזירה 0 אם הם שווים.\nהשלימו אותה כך שהתוכנית תדפיס את הפלט:",
+      "output": "a = -1\nb = 1\nc = 1\nd = 0",
+      "codeLines": [
+        "public class Level {",
+        "    private int _world;",
+        "    private int _stage;",
+        "",
+        "    public Level(int world, int stage) {",
+        "        _world = world;",
+        "        _stage = stage;",
+        "    }",
+        "",
+        "    public boolean before(Level l) {",
+        "        return _world < l._world || (_world == l._world && _stage < l._stage);",
+        "    }",
+        "",
+        "    public int order(Level l) {",
+        "        if ([[1]]) {",
+        "            return -1;",
+        "        } else if ([[2]]) {",
+        "            return 1;",
+        "        } else {",
+        "            return 0;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class LevelUser {",
+        "    public static void main(String [] args) {",
+        "        Level l1 = new Level(2, 3);",
+        "        Level l2 = new Level(2, 7);",
+        "        Level l3 = new Level(1, 9);",
+        "        Level l4 = new Level(2, 3);",
+        "        System.out.println(\"a = \" + l1.order(l2));",
+        "        System.out.println(\"b = \" + l2.order(l1));",
+        "        System.out.println(\"c = \" + l1.order(l3));",
+        "        System.out.println(\"d = \" + l1.order(l4));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "before(l)",
+            "l.before(this)",
+            "!before(l)",
+            "this.before(this)"
+          ],
+          "answer": "before(l)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "l.before(this)",
+            "!before(l)",
+            "before(l)",
+            "l.before(l)"
+          ],
+          "answer": "l.before(this)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הנוכחי אחרי ‏l בדיוק כש-‏l לפניו, ולכן שולחים את ‏this. השלילה של ‏before הייתה מחזירה 1 גם לשלבים שווים."
+        },
+        {
+          "type": "code",
+          "text": "d: l1.before(l4) false, l4.before(l1) false   // 0"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "איתור תקלה",
+      "text": "השיטה ‏printSorted צריכה להדפיס שלוש קופסאות מהקטנה לגדולה, אבל יש בה טעות.\nאיזו מהשורות הבאות, אם תיכתב במקום ההערה ‏new line here, תדפיס בכל זאת את הקופסאות בסדר הנכון?",
+      "code": [
+        "public class Box {\n    private String _name;\n    private int _volume;\n\n    public Box(String name, int volume) {\n        _name = name;\n        _volume = volume;\n    }\n\n    public boolean smaller(Box b) {\n        return _volume < b._volume;\n    }\n\n    public String toString() {\n        return _name + \" \" + _volume;\n    }\n}",
+        "public class BoxUser {\n    public static void printSorted(Box b1, Box b2, Box b3) {\n        Box small = b1;\n        Box big = b2;\n        if (b2.smaller(b1)) {\n            small = b2;\n            big = b1;\n        }\n        Box mid = b3;\n        if (b3.smaller(small)) {\n            mid = small;\n            small = b3;\n        } else if (b3.smaller(big)) {\n            mid = big;\n            big = b3;\n        }\n        System.out.println(small + \", \" + mid + \", \" + big);\n    }\n\n    public static void main(String [] args) {\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "printSorted(new Box(\"A\", 30), new Box(\"B\", 50), new Box(\"C\", 10));"
+        },
+        {
+          "type": "code",
+          "text": "printSorted(new Box(\"A\", 30), new Box(\"B\", 10), new Box(\"C\", 50));"
+        },
+        {
+          "type": "code",
+          "text": "printSorted(new Box(\"A\", 50), new Box(\"B\", 10), new Box(\"C\", 30));"
+        },
+        {
+          "type": "code",
+          "text": "printSorted(new Box(\"A\", 10), new Box(\"B\", 50), new Box(\"C\", 30));"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בתנאי של ‏else if האובייקטים הפוכים: צריך לבדוק אם ‏big קטנה מ-‏b3. כש-‏b3 הקטנה מכולן, התנאי השגוי לא נבדק כלל."
+        },
+        {
+          "type": "code",
+          "text": "C 10 smallest: first if        // C 10, A 30, B 50\nC 50 biggest:  else if false   // B 10, C 50, A 30\nC 30 middle:   else if true    // B 10, A 50, C 30"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "השלמת המיון",
+      "text": "השיטה ‏printSorted מדפיסה שלושה שחיינים מהמהיר לאיטי.\nהשלימו אותה כך שהתוכנית תדפיס את הפלט:",
+      "output": "Ben Ada Eli\nBen Eli Ada\nEli Ada Ben",
+      "codeLines": [
+        "public class Swimmer {",
+        "    private String _name;",
+        "    private int _seconds;",
+        "",
+        "    public Swimmer(String name, int seconds) {",
+        "        _name = name;",
+        "        _seconds = seconds;",
+        "    }",
+        "",
+        "    public boolean faster(Swimmer s) {",
+        "        return _seconds < s._seconds;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name;",
+        "    }",
+        "}",
+        "---",
+        "public class SwimmerUser {",
+        "    public static void printSorted(Swimmer s1, Swimmer s2, Swimmer s3) {",
+        "        Swimmer first, second, last;",
+        "        if (s1.faster(s2)) {",
+        "            first = s1;",
+        "            second = s2;",
+        "        } else {",
+        "            first = s2;",
+        "            second = s1;",
+        "        }",
+        "        if ([[1]]) {",
+        "            last = s3;",
+        "        } else {",
+        "            [[2]]",
+        "            if (first.faster(s3)) {",
+        "                second = s3;",
+        "            } else {",
+        "                [[3]]",
+        "            }",
+        "        }",
+        "        System.out.println(first + \" \" + second + \" \" + last);",
+        "    }",
+        "",
+        "    public static void main(String [] args) {",
+        "        printSorted(new Swimmer(\"Ada\", 52), new Swimmer(\"Ben\", 49), new Swimmer(\"Eli\", 60));",
+        "        printSorted(new Swimmer(\"Ada\", 52), new Swimmer(\"Ben\", 49), new Swimmer(\"Eli\", 50));",
+        "        printSorted(new Swimmer(\"Ada\", 52), new Swimmer(\"Ben\", 55), new Swimmer(\"Eli\", 47));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "second.faster(s3)",
+            "first.faster(s3)",
+            "s3.faster(second)",
+            "s3.faster(first)"
+          ],
+          "answer": "second.faster(s3)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "last = second;",
+            "last = first;",
+            "second = last;",
+            "last = s3;"
+          ],
+          "answer": "last = second;"
+        },
+        {
+          "id": 3,
+          "options": [
+            "second = first; first = s3;",
+            "first = s3; second = first;",
+            "first = s3;",
+            "second = s3; first = second;"
+          ],
+          "answer": "second = first; first = s3;"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כש-‏s3 אינו האחרון, ‏second עובר ל-‏last. כש-‏s3 הוא הראשון, קודם מעבירים את ‏first ל-‏second, ורק אז דורסים את ‏first."
+        },
+        {
+          "type": "code",
+          "text": "first = s3; second = first;    // second -> s3 too: Eli Eli Ben"
+        }
+      ]
+    }
+  ]
+}
