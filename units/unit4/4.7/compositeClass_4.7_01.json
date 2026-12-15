@@ -173,7 +173,7 @@
         "    }",
         "",
         "    public String toString() {",
-        "        return \"Poster \" + _title + \", \" + _size + \" cm\";",
+        "        return \"Poster \" + _title + \", \" + [[3]] + \" cm\";",
         "    }",
         "}",
         "---",
@@ -204,6 +204,16 @@
             "new Size()"
           ],
           "answer": "new Size(width, height)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "_size",
+            "size",
+            "\"_size\"",
+            "_title"
+          ],
+          "answer": "_size"
         }
       ],
       "explanation": [
@@ -246,8 +256,8 @@
     },
     {
       "type": "cloze",
-      "topic": "השלמת ‏toString",
-      "text": "השלימו את השיטה ‏toString כך שהתוכנית תדפיס את הפלט:",
+      "topic": "השלמת הבנאי ו-‏toString",
+      "text": "השלימו את המחלקה כך שהתוכנית תדפיס את הפלט:",
       "output": "Shuttle to Airport at 06:45, 14 seats",
       "codeLines": [
         {
@@ -352,8 +362,16 @@
           "after": ""
         },
         {
-          "before": "        _dep = new DayClock(hour, minute);",
-          "blank": null,
+          "before": "        _dep = ",
+          "blank": {
+            "options": [
+              "new DayClock(hour, minute);",
+              "new DayClock(minute, hour);",
+              "new DayClock(hour, seats);",
+              "DayClock(hour, minute);"
+            ],
+            "answer": "new DayClock(hour, minute);"
+          },
           "after": ""
         },
         {

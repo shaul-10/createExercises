@@ -253,8 +253,16 @@
           "after": ""
         },
         {
-          "before": "        _start = new GateTime(hour, minute);",
-          "blank": null,
+          "before": "        _start = ",
+          "blank": {
+            "options": [
+              "new GateTime(hour, minute);",
+              "new GateTime(minute, hour);",
+              "new GateTime(hour, km);",
+              "GateTime(hour, minute);"
+            ],
+            "answer": "new GateTime(hour, minute);"
+          },
           "after": ""
         },
         {
@@ -452,7 +460,7 @@
         "    public Auction(String item, int hour, int minute, int bid) {",
         "        _item = item;",
         "        _start = [[1]];",
-        "        _bid = bid;",
+        "        _bid = [[3]];",
         "    }",
         "",
         "    public String toString() {",
@@ -487,6 +495,16 @@
             "GateTime"
           ],
           "answer": "_start"
+        },
+        {
+          "id": 3,
+          "options": [
+            "bid",
+            "_bid",
+            "minute",
+            "\"bid\""
+          ],
+          "answer": "bid"
         }
       ],
       "explanation": [
@@ -664,8 +682,16 @@
           "after": ""
         },
         {
-          "before": "        return h + \":\" + m;",
-          "blank": null,
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "h + \":\" + m;",
+              "m + \":\" + h;",
+              "\"h\" + \":\" + \"m\";",
+              "h + m;"
+            ],
+            "answer": "h + \":\" + m;"
+          },
           "after": ""
         },
         {
@@ -1133,9 +1159,17 @@
           "after": ""
         },
         {
-          "before": "        if (people >= MIN_PEOPLE) {",
-          "blank": null,
-          "after": ""
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "people >= MIN_PEOPLE",
+              "people > DEF_PEOPLE",
+              "_people >= MIN_PEOPLE",
+              "people < MIN_PEOPLE"
+            ],
+            "answer": "people >= MIN_PEOPLE"
+          },
+          "after": ") {"
         },
         {
           "before": "            _people = people;",
