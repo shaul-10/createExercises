@@ -90,10 +90,10 @@
         "public class MarathonUser {\n    public static void main(String [] args) {\n        Marathon m = new Marathon(\"Tiberias\", 0);\n        Checkpoint c1 = m.getStart();\n        Checkpoint c2 = m.getStart();\n        Checkpoint c3 = c1;\n    }\n}"
       ],
       "options": [
-        "ארבעה",
-        "שלושה",
-        "חמישה",
-        "שניים"
+        "4",
+        "3",
+        "5",
+        "2"
       ],
       "answer": 0,
       "explanation": [
