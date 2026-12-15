@@ -72,10 +72,22 @@
       "text": "בטבלת הבדיקות של הבנאי חסרות שתי בדיקות של ערכים בקצוות הטווח החוקי.\nאילו ערכים של ‏seats יש לבדוק בהן?",
       "code": "public class Canoe {\n    public static final int MIN_SEATS = 1;\n    public static final int MAX_SEATS = 4;\n    public static final int DEF_SEATS = 2;\n\n    private int _seats;\n\n    public Canoe(int seats) {\n        if (seats >= MIN_SEATS && seats <= MAX_SEATS) {\n            _seats = seats;\n        } else {\n            _seats = DEF_SEATS;\n        }\n    }\n\n    public int getSeats() {\n        return _seats;\n    }\n}",
       "options": [
-        "הערכים 1 ו-4",
-        "הערכים 0 ו-5",
-        "הערכים 2 ו-3",
-        "הערכים 1 ו-2"
+        {
+          "type": "code",
+          "text": "seats: 1, 4"
+        },
+        {
+          "type": "code",
+          "text": "seats: 0, 5"
+        },
+        {
+          "type": "code",
+          "text": "seats: 2, 3"
+        },
+        {
+          "type": "code",
+          "text": "seats: 1, 2"
+        }
       ],
       "answer": 0,
       "explanation": [
