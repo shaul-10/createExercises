@@ -41,3 +41,11 @@
   רגע לפני ה-JSON, לא רק לפני הטבלה.**
 - **כלל כיווניות חדש (שיחת הבקרה, `unit4_shared.md`, קומיט `e7d4961`):** שם תכונה בקו תחתון בטקסט עברי —
   RLM ומיד LRM (`‏‎_start`). הוחל ב-01 (5 מופעים); `validate.py` עבר.
+- **15.12.2026 — עוד 5 שמות ב-01, באישור המשתמש:** `Briefing` (4.7/01), `Opera`, `Ballet`, `Broadcast`, `Screening`
+  (4.10/02; `Screening` גם בתכנון של 4.7) ← `SafetyDrill`, `OperaNight`, `BalletShow`, `RadioShow`, `FilmNight`.
+  גם ההחלפה הקודמת (13 שמות) אושרה בדיעבד. הכלל: הפרק עם המספר הנמוך שומר על השם; בדיקה בלי הבדל אותיות.
+
+### מקבץ 02 — טבלה מאושרת (15.12.2026), שמות שמורים
+`TimeDot`/`Barbecue`, `TimeTag`/`Gala`, `TimeSign`/`Nap`, `DayMark`/`Stroll`, `HourTag`/`Debate`,
+`ClockTag`/`Recording`, `HourSign`/`Checkup`, `ClockDot`/`Training`, `TimeKey`/`StreetFair`,
+`MinuteTag`/`WeddingDinner` (ו-`<Class>User` לכל אחת). `Picnic`, `Parade`, `Banquet` הוחלפו — שמורים ל-4.7/02.
