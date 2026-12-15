@@ -5,10 +5,10 @@
     {
       "type": "multichoice",
       "topic": "שיטה של התכונה",
-      "text": "המחלקה ‏TimeTick מוצגת רק דרך התיעוד שלה, והמחלקה ‏Briefing משתמשת בה כתכונה.\nבאיזו שיטה של ‏TimeTick כדאי להשתמש כדי לממש את ‏getEndTime?",
+      "text": "המחלקה ‏TimeTick מוצגת רק דרך התיעוד שלה, והמחלקה ‏SafetyDrill משתמשת בה כתכונה.\nבאיזו שיטה של ‏TimeTick כדאי להשתמש כדי לממש את ‏getEndTime?",
       "code": [
         "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class TimeTick {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public TimeTick(int hour, int minute) { ... }\n\n    /**\n     * Returns a new TimeTick that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new TimeTick, minutes later\n     */\n    public TimeTick getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(TimeTick t) { ... }\n\n    /**\n     * Returns the number of minutes between this time and the given time.\n     * @param t the other time\n     * @return the number of minutes between the two times (0 or more)\n     */\n    public int difference(TimeTick t) { ... }\n\n    /**\n     * Returns the number of minutes since midnight.\n     * @return the number of minutes since midnight\n     */\n    public int minFromMid() { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
-        "public class Briefing {\n    private String _title;\n    private TimeTick _start;\n    private int _length;    // minutes\n\n    public Briefing(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimeTick(hour, minute);\n        _length = length;\n    }\n\n    public TimeTick getEndTime() {\n        // the end time is _length minutes after _start\n    }\n}"
+        "public class SafetyDrill {\n    private String _title;\n    private TimeTick _start;\n    private int _length;    // minutes\n\n    public SafetyDrill(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimeTick(hour, minute);\n        _length = length;\n    }\n\n    public TimeTick getEndTime() {\n        // the end time is _length minutes after _start\n    }\n}"
       ],
       "options": [
         {
@@ -46,8 +46,8 @@
       "text": "מה יהיה פלט התוכנית?",
       "code": [
         "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class HourDot {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public HourDot(int hour, int minute) { ... }\n\n    /**\n     * Returns a new HourDot that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new HourDot, minutes later\n     */\n    public HourDot getNext(int minutes) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
-        "public class Opera {\n    private String _title;\n    private HourDot _start;\n    private int _length;    // minutes\n\n    public Opera(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourDot(hour, minute);\n        _length = length;\n    }\n\n    public HourDot getEndTime() {\n        return _start.getNext(_length);\n    }\n}",
-        "public class OperaUser {\n    public static void main(String [] args) {\n        Opera c = new Opera(\"Carmen\", 19, 30, 150);\n        System.out.println(\"ends at \" + c.getEndTime());\n    }\n}"
+        "public class OperaNight {\n    private String _title;\n    private HourDot _start;\n    private int _length;    // minutes\n\n    public OperaNight(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourDot(hour, minute);\n        _length = length;\n    }\n\n    public HourDot getEndTime() {\n        return _start.getNext(_length);\n    }\n}",
+        "public class OperaNightUser {\n    public static void main(String [] args) {\n        OperaNight c = new OperaNight(\"Carmen\", 19, 30, 150);\n        System.out.println(\"ends at \" + c.getEndTime());\n    }\n}"
       ],
       "options": [
         {
@@ -212,12 +212,12 @@
         "    public String toString() { ... }",
         "}",
         "---",
-        "public class Ballet {",
+        "public class BalletShow {",
         "    private String _title;",
         "    private MinuteMark _start;",
         "    private int _length;    // minutes",
         "",
-        "    public Ballet(String title, int hour, int minute, int length) {",
+        "    public BalletShow(String title, int hour, int minute, int length) {",
         "        _title = title;",
         "        _start = new MinuteMark(hour, minute);",
         "        _length = length;",
@@ -227,16 +227,16 @@
         "        return _start.getNext(_length);",
         "    }",
         "",
-        "    public [[2]] overlap(Ballet r) {",
+        "    public [[2]] overlap(BalletShow r) {",
         "        return _start.after(r._start) && _start.before(r.getEndTime()) ||",
         "               r._start.after(_start) && r._start.before(getEndTime());",
         "    }",
         "",
-        "    public boolean before(Ballet r) {",
+        "    public boolean before(BalletShow r) {",
         "        return _start.before(r._start);",
         "    }",
         "",
-        "    public [[3]] difference(Ballet r) {",
+        "    public [[3]] difference(BalletShow r) {",
         "        int diff;",
         "        if (overlap(r)) {",
         "            diff = 0;",
@@ -251,10 +251,10 @@
         "    }",
         "}",
         "---",
-        "public class BalletUser {",
+        "public class BalletShowUser {",
         "    public static void main(String [] args) {",
-        "        Ballet r1 = new Ballet(\"scene 1\", 10, 0, 50);",
-        "        Ballet r2 = new Ballet(\"scene 2\", 11, 30, 40);",
+        "        BalletShow r1 = new BalletShow(\"scene 1\", 10, 0, 50);",
+        "        BalletShow r2 = new BalletShow(\"scene 2\", 11, 30, 40);",
         "        System.out.println(\"end \" + r1.getEndTime());",
         "        System.out.println(\"overlap \" + r1.overlap(r2));",
         "        System.out.println(\"gap \" + r1.difference(r2));",
@@ -266,7 +266,7 @@
           "id": 1,
           "options": [
             "MinuteMark",
-            "Ballet",
+            "BalletShow",
             "int",
             "void"
           ],
@@ -300,7 +300,7 @@
         },
         {
           "type": "code",
-          "text": "public MinuteMark getEndTime()\npublic boolean overlap(Ballet r)\npublic int difference(Ballet r)"
+          "text": "public MinuteMark getEndTime()\npublic boolean overlap(BalletShow r)\npublic int difference(BalletShow r)"
         }
       ],
       "code": null
@@ -483,7 +483,7 @@
         },
         "---",
         {
-          "before": "public class Broadcast {",
+          "before": "public class RadioShow {",
           "blank": null,
           "after": ""
         },
@@ -508,7 +508,7 @@
           "after": ""
         },
         {
-          "before": "    public Broadcast(String title, int hour, int minute, int length) {",
+          "before": "    public RadioShow(String title, int hour, int minute, int length) {",
           "blank": null,
           "after": ""
         },
@@ -567,7 +567,7 @@
         },
         "---",
         {
-          "before": "public class BroadcastUser {",
+          "before": "public class RadioShowUser {",
           "blank": null,
           "after": ""
         },
@@ -577,7 +577,7 @@
           "after": ""
         },
         {
-          "before": "        Broadcast w = new Broadcast(\"AI tools\", 16, 40, 35);",
+          "before": "        RadioShow w = new RadioShow(\"AI tools\", 16, 40, 35);",
           "blank": null,
           "after": ""
         },
@@ -935,8 +935,8 @@
       "text": "מה יהיה פלט התוכנית?",
       "code": [
         "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class ClockPin {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public ClockPin(int hour, int minute) { ... }\n\n    /**\n     * Returns a new ClockPin that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new ClockPin, minutes later\n     */\n    public ClockPin getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(ClockPin t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(ClockPin t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
-        "public class Screening {\n    private String _title;\n    private ClockPin _start;\n    private int _length;    // minutes\n\n    public Screening(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new ClockPin(hour, minute);\n        _length = length;\n    }\n\n    public ClockPin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Screening s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n}",
-        "public class ScreeningUser {\n    public static void main(String [] args) {\n        Screening a = new Screening(\"film A\", 9, 10, 80);\n        Screening b = new Screening(\"film B\", 11, 0, 45);\n        Screening c = new Screening(\"film C\", 10, 0, 60);\n        System.out.println(\"a and b: \" + a.overlap(b));\n        System.out.println(\"a and c: \" + a.overlap(c));\n    }\n}"
+        "public class FilmNight {\n    private String _title;\n    private ClockPin _start;\n    private int _length;    // minutes\n\n    public FilmNight(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new ClockPin(hour, minute);\n        _length = length;\n    }\n\n    public ClockPin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(FilmNight s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n}",
+        "public class FilmNightUser {\n    public static void main(String [] args) {\n        FilmNight a = new FilmNight(\"film A\", 9, 10, 80);\n        FilmNight b = new FilmNight(\"film B\", 11, 0, 45);\n        FilmNight c = new FilmNight(\"film C\", 10, 0, 60);\n        System.out.println(\"a and b: \" + a.overlap(b));\n        System.out.println(\"a and c: \" + a.overlap(c));\n    }\n}"
       ],
       "options": [
         {
