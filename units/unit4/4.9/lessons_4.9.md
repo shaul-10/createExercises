@@ -13,25 +13,37 @@
 - **03** — מחלקה מורכבת לפי מפרט (setter, `validX`, `this(...)`) · מעקב ארוך, `t.setHour` מול
   `t = new ...` · איתור תקלה — איזו בדיקה חושפת באג · `Scanner` · תמונת זיכרון עם כתובות · חוקיות
   שתלויה בתכונה אחרת · מחלקה פנימית דרך API · לכל היותר שאלה מילולית אחת.
-- ענפי 4.7–4.12 עוד ריקים (14.12.2026) — השמות נבדקו מול 4.1–4.6 בלבד.
+- **התנגשות שמות (15.12.2026):** בזמן הטבלה ענפי 4.7–4.12 היו ריקים. אחרי המסירה התברר ש-4.7, 4.8 ו-4.10
+  כתבו במקביל מקבצים עם 12 מתוך 15 השמות של מקבץ 01 (`Lecture`, `ClockTime`, `Poster`, `Workshop`, `Shuttle`,
+  `Dimensions`, `Rehearsal`, `TimeOfDay`, `Match`, `Kickoff`, `Hike`, `HourMark`). **4.9 החליף את שמותיו**
+  (רשימה למטה) ואימת מחדש. גם `Daytime` הוחלף — `DayTime` קיים ב-4.7/4.8/4.10, ונבדל רק באות גדולה.
+  **לפני כל טבלה — לבדוק שוב את הענפים** (4.7 `zealous-mendel`, 4.8 `funny-agnesi`, 4.10 `zen-rubin`,
+  4.11 `unruffled-raman`, 4.12 `eloquent-elion`).
 
 ### מקבץ 01 — `setters_4.9_01.json`
-- **מחלקות:** `Lecture` + `ClockTime` (הצהרת `setStart`; מסיח `ClockTime _start` כפרמטר — מתקמפל
-  ומשנה את הפרמטר), `Poster` (`String _caption = caption;` — משתנה מקומי), `Workshop` (5–30, 30 ← 31),
-  `Podcast` (`validLength` 10–90; 45, 90, 95), `Shuttle` + `Daytime` (מזווגות 07:40 ← `d.setHour(9)`),
-  `Exhibit` + `Dimensions` (`("Iris", d, 60)` לא מתקמפל), `Rehearsal` + `TimeOfDay` (`this(...)`, 19:45/90),
-  `Match` + `Kickoff` (`println` לפני `this(...)`), `Hike` + `HourMark` (תוכנית בדיקה: 18, מינוס 3,
+- **מחלקות:** `Tutorial` + `BellTime` (הצהרת `setStart`; מסיח `BellTime _start` כפרמטר — מתקמפל
+  ומשנה את הפרמטר), `Billboard` (`String _caption = caption;` — משתנה מקומי), `Studio` (5–30, 30 ← 31),
+  `Podcast` (`validLength` 10–90; 45, 90, 95, 10), `Tram` + `TramTime` (מזווגות 07:40 ← `d.setHour(9)`),
+  `Exhibit` + `Measure` (`("Iris", d, 60)` לא מתקמפל), `BandPractice` + `PracticeTime` (`this(...)`, 19:45/90),
+  `Fixture` + `WhistleTime` (`println` לפני `this(...)`), `Trek` + `TrekStart` (תוכנית בדיקה: 18, מינוס 3,
   `m.setHour(11)`).
 - 4 השלמה (2, 4 cloze; 8, 10 gapselect), 6 MC. ללא שאלה מילולית.
 - **`validate.py`:** `this(...)` בטקסט עברי — דורש LRM אחריו (`‏this(...)‎`), כמו כל קריאה.
 - **שאלת תוכנית בדיקה (10):** התשובות לבקשה לא חוקית ולבדיקת aliasing לא משנות את הפלט. לכן אף מסיח
-  בחורים האלה אינו "לא משנה כלום" (למשל `m = new HourMark(...)`, `h.setStart(m)`, `setKm(41)`) — כל
+  בחורים האלה אינו "לא משנה כלום" (למשל `m = new TrekStart(...)`, `h.setStart(m)`, `setKm(41)`) — כל
   מסיח משנה שורה בפלט, אחרת יש פתרון כפול.
 - **פתרון כפול שנתפס בכוח גס (4, `Podcast`):** `validLength(_length)` ב-setter יחד עם `>`/`<` חזקים
   בשיטת העזר נתן אותו פלט כמו התשובה עם הבקשות 90 ו-95 (בודקים את הערך הישן, 45 ואז 90). נוספה בקשה
   בגבול התחתון (`setLength(10)`) — פתרון יחיד. **לקח:** בהשלמת שיטת חוקיות — לבדוק את שני הגבולות.
 - **אימות:** כל הקוד הורץ מתוך ה-JSON (מסגרת לקובץ, `javac`, Java 17). 1 — כל שיטה הוצבה: רק התשובה
-  מדפיסה `10:15` (`missing return statement`, `int cannot be converted to ClockTime`, הפרמטר `_start` ←
+  מדפיסה `10:15` (`missing return statement`, `int cannot be converted to BellTime`, הפרמטר `_start` ←
   `08:30`). 7, 9 — כל אפשרות קומפלה, רק התשובה נכשלת; ב-9 ההודעה `call to this must be first statement in
   constructor`. 3, 5, 6 — הרצה. כוח גס: 2 — 16, 4 — 64, 8 — 64, 10 — 64 צירופים, פתרון יחיד בכל אחת.
   הבודק נכשל כצפוי על הפתרון הכפול של שאלה 4 לפני התיקון. `validate.py` עבר.
+- **כיווניות (הודעת שיחת הבקרה, 15.12.2026):** שם תכונה עם קו תחתון בטקסט עברי — RLM ומיד אחריו LRM
+  (`‏‎_start`). תוקן בשני מופעים (שאלות 1 ו-5). `validate.py` עבר.
+- **אימות אחרי החלפת השמות:** כל המקבץ הורץ מחדש — כל ה-MC תואמים, כוח גס 16/64/64/64, פתרון יחיד בכל אחת.
+
+### הצעה לשיחת הבקרה
+- ב-4.7, 4.8 ו-4.10 יש שמות משותפים גם ביניהם (`Lecture`, `Concert`, `Meeting`, `DayTime`, `Rehearsal`,
+  `HourMark`, `Seminar`, `Tour`, `Workshop`, `ClockTime`). כדאי לבדוק מי מחליף.

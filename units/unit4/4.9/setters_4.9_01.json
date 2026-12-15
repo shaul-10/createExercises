@@ -6,35 +6,35 @@
       "type": "multichoice",
       "topic": "הצהרת ‏setter לתכונה שהיא אובייקט",
       "text": "איזו שיטה, אם תיכתב במקום ההערה ‏setStart here, תגרום לתוכנית להתקמפל ולהדפיס את הפלט?",
-      "output": "lecture A12 at 10:15",
+      "output": "tutorial A12 at 10:15",
       "code": [
-        "public class ClockTime {\n    private int _hour;\n    private int _minute;\n\n    public ClockTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public ClockTime(ClockTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
-        "public class Lecture {\n    private String _room;\n    private ClockTime _start;\n\n    public Lecture(String room, int hour, int minute) {\n        _room = room;\n        _start = new ClockTime(hour, minute);\n    }\n\n    // setStart here\n\n    public String toString() {\n        return \"lecture \" + _room + \" at \" + _start;\n    }\n}",
-        "public class LectureUser {\n    public static void main(String [] args) {\n        Lecture lec = new Lecture(\"A12\", 8, 30);\n        ClockTime ct = new ClockTime(10, 15);\n        lec.setStart(ct);\n        System.out.println(lec);\n    }\n}"
+        "public class BellTime {\n    private int _hour;\n    private int _minute;\n\n    public BellTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public BellTime(BellTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Tutorial {\n    private String _room;\n    private BellTime _start;\n\n    public Tutorial(String room, int hour, int minute) {\n        _room = room;\n        _start = new BellTime(hour, minute);\n    }\n\n    // setStart here\n\n    public String toString() {\n        return \"tutorial \" + _room + \" at \" + _start;\n    }\n}",
+        "public class TutorialUser {\n    public static void main(String [] args) {\n        Tutorial lec = new Tutorial(\"A12\", 8, 30);\n        BellTime ct = new BellTime(10, 15);\n        lec.setStart(ct);\n        System.out.println(lec);\n    }\n}"
       ],
       "options": [
         {
           "type": "code",
-          "text": "public void setStart(ClockTime start) {\n    _start = new ClockTime(start);\n}"
+          "text": "public void setStart(BellTime start) {\n    _start = new BellTime(start);\n}"
         },
         {
           "type": "code",
-          "text": "public ClockTime setStart(ClockTime start) {\n    _start = new ClockTime(start);\n}"
+          "text": "public BellTime setStart(BellTime start) {\n    _start = new BellTime(start);\n}"
         },
         {
           "type": "code",
-          "text": "public void setStart(int start) {\n    _start = new ClockTime(start);\n}"
+          "text": "public void setStart(int start) {\n    _start = new BellTime(start);\n}"
         },
         {
           "type": "code",
-          "text": "public void setStart(ClockTime _start) {\n    _start = new ClockTime(_start);\n}"
+          "text": "public void setStart(BellTime _start) {\n    _start = new BellTime(_start);\n}"
         }
       ],
       "answer": 0,
       "explanation": [
         {
           "type": "he",
-          "text": "שיטה קובעת היא ‏void ומקבלת ערך מסוג התכונה. כשהפרמטר נקרא ‏_start, ההשמה משנה את הפרמטר ולא את התכונה."
+          "text": "שיטה קובעת היא ‏void ומקבלת ערך מסוג התכונה. כשהפרמטר נקרא ‏‎_start, ההשמה משנה את הפרמטר ולא את התכונה."
         },
         {
           "type": "code",
@@ -49,7 +49,7 @@
       "output": "Winter Sale (60 cm)",
       "codeLines": [
         {
-          "before": "public class Poster {",
+          "before": "public class Billboard {",
           "blank": null,
           "after": ""
         },
@@ -69,7 +69,7 @@
           "after": ""
         },
         {
-          "before": "    public Poster(String caption, int width) {",
+          "before": "    public Billboard(String caption, int width) {",
           "blank": null,
           "after": ""
         },
@@ -143,7 +143,7 @@
         },
         "---",
         {
-          "before": "public class PosterUser {",
+          "before": "public class BillboardUser {",
           "blank": null,
           "after": ""
         },
@@ -153,7 +153,7 @@
           "after": ""
         },
         {
-          "before": "        Poster p = new Poster(\"Summer Sale\", 60);",
+          "before": "        Billboard p = new Billboard(\"Summer Sale\", 60);",
           "blank": null,
           "after": ""
         },
@@ -202,8 +202,8 @@
       "topic": "‏setter שמתעלם מבקשה לא חוקית",
       "text": "מה יהיה פלט התוכנית?",
       "code": [
-        "public class Workshop {\n    public static final int MIN_SEATS = 5;\n    public static final int MAX_SEATS = 30;\n    public static final int DEF_SEATS = 12;\n\n    private String _topic;\n    private int _seats;\n\n    public Workshop(String topic, int seats) {\n        _topic = topic;\n        _seats = DEF_SEATS;\n        if (validSeats(seats)) {\n            _seats = seats;\n        }\n    }\n\n    public void setSeats(int seats) {\n        if (validSeats(seats)) {\n            _seats = seats;\n        }\n    }\n\n    private boolean validSeats(int seats) {\n        return seats >= MIN_SEATS && seats <= MAX_SEATS;\n    }\n\n    public String toString() {\n        return _topic + \" seats \" + _seats;\n    }\n}",
-        "public class WorkshopUser {\n    public static void main(String [] args) {\n        Workshop w = new Workshop(\"Clay\", 20);\n        w.setSeats(30);\n        w.setSeats(31);\n        System.out.println(w);\n    }\n}"
+        "public class Studio {\n    public static final int MIN_SEATS = 5;\n    public static final int MAX_SEATS = 30;\n    public static final int DEF_SEATS = 12;\n\n    private String _topic;\n    private int _seats;\n\n    public Studio(String topic, int seats) {\n        _topic = topic;\n        _seats = DEF_SEATS;\n        if (validSeats(seats)) {\n            _seats = seats;\n        }\n    }\n\n    public void setSeats(int seats) {\n        if (validSeats(seats)) {\n            _seats = seats;\n        }\n    }\n\n    private boolean validSeats(int seats) {\n        return seats >= MIN_SEATS && seats <= MAX_SEATS;\n    }\n\n    public String toString() {\n        return _topic + \" seats \" + _seats;\n    }\n}",
+        "public class StudioUser {\n    public static void main(String [] args) {\n        Studio w = new Studio(\"Clay\", 20);\n        w.setSeats(30);\n        w.setSeats(31);\n        System.out.println(w);\n    }\n}"
       ],
       "options": [
         {
@@ -493,9 +493,9 @@
       "topic": "‏setter עם השמה ישירה",
       "text": "מה יהיה פלט התוכנית?",
       "code": [
-        "public class Daytime {\n    private int _hour;\n    private int _minute;\n\n    public Daytime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public Daytime(Daytime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
-        "public class Shuttle {\n    private int _line;\n    private Daytime _departure;\n\n    public Shuttle(int line, int hour, int minute) {\n        _line = line;\n        _departure = new Daytime(hour, minute);\n    }\n\n    public void setDeparture(Daytime departure) {\n        _departure = departure;\n    }\n\n    public String toString() {\n        return \"line \" + _line + \" at \" + _departure;\n    }\n}",
-        "public class ShuttleUser {\n    public static void main(String [] args) {\n        Shuttle s = new Shuttle(12, 6, 50);\n        Daytime d = new Daytime(7, 40);\n        s.setDeparture(d);\n        d.setHour(9);\n        System.out.println(s);\n    }\n}"
+        "public class TramTime {\n    private int _hour;\n    private int _minute;\n\n    public TramTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public TramTime(TramTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Tram {\n    private int _line;\n    private TramTime _departure;\n\n    public Tram(int line, int hour, int minute) {\n        _line = line;\n        _departure = new TramTime(hour, minute);\n    }\n\n    public void setDeparture(TramTime departure) {\n        _departure = departure;\n    }\n\n    public String toString() {\n        return \"line \" + _line + \" at \" + _departure;\n    }\n}",
+        "public class TramUser {\n    public static void main(String [] args) {\n        Tram s = new Tram(12, 6, 50);\n        TramTime d = new TramTime(7, 40);\n        s.setDeparture(d);\n        d.setHour(9);\n        System.out.println(s);\n    }\n}"
       ],
       "options": [
         {
@@ -519,7 +519,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "ההשמה מעתיקה את הכתובת: התכונה ‏_departure והמשתנה ‏d מצביעים על אותו אובייקט. שינוי דרך ‏d משנה גם את ההסעה."
+          "text": "ההשמה מעתיקה את הכתובת: התכונה ‏‎_departure והמשתנה ‏d מצביעים על אותו אובייקט. שינוי דרך ‏d משנה גם את החשמלית."
         },
         {
           "type": "code",
@@ -532,9 +532,9 @@
       "topic": "‏setter ששומר עותק",
       "text": "מה יהיה פלט התוכנית?",
       "code": [
-        "public class Daytime {\n    private int _hour;\n    private int _minute;\n\n    public Daytime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public Daytime(Daytime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
-        "public class Shuttle {\n    private int _line;\n    private Daytime _departure;\n\n    public Shuttle(int line, int hour, int minute) {\n        _line = line;\n        _departure = new Daytime(hour, minute);\n    }\n\n    public void setDeparture(Daytime departure) {\n        _departure = new Daytime(departure);\n    }\n\n    public String toString() {\n        return \"line \" + _line + \" at \" + _departure;\n    }\n}",
-        "public class ShuttleUser {\n    public static void main(String [] args) {\n        Shuttle s = new Shuttle(12, 6, 50);\n        Daytime d = new Daytime(7, 40);\n        s.setDeparture(d);\n        d.setHour(9);\n        System.out.println(s);\n    }\n}"
+        "public class TramTime {\n    private int _hour;\n    private int _minute;\n\n    public TramTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public TramTime(TramTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Tram {\n    private int _line;\n    private TramTime _departure;\n\n    public Tram(int line, int hour, int minute) {\n        _line = line;\n        _departure = new TramTime(hour, minute);\n    }\n\n    public void setDeparture(TramTime departure) {\n        _departure = new TramTime(departure);\n    }\n\n    public String toString() {\n        return \"line \" + _line + \" at \" + _departure;\n    }\n}",
+        "public class TramUser {\n    public static void main(String [] args) {\n        Tram s = new Tram(12, 6, 50);\n        TramTime d = new TramTime(7, 40);\n        s.setDeparture(d);\n        d.setHour(9);\n        System.out.println(s);\n    }\n}"
       ],
       "options": [
         {
@@ -558,11 +558,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "ה-‏setter שומר עותק חדש של השעה. המשתנה ‏d מצביע על האובייקט המקורי, ושינוי שלו אינו משפיע על ההסעה."
+          "text": "ה-‏setter שומר עותק חדש של השעה. המשתנה ‏d מצביע על האובייקט המקורי, ושינוי שלו אינו משפיע על החשמלית."
         },
         {
           "type": "code",
-          "text": "_departure = new Daytime(departure);    // a copy of 07:40\nd.setHour(9);                           // only d is 09:40"
+          "text": "_departure = new TramTime(departure);    // a copy of 07:40\nd.setHour(9);                           // only d is 09:40"
         }
       ]
     },
@@ -571,9 +571,9 @@
       "topic": "בנאי שמקבל אובייקט",
       "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
       "code": [
-        "public class Dimensions {\n    private int _width;\n    private int _height;\n\n    public Dimensions(int width, int height) {\n        _width = width;\n        _height = height;\n    }\n\n    public Dimensions(Dimensions other) {\n        _width = other._width;\n        _height = other._height;\n    }\n\n    public int getWidth() {\n        return _width;\n    }\n\n    public int getHeight() {\n        return _height;\n    }\n}",
-        "public class Exhibit {\n    private String _name;\n    private Dimensions _size;\n\n    public Exhibit(String name, int width, int height) {\n        _name = name;\n        _size = new Dimensions(width, height);\n    }\n\n    public Exhibit(String name, Dimensions size) {\n        _name = name;\n        _size = new Dimensions(size);\n    }\n}",
-        "public class ExhibitUser {\n    public static void main(String [] args) {\n        Dimensions d = new Dimensions(40, 60);\n        // new line here\n    }\n}"
+        "public class Measure {\n    private int _width;\n    private int _height;\n\n    public Measure(int width, int height) {\n        _width = width;\n        _height = height;\n    }\n\n    public Measure(Measure other) {\n        _width = other._width;\n        _height = other._height;\n    }\n\n    public int getWidth() {\n        return _width;\n    }\n\n    public int getHeight() {\n        return _height;\n    }\n}",
+        "public class Exhibit {\n    private String _name;\n    private Measure _size;\n\n    public Exhibit(String name, int width, int height) {\n        _name = name;\n        _size = new Measure(width, height);\n    }\n\n    public Exhibit(String name, Measure size) {\n        _name = name;\n        _size = new Measure(size);\n    }\n}",
+        "public class ExhibitUser {\n    public static void main(String [] args) {\n        Measure d = new Measure(40, 60);\n        // new line here\n    }\n}"
       ],
       "options": [
         {
@@ -601,7 +601,7 @@
         },
         {
           "type": "code",
-          "text": "(String, int, int)       // first constructor\n(String, Dimensions)     // second constructor"
+          "text": "(String, int, int)       // first constructor\n(String, Measure)     // second constructor"
         }
       ]
     },
@@ -611,11 +611,11 @@
       "text": "השלימו את הבנאי השני כך שיפעיל את הבנאי הראשון, והתוכנית תדפיס את הפלט:",
       "output": "Echo 19:45 for 90 min",
       "codeLines": [
-        "public class TimeOfDay {",
+        "public class PracticeTime {",
         "    private int _hour;",
         "    private int _minute;",
         "",
-        "    public TimeOfDay(int hour, int minute) {",
+        "    public PracticeTime(int hour, int minute) {",
         "        _hour = hour;",
         "        _minute = minute;",
         "    }",
@@ -633,18 +633,18 @@
         "    }",
         "}",
         "---",
-        "public class Rehearsal {",
+        "public class BandPractice {",
         "    private String _band;",
-        "    private TimeOfDay _start;",
+        "    private PracticeTime _start;",
         "    private int _length;",
         "",
-        "    public Rehearsal(String band, int hour, int minute, int length) {",
+        "    public BandPractice(String band, int hour, int minute, int length) {",
         "        _band = band;",
-        "        _start = new TimeOfDay(hour, minute);",
+        "        _start = new PracticeTime(hour, minute);",
         "        _length = length;",
         "    }",
         "",
-        "    public Rehearsal(String band, TimeOfDay start, int length) {",
+        "    public BandPractice(String band, PracticeTime start, int length) {",
         "        [[1]](band, [[2]], [[3]], length);",
         "    }",
         "",
@@ -653,10 +653,10 @@
         "    }",
         "}",
         "---",
-        "public class RehearsalUser {",
+        "public class BandPracticeUser {",
         "    public static void main(String [] args) {",
-        "        TimeOfDay t = new TimeOfDay(19, 45);",
-        "        Rehearsal r = new Rehearsal(\"Echo\", t, 90);",
+        "        PracticeTime t = new PracticeTime(19, 45);",
+        "        BandPractice r = new BandPractice(\"Echo\", t, 90);",
         "        System.out.println(r);",
         "    }",
         "}"
@@ -666,9 +666,9 @@
           "id": 1,
           "options": [
             "this",
-            "Rehearsal",
+            "BandPractice",
             "super",
-            "this.Rehearsal"
+            "this.BandPractice"
           ],
           "answer": "this"
         },
@@ -707,27 +707,27 @@
     {
       "type": "multichoice",
       "topic": "הקריאה ‏this(...)‎ בבנאי",
-      "text": "לפניכם המחלקות ‏Kickoff ו-‏Match.\nאיזה מהבנאים הבאים יגרום לשגיאת קומפילציה אם ייכתב במקום ההערה ‏new constructor here?",
+      "text": "לפניכם המחלקות ‏WhistleTime ו-‏Fixture.\nאיזה מהבנאים הבאים יגרום לשגיאת קומפילציה אם ייכתב במקום ההערה ‏new constructor here?",
       "code": [
-        "public class Kickoff {\n    private int _hour;\n    private int _minute;\n\n    public Kickoff(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public Kickoff(Kickoff other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n}",
-        "public class Match {\n    private String _rival;\n    private Kickoff _kickoff;\n\n    public Match(String rival, int hour, int minute) {\n        _rival = rival;\n        _kickoff = new Kickoff(hour, minute);\n    }\n\n    // new constructor here\n}"
+        "public class WhistleTime {\n    private int _hour;\n    private int _minute;\n\n    public WhistleTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public WhistleTime(WhistleTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n}",
+        "public class Fixture {\n    private String _rival;\n    private WhistleTime _kickoff;\n\n    public Fixture(String rival, int hour, int minute) {\n        _rival = rival;\n        _kickoff = new WhistleTime(hour, minute);\n    }\n\n    // new constructor here\n}"
       ],
       "options": [
         {
           "type": "code",
-          "text": "public Match(String rival, Kickoff k) {\n    System.out.println(\"new match\");\n    this(rival, k.getHour(), k.getMinute());\n}"
+          "text": "public Fixture(String rival, WhistleTime k) {\n    System.out.println(\"new match\");\n    this(rival, k.getHour(), k.getMinute());\n}"
         },
         {
           "type": "code",
-          "text": "public Match(String rival, Kickoff k) {\n    this(rival, k.getHour(), k.getMinute());\n    System.out.println(\"new match\");\n}"
+          "text": "public Fixture(String rival, WhistleTime k) {\n    this(rival, k.getHour(), k.getMinute());\n    System.out.println(\"new match\");\n}"
         },
         {
           "type": "code",
-          "text": "public Match(String rival, Kickoff k) {\n    _rival = rival;\n    _kickoff = new Kickoff(k);\n}"
+          "text": "public Fixture(String rival, WhistleTime k) {\n    _rival = rival;\n    _kickoff = new WhistleTime(k);\n}"
         },
         {
           "type": "code",
-          "text": "public Match(String rival, Kickoff k) {\n    this(rival, k.getMinute(), k.getHour());\n}"
+          "text": "public Fixture(String rival, WhistleTime k) {\n    this(rival, k.getMinute(), k.getHour());\n}"
         }
       ],
       "answer": 0,
@@ -748,16 +748,16 @@
       "text": "השלימו את תוכנית הבדיקה לפי הסדר: בקשה חוקית, בקשה לא חוקית ובדיקת הצבעה כפולה. התוכנית צריכה להדפיס את הפלט:",
       "output": "Carmel 12 km at 10:30\nCarmel 18 km at 10:30\nCarmel 18 km at 10:30\nCarmel 18 km at 10:30",
       "codeLines": [
-        "public class HourMark {",
+        "public class TrekStart {",
         "    private int _hour;",
         "    private int _minute;",
         "",
-        "    public HourMark(int hour, int minute) {",
+        "    public TrekStart(int hour, int minute) {",
         "        _hour = hour;",
         "        _minute = minute;",
         "    }",
         "",
-        "    public HourMark(HourMark other) {",
+        "    public TrekStart(TrekStart other) {",
         "        _hour = other._hour;",
         "        _minute = other._minute;",
         "    }",
@@ -771,18 +771,18 @@
         "    }",
         "}",
         "---",
-        "public class Hike {",
+        "public class Trek {",
         "    public static final int MIN_KM = 1;",
         "    public static final int MAX_KM = 40;",
         "",
         "    private String _trail;",
         "    private int _km;",
-        "    private HourMark _start;",
+        "    private TrekStart _start;",
         "",
-        "    public Hike(String trail, int km, HourMark start) {",
+        "    public Trek(String trail, int km, TrekStart start) {",
         "        _trail = trail;",
         "        _km = km;",
-        "        _start = new HourMark(start);",
+        "        _start = new TrekStart(start);",
         "    }",
         "",
         "    public void setTrail(String trail) {",
@@ -795,8 +795,8 @@
         "        }",
         "    }",
         "",
-        "    public void setStart(HourMark start) {",
-        "        _start = new HourMark(start);",
+        "    public void setStart(TrekStart start) {",
+        "        _start = new TrekStart(start);",
         "    }",
         "",
         "    public String toString() {",
@@ -804,10 +804,10 @@
         "    }",
         "}",
         "---",
-        "public class HikeUser {",
+        "public class TrekUser {",
         "    public static void main(String [] args) {",
-        "        HourMark m = new HourMark(10, 30);",
-        "        Hike h = new Hike(\"Carmel\", 12, m);",
+        "        TrekStart m = new TrekStart(10, 30);",
+        "        Trek h = new Trek(\"Carmel\", 12, m);",
         "        System.out.println(h);",
         "        [[1]];",
         "        System.out.println(h);",
@@ -844,7 +844,7 @@
           "options": [
             "m.setHour(11)",
             "h.setKm(11)",
-            "h.setStart(new HourMark(11, 30))",
+            "h.setStart(new TrekStart(11, 30))",
             "h.setTrail(\"Gilboa\")"
           ],
           "answer": "m.setHour(11)"
