@@ -101,10 +101,10 @@
         "public class MetronomeTester {",
         "    public static void main(String [] args) {",
         "        Metronome m = new Metronome(100);",
-        "        m.setTempo(150);",
-        "        assertEquals(\"after setTempo(150)\", [[1]], m.getTempo());",
+        "        [[1]]",
+        "        assertEquals(\"after setTempo(150)\", [[2]], m.getTempo());",
         "        m.setTempo(250);",
-        "        assertEquals(\"after setTempo(250)\", [[2]], m.getTempo());",
+        "        assertEquals(\"after setTempo(250)\", [[3]], m.getTempo());",
         "    }",
         "",
         "    public static void assertEquals(String msg, int exp, int act) {",
@@ -117,6 +117,16 @@
         {
           "id": 1,
           "options": [
+            "m.setTempo(150);",
+            "m.getTempo(150);",
+            "setTempo(150);",
+            "Metronome.setTempo(150);"
+          ],
+          "answer": "m.setTempo(150);"
+        },
+        {
+          "id": 2,
+          "options": [
             "150",
             "100",
             "200",
@@ -125,7 +135,7 @@
           "answer": "150"
         },
         {
-          "id": 2,
+          "id": 3,
           "options": [
             "150",
             "100",
@@ -446,9 +456,17 @@
           "after": ""
         },
         {
-          "before": "        assertEquals(\"postcard text\", \"Eilat, 2 stamps\", p.toString());",
-          "blank": null,
-          "after": ""
+          "before": "        assertEquals(\"postcard text\", \"Eilat, 2 stamps\", ",
+          "blank": {
+            "options": [
+              "p.toString()",
+              "p",
+              "p.toString",
+              "\"p\""
+            ],
+            "answer": "p.toString()"
+          },
+          "after": ");"
         },
         {
           "before": "    }",
@@ -716,9 +734,9 @@
         "public class StallTester {",
         "    public static void main(String [] args) {",
         "        Stall s = new Stall(\"juice\", 9, 15);",
-        "        OpenHour t = s.getOpens();",
-        "        [[1]]",
-        "        assertEquals(\"getOpens aliasing\", 15, [[2]]);",
+        "        OpenHour t = [[1]];",
+        "        [[2]]",
+        "        assertEquals(\"getOpens aliasing\", 15, [[3]]);",
         "    }",
         "",
         "    public static void assertEquals(String msg, int exp, int act) {",
@@ -731,6 +749,16 @@
         {
           "id": 1,
           "options": [
+            "s.getOpens()",
+            "s.getOpens",
+            "s._opens",
+            "Stall.getOpens()"
+          ],
+          "answer": "s.getOpens()"
+        },
+        {
+          "id": 2,
+          "options": [
             "t.setMinute(40);",
             "t.getMinute(40);",
             "t._minute = 40;",
@@ -739,7 +767,7 @@
           "answer": "t.setMinute(40);"
         },
         {
-          "id": 2,
+          "id": 3,
           "options": [
             "s.getOpens().getMinute()",
             "t.getMinute()",

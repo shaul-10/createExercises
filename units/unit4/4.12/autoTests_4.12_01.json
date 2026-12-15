@@ -317,9 +317,17 @@
           "after": ""
         },
         {
-          "before": "        Bench b = new Bench(3);",
-          "blank": null,
-          "after": ""
+          "before": "        Bench b = ",
+          "blank": {
+            "options": [
+              "new Bench(3)",
+              "Bench(3)",
+              "new Bench()",
+              "new Bench(3, 9)"
+            ],
+            "answer": "new Bench(3)"
+          },
+          "after": ";"
         },
         {
           "before": "        ",
@@ -558,9 +566,17 @@
           "after": ""
         },
         {
-          "before": "        assertEquals(\"rocket default\", 50, r2.getFuel());",
-          "blank": null,
-          "after": ""
+          "before": "        assertEquals(\"rocket default\", 50, ",
+          "blank": {
+            "options": [
+              "r2.getFuel()",
+              "r1.getFuel()",
+              "r2.getFuel",
+              "r2._fuel"
+            ],
+            "answer": "r2.getFuel()"
+          },
+          "after": ");"
         },
         {
           "before": "    }",
@@ -657,7 +673,7 @@
         "        assertEquals(\"helmet size\", [[1]], [[2]]);",
         "    }",
         "",
-        "    public static void assertEquals(String msg, int exp, int act) {",
+        "    [[3]] assertEquals(String msg, int exp, int act) {",
         "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
         "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
         "    }",
@@ -683,6 +699,16 @@
             "Helmet.getSize()"
           ],
           "answer": "h.getSize()"
+        },
+        {
+          "id": 3,
+          "options": [
+            "public static void",
+            "public void",
+            "public static int",
+            "public static boolean"
+          ],
+          "answer": "public static void"
         }
       ],
       "explanation": [
@@ -721,18 +747,28 @@
         "    public static void main(String [] args) {",
         "        Puzzle p1 = new Puzzle(500, \"sea\");",
         "        Puzzle p2 = new Puzzle(500, \"sea\");",
-        "        assertEquals(\"p1 equals p2\", [[2]]);",
+        "        assertEquals(\"p1 equals p2\", [[1]]);",
         "    }",
         "",
-        "    public static void assertEquals(String msg, [[1]]) {",
+        "    public static void assertEquals(String msg, [[2]]) {",
         "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
-        "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+        "        System.out.println([[3]] ? \" - pass\" : \" - Error\");",
         "    }",
         "}"
       ],
       "gaps": [
         {
           "id": 1,
+          "options": [
+            "true, p1.equals(p2)",
+            "\"true\", p1.equals(p2)",
+            "true, p1 == p2",
+            "p1.equals(p2)"
+          ],
+          "answer": "true, p1.equals(p2)"
+        },
+        {
+          "id": 2,
           "options": [
             "boolean exp, boolean act",
             "int exp, int act",
@@ -742,14 +778,14 @@
           "answer": "boolean exp, boolean act"
         },
         {
-          "id": 2,
+          "id": 3,
           "options": [
-            "true, p1.equals(p2)",
-            "\"true\", p1.equals(p2)",
-            "true, p1 == p2",
-            "p1.equals(p2)"
+            "exp == act",
+            "exp != act",
+            "exp.equals(act)",
+            "exp && !act"
           ],
-          "answer": "true, p1.equals(p2)"
+          "answer": "exp == act"
         }
       ],
       "explanation": [

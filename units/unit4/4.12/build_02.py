@@ -136,11 +136,12 @@ Q.append(({
 # ---------------------------------------------------------------- 3 Metronome (gapselect, all pass)
 metro = ranged("Metronome", "tempo", "Tempo", 40, 200, 120, setter=True)
 metroT = tester("Metronome", """Metronome m = new Metronome(100);
-m.setTempo(150);
+[[3]]
 assertEquals("after setTempo(150)", [[1]], m.getTempo());
 m.setTempo(250);
 assertEquals("after setTempo(250)", [[2]], m.getTempo());""")
-metro_gaps = {1: ["150", "100", "200", "120"], 2: ["150", "100", "250", "120"]}
+metro_gaps = {1: ["150", "100", "200", "120"], 2: ["150", "100", "250", "120"],
+              3: ["m.setTempo(150);", "m.getTempo(150);", "setTempo(150);", "Metronome.setTempo(150);"]}
 Q.append(({
     "type": "gapselect",
     "topic": he("בדיקת ~setter ברצף"),
@@ -257,7 +258,7 @@ postcard = """public class Postcard {
 postcardT = """public class PostcardTester {
     public static void main(String [] args) {
         Postcard p = new Postcard("Eilat", 2);
-        assertEquals("postcard text", "Eilat, 2 stamps", p.toString());
+        assertEquals("postcard text", "Eilat, 2 stamps", [[3]]);
     }
 
     public static void assertEquals(String msg, [[1]]) {
@@ -267,7 +268,8 @@ postcardT = """public class PostcardTester {
 }"""
 post_gaps = {1: ["String exp, String act", "boolean exp, boolean act", "int exp, int act", "String exp, int act"],
              2: ['exp.equals(act) ? " - pass" : " - Error"', 'exp == act ? " - pass" : " - Error"',
-                 'exp = act ? " - pass" : " - Error"', 'act.equals(msg) ? " - pass" : " - Error"']}
+                 'exp = act ? " - pass" : " - Error"', 'act.equals(msg) ? " - pass" : " - Error"'],
+             3: ["p.toString()", "p", "p.toString", "\"p\""]}
 Q.append(({
     "type": "cloze",
     "topic": he("העמסה של ~assertEquals ל-~String"),
@@ -464,11 +466,12 @@ stall = """public class Stall {
     }
 }"""
 stallT = tester("Stall", """Stall s = new Stall("juice", 9, 15);
-OpenHour t = s.getOpens();
+OpenHour t = [[3]];
 [[1]]
 assertEquals("getOpens aliasing", 15, [[2]]);""")
 stall_gaps = {1: ["t.setMinute(40);", "t.getMinute(40);", "t._minute = 40;", "s.setMinute(40);"],
-              2: ["s.getOpens().getMinute()", "t.getMinute()", "s.getOpens().getHour()", "s.getOpens.getMinute()"]}
+              2: ["s.getOpens().getMinute()", "t.getMinute()", "s.getOpens().getHour()", "s.getOpens.getMinute()"],
+              3: ["s.getOpens()", "s.getOpens", "s._opens", "Stall.getOpens()"]}
 Q.append(({
     "type": "gapselect",
     "topic": he("בדיקת ~aliasing ב-~getter"),

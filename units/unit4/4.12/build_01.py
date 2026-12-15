@@ -302,9 +302,10 @@ bench = """public class Bench {
         }
     }
 }"""
-benchT = tester("Bench", 'Bench b = new Bench(3);\n[[1]]\nassertEquals("bench invalid seats", [[2]], b.getSeats());')
+benchT = tester("Bench", 'Bench b = [[3]];\n[[1]]\nassertEquals("bench invalid seats", [[2]], b.getSeats());')
 bench_gaps = {1: ["b.setSeats(9);", "b.getSeats(9);", "setSeats(9);", "Bench.setSeats(9);"],
-              2: ["3", "9", "6", "4"]}
+              2: ["3", "9", "6", "4"],
+              3: ["new Bench(3)", "Bench(3)", "new Bench()", "new Bench(3, 9)"]}
 Q.append(({
     "type": "cloze",
     "topic": he("בדיקת ~setter עם ערך לא חוקי"),
@@ -379,7 +380,7 @@ rocketT = """public class RocketTester {
         Rocket r1 = new Rocket(80);
         assertEquals("rocket fuel", 80, r1.getFuel());
         Rocket r2 = new Rocket(120);
-        assertEquals("rocket default", 50, r2.getFuel());
+        assertEquals("rocket default", 50, [[3]]);
     }
 
     public static void assertEquals(String msg, int exp, int act) {
@@ -396,6 +397,7 @@ rocket_gaps = {
         'System.out.println(exp != act ? " - pass" : " - Error");',
         'System.out.println(exp = act ? " - pass" : " - Error");',
         'System.out.println(act ? " - pass" : " - Error");'],
+    3: ["r2.getFuel()", "r1.getFuel()", "r2.getFuel", "r2._fuel"],
 }
 Q.append(({
     "type": "cloze",
@@ -430,9 +432,11 @@ helmet = """public class Helmet {
         return _size;
     }
 }"""
-helmetT = tester("Helmet", 'Helmet h = new Helmet(70);\nassertEquals("helmet size", [[1]], [[2]]);')
+helmetT = tester("Helmet", 'Helmet h = new Helmet(70);\nassertEquals("helmet size", [[1]], [[2]]);',
+                 ASSERT_INT.replace("public static void", "[[3]]"))
 helmet_gaps = {1: ["56", "70", "62", "50"],
-               2: ["h.getSize()", "h._size", "h.getSize", "Helmet.getSize()"]}
+               2: ["h.getSize()", "h._size", "h.getSize", "Helmet.getSize()"],
+               3: ["public static void", "public void", "public static int", "public static boolean"]}
 Q.append(({
     "type": "gapselect",
     "topic": he("בדיקת בנאי דרך ~getter"),
@@ -468,11 +472,12 @@ puzzleT = """public class PuzzleTester {
 
     public static void assertEquals(String msg, [[1]]) {
         System.out.print(msg + " : exp=" + exp + ", act=" + act);
-        System.out.println(exp == act ? " - pass" : " - Error");
+        System.out.println([[3]] ? " - pass" : " - Error");
     }
 }"""
 puzzle_gaps = {1: ["boolean exp, boolean act", "int exp, int act", "String exp, String act", "boolean exp, int act"],
-               2: ["true, p1.equals(p2)", "\"true\", p1.equals(p2)", "true, p1 == p2", "p1.equals(p2)"]}
+               2: ["true, p1.equals(p2)", "\"true\", p1.equals(p2)", "true, p1 == p2", "p1.equals(p2)"],
+               3: ["exp == act", "exp != act", "exp.equals(act)", "exp && !act"]}
 Q.append(({
     "type": "gapselect",
     "topic": he("העמסה של ~assertEquals ל-~boolean"),
@@ -538,6 +543,11 @@ def to_json(q):
     if q["type"] == "multichoice":
         return q
     text = "\n---\n".join(frames)
+    # renumber the blanks by order of appearance in the code
+    seen = [int(x) for x in re.findall(r"\[\[(\d+)\]\]", text)]
+    remap = {old: new for new, old in enumerate(dict.fromkeys(seen), 1)}
+    text = re.sub(r"\[\[(\d+)\]\]", lambda m: "[[%d]]" % remap[int(m.group(1))], text)
+    gaps = {remap[i]: v for i, v in gaps.items()}
     lines = text.split("\n")
     if q["type"] == "gapselect":
         q["codeLines"] = ["---" if ln == "---" else ln for ln in lines]

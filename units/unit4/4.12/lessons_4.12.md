@@ -27,7 +27,17 @@
   במילים. תוקנה רק 01 שאלה 3 — `"הערכים 1 ו-4"` הפכה ל-`seats: 1, 4` (וכך כל המסיחים). אומת מחדש, `validate.py` עובר.
 - **לפחות 3 השלמות בכל gapselect/cloze, כשאפשר (בקשת המשתמש, 15.12.2026; `unit4_shared.md` סעיף 4.4, קומיט `ebac9a9`):**
   חובה מ-03. כל השלמה חייבת לשנות את הפלט בכל מסיח שלה, וכוח גס מוודא פתרון יחיד. ב-01 וב-02 יש 7 שאלות
-  עם 2 השלמות (01: 6, 8, 9, 10 · 02: 3, 6, 10). נשאל המשתמש אם להוסיף.
+  עם 2 השלמות (01: 6, 8, 9, 10 · 02: 3, 6, 10). המשתמש אישר להוסיף, ונוספה השלמה שלישית בכל אחת:
+  - 01-6 `Bench`: יצירת האובייקט (`new Bench(3)` מול `Bench(3)`, `new Bench()`, `new Bench(3, 9)`).
+  - 01-8 `Rocket`: הערך בפועל בבדיקה השנייה (`r2.getFuel()` מול `r1.getFuel()`, `r2.getFuel`, `r2._fuel`).
+  - 01-9 `Helmet`: הכותרת של `assertEquals` (`public static void` מול `public void`, `public static int/boolean`).
+  - 01-10 `Puzzle`: ההשוואה ב-`println` (`exp == act` מול `exp != act`, `exp.equals(act)`, `exp && !act`).
+  - 02-3 `Metronome`: קריאת ה-setter הראשונה (`m.setTempo(150);` מול `m.getTempo(150);`, `setTempo(150);`, `Metronome.setTempo(150);`).
+  - 02-6 `Postcard`: הערך בפועל (`p.toString()` מול `p`, `p.toString`, `"p"`).
+  - 02-10 `Stall`: `OpenHour t = s.getOpens();` מול `s.getOpens`, `s._opens`, `Stall.getOpens()`.
+  - **נדחו מראש (פתרון כפול):** `new OpenHour(9, 15)` ב-`Stall` (עותק נפרד, אותו פלט); `exp = act` ב-`Puzzle`
+    (השמה בוליאנית מתקמפלת ונותנת `pass`); ערך לא חוקי אחר ב-`setTempo` השני (אותו פלט).
+  - `to_json` ממספר עכשיו את ההשלמות לפי סדר ההופעה בקוד.
 
 ### מקבץ 01 — `autoTests_4.12_01.json` (14.12.2026)
 - **נבנה מסקריפט:** `build_01.py` בתיקיית הפרק. כל שאלה מוגדרת שם כמסגרות Java. הסקריפט מריץ את האימות
