@@ -46,3 +46,20 @@
   `HourMark`←`CallTime`. הכול נבנה ואומת מחדש (אותם ערכים, אותן תוצאות כוח גס). גם בין 4.7 ל-4.8 יש התנגשות
   (`Concert`, `DayTime`, `Meeting`) — לטיפול שיחת הבקרה.
 - **RLM כפול** בתחילת חמישה הסברים (RLM מפורש ועוד אחד מהסקריפט) — הוסר. `validate.py` לא מזהה RLM כפול.
+
+### מקבץ 02 — `compositeRelations_4.10_02.json` (15.12.2026)
+- **מחלקות (מורכבת / פנימית):** `Screening`/`ReelTime` (`Dune`/`Heat` 20:15), `Ballet`/`StageTime` (`Giselle`
+  19:00/24, `==` על התכונה), `Regatta`/`GunTime` (`Eilat` 10:30/12, `r3 = r1`, `setStart` ← 11:00),
+  `Gondola`/`LiftTime` (`Masada`, `Hermon`; `g1.before(g2.getStart())`), `Trip`/`TripStart` (`shorter` דרך `longer`,
+  3/5/3 ימים), `Broadcast`/`AirTime` (שיטה סטטית `same` עם getters; `News`/`Jazz`, 21:00, 25), `Opera`/`CurtainTime`
+  (`Carmen`/`Tosca`, 20:00, 3 מערכות), `Parade`/`MarchTime` (`Purim` 10:00, `Pride` 12:30, `Carnival` 10:00),
+  `Picnic`/`PicnicTime` (`Yarkon` 12:00/13:30, setter), `Workday`/`ClockIn` (`Dana`, כניסה/יציאה, `w4` מוחלף).
+- **התפלגות:** 5 MC, 2 gapselect (6, 9), 3 cloze (7, 8, 10). אין חריגות מהטבלה.
+- **מחלקה פנימית עם בנאי העתקה** (`copy` ב-API) — ל-getter שמחזיר עותק ול-setter שמעתיק (4.8–4.9).
+- **השוואה בצד המשתמש (6):** שיטה סטטית `same` ב-`BroadcastUser` — כך ארבעה זוגות נבדקים בהרצה אחת וכל מסיח
+  נפסל בזוג משלו. `a.getStart() == b.getStart()` — שני עותקים חדשים, תמיד `false`.
+- **שאלה 9:** `p1.setStart(new PicnicTime(13, 30))` גם הופך את השניים לשווים — נפסל בזכות השורה `p1 ...` בפלט.
+- **RLM כפול** חזר בשני הסברים (RLM מפורש בטקסט המקור לפני `^`) — הוסר. לבדוק `‏‏` אחרי כל בנייה.
+- **אימות:** 1, 2, 3 — הרצה · 4 — כל שורה בנפרד, רק התשובה נכשלת (`LiftTime cannot be converted to Gondola`) ·
+  5 — כל `return` בנפרד, רק התשובה נותנת את הפלט (`!longer(other)` נכשל ב-`t1 shorter t3`) · כוח גס: 6 — 64,
+  7 — 16, 8 — 4, 9 — 16, 10 — 16 צירופים, פתרון יחיד בכל אחת. `validate.py` מ-`main` — עבר.
