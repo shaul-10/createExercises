@@ -222,8 +222,8 @@
     {
       "type": "gapselect",
       "topic": "‏getter שחושף מול ‏getter שמעתיק",
-      "text": "השלימו את שתי שיטות האחזור כך שהתוכנית תדפיס את הפלט:",
-      "output": "from km 5 to km 21",
+      "text": "השלימו את שתי שיטות האחזור ואת השימוש בהן ב-‏RelayUser‎, כך שהתוכנית תדפיס את הפלט:",
+      "output": "from km 5 to km 21\nb = km 30",
       "codeLines": [
         "public class Marker {",
         "    private int _km;",
@@ -270,11 +270,12 @@
         "public class RelayUser {",
         "    public static void main(String [] args) {",
         "        Relay r = new Relay(0, 21);",
-        "        Marker a = r.getStart();",
+        "        Marker a = r.[[3]];",
         "        a.setKm(5);",
-        "        Marker b = r.getFinish();",
+        "        Marker b = r.[[4]];",
         "        b.setKm(30);",
         "        System.out.println(r);",
+        "        System.out.println(\"b = \" + [[5]]);",
         "    }",
         "}"
       ],
@@ -294,20 +295,50 @@
           "options": [
             "new Marker(_finish)",
             "_finish",
-            "_start",
-            "new Marker()"
+            "new Marker()",
+            "this"
           ],
           "answer": "new Marker(_finish)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "getStart()",
+            "getFinish()",
+            "_start",
+            "getStart"
+          ],
+          "answer": "getStart()"
+        },
+        {
+          "id": 4,
+          "options": [
+            "getFinish()",
+            "getStart()",
+            "_finish",
+            "getFinish"
+          ],
+          "answer": "getFinish()"
+        },
+        {
+          "id": 5,
+          "options": [
+            "b",
+            "r.getFinish()",
+            "a",
+            "r.getStart()"
+          ],
+          "answer": "b"
         }
       ],
       "explanation": [
         {
           "type": "he",
-          "text": "נקודת ההתחלה השתנתה, ולכן ‏getStart החזירה את התכונה עצמה. נקודת הסיום לא השתנתה, ולכן ‏getFinish החזירה עותק."
+          "text": "ההתחלה השתנתה, ולכן ‏getStart מחזירה את התכונה עצמה. הסיום לא השתנה, ולכן ‏getFinish מחזירה עותק. מחוץ למחלקה ניגשים רק דרך השיטות, עם סוגריים."
         },
         {
           "type": "code",
-          "text": "a.setKm(5);     // a is r._start: start changes\nb.setKm(30);    // b is a copy: finish stays km 21"
+          "text": "a = r.getStart();  a.setKm(5);   // a is r._start: start changes\nb = r.getFinish(); b.setKm(30);  // b is a copy: finish stays km 21\n\"b = \" + b                     // the copy: km 30"
         }
       ]
     },
@@ -315,7 +346,7 @@
       "type": "cloze",
       "topic": "שרשור קריאות דרך ‏getter",
       "text": "השלימו את המחלקה ‏Voyage ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
-      "output": "hour 7\nto Rhodes at 7:50",
+      "output": "hour 7\nminute 50\nto Rhodes at 7:50",
       "codeLines": [
         {
           "before": "public class PortTime {",
@@ -591,13 +622,34 @@
           "after": ""
         },
         {
-          "before": "        v.getDeparture().setHour(h + 2);",
-          "blank": null,
-          "after": ""
+          "before": "        ",
+          "blank": {
+            "options": [
+              "v.getDeparture()",
+              "v",
+              "v._departure",
+              "v.getDeparture"
+            ],
+            "answer": "v.getDeparture()"
+          },
+          "after": ".setHour(h + 2);"
         },
         {
           "before": "        System.out.println(\"hour \" + h);",
           "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"minute \" + ",
+          "blank": {
+            "options": [
+              "v.getDeparture().getMinute());",
+              "v.getDeparture().getHour());",
+              "v.getMinute());",
+              "v._departure.getMinute());"
+            ],
+            "answer": "v.getDeparture().getMinute());"
+          },
           "after": ""
         },
         {
@@ -619,11 +671,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏getDeparture מחזירה אובייקט, ועליו אפשר מיד לזמן ‏getHour. מכיוון שהיא מחזירה עותק, ‏setHour משנה רק את העותק וההפלגה נשארת כשהייתה."
+          "text": "‏getDeparture מחזירה אובייקט, ועליו אפשר מיד לזמן שיטה. ל-‏Voyage אין ‏setHour, והתכונה פרטית. העותק משתנה וההפלגה נשארת כשהייתה."
         },
         {
           "type": "code",
-          "text": "v.getDeparture().getHour()        // h = 7\nv.getDeparture().setHour(h + 2);  // a copy: v is still 7:50"
+          "text": "v.getDeparture().getHour()        // h = 7\nv.getDeparture().setHour(h + 2);  // a copy: v is still 7:50\nv.getDeparture().getMinute()      // 50"
         }
       ]
     },
@@ -631,7 +683,7 @@
       "type": "gapselect",
       "topic": "עותקים מ-‏getter: ‏== מול ‏equals",
       "text": "השלימו את המחלקה ‏Museum ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
-      "output": "A: false\nB: true\nTower opens 10:00",
+      "output": "A: false\nB: true\nTower opens 10:00\ncloses 18:00",
       "codeLines": [
         "public class Hours {",
         "    private int _hour;",
@@ -687,12 +739,13 @@
         "public class MuseumUser {",
         "    public static void main(String [] args) {",
         "        Museum m = new Museum(\"Tower\", 10, 0, 18, 0);",
-        "        Hours h1 = m.getOpening();",
+        "        Hours h1 = [[3]];",
         "        Hours h2 = [[1]];",
         "        System.out.println(\"A: \" + (h1 == h2));",
         "        System.out.println(\"B: \" + h1.equals(h2));",
         "        h1.setHour(8);",
         "        System.out.println(m);",
+        "        System.out.println(\"closes \" + [[4]]);",
         "    }",
         "}"
       ],
@@ -716,6 +769,26 @@
             "this"
           ],
           "answer": "new Hours(_opening)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "m.getOpening()",
+            "new Hours(8, 0)",
+            "m._opening",
+            "m.getOpening"
+          ],
+          "answer": "m.getOpening()"
+        },
+        {
+          "id": 4,
+          "options": [
+            "m.getClosing()",
+            "m.getOpening()",
+            "m._closing",
+            "h2"
+          ],
+          "answer": "m.getClosing()"
         }
       ],
       "explanation": [
@@ -725,7 +798,7 @@
         },
         {
           "type": "code",
-          "text": "h1 == h2         // false: two copies\nh1.equals(h2)    // true: both 10:00\nh1.setHour(8);   // m still opens 10:00"
+          "text": "h1 == h2         // false: two copies\nh1.equals(h2)    // true: both 10:00\nh1.setHour(8);   // m still opens 10:00\nm.getClosing()   // a copy of 18:00"
         }
       ]
     },

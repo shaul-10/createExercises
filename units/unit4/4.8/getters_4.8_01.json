@@ -280,7 +280,7 @@
     {
       "type": "cloze",
       "topic": "גוף בנאי ההעתקה",
-      "text": "השלימו את בנאי ההעתקה כך שהתוכנית תתקמפל ותדפיס את הפלט:",
+      "text": "השלימו את בנאי ההעתקה ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
       "output": "d1 = 50 x 40\nd2 = 30 x 40",
       "codeLines": [
         {
@@ -426,8 +426,16 @@
           "after": ""
         },
         {
-          "before": "        Dimensions d2 = new Dimensions(d1);",
-          "blank": null,
+          "before": "        Dimensions d2 = ",
+          "blank": {
+            "options": [
+              "new Dimensions(d1);",
+              "d1;",
+              "new Dimensions(40, 30);",
+              "new Dimensions();"
+            ],
+            "answer": "new Dimensions(d1);"
+          },
           "after": ""
         },
         {
@@ -547,7 +555,7 @@
     {
       "type": "gapselect",
       "topic": "‏getter עם בנאי העתקה",
-      "text": "השלימו את השיטה ‏getPlatform כך שהתוכנית תתקמפל ותדפיס את הפלט:",
+      "text": "השלימו את השיטה ‏getPlatform ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
       "output": "platform 5\nto Haifa from platform 3",
       "codeLines": [
         "public class Platform {",
@@ -593,7 +601,7 @@
         "        Journey j = new Journey(\"Haifa\", 3);",
         "        Platform p = j.getPlatform();",
         "        p.setNumber(5);",
-        "        System.out.println(p);",
+        "        System.out.println([[3]]);",
         "        System.out.println(j);",
         "    }",
         "}"
@@ -618,6 +626,16 @@
             "this"
           ],
           "answer": "new Platform(_platform)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "p",
+            "j.getPlatform()",
+            "j",
+            "5"
+          ],
+          "answer": "p"
         }
       ],
       "explanation": [
@@ -951,8 +969,16 @@
           "after": ""
         },
         {
-          "before": "        h.setMinute(0);",
-          "blank": null,
+          "before": "        ",
+          "blank": {
+            "options": [
+              "h.setMinute(0);",
+              "h.setMinute(16);",
+              "t.setMinute(0);",
+              "h.setHour(16);"
+            ],
+            "answer": "h.setMinute(0);"
+          },
           "after": ""
         },
         {
