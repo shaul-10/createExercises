@@ -1,0 +1,1295 @@
+{
+  "level": "03",
+  "topic": "בדיקות אוטומטיות — מחלקה מורכבת, איתור באגים ומעקב",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "בדיקת ‏aliasing בבנאי",
+      "text": "מה יהיה הפלט של תוכנית הבדיקות?",
+      "code": [
+        "public class HourMin {\n    private int _hour;\n    private int _minute;\n\n    public HourMin(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public HourMin(HourMin other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setMinute(int minute) {\n        if (minute >= 0 && minute <= 59) {\n            _minute = minute;\n        }\n    }\n}",
+        "public class Shift {\n    private String _name;\n    private HourMin _start;\n    private int _duration;\n\n    public Shift(String name, HourMin start, int duration) {\n        _name = name;\n        _start = start;\n        _duration = duration;\n    }\n\n    public HourMin getStart() {\n        return new HourMin(_start);\n    }\n}",
+        "public class ShiftTester {\n    public static void main(String [] args) {\n        HourMin t = new HourMin(11, 45);\n        Shift s = new Shift(\"morning\", t, 240);\n        t.setMinute(20);\n        assertEquals(\"constructor aliasing\", 45, s.getStart().getMinute());\n    }\n\n    public static void assertEquals(String msg, int exp, int act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "constructor aliasing : exp=45, act=20 - Error"
+        },
+        {
+          "type": "code",
+          "text": "constructor aliasing : exp=45, act=45 - pass"
+        },
+        {
+          "type": "code",
+          "text": "constructor aliasing : exp=20, act=20 - pass"
+        },
+        {
+          "type": "code",
+          "text": "constructor aliasing : exp=45, act=11 - Error"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי שומר את ‏t עצמו ולא עותק, ולכן שינוי ‏t אצל המשתמש משנה גם את שעת ההתחלה של המשמרת."
+        },
+        {
+          "type": "code",
+          "text": "_start = start;                 // the same object as t\n_start = new HourMin(start);    // fixed: a copy"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "בדיקת ‏aliasing ב-‏setter",
+      "text": "השלימו את בדיקת ה-‏aliasing של ‏setStart כך שתדפיס את הפלט:",
+      "output": "setStart aliasing : exp=45, act=20 - Error",
+      "code": null,
+      "codeLines": [
+        "public class HourMin {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public HourMin(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public HourMin(HourMin other) {",
+        "        _hour = other._hour;",
+        "        _minute = other._minute;",
+        "    }",
+        "",
+        "    public int getHour() {",
+        "        return _hour;",
+        "    }",
+        "",
+        "    public int getMinute() {",
+        "        return _minute;",
+        "    }",
+        "",
+        "    public void setMinute(int minute) {",
+        "        if (minute >= 0 && minute <= 59) {",
+        "            _minute = minute;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class Shift {",
+        "    private String _name;",
+        "    private HourMin _start;",
+        "    private int _duration;",
+        "",
+        "    public Shift(String name, HourMin start, int duration) {",
+        "        _name = name;",
+        "        _start = new HourMin(start);",
+        "        _duration = duration;",
+        "    }",
+        "",
+        "    public HourMin getStart() {",
+        "        return new HourMin(_start);",
+        "    }",
+        "",
+        "    public void setStart(HourMin start) {",
+        "        _start = start;",
+        "    }",
+        "}",
+        "---",
+        "public class ShiftTester {",
+        "    public static void main(String [] args) {",
+        "        HourMin t = new HourMin(11, 45);",
+        "        Shift s = new Shift(\"evening\", new HourMin(16, 0), 240);",
+        "        [[1]]",
+        "        [[2]]",
+        "        assertEquals(\"setStart aliasing\", 45, [[3]]);",
+        "    }",
+        "",
+        "    public static void assertEquals(String msg, int exp, int act) {",
+        "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+        "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "s.setStart(t);",
+            "s.getStart(t);",
+            "setStart(t);",
+            "s.setStart(new HourMin(t));"
+          ],
+          "answer": "s.setStart(t);"
+        },
+        {
+          "id": 2,
+          "options": [
+            "t.setMinute(20);",
+            "t.setMinute(45);",
+            "s.getStart().setMinute(20);",
+            "t.getMinute(20);"
+          ],
+          "answer": "t.setMinute(20);"
+        },
+        {
+          "id": 3,
+          "options": [
+            "s.getStart().getMinute()",
+            "s.getStart().getHour()",
+            "s.getStart.getMinute()",
+            "s.getMinute()"
+          ],
+          "answer": "s.getStart().getMinute()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "מעבירים את ‏t ל-‏setStart, משנים את ‏t ושואלים את המשמרת. ‏act=20 מראה שה-‏setter שמר את ‏t עצמו."
+        },
+        {
+          "type": "code",
+          "text": "s.setStart(t);              // _start = t\nt.setMinute(20);            // the shift changes too\ns.getStart().getMinute()    // 20, expected 45"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "בדיקה שחושפת באג",
+      "text": "בשיטה ‏overlaps יש באג, אבל כל הבדיקות בתוכנית מדפיסות ‏pass.\nאיזו בדיקה, אם תתווסף בסוף ‏main, תדפיס ‏Error?",
+      "code": [
+        "public class HourMin {\n    private int _hour;\n    private int _minute;\n\n    public HourMin(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public HourMin(HourMin other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public boolean before(HourMin other) {\n        return _hour < other._hour || (_hour == other._hour && _minute < other._minute);\n    }\n}",
+        "public class Shift {\n    private String _name;\n    private HourMin _start;\n    private int _duration;\n\n    public Shift(String name, HourMin start, int duration) {\n        _name = name;\n        _start = new HourMin(start);\n        _duration = duration;\n    }\n\n    public HourMin getEnd() {\n        int total = _start.getHour() * 60 + _start.getMinute() + _duration;\n        return new HourMin(total / 60, total % 60);\n    }\n\n    public boolean overlaps(Shift other) {\n        if (_start.before(other._start)) {\n            return other._start.before(getEnd());\n        }\n        return other._start.before(_start) && _start.before(other.getEnd());\n    }\n}",
+        "public class ShiftTester {\n    public static void main(String [] args) {\n        Shift a = new Shift(\"a\", new HourMin(8, 0), 240);\n        Shift b = new Shift(\"b\", new HourMin(10, 0), 240);\n        Shift c = new Shift(\"c\", new HourMin(13, 0), 120);\n        assertEquals(\"a overlaps b\", true, a.overlaps(b));\n        assertEquals(\"b overlaps a\", true, b.overlaps(a));\n        assertEquals(\"a overlaps c\", false, a.overlaps(c));\n    }\n\n    public static void assertEquals(String msg, boolean exp, boolean act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Shift d = new Shift(\"d\", new HourMin(8, 0), 60);\nassertEquals(\"a overlaps d\", true, a.overlaps(d));"
+        },
+        {
+          "type": "code",
+          "text": "Shift d = new Shift(\"d\", new HourMin(12, 0), 60);\nassertEquals(\"a overlaps d\", false, a.overlaps(d));"
+        },
+        {
+          "type": "code",
+          "text": "Shift d = new Shift(\"d\", new HourMin(9, 0), 60);\nassertEquals(\"a overlaps d\", true, a.overlaps(d));"
+        },
+        {
+          "type": "code",
+          "text": "Shift d = new Shift(\"d\", new HourMin(14, 0), 60);\nassertEquals(\"c overlaps d\", true, c.overlaps(d));"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כששתי המשמרות מתחילות באותה שעה, שני התנאים ב-‏overlaps נותנים ‏false. רק בדיקה עם שעת התחלה זהה חושפת את המקרה."
+        },
+        {
+          "type": "code",
+          "text": "a.overlaps(d)                  // 08:00 and 08:00\n_start.before(other._start)    // false\nother._start.before(_start)    // false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "בדיקות שעוברות על מחלקה עם באג",
+      "text": "בשיטה ‏before יש באג, אבל כל הבדיקות בתוכנית מדפיסות ‏pass.\nאיזו בדיקה, אם תתווסף בסוף ‏main, תדפיס ‏Error?",
+      "code": [
+        "public class HourMin {\n    private int _hour;\n    private int _minute;\n\n    public HourMin(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public boolean before(HourMin other) {\n        return _hour < other._hour;\n    }\n}",
+        "public class HourMinTester {\n    public static void main(String [] args) {\n        HourMin t1 = new HourMin(9, 30);\n        HourMin t2 = new HourMin(11, 15);\n        assertEquals(\"t1 before t2\", true, t1.before(t2));\n        assertEquals(\"t2 before t1\", false, t2.before(t1));\n        assertEquals(\"t1 before t1\", false, t1.before(t1));\n    }\n\n    public static void assertEquals(String msg, boolean exp, boolean act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "assertEquals(\"x\", true, new HourMin(10, 30).before(new HourMin(10, 45)));"
+        },
+        {
+          "type": "code",
+          "text": "assertEquals(\"x\", false, new HourMin(10, 45).before(new HourMin(10, 30)));"
+        },
+        {
+          "type": "code",
+          "text": "assertEquals(\"x\", true, new HourMin(8, 50).before(new HourMin(9, 10)));"
+        },
+        {
+          "type": "code",
+          "text": "assertEquals(\"x\", false, new HourMin(12, 0).before(new HourMin(11, 59)));"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏before משווה רק שעות. רק כשהשעות שוות והדקה קטנה יותר, התשובה הנכונה ‏true והמחלקה מחזירה ‏false."
+        },
+        {
+          "type": "code",
+          "text": "10:30 before 10:45      // expected true\n_hour < other._hour     // 10 < 10 is false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "תקלה בתוכנית הבדיקות",
+      "text": "המחלקה ‏HourMin תקינה, אבל בהרצת תוכנית הבדיקות שורה אחת מדפיסה ‏Error.\nאיזו בדיקה שגויה?",
+      "code": [
+        "public class HourMin {\n    public static final int MIN_HOUR = 0;\n    public static final int MAX_HOUR = 23;\n    public static final int DEF_HOUR = 0;\n    public static final int MIN_MINUTE = 0;\n    public static final int MAX_MINUTE = 59;\n    public static final int DEF_MINUTE = 0;\n\n    private int _hour;\n    private int _minute;\n\n    public HourMin(int hour, int minute) {\n        if (hour >= MIN_HOUR && hour <= MAX_HOUR) {\n            _hour = hour;\n        } else {\n            _hour = DEF_HOUR;\n        }\n        if (minute >= MIN_MINUTE && minute <= MAX_MINUTE) {\n            _minute = minute;\n        } else {\n            _minute = DEF_MINUTE;\n        }\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n}",
+        "public class HourMinTester {\n    public static void main(String [] args) {\n        HourMin t = new HourMin(0, 0);       // test #1\n        assertEquals(\"test #1 hour\", 0, t.getHour());\n        assertEquals(\"test #1 minute\", 0, t.getMinute());\n        t = new HourMin(23, 59);             // test #2\n        assertEquals(\"test #2 hour\", 23, t.getHour());\n        assertEquals(\"test #2 minute\", 23, t.getMinute());\n        t = new HourMin(25, 70);             // test #3\n        assertEquals(\"test #3 hour\", 0, t.getHour());\n        assertEquals(\"test #3 minute\", 0, t.getMinute());\n    }\n\n    public static void assertEquals(String msg, int exp, int act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "assertEquals(\"test #2 minute\", 23, t.getMinute());"
+        },
+        {
+          "type": "code",
+          "text": "assertEquals(\"test #3 hour\", 0, t.getHour());"
+        },
+        {
+          "type": "code",
+          "text": "assertEquals(\"test #3 minute\", 0, t.getMinute());"
+        },
+        {
+          "type": "code",
+          "text": "assertEquals(\"test #2 hour\", 23, t.getHour());"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ב-‏new HourMin(23, 59)‎ הדקה היא 59, והצפי 23 הוא טעות בתוכנית. ב-‏new HourMin(25, 70)‎ שני הערכים לא חוקיים, והצפי 0 נכון."
+        },
+        {
+          "type": "code",
+          "text": "new HourMin(23, 59)    // minute 59\nnew HourMin(25, 70)    // hour 0, minute 0"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "העמסה של ‏assertEquals לסוג מחלקה",
+      "text": "השלימו את תוכנית הבדיקות כך שתדפיס את הפלט:",
+      "output": "shift end : exp=12:15, act=12:15 - pass",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class HourMin {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin(HourMin other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = other._hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(HourMin other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour == other._hour && _minute == other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        String h = _hour < 10 ? \"0\" + _hour : \"\" + _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        String m = _minute < 10 ? \"0\" + _minute : \"\" + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return h + \":\" + m;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Shift {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private HourMin _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _duration;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Shift(String name, HourMin start, int duration) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _name = name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new HourMin(start);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _duration = duration;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin getStart() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new HourMin(_start);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin getEnd() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int total = _start.getHour() * 60 + _start.getMinute() + _duration;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new HourMin(total / 60, total % 60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ShiftTester {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift s = new Shift(\"noon\", new HourMin(10, 45), 90);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        assertEquals(\"shift end\", new HourMin(12, 15), ",
+          "blank": {
+            "options": [
+              "s.getEnd()",
+              "s.getStart()",
+              "s.getEnd",
+              "s"
+            ],
+            "answer": "s.getEnd()"
+          },
+          "after": ");"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void assertEquals(String msg, ",
+          "blank": {
+            "options": [
+              "HourMin exp, HourMin act",
+              "Shift exp, Shift act",
+              "int exp, int act",
+              "String exp, String act"
+            ],
+            "answer": "HourMin exp, HourMin act"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(",
+          "blank": {
+            "options": [
+              "exp.equals(act)",
+              "exp == act",
+              "!exp.equals(act)",
+              "exp.toString() == act.toString()"
+            ],
+            "answer": "exp.equals(act)"
+          },
+          "after": " ? \" - pass\" : \" - Error\");"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הצפי והערך בפועל הם מסוג ‏HourMin. משווים תוכן ב-‏equals, וההדפסה מפעילה את ‏toString. ‏== משווה כתובות ונותן ‏Error."
+        },
+        {
+          "type": "code",
+          "text": "exp.equals(act)    // true: 12:15 and 12:15\nexp == act         // false: two objects"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מעקב אחרי תוכנית בדיקות",
+      "text": "מה יהיה הפלט של תוכנית הבדיקות?",
+      "code": [
+        "public class HourMin {\n    private int _hour;\n    private int _minute;\n\n    public HourMin(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public HourMin(HourMin other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setMinute(int minute) {\n        if (minute >= 0 && minute <= 59) {\n            _minute = minute;\n        }\n    }\n}",
+        "public class Shift {\n    public static final int MIN_DURATION = 30;\n    public static final int MAX_DURATION = 600;\n    public static final int DEF_DURATION = 480;\n\n    private String _name;\n    private HourMin _start;\n    private int _duration;\n\n    public Shift(String name, HourMin start, int duration) {\n        _name = name;\n        _start = new HourMin(start);\n        if (validDuration(duration)) {\n            _duration = duration;\n        } else {\n            _duration = DEF_DURATION;\n        }\n    }\n\n    public HourMin getStart() {\n        return new HourMin(_start);\n    }\n\n    public void setStart(HourMin start) {\n        _start = new HourMin(start);\n    }\n\n    public int getDuration() {\n        return _duration;\n    }\n\n    public void setDuration(int duration) {\n        if (validDuration(duration)) {\n            _duration = duration;\n        }\n    }\n\n    public HourMin getEnd() {\n        int total = _start.getHour() * 60 + _start.getMinute() + _duration;\n        return new HourMin(total / 60, total % 60);\n    }\n\n    private boolean validDuration(int duration) {\n        return duration >= MIN_DURATION && duration <= MAX_DURATION;\n    }\n}",
+        "public class ShiftTester {\n    public static void main(String [] args) {\n        HourMin t = new HourMin(9, 0);\n        Shift s = new Shift(\"day\", t, 700);\n        assertEquals(\"test #1 duration\", 700, s.getDuration());\n        t.setMinute(30);\n        assertEquals(\"test #2 start minute\", 30, s.getStart().getMinute());\n        s.setDuration(120);\n        assertEquals(\"test #3 end hour\", 11, s.getEnd().getHour());\n        s.setStart(t);\n        assertEquals(\"test #4 end minute\", 0, s.getEnd().getMinute());\n    }\n\n    public static void assertEquals(String msg, int exp, int act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "test #1 duration : exp=700, act=480 - Error\ntest #2 start minute : exp=30, act=0 - Error\ntest #3 end hour : exp=11, act=11 - pass\ntest #4 end minute : exp=0, act=30 - Error"
+        },
+        {
+          "type": "code",
+          "text": "test #1 duration : exp=700, act=700 - pass\ntest #2 start minute : exp=30, act=0 - Error\ntest #3 end hour : exp=11, act=11 - pass\ntest #4 end minute : exp=0, act=30 - Error"
+        },
+        {
+          "type": "code",
+          "text": "test #1 duration : exp=700, act=480 - Error\ntest #2 start minute : exp=30, act=30 - pass\ntest #3 end hour : exp=11, act=11 - pass\ntest #4 end minute : exp=0, act=30 - Error"
+        },
+        {
+          "type": "code",
+          "text": "test #1 duration : exp=700, act=480 - Error\ntest #2 start minute : exp=30, act=0 - Error\ntest #3 end hour : exp=11, act=11 - pass\ntest #4 end minute : exp=0, act=0 - pass"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "700 מחוץ לטווח ומוחלף ב-480. הבנאי שמר עותק, ולכן שינוי ‏t לא משפיע. אחרי ‏setStart(t)‎ ההתחלה 09:30 והסיום 11:30."
+        },
+        {
+          "type": "code",
+          "text": "new Shift(\"day\", t, 700)    // 09:00, duration 480\nt.setMinute(30);             // the shift stays 09:00\ns.setStart(t);               // 09:30 + 120 -> 11:30"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "ערכים צפויים אחרי רצף פעולות",
+      "text": "השלימו את הערכים הצפויים כך שכל הבדיקות יעברו (ידפיסו ‏pass).",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class HourMin {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin(HourMin other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = other._hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMinute(int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= 59) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Shift {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_DURATION = 30;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_DURATION = 600;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_DURATION = 480;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private HourMin _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _duration;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Shift(String name, HourMin start, int duration) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _name = name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new HourMin(start);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (validDuration(duration)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _duration = duration;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _duration = DEF_DURATION;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin getStart() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new HourMin(_start);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getDuration() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _duration;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setDuration(int duration) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (validDuration(duration)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _duration = duration;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin getEnd() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int total = _start.getHour() * 60 + _start.getMinute() + _duration;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new HourMin(total / 60, total % 60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private boolean validDuration(int duration) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return duration >= MIN_DURATION && duration <= MAX_DURATION;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ShiftTester {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        HourMin t = new HourMin(14, 10);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift s = new Shift(\"late\", t, 300);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        t.setMinute(40);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        s.setDuration(20);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        assertEquals(\"start minute\", ",
+          "blank": {
+            "options": [
+              "10",
+              "40",
+              "0",
+              "14"
+            ],
+            "answer": "10"
+          },
+          "after": ", s.getStart().getMinute());"
+        },
+        {
+          "before": "        assertEquals(\"duration\", ",
+          "blank": {
+            "options": [
+              "300",
+              "20",
+              "480",
+              "30"
+            ],
+            "answer": "300"
+          },
+          "after": ", s.getDuration());"
+        },
+        {
+          "before": "        assertEquals(\"end hour\", ",
+          "blank": {
+            "options": [
+              "19",
+              "14",
+              "22",
+              "20"
+            ],
+            "answer": "19"
+          },
+          "after": ", s.getEnd().getHour());"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void assertEquals(String msg, int exp, int act) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי שמר עותק של ‏t, ולכן הדקה נשארת 10. המשך 20 קטן מ-‏MIN_DURATION ולא נקבע. 14:10 ועוד 300 דקות הם 19:10."
+        },
+        {
+          "type": "code",
+          "text": "t.setMinute(40);      // the shift stays 14:10\ns.setDuration(20);    // ignored, duration 300\ns.getEnd()            // 19:10"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "בדיקת ‏aliasing ב-‏getter",
+      "text": "השלימו את בדיקת ה-‏aliasing של ‏getStart כך שתדפיס את הפלט:",
+      "output": "t minute : exp=50, act=50 - pass\ngetStart aliasing : exp=30, act=30 - pass",
+      "code": null,
+      "codeLines": [
+        "public class HourMin {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public HourMin(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public HourMin(HourMin other) {",
+        "        _hour = other._hour;",
+        "        _minute = other._minute;",
+        "    }",
+        "",
+        "    public int getHour() {",
+        "        return _hour;",
+        "    }",
+        "",
+        "    public int getMinute() {",
+        "        return _minute;",
+        "    }",
+        "",
+        "    public void setMinute(int minute) {",
+        "        if (minute >= 0 && minute <= 59) {",
+        "            _minute = minute;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class Shift {",
+        "    private String _name;",
+        "    private HourMin _start;",
+        "    private int _duration;",
+        "",
+        "    public Shift(String name, HourMin start, int duration) {",
+        "        _name = name;",
+        "        _start = new HourMin(start);",
+        "        _duration = duration;",
+        "    }",
+        "",
+        "    public HourMin getStart() {",
+        "        return new HourMin(_start);",
+        "    }",
+        "}",
+        "---",
+        "public class ShiftTester {",
+        "    public static void main(String [] args) {",
+        "        Shift s = new Shift(\"noon\", new HourMin(12, 30), 60);",
+        "        HourMin t = [[1]];",
+        "        [[2]]",
+        "        assertEquals(\"t minute\", 50, t.getMinute());",
+        "        assertEquals(\"getStart aliasing\", 30, [[3]]);",
+        "    }",
+        "",
+        "    public static void assertEquals(String msg, int exp, int act) {",
+        "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+        "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "s.getStart()",
+            "s._start",
+            "s.getStart",
+            "s"
+          ],
+          "answer": "s.getStart()"
+        },
+        {
+          "id": 2,
+          "options": [
+            "t.setMinute(50);",
+            "s.getStart().setMinute(50);",
+            "t.setMinute(30);",
+            "t.getMinute(50);"
+          ],
+          "answer": "t.setMinute(50);"
+        },
+        {
+          "id": 3,
+          "options": [
+            "s.getStart().getMinute()",
+            "t.getMinute()",
+            "s.getStart().getHour()",
+            "s.getStart.getMinute()"
+          ],
+          "answer": "s.getStart().getMinute()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏t מקבל עותק של שעת ההתחלה. שינוי ‏t משנה רק את העותק: הבדיקה הראשונה מראה שהוא השתנה, והשנייה שהמשמרת לא."
+        },
+        {
+          "type": "code",
+          "text": "HourMin t = s.getStart();    // a copy\nt.setMinute(50);             // t is 12:50\ns.getStart().getMinute()     // 30"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "איפה צריך בדיקות ‏aliasing",
+      "text": "באילו שיטות של ‏Shift צריך לבדוק ‏aliasing?",
+      "code": [
+        "public class HourMin {\n    private int _hour;\n    private int _minute;\n\n    public HourMin(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public HourMin(HourMin other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n}",
+        "public class Shift {\n    private String _name;\n    private HourMin _start;\n    private int _duration;\n\n    public Shift(String name, HourMin start, int duration) {\n        _name = name;\n        _start = new HourMin(start);\n        _duration = duration;\n    }\n\n    public Shift(String name, int hour, int minute, int duration) {\n        _name = name;\n        _start = new HourMin(hour, minute);\n        _duration = duration;\n    }\n\n    public HourMin getStart() {\n        return new HourMin(_start);\n    }\n\n    public void setStart(HourMin start) {\n        _start = new HourMin(start);\n    }\n\n    public HourMin getEnd() {\n        int total = _start.getHour() * 60 + _start.getMinute() + _duration;\n        return new HourMin(total / 60, total % 60);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Shift(String name, HourMin start, int duration)\nsetStart(HourMin start)\ngetStart()"
+        },
+        {
+          "type": "code",
+          "text": "getStart()"
+        },
+        {
+          "type": "code",
+          "text": "Shift(String name, int hour, int minute, int duration)\nsetStart(HourMin start)\ngetStart()"
+        },
+        {
+          "type": "code",
+          "text": "Shift(String name, HourMin start, int duration)\ngetStart()\ngetEnd()"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏aliasing אפשרי כשאובייקט עובר בין המשתמש לתכונה: פרמטר שנשמר או תכונה שמוחזרת. ‏getEnd יוצרת אובייקט חדש, ובבנאי השני אין אובייקט מהמשתמש."
+        },
+        {
+          "type": "code",
+          "text": "_start = new HourMin(start);    // constructor, setStart\nreturn new HourMin(_start);     // getStart"
+        }
+      ]
+    }
+  ]
+}
