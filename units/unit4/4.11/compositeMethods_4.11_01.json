@@ -577,9 +577,17 @@
           "after": ""
         },
         {
-          "before": "        RadioShow w = new RadioShow(\"AI tools\", 16, 40, 35);",
-          "blank": null,
-          "after": ""
+          "before": "        RadioShow w = new RadioShow(",
+          "blank": {
+            "options": [
+              "\"AI tools\", 16, 40, 35",
+              "\"AI tools\", 40, 16, 35",
+              "16, 40, 35, \"AI tools\"",
+              "\"AI tools\", 16, 40, 45"
+            ],
+            "answer": "\"AI tools\", 16, 40, 35"
+          },
+          "after": ");"
         },
         {
           "before": "        TimeMark end = ",
@@ -613,11 +621,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "במחלקה מפעילים את ‏getNext על התכונה ‏‎_start עם המשך. בתוכנית מבקשים את שעת הסיום מהאובייקט ‏w, עם סוגריים."
+          "text": "הארגומנטים לבנאי באים לפי סדר הפרמטרים. במחלקה מפעילים את ‏getNext על ‏‎_start עם המשך, ובתוכנית מבקשים את שעת הסיום מהאובייקט ‏w."
         },
         {
           "type": "code",
-          "text": "_start.getNext(_length)    // 16:40 + 35 = 17:15\nw.getEndTime()"
+          "text": "new RadioShow(\"AI tools\", 16, 40, 35)\n_start.getNext(_length)    // 16:40 + 35 = 17:15\nw.getEndTime()"
         }
       ],
       "code": null
@@ -871,9 +879,17 @@
           "after": ""
         },
         {
-          "before": "        return _title + \" \" + from + \" - \" + to;",
-          "blank": null,
-          "after": ""
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_title",
+              "title",
+              "_start",
+              "getTitle()"
+            ],
+            "answer": "_title"
+          },
+          "after": " + \" \" + from + \" - \" + to;"
         },
         {
           "before": "    }",
@@ -920,11 +936,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "שעת ההתחלה היא התכונה ‏‎_start, ואת שעת הסיום מחשבת ‏getEndTime. משתנה מסוג ‏String מקבל את המחרוזת שמחזירה ‏toString של הזמן."
+          "text": "הכותרת היא התכונה ‏‎_title. שעת ההתחלה היא התכונה ‏‎_start, ואת שעת הסיום מחשבת ‏getEndTime. משתנה מסוג ‏String מקבל את המחרוזת שמחזירה ‏toString של הזמן."
         },
         {
           "type": "code",
-          "text": "from = _start.toString();         // 07:30\nto = getEndTime().toString();     // 11:15"
+          "text": "from = _start.toString();         // 07:30\nto = getEndTime().toString();     // 11:15\n_title                            // sailing"
         }
       ],
       "code": null

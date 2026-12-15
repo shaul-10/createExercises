@@ -201,7 +201,7 @@
       "type": "cloze",
       "topic": "השלמת ‏overlap",
       "text": "המחלקה ‏ClockTag מוצגת רק דרך התיעוד שלה.\nהשלימו את ‏overlap כך שהתוכנית תדפיס את הפלט:",
-      "output": "a b: true\nb a: true\nc a: false\nd a: true",
+      "output": "a b: true\nb a: true\nc a: false\na c: false\nd a: true",
       "code": null,
       "codeLines": [
         {
@@ -491,7 +491,7 @@
           "after": ""
         },
         {
-          "before": "        return _start.after(r._start) && _start.before(",
+          "before": "        boolean first = _start.after(r._start) && _start.before(",
           "blank": {
             "options": [
               "r.getEndTime()",
@@ -501,10 +501,10 @@
             ],
             "answer": "r.getEndTime()"
           },
-          "after": ") ||"
+          "after": ");"
         },
         {
-          "before": "               ",
+          "before": "        boolean second = ",
           "blank": {
             "options": [
               "r._start",
@@ -514,7 +514,12 @@
             ],
             "answer": "r._start"
           },
-          "after": ".after(_start) && r._start.before(getEndTime());"
+          "after": ".after(_start) && r._start.before([[3]]);"
+        },
+        {
+          "before": "        return first || second;",
+          "blank": null,
+          "after": ""
         },
         {
           "before": "    }",
@@ -573,6 +578,11 @@
           "after": ""
         },
         {
+          "before": "        System.out.println(\"a c: \" + a.overlap(c));",
+          "blank": null,
+          "after": ""
+        },
+        {
           "before": "        System.out.println(\"d a: \" + d.overlap(a));",
           "blank": null,
           "after": ""
@@ -595,7 +605,7 @@
         },
         {
           "type": "code",
-          "text": "_start.before(r.getEndTime())    // this starts before r ends\nr._start.after(_start)           // r starts after this starts"
+          "text": "first:  _start.before(r.getEndTime())    // this starts before r ends\nsecond: r._start.after(_start)           // r starts after this starts\n        r._start.before(getEndTime())    // and before this ends"
         }
       ]
     },
@@ -734,7 +744,7 @@
     {
       "type": "gapselect",
       "topic": "שיטה חדשה — דקות מחצות",
-      "text": "המחלקה ‏ClockDot מוצגת רק דרך התיעוד שלה.\nהשיטה ‏endMinutes מחזירה את מספר הדקות מחצות ועד סיום האימון.\nהשלימו את השיטה כך שהתוכנית תדפיס את הפלט:",
+      "text": "המחלקה ‏ClockDot מוצגת רק דרך התיעוד שלה.\nהשיטה ‏endMinutes מחזירה את מספר הדקות מחצות ועד סיום האימון.\nהשלימו את השיטה ואת התוכנית כך שתדפיס את הפלט:",
       "output": "end 00:30\nminutes 30",
       "code": null,
       "codeLines": [
@@ -800,7 +810,7 @@
         "---",
         "public class TrainingUser {",
         "    public static void main(String [] args) {",
-        "        Training t = new Training(\"night run\", 23, 30, 60);",
+        "        Training t = new Training(\"night run\", 23, 30, [[3]]);",
         "        System.out.println(\"end \" + t.getEndTime());",
         "        System.out.println(\"minutes \" + t.endMinutes());",
         "    }",
@@ -826,12 +836,22 @@
             "getNext"
           ],
           "answer": "minFromMid"
+        },
+        {
+          "id": 3,
+          "options": [
+            "60",
+            "30",
+            "90",
+            "120"
+          ],
+          "answer": "60"
         }
       ],
       "explanation": [
         {
           "type": "he",
-          "text": "מבקשים את שעת הסיום, ועליה מפעילים את ‏minFromMid של התכונה. האימון עובר את חצות ומסתיים ב-00:30, ולכן התוצאה 30."
+          "text": "מבקשים את שעת הסיום, ועליה מפעילים את ‏minFromMid של התכונה. האימון בן 60 דקות, עובר את חצות ומסתיים ב-00:30, ולכן התוצאה 30."
         },
         {
           "type": "code",
@@ -991,7 +1011,7 @@
     {
       "type": "cloze",
       "topic": "התנאים ב-‏difference",
-      "text": "המחלקה ‏MinuteTag מוצגת רק דרך התיעוד שלה.\nהשלימו את התנאים ב-‏difference כך שהתוכנית תדפיס את הפלט:",
+      "text": "המחלקה ‏MinuteTag מוצגת רק דרך התיעוד שלה.\nהשלימו את ‏difference כך שהתוכנית תדפיס את הפלט:",
       "output": "a b: 0\na c: 60\nc a: 60\na d: 0",
       "code": null,
       "codeLines": [
@@ -1403,9 +1423,17 @@
           "after": ""
         },
         {
-          "before": "            diff = getEndTime().difference(w._start);",
-          "blank": null,
-          "after": ""
+          "before": "            diff = getEndTime().difference(",
+          "blank": {
+            "options": [
+              "w._start",
+              "w.getEndTime()",
+              "_start",
+              "getEndTime()"
+            ],
+            "answer": "w._start"
+          },
+          "after": ");"
         },
         {
           "before": "        } else {",
