@@ -165,8 +165,7 @@
     {
       "type": "cloze",
       "topic": "בדיקת ‏setter עם ערך לא חוקי",
-      "text": "הבדיקה מנסה לקבוע 9 מושבים — ערך מחוץ לטווח.\nהשלימו את התוכנית כך שתדפיס את הפלט:",
-      "output": "bench invalid seats : exp=3, act=3 - pass",
+      "text": "הבדיקה מנסה לקבוע 9 מושבים — ערך מחוץ לטווח.\nהשלימו את התוכנית כך שתתקמפל והבדיקה תעבור (תדפיס ‏pass).",
       "code": null,
       "codeLines": [
         {
@@ -317,7 +316,7 @@
               "b.setSeats(9);",
               "b.getSeats(9);",
               "setSeats(9);",
-              "b.setSeats(5);"
+              "Bench.setSeats(9);"
             ],
             "answer": "b.setSeats(9);"
           },
@@ -617,8 +616,7 @@
     {
       "type": "gapselect",
       "topic": "בדיקת בנאי דרך ‏getter",
-      "text": "השלימו את תוכנית הבדיקות כך שתדפיס את הפלט:",
-      "output": "helmet size : exp=56, act=56 - pass",
+      "text": "השלימו את תוכנית הבדיקות כך שתתקמפל והבדיקה תעבור (תדפיס ‏pass).",
       "code": null,
       "codeLines": [
         "public class Helmet {",

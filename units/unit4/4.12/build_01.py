@@ -303,20 +303,19 @@ bench = """public class Bench {
     }
 }"""
 benchT = tester("Bench", 'Bench b = new Bench(3);\n[[1]]\nassertEquals("bench invalid seats", [[2]], b.getSeats());')
-bench_gaps = {1: ["b.setSeats(9);", "b.getSeats(9);", "setSeats(9);", "b.setSeats(5);"],
+bench_gaps = {1: ["b.setSeats(9);", "b.getSeats(9);", "setSeats(9);", "Bench.setSeats(9);"],
               2: ["3", "9", "6", "4"]}
 Q.append(({
     "type": "cloze",
     "topic": he("בדיקת ~setter עם ערך לא חוקי"),
-    "text": he("הבדיקה מנסה לקבוע 9 מושבים — ערך מחוץ לטווח.\nהשלימו את התוכנית כך שתדפיס את הפלט:"),
-    "output": "bench invalid seats : exp=3, act=3 - pass",
+    "text": he("הבדיקה מנסה לקבוע 9 מושבים — ערך מחוץ לטווח.\nהשלימו את התוכנית כך שתתקמפל והבדיקה תעבור (תדפיס ~pass)."),
     "frames": [bench, benchT],
     "gaps": bench_gaps,
     "explanation": [
         {"type": "he", "text": he("~setSeats מתעלמת מבקשה מחוץ לטווח, ולכן הצפי הוא הערך שהיה לפני הזימון — לא 9 ולא ברירת המחדל.")},
         {"type": "code", "text": "new Bench(3)      // seats 3\nb.setSeats(9);    // ignored, seats 3"},
     ],
-}, {"kind": "brute", "frames": [bench, benchT], "gaps": bench_gaps}))
+}, {"kind": "allpass", "frames": [bench, benchT], "gaps": bench_gaps, "lines": 1}))
 
 # ---------------------------------------------------------------- 7 Guitar
 guitar = """public class Guitar {
@@ -437,15 +436,14 @@ helmet_gaps = {1: ["56", "70", "62", "50"],
 Q.append(({
     "type": "gapselect",
     "topic": he("בדיקת בנאי דרך ~getter"),
-    "text": "השלימו את תוכנית הבדיקות כך שתדפיס את הפלט:",
-    "output": "helmet size : exp=56, act=56 - pass",
+    "text": he("השלימו את תוכנית הבדיקות כך שתתקמפל והבדיקה תעבור (תדפיס ~pass)."),
     "frames": [helmet, helmetT],
     "gaps": helmet_gaps,
     "explanation": [
         {"type": "he", "text": he("70 מחוץ לטווח, ולכן הצפי הוא ~DEF_SIZE. את הערך בפועל מקבלים מה-~getter — התכונה פרטית, ו-~getSize שייכת לאובייקט.")},
         {"type": "code", "text": "new Helmet(70)    // size DEF_SIZE = 56\nh.getSize()       // act = 56"},
     ],
-}, {"kind": "brute", "frames": [helmet, helmetT], "gaps": helmet_gaps}))
+}, {"kind": "allpass", "frames": [helmet, helmetT], "gaps": helmet_gaps, "lines": 1}))
 
 # ---------------------------------------------------------------- 10 Puzzle (gapselect)
 puzzle = """public class Puzzle {
@@ -507,15 +505,24 @@ def verify(q, spec):
             fr = [f.replace(spec["slot"], "    " + opt) for f in spec["frames"]]
             res.append(run_java(fr) is not None)
         return res == [True, False, False, False], "compiles=%s" % res
-    if k == "brute":
+    if k == "custom":
+        return spec["fn"]()
+    if k in ("brute", "allpass"):
+        # brute: exactly one combination prints q["output"].
+        # allpass: no output is shown (it would reveal the expected values);
+        # exactly one combination compiles and prints spec["lines"] lines, all "- pass".
         ids = sorted(spec["gaps"])
-        target = q["output"]
         hits, summary = [], {}
         for combo in itertools.product(*[spec["gaps"][i] for i in ids]):
             out = run_java(fill(spec["frames"], ids, combo))
             key = "COMPILE_ERROR" if out is None else out
             summary[key] = summary.get(key, 0) + 1
-            if out == target:
+            if k == "brute":
+                good = out == q["output"]
+            else:
+                ls = out.split("\n") if out else []
+                good = len(ls) == spec["lines"] and all(x.endswith(" - pass") for x in ls)
+            if good:
                 hits.append(combo)
         answer = tuple(spec["gaps"][i][0] for i in ids)
         detail = "%d combos, hits=%s\n" % (sum(summary.values()), hits)

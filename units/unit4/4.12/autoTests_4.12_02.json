@@ -1,0 +1,764 @@
+{
+  "level": "02",
+  "topic": "בדיקות אוטומטיות — קריאה וכתיבה של תוכנית בדיקות",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "בדיקה חסרה בטבלה",
+      "text": "בהערות שבראש ‏CanvasTester מופיעה טבלת הבדיקות של הבנאי.\nאיזו בדיקה כדאי להוסיף לטבלה?",
+      "code": [
+        "public class Canvas {\n    public static final int MIN_SIZE = 20;\n    public static final int MAX_SIZE = 200;\n    public static final int DEF_SIZE = 50;\n\n    private int _width;\n    private int _height;\n\n    public Canvas(int width, int height) {\n        if (width >= MIN_SIZE && width <= MAX_SIZE) {\n            _width = width;\n        } else {\n            _width = DEF_SIZE;\n        }\n        if (height >= MIN_SIZE && height <= MAX_SIZE) {\n            _height = height;\n        } else {\n            _height = DEF_SIZE;\n        }\n    }\n\n    public int getWidth() {\n        return _width;\n    }\n\n    public int getHeight() {\n        return _height;\n    }\n}",
+        "public class CanvasTester {\n    // test   new Canvas(...)   expected\n    // #1     (20, 200)         20 x 200\n    // #2     (120, 80)         120 x 80\n    // #3     (19, 201)         50 x 50\n    // #4     (5, 900)          50 x 50\n    public static void main(String [] args) {\n        // the tests of the table\n    }\n}"
+      ],
+      "options": [
+        "new Canvas(30, 250)",
+        "new Canvas(250, 300)",
+        "new Canvas(100, 150)",
+        "new Canvas(21, 199)"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בטבלה שתי התכונות תמיד חוקיות יחד או שגויות יחד. בדיקה של תכונה אחת לחוד מראה שכל תכונה מקבלת ברירת מחדל משלה."
+        },
+        {
+          "type": "code",
+          "text": "new Canvas(30, 250)    // expected 30 x 50\nnew Canvas(250, 300)   // like test #3"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "פלט בדיקות על מחלקה עם באג",
+      "text": "מה יהיה הפלט של תוכנית הבדיקות?",
+      "code": [
+        "public class Thermos {\n    public static final int MIN_VOLUME = 250;\n    public static final int MAX_VOLUME = 1000;\n    public static final int DEF_VOLUME = 500;\n\n    private int _volume;\n\n    public Thermos(int volume) {\n        if (volume >= MIN_VOLUME && volume < MAX_VOLUME) {\n            _volume = volume;\n        } else {\n            _volume = DEF_VOLUME;\n        }\n    }\n\n    public int getVolume() {\n        return _volume;\n    }\n}",
+        "public class ThermosTester {\n    public static void main(String [] args) {\n        Thermos t = new Thermos(250);\n        assertEquals(\"volume 250\", 250, t.getVolume());\n        t = new Thermos(1000);\n        assertEquals(\"volume 1000\", 1000, t.getVolume());\n        t = new Thermos(1200);\n        assertEquals(\"volume 1200\", 500, t.getVolume());\n    }\n\n    public static void assertEquals(String msg, int exp, int act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "volume 250 : exp=250, act=250 - pass\nvolume 1000 : exp=1000, act=500 - Error\nvolume 1200 : exp=500, act=500 - pass"
+        },
+        {
+          "type": "code",
+          "text": "volume 250 : exp=250, act=250 - pass\nvolume 1000 : exp=1000, act=1000 - pass\nvolume 1200 : exp=500, act=500 - pass"
+        },
+        {
+          "type": "code",
+          "text": "volume 250 : exp=250, act=500 - Error\nvolume 1000 : exp=1000, act=1000 - pass\nvolume 1200 : exp=500, act=500 - pass"
+        },
+        {
+          "type": "code",
+          "text": "volume 250 : exp=250, act=250 - pass\nvolume 1000 : exp=1000, act=500 - Error\nvolume 1200 : exp=500, act=1200 - Error"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בבנאי כתוב ‏< במקום ‏<=, ולכן הקצה העליון 1000 נחשב לא חוקי. רק בדיקה בקצה הטווח חושפת את הבאג."
+        },
+        {
+          "type": "code",
+          "text": "volume < MAX_VOLUME    // 1000 < 1000 is false\nnew Thermos(1000)      // volume DEF_VOLUME = 500"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "בדיקת ‏setter ברצף",
+      "text": "השלימו את הערכים הצפויים כך שכל הבדיקות יעברו (ידפיסו ‏pass).",
+      "code": null,
+      "codeLines": [
+        "public class Metronome {",
+        "    public static final int MIN_TEMPO = 40;",
+        "    public static final int MAX_TEMPO = 200;",
+        "    public static final int DEF_TEMPO = 120;",
+        "",
+        "    private int _tempo;",
+        "",
+        "    public Metronome(int tempo) {",
+        "        if (tempo >= MIN_TEMPO && tempo <= MAX_TEMPO) {",
+        "            _tempo = tempo;",
+        "        } else {",
+        "            _tempo = DEF_TEMPO;",
+        "        }",
+        "    }",
+        "",
+        "    public int getTempo() {",
+        "        return _tempo;",
+        "    }",
+        "",
+        "    public void setTempo(int tempo) {",
+        "        if (tempo >= MIN_TEMPO && tempo <= MAX_TEMPO) {",
+        "            _tempo = tempo;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class MetronomeTester {",
+        "    public static void main(String [] args) {",
+        "        Metronome m = new Metronome(100);",
+        "        m.setTempo(150);",
+        "        assertEquals(\"after setTempo(150)\", [[1]], m.getTempo());",
+        "        m.setTempo(250);",
+        "        assertEquals(\"after setTempo(250)\", [[2]], m.getTempo());",
+        "    }",
+        "",
+        "    public static void assertEquals(String msg, int exp, int act) {",
+        "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+        "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "150",
+            "100",
+            "200",
+            "120"
+          ],
+          "answer": "150"
+        },
+        {
+          "id": 2,
+          "options": [
+            "150",
+            "100",
+            "250",
+            "120"
+          ],
+          "answer": "150"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "150 חוקי ומחליף את 100. 250 מחוץ לטווח, ו-‏setTempo מתעלמת ממנו — נשאר הערך האחרון, 150, ולא הערך מהבנאי."
+        },
+        {
+          "type": "code",
+          "text": "new Metronome(100)    // tempo 100\nm.setTempo(150);      // tempo 150\nm.setTempo(250);      // ignored, tempo 150"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "בדיקה שגויה",
+      "text": "מה יהיה הפלט של תוכנית הבדיקות?",
+      "code": [
+        "public class Flashlight {\n    public static final int MIN_BATTERY = 0;\n    public static final int MAX_BATTERY = 100;\n    public static final int DEF_BATTERY = 100;\n    public static final int MIN_MODE = 1;\n    public static final int MAX_MODE = 3;\n    public static final int DEF_MODE = 1;\n\n    private int _battery;\n    private int _mode;\n\n    public Flashlight(int battery, int mode) {\n        if (battery >= MIN_BATTERY && battery <= MAX_BATTERY) {\n            _battery = battery;\n        } else {\n            _battery = DEF_BATTERY;\n        }\n        if (mode >= MIN_MODE && mode <= MAX_MODE) {\n            _mode = mode;\n        } else {\n            _mode = DEF_MODE;\n        }\n    }\n\n    public int getBattery() {\n        return _battery;\n    }\n\n    public int getMode() {\n        return _mode;\n    }\n}",
+        "public class FlashlightTester {\n    public static void main(String [] args) {\n        Flashlight f = new Flashlight(80, 2);\n        assertEquals(\"flashlight battery\", 80, f.getBattery());\n        assertEquals(\"flashlight mode\", 2, f.getBattery());\n    }\n\n    public static void assertEquals(String msg, int exp, int act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "flashlight battery : exp=80, act=80 - pass\nflashlight mode : exp=2, act=80 - Error"
+        },
+        {
+          "type": "code",
+          "text": "flashlight battery : exp=80, act=80 - pass\nflashlight mode : exp=2, act=2 - pass"
+        },
+        {
+          "type": "code",
+          "text": "flashlight battery : exp=80, act=80 - pass\nflashlight mode : exp=2, act=1 - Error"
+        },
+        {
+          "type": "code",
+          "text": "flashlight battery : exp=80, act=2 - Error\nflashlight mode : exp=2, act=2 - pass"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המחלקה תקינה. בבדיקה השנייה נשאר ‏getBattery במקום ‏getMode, ולכן היא נכשלת — לפני שמתקנים מחלקה, בודקים גם את הבדיקה."
+        },
+        {
+          "type": "code",
+          "text": "assertEquals(\"flashlight mode\", 2, f.getMode());    // fixed test"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "בדיקות יחס בשני הכיוונים",
+      "text": "דירוג טוב יותר הוא מקום קטן יותר.\nהשלימו את הערכים הצפויים כך שכל הבדיקות יעברו (ידפיסו ‏pass).",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Ranking {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _place;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Ranking(int place) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _place = place;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean better(Ranking other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _place < other._place;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class RankingTester {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Ranking r1 = new Ranking(3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Ranking r2 = new Ranking(7);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Ranking r3 = new Ranking(3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        assertEquals(\"r1 better r2\", ",
+          "blank": {
+            "options": [
+              "true",
+              "false",
+              "\"true\"",
+              "1"
+            ],
+            "answer": "true"
+          },
+          "after": ", r1.better(r2));"
+        },
+        {
+          "before": "        assertEquals(\"r2 better r1\", ",
+          "blank": {
+            "options": [
+              "false",
+              "true",
+              "\"false\"",
+              "0"
+            ],
+            "answer": "false"
+          },
+          "after": ", r2.better(r1));"
+        },
+        {
+          "before": "        assertEquals(\"r1 better r3\", ",
+          "blank": {
+            "options": [
+              "false",
+              "true",
+              "\"false\"",
+              "0"
+            ],
+            "answer": "false"
+          },
+          "after": ", r1.better(r3));"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void assertEquals(String msg, boolean exp, boolean act) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בודקים את היחס בשני הכיוונים, וגם זוג שווה — מקרה גבולי שבו ‏better מחזירה ‏false. ‏\"true\" אינו ‏boolean."
+        },
+        {
+          "type": "code",
+          "text": "r1.better(r2)    // 3 < 7  true\nr2.better(r1)    // 7 < 3  false\nr1.better(r3)    // 3 < 3  false"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "העמסה של ‏assertEquals ל-‏String",
+      "text": "השלימו את תוכנית הבדיקות כך שתדפיס את הפלט:",
+      "output": "postcard text : exp=Eilat, 2 stamps, act=Eilat, 2 stamps - pass",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Postcard {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _city;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _stamps;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Postcard(String city, int stamps) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _city = city;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _stamps = stamps;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _city + \", \" + _stamps + \" stamps\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class PostcardTester {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Postcard p = new Postcard(\"Eilat\", 2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        assertEquals(\"postcard text\", \"Eilat, 2 stamps\", p.toString());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void assertEquals(String msg, ",
+          "blank": {
+            "options": [
+              "String exp, String act",
+              "boolean exp, boolean act",
+              "int exp, int act",
+              "String exp, int act"
+            ],
+            "answer": "String exp, String act"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(",
+          "blank": {
+            "options": [
+              "exp.equals(act) ? \" - pass\" : \" - Error\"",
+              "exp == act ? \" - pass\" : \" - Error\"",
+              "exp = act ? \" - pass\" : \" - Error\"",
+              "act.equals(msg) ? \" - pass\" : \" - Error\""
+            ],
+            "answer": "exp.equals(act) ? \" - pass\" : \" - Error\""
+          },
+          "after": ");"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏toString מחזירה ‏String, ולכן הצפי והערך בפועל מסוג ‏String. את התוכן משווים ב-‏equals — ‏== משווה כתובות ונותן ‏Error."
+        },
+        {
+          "type": "code",
+          "text": "exp.equals(act)    // true: same text\nexp == act         // false: two objects"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שיטה שמחזירה מספר",
+      "text": "ההפרש בין שני גבהים הוא תמיד מספר חיובי או 0.\nמה יהיה הפלט של תוכנית הבדיקות?",
+      "code": [
+        "public class Altitude {\n    private int _meters;\n\n    public Altitude(int meters) {\n        _meters = meters;\n    }\n\n    public int difference(Altitude other) {\n        return _meters - other._meters;\n    }\n}",
+        "public class AltitudeTester {\n    public static void main(String [] args) {\n        Altitude a1 = new Altitude(1200);\n        Altitude a2 = new Altitude(900);\n        assertEquals(\"a1 difference a2\", 300, a1.difference(a2));\n        assertEquals(\"a2 difference a1\", 300, a2.difference(a1));\n    }\n\n    public static void assertEquals(String msg, int exp, int act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a1 difference a2 : exp=300, act=300 - pass\na2 difference a1 : exp=300, act=-300 - Error"
+        },
+        {
+          "type": "code",
+          "text": "a1 difference a2 : exp=300, act=300 - pass\na2 difference a1 : exp=300, act=300 - pass"
+        },
+        {
+          "type": "code",
+          "text": "a1 difference a2 : exp=300, act=-300 - Error\na2 difference a1 : exp=300, act=300 - pass"
+        },
+        {
+          "type": "code",
+          "text": "a1 difference a2 : exp=300, act=-300 - Error\na2 difference a1 : exp=300, act=-300 - Error"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בלי ‏Math.abs‎ התוצאה שלילית כשהגובה הנשאל נמוך יותר. לכן בודקים את שני סדרי הזימון — הבדיקה הראשונה לבדה עוברת."
+        },
+        {
+          "type": "code",
+          "text": "a2.difference(a1)    // 900 - 1200 = -300\nreturn Math.abs(_meters - other._meters);    // fixed"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "שיטה שמחזירה אובייקט",
+      "text": "השלימו את הערכים הצפויים כך שכל הבדיקות יעברו (ידפיסו ‏pass).",
+      "code": null,
+      "codeLines": [
+        "public class Pixel {",
+        "    private int _x;",
+        "    private int _y;",
+        "",
+        "    public Pixel(int x, int y) {",
+        "        _x = x;",
+        "        _y = y;",
+        "    }",
+        "",
+        "    public int getX() {",
+        "        return _x;",
+        "    }",
+        "",
+        "    public int getY() {",
+        "        return _y;",
+        "    }",
+        "",
+        "    public Pixel moveRight(int steps) {",
+        "        return new Pixel(_x + steps, _y);",
+        "    }",
+        "}",
+        "---",
+        "public class PixelTester {",
+        "    public static void main(String [] args) {",
+        "        Pixel p1 = new Pixel(5, 4);",
+        "        Pixel p2 = p1.moveRight(8);",
+        "        assertEquals(\"p2 x\", [[1]], p2.getX());",
+        "        assertEquals(\"p2 y\", [[2]], p2.getY());",
+        "        assertEquals(\"p1 x\", [[3]], p1.getX());",
+        "    }",
+        "",
+        "    public static void assertEquals(String msg, int exp, int act) {",
+        "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+        "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "13",
+            "8",
+            "5",
+            "12"
+          ],
+          "answer": "13"
+        },
+        {
+          "id": 2,
+          "options": [
+            "4",
+            "12",
+            "0",
+            "8"
+          ],
+          "answer": "4"
+        },
+        {
+          "id": 3,
+          "options": [
+            "5",
+            "13",
+            "8",
+            "0"
+          ],
+          "answer": "5"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בודקים כל תכונה של האובייקט המוחזר, וגם שהאובייקט הנשאל לא השתנה — ‏moveRight יוצרת פיקסל חדש."
+        },
+        {
+          "type": "code",
+          "text": "p2 = new Pixel(5 + 8, 4)    // x 13, y 4\np1                          // x 5, unchanged"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "בדיקה שחושפת באג",
+      "text": "במחלקה יש באג, אבל כל הבדיקות בתוכנית מדפיסות ‏pass.\nאחרי איזו פעולה, עם בדיקה של הערך הצפוי, תופיע ‏Error?",
+      "code": [
+        "public class Projector {\n    public static final int MIN_LIGHT = 10;\n    public static final int MAX_LIGHT = 90;\n    public static final int DEF_LIGHT = 50;\n\n    private int _light;\n\n    public Projector(int light) {\n        if (light >= MIN_LIGHT && light <= MAX_LIGHT) {\n            _light = light;\n        } else {\n            _light = DEF_LIGHT;\n        }\n    }\n\n    public int getLight() {\n        return _light;\n    }\n\n    public void setLight(int light) {\n        if (light >= MIN_LIGHT) {\n            _light = light;\n        }\n    }\n}",
+        "public class ProjectorTester {\n    public static void main(String [] args) {\n        Projector p = new Projector(50);\n        p.setLight(10);\n        assertEquals(\"setLight(10)\", 10, p.getLight());\n        p.setLight(90);\n        assertEquals(\"setLight(90)\", 90, p.getLight());\n        p.setLight(40);\n        assertEquals(\"setLight(40)\", 40, p.getLight());\n        p.setLight(5);\n        assertEquals(\"setLight(5)\", 40, p.getLight());\n    }\n\n    public static void assertEquals(String msg, int exp, int act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        "p.setLight(95);",
+        "p.setLight(0);",
+        "p.setLight(60);",
+        "p = new Projector(95);"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ב-‏setLight חסרה בדיקת הגבול העליון. רק ערך מעל ‏MAX_LIGHT חושף זאת — והטבלה לא בדקה ערך כזה."
+        },
+        {
+          "type": "code",
+          "text": "p.setLight(95);    // expected 40, actual 95\nlight >= MIN_LIGHT && light <= MAX_LIGHT    // fixed"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "בדיקת ‏aliasing ב-‏getter",
+      "text": "השלימו את בדיקת ה-‏aliasing כך שתדפיס את הפלט:",
+      "output": "getOpens aliasing : exp=15, act=15 - pass",
+      "code": null,
+      "codeLines": [
+        "public class OpenHour {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public OpenHour(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public OpenHour(OpenHour other) {",
+        "        _hour = other._hour;",
+        "        _minute = other._minute;",
+        "    }",
+        "",
+        "    public int getHour() {",
+        "        return _hour;",
+        "    }",
+        "",
+        "    public int getMinute() {",
+        "        return _minute;",
+        "    }",
+        "",
+        "    public void setMinute(int minute) {",
+        "        if (minute >= 0 && minute <= 59) {",
+        "            _minute = minute;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class Stall {",
+        "    private String _name;",
+        "    private OpenHour _opens;",
+        "",
+        "    public Stall(String name, int hour, int minute) {",
+        "        _name = name;",
+        "        _opens = new OpenHour(hour, minute);",
+        "    }",
+        "",
+        "    public OpenHour getOpens() {",
+        "        return new OpenHour(_opens);",
+        "    }",
+        "}",
+        "---",
+        "public class StallTester {",
+        "    public static void main(String [] args) {",
+        "        Stall s = new Stall(\"juice\", 9, 15);",
+        "        OpenHour t = s.getOpens();",
+        "        [[1]]",
+        "        assertEquals(\"getOpens aliasing\", 15, [[2]]);",
+        "    }",
+        "",
+        "    public static void assertEquals(String msg, int exp, int act) {",
+        "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+        "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "t.setMinute(40);",
+            "t.getMinute(40);",
+            "t._minute = 40;",
+            "s.setMinute(40);"
+          ],
+          "answer": "t.setMinute(40);"
+        },
+        {
+          "id": 2,
+          "options": [
+            "s.getOpens().getMinute()",
+            "t.getMinute()",
+            "s.getOpens().getHour()",
+            "s.getOpens.getMinute()"
+          ],
+          "answer": "s.getOpens().getMinute()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "משנים את האובייקט שהמשתמש קיבל, ושואלים שוב את הדוכן. אם ‏getOpens מחזירה עותק, שעת הפתיחה בדוכן לא השתנתה."
+        },
+        {
+          "type": "code",
+          "text": "t.setMinute(40);              // changes the copy only\ns.getOpens().getMinute()      // 15\nt.getMinute()                 // 40"
+        }
+      ]
+    }
+  ]
+}
