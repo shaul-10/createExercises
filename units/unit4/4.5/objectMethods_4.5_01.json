@@ -1,0 +1,633 @@
+{
+  "level": "01",
+  "topic": "שיטות של האובייקט — מושגי יסוד",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "זימון שיטה של האובייקט",
+      "text": "איזו מהשורות הבאות, אם תיכתב במקום ההערה ‏new line here, תדפיס את המשקל של ‏w1 בגרמים?",
+      "code": [
+        "public class Weight {\n    private int _kg;\n    private int _g;\n\n    public Weight(int kg, int g) {\n        _kg = kg;\n        _g = g;\n    }\n\n    public int toGrams() {\n        return _kg * 1000 + _g;\n    }\n}",
+        "public class WeightUser {\n    public static void main(String [] args) {\n        Weight w1 = new Weight(2, 350);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "System.out.println(w1.toGrams());"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(toGrams(w1));"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(w1.toGrams);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(Weight.toGrams());"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "את השיטה מבקשים מהאובייקט: שם האובייקט, נקודה, שם השיטה וסוגריים. שלוש השורות האחרות אינן מתקמפלות."
+        },
+        {
+          "type": "code",
+          "text": "w1.toGrams()    // 2 * 1000 + 350 = 2350"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שיטה שמחזירה ערך",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Money {\n    private int _shekels;\n    private int _agorot;\n\n    public Money(int shekels, int agorot) {\n        _shekels = shekels;\n        _agorot = agorot;\n    }\n\n    public int toAgorot() {\n        return _shekels * 100 + _agorot;\n    }\n}",
+        "public class MoneyUser {\n    public static void main(String [] args) {\n        Money m = new Money(12, 5);\n        System.out.println(\"agorot \" + m.toAgorot());\n    }\n}"
+      ],
+      "options": [
+        "agorot 1205",
+        "agorot 125",
+        "agorot 1250",
+        "agorot 12.05"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השיטה מחשבת מספר שלם מתוך התכונות של האובייקט ומחזירה אותו. החישוב נעשה בתוך השיטה, ורק התוצאה משורשרת להדפסה."
+        },
+        {
+          "type": "code",
+          "text": "_shekels * 100 + _agorot    // 12 * 100 + 5 = 1205"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "שיטה שמשנה את האובייקט",
+      "text": "השלימו את המחלקה ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "output": "level 9",
+      "codeLines": [
+        {
+          "before": "public class Speaker {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _level;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Speaker(int level) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _level = level;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void louder() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_level++;",
+              "int level = _level + 1;",
+              "_level = 8;",
+              "return _level + 1;"
+            ],
+            "answer": "_level++;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"level \" + _level;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class SpeakerUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Speaker s = new Speaker(7);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "s.louder();",
+              "s = s.louder();",
+              "louder(s);",
+              "s.louder;"
+            ],
+            "answer": "s.louder();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        s.louder();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שיטת ‏void אינה מחזירה ערך, אלא משנה את התכונה של האובייקט עצמו. כל זימון מגדיל את הרמה ב-1."
+        },
+        {
+          "type": "code",
+          "text": "s.louder();    // level 8\ns.louder();    // level 9"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שיטה שמחזירה אובייקט חדש",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Page {\n    private int _number;\n\n    public Page(int number) {\n        _number = number;\n    }\n\n    public Page getNext() {\n        Page p = new Page(_number + 1);\n        return p;\n    }\n\n    public String toString() {\n        return \"page \" + _number;\n    }\n}",
+        "public class PageUser {\n    public static void main(String [] args) {\n        Page p1 = new Page(41);\n        Page p2 = p1.getNext();\n        System.out.println(\"p1 = \" + p1);\n        System.out.println(\"p2 = \" + p2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "p1 = page 41\np2 = page 42"
+        },
+        {
+          "type": "code",
+          "text": "p1 = page 42\np2 = page 42"
+        },
+        {
+          "type": "code",
+          "text": "p1 = page 41\np2 = page 41"
+        },
+        {
+          "type": "code",
+          "text": "p1 = page 42\np2 = page 41"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏getNext יוצרת אובייקט חדש עם המספר הבא ומחזירה אותו. התכונה של ‏p1 אינה משתנה, ולכן יש שני אובייקטים שונים."
+        },
+        {
+          "type": "code",
+          "text": "Page p2 = p1.getNext();    // p1: page 41 (unchanged), p2: page 42 (new)"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שיטת ‏void מול שיטה מחזירה",
+      "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
+      "code": [
+        "public class Radiator {\n    private int _degrees;\n\n    public Radiator(int degrees) {\n        _degrees = degrees;\n    }\n\n    public void raise() {\n        _degrees++;\n    }\n\n    public Radiator getRaised() {\n        return new Radiator(_degrees + 1);\n    }\n}",
+        "public class RadiatorUser {\n    public static void main(String [] args) {\n        Radiator t = new Radiator(21);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Radiator t2 = t.raise();"
+        },
+        {
+          "type": "code",
+          "text": "t.raise();"
+        },
+        {
+          "type": "code",
+          "text": "t = t.getRaised();"
+        },
+        {
+          "type": "code",
+          "text": "Radiator t2 = t.getRaised();"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏raise היא שיטת ‏void: היא משנה את האובייקט ואינה מחזירה דבר, ולכן אין ערך שאפשר לשים ב-‏t2."
+        },
+        {
+          "type": "code",
+          "text": "public void raise()              // returns nothing\npublic Radiator getRaised()    // returns a new object"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "השלמת שיטה שמחזירה ערך",
+      "text": "השלימו את השיטה כך שתחזיר את המרחק במטרים, והתוכנית תדפיס את הפלט:",
+      "output": "meters 3250",
+      "codeLines": [
+        "public class Distance {",
+        "    private int _km;",
+        "    private int _m;",
+        "",
+        "    public Distance(int km, int m) {",
+        "        _km = km;",
+        "        _m = m;",
+        "    }",
+        "",
+        "    public [[1]] toMeters() {",
+        "        return [[2]];",
+        "    }",
+        "}",
+        "---",
+        "public class DistanceUser {",
+        "    public static void main(String [] args) {",
+        "        Distance d = new Distance(3, 250);",
+        "        System.out.println(\"meters \" + d.toMeters());",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "int",
+            "double",
+            "void",
+            "Distance"
+          ],
+          "answer": "int"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_km * 1000 + _m",
+            "_m * 1000 + _km",
+            "_km * 100 + _m",
+            "_km + _m",
+            "(_km + _m) * 1000"
+          ],
+          "answer": "_km * 1000 + _m"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בקילומטר יש 1000 מטרים: מכפילים את הקילומטרים ומוסיפים את המטרים. התוצאה מספר שלם, וסוג ‏double היה מוסיף נקודה עשרונית."
+        },
+        {
+          "type": "code",
+          "text": "_km * 1000 + _m    // 3 * 1000 + 250 = 3250"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "העמסה לפי מספר הפרמטרים",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class GameScore {\n    private int _points;\n\n    public GameScore(int points) {\n        _points = points;\n    }\n\n    public void add() {\n        _points = _points + 1;\n    }\n\n    public void add(int points) {\n        _points = _points + points;\n    }\n\n    public void add(int points, int times) {\n        _points = _points + points * times;\n    }\n\n    public String toString() {\n        return \"score \" + _points;\n    }\n}",
+        "public class GameScoreUser {\n    public static void main(String [] args) {\n        GameScore g = new GameScore(0);\n        g.add();\n        g.add(3);\n        g.add(2, 4);\n        System.out.println(g);\n    }\n}"
+      ],
+      "options": [
+        "score 12",
+        "score 6",
+        "score 10",
+        "אין פלט — לא ייתכנו שלוש שיטות באותו שם"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שלוש השיטות נבדלות במספר הפרמטרים, ולכן מותרות יחד. בכל זימון מופעלת הגרסה שמתאימה למספר הארגומנטים."
+        },
+        {
+          "type": "code",
+          "text": "g.add();       // score 1\ng.add(3);      // 1 + 3 = 4, score 4\ng.add(2, 4);   // 4 + 2 * 4 = 12, score 12"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "חתימה של שיטה",
+      "text": "במחלקה ‏Shop יש ארבע הצהרות של השיטה ‏price.\nאילו שתיים מהן לא יכולות להופיע יחד באותה מחלקה?",
+      "code": "public class Shop {\n    public double price(int amount) {                    // 1\n        return amount * 9.9;\n    }\n\n    public double price(double amount) {                 // 2\n        return amount * 9.9;\n    }\n\n    public double price(int count) {                     // 3\n        return count * 9.9;\n    }\n\n    public double price(int amount, double discount) {   // 4\n        return amount * 9.9 - discount;\n    }\n}",
+      "options": [
+        "הצהרות 1 ו-3",
+        "הצהרות 1 ו-2",
+        "הצהרות 2 ו-4",
+        "הצהרות 1 ו-4"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "החתימה היא שם השיטה וסוגי הפרמטרים, מספרם וסדרם. שם הפרמטר אינו חלק ממנה, ולכן להצהרות 1 ו-3 אותה חתימה."
+        },
+        {
+          "type": "code",
+          "text": "price(int)            // 1 and 3\nprice(double)         // 2\nprice(int, double)    // 4"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "השלמת שיטה שמחזירה אובייקט",
+      "text": "השלימו את המחלקה ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "output": "c1 = channel 12\nc2 = channel 13",
+      "codeLines": [
+        {
+          "before": "public class Channel {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _number;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Channel(int number) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _number = number;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public ",
+          "blank": {
+            "options": [
+              "Channel",
+              "void",
+              "int",
+              "String"
+            ],
+            "answer": "Channel"
+          },
+          "after": " getNext() {"
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "new Channel(_number + 1);",
+              "_number + 1;",
+              "new Channel(_number);",
+              "this;"
+            ],
+            "answer": "new Channel(_number + 1);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"channel \" + _number;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ChannelUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Channel c1 = new Channel(12);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Channel c2 = ",
+          "blank": {
+            "options": [
+              "c1.getNext();",
+              "getNext(c1);",
+              "new Channel(c1);",
+              "c1.getNext;"
+            ],
+            "answer": "c1.getNext();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c1 = \" + c1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c2 = \" + c2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השיטה יוצרת אובייקט חדש עם המספר הבא ומחזירה אותו, ולכן הסוג המוחזר הוא ‏Channel. ‏this היה מחזיר את ‏c1 עצמו."
+        },
+        {
+          "type": "code",
+          "text": "return new Channel(_number + 1);    // c1: channel 12, c2: channel 13"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "שיטה משנה מול שיטה מחזירה",
+      "text": "השלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "d1 = day 6\nd2 = day 1",
+      "codeLines": [
+        "public class Day {",
+        "    private int _day;",
+        "",
+        "    public Day(int day) {",
+        "        _day = day;",
+        "    }",
+        "",
+        "    public void moveToNext() {",
+        "        _day = _day % 7 + 1;",
+        "    }",
+        "",
+        "    public Day getNext() {",
+        "        return new Day(_day % 7 + 1);",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"day \" + _day;",
+        "    }",
+        "}",
+        "---",
+        "public class DayUser {",
+        "    public static void main(String [] args) {",
+        "        Day d1 = new Day(6);",
+        "        Day d2 = [[1]];",
+        "        [[2]];",
+        "        System.out.println(\"d1 = \" + d1);",
+        "        System.out.println(\"d2 = \" + d2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "d1.getNext()",
+            "d1",
+            "new Day(6)",
+            "d1.moveToNext()"
+          ],
+          "answer": "d1.getNext()"
+        },
+        {
+          "id": 2,
+          "options": [
+            "d2.moveToNext()",
+            "d1.moveToNext()",
+            "d2.getNext()",
+            "d1.getNext()"
+          ],
+          "answer": "d2.moveToNext()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏getNext יוצרת אובייקט חדש, ולכן ‏d1 נשאר 6. ‏moveToNext משנה את ‏d2 עצמו, ואחרי יום 7 בא יום 1."
+        },
+        {
+          "type": "code",
+          "text": "Day d2 = d1.getNext();    // d1: day 6, d2: day 7\nd2.moveToNext();          // 7 % 7 + 1 = 1, d2: day 1"
+        }
+      ]
+    }
+  ]
+}

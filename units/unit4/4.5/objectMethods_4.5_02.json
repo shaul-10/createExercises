@@ -1,0 +1,758 @@
+{
+  "level": "02",
+  "topic": "שיטות של האובייקט — מעקב ומקרי קצה",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "‏getNext בלי השמה",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Episode {\n    private int _season;\n    private int _number;\n\n    public Episode(int season, int number) {\n        _season = season;\n        _number = number;\n    }\n\n    public Episode getNext() {\n        return new Episode(_season, _number + 1);\n    }\n\n    public String toString() {\n        return \"season \" + _season + \" episode \" + _number;\n    }\n}",
+        "public class EpisodeUser {\n    public static void main(String [] args) {\n        Episode e = new Episode(2, 8);\n        e.getNext();\n        System.out.println(e);\n    }\n}"
+      ],
+      "options": [
+        "season 2 episode 8",
+        "season 2 episode 9",
+        "season 3 episode 1",
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏getNext מחזירה אובייקט חדש, אבל התוכנית אינה שומרת אותו בשום משתנה. לכן ‏e נשאר בדיוק כמו שהיה."
+        },
+        {
+          "type": "code",
+          "text": "e.getNext();        // the new object is lost\ne = e.getNext();    // e refers to the next episode"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מעבר בעזרת חילוק ושארית",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Stopwatch {\n    private int _minutes;\n    private int _seconds;\n\n    public Stopwatch(int minutes, int seconds) {\n        _minutes = minutes;\n        _seconds = seconds;\n    }\n\n    public int toSeconds() {\n        return _minutes * 60 + _seconds;\n    }\n\n    public void moveToNext() {\n        int total = toSeconds() + 1;\n        _minutes = total / 60;\n        _seconds = total % 60;\n    }\n\n    public String toString() {\n        return _minutes + \" min \" + _seconds + \" sec\";\n    }\n}",
+        "public class StopwatchUser {\n    public static void main(String [] args) {\n        Stopwatch s = new Stopwatch(4, 59);\n        s.moveToNext();\n        System.out.println(s);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "5 min 0 sec"
+        },
+        {
+          "type": "code",
+          "text": "4 min 60 sec"
+        },
+        {
+          "type": "code",
+          "text": "5 min 59 sec"
+        },
+        {
+          "type": "code",
+          "text": "4 min 0 sec"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השיטה הופכת את הזמן לשניות, מוסיפה 1 ומפרקת מחדש: המנה של החילוק ב-60 היא הדקות, והשארית היא השניות."
+        },
+        {
+          "type": "code",
+          "text": "total = 4 * 60 + 59 + 1 = 300\n_minutes = 300 / 60 = 5\n_seconds = 300 % 60 = 0"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "חתימה וסוג הערך המוחזר",
+      "text": "איזו מהשיטות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
+      "code": [
+        "public class Printer {\n    private double _pagePrice;\n\n    public Printer(double pagePrice) {\n        _pagePrice = pagePrice;\n    }\n\n    public double cost(int pages, boolean color) {\n        if (color) {\n            return pages * _pagePrice * 2;\n        }\n        return pages * _pagePrice;\n    }\n\n    // new line here\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "public int cost(int pages, boolean color) { return pages; }"
+        },
+        {
+          "type": "code",
+          "text": "public double cost(boolean color, int pages) { return pages; }"
+        },
+        {
+          "type": "code",
+          "text": "public double cost(int pages) { return pages * _pagePrice; }"
+        },
+        {
+          "type": "code",
+          "text": "public double cost(double pages, boolean color) { return pages; }"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "סוג הערך המוחזר אינו חלק מהחתימה, ולכן לשיטה הראשונה אותה חתימה כמו לקיימת. סדר, מספר או סוג אחר של פרמטרים יוצרים חתימה חדשה."
+        },
+        {
+          "type": "code",
+          "text": "cost(int, boolean)       // already defined\ncost(boolean, int)       // new signature\ncost(int)                // new signature\ncost(double, boolean)    // new signature"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "מעבר בגבול המחזור",
+      "text": "השלימו את השיטה כך שהתוכנית תדפיס את הפלט:",
+      "output": "a1 = 46 deg 0 min\na2 = 0 deg 0 min",
+      "codeLines": [
+        {
+          "before": "public class Angle {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int FULL_CIRCLE = 360;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _degrees;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _arcMinutes;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Angle(int degrees, int arcMinutes) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _degrees = degrees;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _arcMinutes = arcMinutes;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void moveToNext() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int total = _degrees * 60 + _arcMinutes + 1;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _arcMinutes = ",
+          "blank": {
+            "options": [
+              "total % 60;",
+              "total / 60;",
+              "total % FULL_CIRCLE;",
+              "_arcMinutes + 1;"
+            ],
+            "answer": "total % 60;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _degrees = ",
+          "blank": {
+            "options": [
+              "total / 60 % FULL_CIRCLE;",
+              "total / 60;",
+              "total % 60 % FULL_CIRCLE;",
+              "total / FULL_CIRCLE;"
+            ],
+            "answer": "total / 60 % FULL_CIRCLE;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _degrees + \" deg \" + _arcMinutes + \" min\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class AngleUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Angle a1 = new Angle(45, 59);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Angle a2 = new Angle(359, 59);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        a1.moveToNext();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        a2.moveToNext();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a1 = \" + a1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a2 = \" + a2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השארית מחילוק ב-60 היא דקות הקשת, והמנה היא המעלות. השארית מחילוק ב-‏FULL_CIRCLE מחזירה את 360 ל-0, כמו 24 בשעות."
+        },
+        {
+          "type": "code",
+          "text": "total = 359 * 60 + 59 + 1 = 21600\n_arcMinutes = 21600 % 60 = 0\n_degrees = 21600 / 60 % 360 = 0    // not 360"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שינוי ישיר מול בנאי שבודק",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Lane {\n    public static final int MIN_LANE = 1;\n    public static final int MAX_LANE = 8;\n    public static final int DEF_LANE = 1;\n\n    private int _lane;\n\n    public Lane(int lane) {\n        if (lane >= MIN_LANE && lane <= MAX_LANE) {\n            _lane = lane;\n        } else {\n            _lane = DEF_LANE;\n        }\n    }\n\n    public Lane getNext() {\n        return new Lane(_lane + 1);\n    }\n\n    public void moveToNext() {\n        _lane++;\n    }\n\n    public String toString() {\n        return \"lane \" + _lane;\n    }\n}",
+        "public class LaneUser {\n    public static void main(String [] args) {\n        Lane l = new Lane(8);\n        Lane next = l.getNext();\n        l.moveToNext();\n        System.out.println(\"next = \" + next);\n        System.out.println(\"moved = \" + l);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "next = lane 1\nmoved = lane 9"
+        },
+        {
+          "type": "code",
+          "text": "next = lane 9\nmoved = lane 9"
+        },
+        {
+          "type": "code",
+          "text": "next = lane 1\nmoved = lane 1"
+        },
+        {
+          "type": "code",
+          "text": "next = lane 9\nmoved = lane 1"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏getNext יוצרת אובייקט דרך הבנאי, שבודק את החוקיות ובוחר ברירת מחדל. ‏moveToNext משנה את התכונה ישירות, בלי שום בדיקה."
+        },
+        {
+          "type": "code",
+          "text": "new Lane(9)    // not valid -> DEF_LANE = 1\n_lane++;       // lane 9, no check"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "שיטה שנעזרת בשיטה אחרת",
+      "text": "השלימו את השיטה כך שהתוכנית תדפיס את הפלט:",
+      "output": "m1 to m2: 2450\nm2 to m1: 2450",
+      "codeLines": [
+        "public class Milestone {",
+        "    private int _km;",
+        "    private int _m;",
+        "",
+        "    public Milestone(int km, int m) {",
+        "        _km = km;",
+        "        _m = m;",
+        "    }",
+        "",
+        "    public int toMeters() {",
+        "        return _km * 1000 + _m;",
+        "    }",
+        "",
+        "    public int distanceTo(Milestone other) {",
+        "        return [[1]];",
+        "    }",
+        "}",
+        "---",
+        "public class MilestoneUser {",
+        "    public static void main(String [] args) {",
+        "        Milestone m1 = new Milestone(12, 400);",
+        "        Milestone m2 = new Milestone(9, 950);",
+        "        System.out.println(\"m1 to m2: \" + m1.distanceTo(m2));",
+        "        System.out.println(\"m2 to m1: \" + m2.distanceTo(m1));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "Math.abs(toMeters() - other.toMeters())",
+            "toMeters() - other.toMeters()",
+            "other.toMeters() - toMeters()",
+            "Math.abs(toMeters() - toMeters())",
+            "Math.abs(_km - other._km)",
+            "Math.abs(toMeters()) - other.toMeters()"
+          ],
+          "answer": "Math.abs(toMeters() - other.toMeters())"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המרחק הוא ההפרש בין המטרים של האובייקט הנשאל לבין המטרים של הפרמטר. הערך המוחלט מבטל את הסימן, ולכן התוצאה זהה בשני הכיוונים."
+        },
+        {
+          "type": "code",
+          "text": "12400 - 9950 = 2450     // m1.distanceTo(m2)\n9950 - 12400 = -2450    // Math.abs -> 2450"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏aliasing מול אובייקט חדש",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Round {\n    private int _number;\n\n    public Round(int number) {\n        _number = number;\n    }\n\n    public Round getNext() {\n        return new Round(_number + 1);\n    }\n\n    public void moveToNext() {\n        _number++;\n    }\n\n    public boolean equals(Round other) {\n        return _number == other._number;\n    }\n\n    public String toString() {\n        return \"round \" + _number;\n    }\n}",
+        "public class RoundUser {\n    public static void main(String [] args) {\n        Round r1 = new Round(3);\n        Round r2 = r1;\n        Round r3 = r1.getNext();\n        r1.moveToNext();\n        System.out.println(\"r2 = \" + r2);\n        System.out.println(\"r3 = \" + r3);\n        System.out.println(r1 == r3);\n        System.out.println(r1.equals(r3));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "r2 = round 4\nr3 = round 4\nfalse\ntrue"
+        },
+        {
+          "type": "code",
+          "text": "r2 = round 3\nr3 = round 4\nfalse\ntrue"
+        },
+        {
+          "type": "code",
+          "text": "r2 = round 4\nr3 = round 4\ntrue\ntrue"
+        },
+        {
+          "type": "code",
+          "text": "r2 = round 3\nr3 = round 5\nfalse\nfalse"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏r1 ו-‏r2 מצביעים על אותו אובייקט. ‏r3 הוא אובייקט אחר עם אותו תוכן, ולכן ‏== נותן ‏false ו-‏equals נותן ‏true."
+        },
+        {
+          "type": "code",
+          "text": "Round r2 = r1;              // same object\nRound r3 = r1.getNext();    // new object: round 4\nr1.moveToNext();            // r1 and r2: round 4"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "העמסה לפי סוג הפרמטר",
+      "text": "השלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "minutes 150",
+      "codeLines": [
+        "public class Workout {",
+        "    private int _minutes;",
+        "",
+        "    public Workout(int minutes) {",
+        "        _minutes = minutes;",
+        "    }",
+        "",
+        "    public void add(int minutes) {",
+        "        _minutes = _minutes + minutes;",
+        "    }",
+        "",
+        "    public void add(double hours) {",
+        "        _minutes = _minutes + (int) (hours * 60);",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"minutes \" + _minutes;",
+        "    }",
+        "}",
+        "---",
+        "public class WorkoutUser {",
+        "    public static void main(String [] args) {",
+        "        Workout w = new Workout(0);",
+        "        w.add([[1]]);",
+        "        w.add([[2]]);",
+        "        System.out.println(w);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "1.5",
+            "90.0",
+            "1",
+            "15"
+          ],
+          "answer": "1.5"
+        },
+        {
+          "id": 2,
+          "options": [
+            "60",
+            "60.0",
+            "1",
+            "\"60\""
+          ],
+          "answer": "60"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ארגומנט שלם מפעיל את הגרסה של הדקות, וארגומנט ממשי מפעיל את הגרסה של השעות. 1.5 שעות הן 90 דקות, ועוד 60 דקות."
+        },
+        {
+          "type": "code",
+          "text": "w.add(1.5);    // add(double): 0 + 90 = 90\nw.add(60);     // add(int): 90 + 60 = 150\nw.add(60.0);   // add(double): 60 hours!"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "שיטה משנה שנעזרת בשיטה מחזירה",
+      "text": "השלימו את השיטה ‏moveToNext בעזרת ‏getNext, כך שהתוכנית תדפיס את הפלט:",
+      "output": "player 4\nplayer 1",
+      "codeLines": [
+        {
+          "before": "public class Turn {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int PLAYERS = 4;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _player;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Turn(int player) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _player = player;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Turn getNext() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new Turn(_player % PLAYERS + 1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void moveToNext() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "Turn next = getNext();",
+              "Turn next = this;",
+              "Turn next = new Turn(_player);",
+              "getNext();"
+            ],
+            "answer": "Turn next = getNext();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_player = next._player;",
+              "next._player = _player;",
+              "_player++;",
+              "this = next;"
+            ],
+            "answer": "_player = next._player;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"player \" + _player;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class TurnUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Turn t = new Turn(3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        t.moveToNext();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(t);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        t.moveToNext();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(t);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏moveToNext מבקשת מ-‏getNext את האובייקט הבא ומעתיקה ממנו את התכונה. הגישה ל-‏next._player מותרת, כי האובייקט מאותה מחלקה."
+        },
+        {
+          "type": "code",
+          "text": "Turn next = getNext();     // after player 4: player 1\n_player = next._player;    // t: player 1"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "שרשור זימונים",
+      "text": "השלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "a = step 2\nb = step 3",
+      "codeLines": [
+        "public class Step {",
+        "    private int _number;",
+        "",
+        "    public Step(int number) {",
+        "        _number = number;",
+        "    }",
+        "",
+        "    public Step getNext() {",
+        "        return new Step(_number + 1);",
+        "    }",
+        "",
+        "    public void moveToNext() {",
+        "        _number++;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"step \" + _number;",
+        "    }",
+        "}",
+        "---",
+        "public class StepUser {",
+        "    public static void main(String [] args) {",
+        "        Step a = new Step(1);",
+        "        Step b = [[1]];",
+        "        [[2]];",
+        "        System.out.println(\"a = \" + a);",
+        "        System.out.println(\"b = \" + b);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "a.getNext().getNext()",
+            "a.getNext()",
+            "a",
+            "new Step(2)"
+          ],
+          "answer": "a.getNext().getNext()"
+        },
+        {
+          "id": 2,
+          "options": [
+            "a.moveToNext()",
+            "b.moveToNext()",
+            "a.getNext()",
+            "b = a.getNext()"
+          ],
+          "answer": "a.moveToNext()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏getNext מחזירה אובייקט, ועליו אפשר לזמן שוב את ‏getNext. כך ‏b מקבל אובייקט חדש, ו-‏moveToNext מקדמת את ‏a עצמו."
+        },
+        {
+          "type": "code",
+          "text": "a.getNext()                // new: step 2\na.getNext().getNext()      // new: step 3\na.moveToNext();            // a: step 2"
+        }
+      ]
+    }
+  ]
+}

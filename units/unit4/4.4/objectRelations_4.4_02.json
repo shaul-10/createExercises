@@ -1,0 +1,843 @@
+{
+  "level": "02",
+  "topic": "יחסים בין אובייקטים — שתי תכונות, שוויון, ‏this ושלילה",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "השלילה של ‏before",
+      "text": "לפניכם השיטות ‏before ו-‏equals של המחלקה ‏Time מהכיתה.\nמה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Time {\n    // attributes, constructor and toString from the lesson\n\n    public boolean before(Time t) {\n        return _hour < t._hour || (_hour == t._hour && _minute < t._minute);\n    }\n\n    public boolean equals(Time t) {\n        return _hour == t._hour && _minute == t._minute;\n    }\n}",
+        "public class TimeUser {\n    public static void main(String [] args) {\n        Time t1 = new Time(13, 0);\n        Time t2 = new Time(13, 0);\n        System.out.println(\"a = \" + !t1.before(t2));\n        System.out.println(\"b = \" + t2.before(t1));\n        System.out.println(\"c = \" + !(t1.before(t2) || t1.equals(t2)));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a = true\nb = false\nc = false"
+        },
+        {
+          "type": "code",
+          "text": "a = false\nb = false\nc = false"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = true\nc = true"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = false\nc = true"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כשהזמנים שווים, אף אחד מהם אינו לפני השני. לכן השלילה של ‏before מחזירה ‏true, אף ש-‏t1 אינו אחרי ‏t2."
+        },
+        {
+          "type": "code",
+          "text": "a: !false            // true  (equal, not after)\nb: false\nc: !(false || true)  // false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏this._km מול ‏_km",
+      "text": "לפניכם השיטה ‏shorter של המחלקה ‏Route.\nאיזו שורה יכולה להחליף את השורה המסומנת בהערה ‏line A, כך שהשיטה תחזיר תמיד את אותו ערך?",
+      "code": "public class Route {\n    private int _km;\n\n    public Route(int km) {\n        _km = km;\n    }\n\n    public boolean shorter(Route r) {\n        return _km < r._km;    // line A\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "return this._km < r._km;"
+        },
+        {
+          "type": "code",
+          "text": "return r._km < this._km;"
+        },
+        {
+          "type": "code",
+          "text": "return this._km < this._km;"
+        },
+        {
+          "type": "code",
+          "text": "return r.this._km < _km;"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏this מצביע על האובייקט הנוכחי, ולכן ‏this._km ו-‏_km הם אותה תכונה. ‏r._km היא התכונה של הפרמטר."
+        },
+        {
+          "type": "code",
+          "text": "this._km    // same as _km\nr._km       // the parameter"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏before שגויה",
+      "text": "בשיטה ‏before של המחלקה ‏Alarm יש טעות.\nמה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Alarm {\n    private int _hour;\n    private int _minute;\n\n    public Alarm(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public boolean before(Alarm a) {\n        return _hour < a._hour && _minute < a._minute;\n    }\n}",
+        "public class AlarmUser {\n    public static void main(String [] args) {\n        Alarm a1 = new Alarm(9, 50);\n        Alarm a2 = new Alarm(10, 20);\n        Alarm a3 = new Alarm(8, 10);\n        System.out.println(\"a = \" + a1.before(a2));\n        System.out.println(\"b = \" + a3.before(a2));\n        System.out.println(\"c = \" + a2.before(a1));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a = false\nb = true\nc = false"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = true\nc = false"
+        },
+        {
+          "type": "code",
+          "text": "a = false\nb = false\nc = false"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = false\nc = true"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "עם ‏&& השיטה דורשת שגם השעה וגם הדקה יהיו קטנות. לכן 09:50 אינו נחשב לפני 10:20, אף שהוא מוקדם יותר."
+        },
+        {
+          "type": "code",
+          "text": "a: 9 < 10 && 50 < 20    // false\nb: 8 < 10 && 10 < 20    // true"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "יחס והצבעה כפולה",
+      "text": "לפניכם חלק מהמחלקה ‏Time מהכיתה.\nמה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Time {\n    // attributes, constructor and toString from the lesson\n\n    public void setMinute(int minute) {\n        if (minute >= 0 && minute <= 59) {\n            _minute = minute;\n        }\n    }\n\n    public boolean before(Time t) {\n        return _hour < t._hour || (_hour == t._hour && _minute < t._minute);\n    }\n\n    public boolean equals(Time t) {\n        return _hour == t._hour && _minute == t._minute;\n    }\n}",
+        "public class TimeUser {\n    public static void main(String [] args) {\n        Time t1 = new Time(10, 15);\n        Time t2 = new Time(10, 40);\n        Time t3 = t1;\n        t3.setMinute(50);\n        System.out.println(\"a = \" + t1.before(t3));\n        System.out.println(\"b = \" + t1.equals(t3));\n        System.out.println(\"c = \" + t3.before(t2));\n        System.out.println(\"d = \" + t2.before(t1));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a = false\nb = true\nc = false\nd = true"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = false\nc = false\nd = false"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = true\nc = false\nd = true"
+        },
+        {
+          "type": "code",
+          "text": "a = false\nb = true\nc = true\nd = false"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏t1 ו-‏t3 מצביעים על אותו אובייקט, ולכן השינוי דרך ‏t3 משנה גם את ‏t1. אובייקט אף פעם אינו לפני עצמו."
+        },
+        {
+          "type": "code",
+          "text": "t1, t3 -> 10:50    t2 -> 10:40\na: 10:50 before 10:50   // false\nd: 10:40 before 10:50   // true"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "‏before של שתי תכונות",
+      "text": "הקפה קצרה מהקפה אחרת אם זמן הריצה שלה קצר יותר.\nהשלימו את השיטה ‏shorter כך שהתוכנית תדפיס את הפלט:",
+      "output": "a = false\nb = true\nc = true\nd = false",
+      "codeLines": [
+        "public class Lap {",
+        "    private int _minutes;",
+        "    private int _seconds;",
+        "",
+        "    public Lap(int minutes, int seconds) {",
+        "        _minutes = minutes;",
+        "        _seconds = seconds;",
+        "    }",
+        "",
+        "    public boolean shorter(Lap l) {",
+        "        return [[1]] (_minutes == l._minutes && [[2]]);",
+        "    }",
+        "}",
+        "---",
+        "public class LapUser {",
+        "    public static void main(String [] args) {",
+        "        Lap l1 = new Lap(2, 5);",
+        "        Lap l2 = new Lap(1, 58);",
+        "        Lap l3 = new Lap(2, 10);",
+        "        Lap l4 = new Lap(2, 5);",
+        "        System.out.println(\"a = \" + l1.shorter(l2));",
+        "        System.out.println(\"b = \" + l2.shorter(l1));",
+        "        System.out.println(\"c = \" + l1.shorter(l3));",
+        "        System.out.println(\"d = \" + l1.shorter(l4));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_minutes < l._minutes ||",
+            "_minutes < l._minutes &&",
+            "_minutes <= l._minutes ||",
+            "_seconds < l._seconds ||"
+          ],
+          "answer": "_minutes < l._minutes ||"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_seconds < l._seconds",
+            "_seconds <= l._seconds",
+            "l._seconds < _seconds",
+            "_minutes < l._minutes"
+          ],
+          "answer": "_seconds < l._seconds"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "מספיק שאחד המקרים יתקיים: פחות דקות, או אותן דקות ופחות שניות. לכן ‏||, והשוואה חזקה ‏< כדי שהקפות שוות יחזירו ‏false."
+        },
+        {
+          "type": "code",
+          "text": "c: 2 < 2 false || (2 == 2 && 5 < 10)   // true\nd: 2 < 2 false || (2 == 2 && 5 < 5)    // false"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "שלילה של שיטה קיימת",
+      "text": "השיטה ‏atLeast מחזירה ‏true אם במכל הנוכחי יש לפחות אותה כמות כמו במכל הפרמטר. היא צריכה להשתמש רק בשיטה ‏bigger.\nהשלימו אותה כך שהתוכנית תדפיס את הפלט:",
+      "output": "a = true\nb = false\nc = true",
+      "codeLines": [
+        "public class Tank {",
+        "    private int _liters;",
+        "",
+        "    public Tank(int liters) {",
+        "        _liters = liters;",
+        "    }",
+        "",
+        "    public boolean bigger(Tank t) {",
+        "        return _liters > t._liters;",
+        "    }",
+        "",
+        "    public boolean atLeast(Tank t) {",
+        "        return [[1]];",
+        "    }",
+        "}",
+        "---",
+        "public class TankUser {",
+        "    public static void main(String [] args) {",
+        "        Tank t1 = new Tank(80);",
+        "        Tank t2 = new Tank(50);",
+        "        Tank t3 = new Tank(80);",
+        "        System.out.println(\"a = \" + t1.atLeast(t2));",
+        "        System.out.println(\"b = \" + t2.atLeast(t1));",
+        "        System.out.println(\"c = \" + t1.atLeast(t3));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "!t.bigger(this)",
+            "t.bigger(this)",
+            "!bigger(t)",
+            "bigger(t)",
+            "!this.bigger(t)",
+            "!t.bigger(t)"
+          ],
+          "answer": "!t.bigger(this)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "במכל הנוכחי יש לפחות אותה כמות בדיוק כשמכל הפרמטר אינו גדול ממנו. בלי החלפת התפקידים, השלילה של ‏bigger(t)‎ אומרת את ההפך: קטן או שווה."
+        },
+        {
+          "type": "code",
+          "text": "c: !t3.bigger(t1)    // !(80 > 80) -> true\n!bigger(t)           // 80 <= 80 -> true, but a: 80 <= 50 -> false"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "סידור כשיש שוויון",
+      "text": "התוכנית מדפיסה כל זוג מבקרים לפי שעת ההגעה (‏_arrival בדקות). כשהשעה שווה, המבקר שנוצר ראשון מודפס ראשון.\nהשלימו את התנאים כך שהתוכנית תדפיס את הפלט:",
+      "output": "Tal Ron\nMia Ben",
+      "codeLines": [
+        {
+          "before": "public class Visitor {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _arrival;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Visitor(String name, int arrival) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _name = name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _arrival = arrival;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean before(Visitor v) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _arrival < v._arrival;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean after(Visitor v) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return v.before(this);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class VisitorUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Visitor v1 = new Visitor(\"Ron\", 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Visitor v2 = new Visitor(\"Tal\", 15);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Visitor v3 = new Visitor(\"Mia\", 45);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Visitor v4 = new Visitor(\"Ben\", 45);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "v1.after(v2)",
+              "v1.before(v2)",
+              "v2.after(v1)",
+              "v1.after(v1)"
+            ],
+            "answer": "v1.after(v2)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            System.out.println(v2 + \" \" + v1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            System.out.println(v1 + \" \" + v2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "v3.after(v4)",
+              "!v3.before(v4)",
+              "!v4.before(v3)",
+              "!v3.after(v4)"
+            ],
+            "answer": "v3.after(v4)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            System.out.println(v4 + \" \" + v3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            System.out.println(v3 + \" \" + v4);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "מחליפים את הסדר רק כשהמבקר הראשון הגיע אחרי השני. כשהשעות שוות, השלילה של ‏before מחזירה ‏true ומחליפה בטעות את הסדר."
+        },
+        {
+          "type": "code",
+          "text": "v1.after(v2)     // 30 > 15 -> swap\nv3.after(v4)     // 45 > 45 false -> keep\n!v3.before(v4)   // true -> swap (wrong)"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "יחס בשני כיוונים",
+      "text": "מחשב נייד טוב יותר ממחשב אחר אם יש בו יותר זיכרון, או אם הזיכרון שווה והמחיר נמוך יותר.\nהשלימו את השיטה ‏better כך שהתוכנית תדפיס את הפלט:",
+      "output": "a = true\nb = false\nc = true\nd = false",
+      "codeLines": [
+        "public class Laptop {",
+        "    private int _ram;",
+        "    private int _price;",
+        "",
+        "    public Laptop(int ram, int price) {",
+        "        _ram = ram;",
+        "        _price = price;",
+        "    }",
+        "",
+        "    public boolean better(Laptop l) {",
+        "        return _ram [[1]] l._ram || (_ram == l._ram && _price [[2]] l._price);",
+        "    }",
+        "}",
+        "---",
+        "public class LaptopUser {",
+        "    public static void main(String [] args) {",
+        "        Laptop l1 = new Laptop(16, 4000);",
+        "        Laptop l2 = new Laptop(8, 3000);",
+        "        Laptop l3 = new Laptop(16, 3500);",
+        "        Laptop l4 = new Laptop(16, 4000);",
+        "        System.out.println(\"a = \" + l1.better(l2));",
+        "        System.out.println(\"b = \" + l2.better(l1));",
+        "        System.out.println(\"c = \" + l3.better(l1));",
+        "        System.out.println(\"d = \" + l1.better(l4));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            ">",
+            "<",
+            ">=",
+            "<="
+          ],
+          "answer": ">"
+        },
+        {
+          "id": 2,
+          "options": [
+            "<",
+            ">",
+            "<=",
+            ">="
+          ],
+          "answer": "<"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בזיכרון יותר זה טוב, ולכן ‏>. במחיר פחות זה טוב, ולכן ‏<. השוואות חזקות, כי מחשבים זהים אינם טובים זה מזה."
+        },
+        {
+          "type": "code",
+          "text": "c: 16 > 16 false || (16 == 16 && 3500 < 4000)   // true\nd: 16 > 16 false || (16 == 16 && 4000 < 4000)   // false"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "‏this כארגומנט",
+      "text": "השיטה ‏between מחזירה ‏true אם הטמפרטורה הנוכחית חמה מ-‏low וקרה מ-‏high. היא צריכה להשתמש רק בשיטה ‏colder.\nהשלימו אותה כך שהתוכנית תדפיס את הפלט:",
+      "output": "a = true\nb = false\nc = false\nd = false",
+      "codeLines": [
+        {
+          "before": "public class Temperature {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _degrees;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Temperature(int degrees) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _degrees = degrees;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean colder(Temperature t) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _degrees < t._degrees;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean between(Temperature low, Temperature high) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "low.colder(this)",
+              "this.colder(low)",
+              "low.colder(high)",
+              "colder(high)"
+            ],
+            "answer": "low.colder(this)"
+          },
+          "after": ""
+        },
+        {
+          "before": "            && ",
+          "blank": {
+            "options": [
+              "this.colder(high);",
+              "high.colder(this);",
+              "low.colder(high);",
+              "colder(this);"
+            ],
+            "answer": "this.colder(high);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class TemperatureUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Temperature low = new Temperature(10);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Temperature high = new Temperature(25);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Temperature t1 = new Temperature(18);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Temperature t2 = new Temperature(30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Temperature t3 = new Temperature(10);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Temperature t4 = new Temperature(5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a = \" + t1.between(low, high));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b = \" + t2.between(low, high));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c = \" + t3.between(low, high));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"d = \" + t4.between(low, high));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏low קרה מהטמפרטורה הנוכחית — לכן שואלים את ‏low ושולחים את ‏this. הנוכחית קרה מ-‏high — שואלים את ‏this."
+        },
+        {
+          "type": "code",
+          "text": "t1: low.colder(t1) && t1.colder(high)   // 10 < 18 && 18 < 25\nt3: low.colder(t3)                       // 10 < 10 -> false"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "דה-מורגן",
+      "text": "השיטה ‏after מחזירה ‏true אם התור הנוכחי אינו לפני התור ‏s ואינו שווה לו.\nהשלימו אותה כך שהתוכנית תדפיס את הפלט:",
+      "output": "a = true\nb = false\nc = true\nd = false",
+      "codeLines": [
+        "public class Slot {",
+        "    private int _day;",
+        "    private int _hour;",
+        "",
+        "    public Slot(int day, int hour) {",
+        "        _day = day;",
+        "        _hour = hour;",
+        "    }",
+        "",
+        "    public boolean before(Slot s) {",
+        "        return _day < s._day || (_day == s._day && _hour < s._hour);",
+        "    }",
+        "",
+        "    public boolean equals(Slot s) {",
+        "        return _day == s._day && _hour == s._hour;",
+        "    }",
+        "",
+        "    public boolean after(Slot s) {",
+        "        return !([[1]] [[2]] [[3]]);",
+        "    }",
+        "}",
+        "---",
+        "public class SlotUser {",
+        "    public static void main(String [] args) {",
+        "        Slot s1 = new Slot(2, 10);",
+        "        Slot s2 = new Slot(2, 14);",
+        "        Slot s3 = new Slot(1, 20);",
+        "        Slot s4 = new Slot(2, 10);",
+        "        System.out.println(\"a = \" + s2.after(s1));",
+        "        System.out.println(\"b = \" + s1.after(s2));",
+        "        System.out.println(\"c = \" + s1.after(s3));",
+        "        System.out.println(\"d = \" + s1.after(s4));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "before(s)",
+            "s.before(this)",
+            "!before(s)",
+            "s.before(s)"
+          ],
+          "answer": "before(s)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "||",
+            "&&",
+            "&& !"
+          ],
+          "answer": "||"
+        },
+        {
+          "id": 3,
+          "options": [
+            "equals(s)",
+            "!equals(s)",
+            "s.equals(s)",
+            "equals(this)"
+          ],
+          "answer": "equals(s)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "\"לא לפני וגם לא שווה\" שקול ל\"לא (לפני או שווה)\". לכן בתוך הסוגריים ‏||, והשלילה חלה על שני החלקים יחד."
+        },
+        {
+          "type": "code",
+          "text": "!before(s) && !equals(s)   // same as\n!(before(s) || equals(s))"
+        }
+      ]
+    }
+  ]
+}
