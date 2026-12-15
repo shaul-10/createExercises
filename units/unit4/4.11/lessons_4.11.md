@@ -86,3 +86,9 @@
 - **02/10:** הפרמטר של `difference` בענף "this one is first" (`w._start` מול `w.getEndTime()`, `_start`, `getEndTime()`).
   חור ב-`before` (`w._start` מול `w.getEndTime()`) נפסל: בזוגות שלא חופפים שתי הגרסאות שקולות.
 - **אימות:** הכול הורץ מחדש. כוח גס 64 צירופים בכל אחת מ-9 שאלות ההשלמה, פתרון יחיד בכל אחת; MC ללא שינוי. `validate.py` עבר.
+
+### מקבץ 03 — טבלה מאושרת (15.12.2026)
+מחלקה פנימית אחת `HourMin` בכל השאלות; מחלקה מורכבת `Shift` (חוץ מ-8: `Lesson`, שתי תכונות `HourMin`). 6 MC, 2 gapselect
+(6, 8), 2 cloze (2, 7), 3 השלמות בכל שאלת השלמה. 1 — זוג שחושף את באג ההתחלה הזהה · 2 — תיקון `overlap` · 3 — שורה שגויה
+ב-`difference` · 4 — חצות משבש `overlap`/`difference` · 5 — זימון לפלט · 6 — `contains` · 7 — `followUp` מחזירה אירוע חדש ·
+8 — `Lesson` עם `_start`/`_end` · 9 — מעקב ארוך עם aliasing ב-`setStart` (4.9) ו-`before` (4.10) · 10 — `fitsBetween`, 4 מימושים.
