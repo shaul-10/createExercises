@@ -463,7 +463,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏‏_hour היא תכונה ‏private של ‏Timing, ולכן היא נגישה רק בתוך ‏Timing. המחלקה ‏Workshop משתמשת בשיטות של ‏Timing, כמו ‏equals."
+          "text": "‏‏‎_hour היא תכונה ‏private של ‏Timing, ולכן היא נגישה רק בתוך ‏Timing. המחלקה ‏Workshop משתמשת בשיטות של ‏Timing, כמו ‏equals."
         },
         {
           "type": "code",
@@ -559,7 +559,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏‏_band ו-‏_venue הן אובייקטים, ומשווים אותן ב-‏equals. ‏‏_price בסיסית. התכונה ‏_city חסומה, כי היא ‏private במחלקה ‏Venue."
+          "text": "‏‏‎_band ו-‏‎_venue הן אובייקטים, ומשווים אותן ב-‏equals. ‏‏‎_price בסיסית. התכונה ‏‎_city חסומה, כי היא ‏private במחלקה ‏Venue."
         },
         {
           "type": "code",
