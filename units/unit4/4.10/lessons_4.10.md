@@ -81,3 +81,17 @@
 - **02/9 `Picnic`:** פער שלישי בהדפסה שאחרי ה-setter (`p1.equals(p2)` מול `p1 == p2`).
 - **02/10 `Workday`:** תחילת `equals` (`_worker`). נוסף `w6` עם שם אחר — בלעדיו כל העובדים נקראים `Dana`
   והמסיח `_worker.equals(_worker)` היה נותן פתרון כפול.
+
+### מקבץ 03 — `compositeRelations_4.10_03.json` (15.12.2026)
+- **מחלקה פנימית אחת לכל המקבץ:** `SlotTime` (בנאי, בנאי העתקה, `equals`, `before`, `toString`), מוצגת כ-API
+  בלבד. מחלקה פנימית שנייה, `Room` (קוד מלא), רק בשאלה 3.
+- **שאלות:** 1 `Exam` (`equals` חלקית, הקריאה `e1.equals(e4)` חושפת) · 2 `Meetup` (`!before && !equals`, אותה
+  שעה ונושא שונה נותנים `true`) · 3 `Booking` (`clashes` לפי מפרט, `Room` ב-`equals`) · 4 `Shift` gapselect
+  (`inside` עם `_start` ו-`_end`, קצוות שווים בפנים) · 5 `Race` cloze (`earliest` מבין שלושה) · 6 `Course`
+  (`betterThan` = `before` או שעה שווה ו-`longer`) · 7 `Show` (מעקב: aliasing, setter ו-getter מעתיקים) ·
+  8 `Match` (איזה `m2` נותן את הפלט) · 9 `Dinner` cloze (setter דרך `d3 = d2`) · 10 `Panel` gapselect (`between`).
+- **התפלגות:** 6 MC, 2 gapselect, 2 cloze, כל השלמה עם 3 מקומות ו-64 צירופים, פתרון יחיד. אין שאלה מילולית.
+- **כוח גס, שאלה 5:** בכל קבוצת קריאות נמצא מסיח שעובר. `c.before(b)` עובר כשאין קריאה בסדר a < c < b,
+  ו-`c.before(a)` עובר כשאין קריאה בסדר b < c < a. נדרשות שתי הקריאות. **לקח: בשאלת "המוקדם מבין שלושה"
+  לכסות את כל סדרי המיקום של `c` ביחס ל-`a` ול-`b`.**
+- **`validate.py`** (`main`) עבר; אין RLM כפול; RLM+LRM לפני כל `_`; אין עברית בבלוקי קוד.
