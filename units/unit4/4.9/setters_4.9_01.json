@@ -94,9 +94,17 @@
           "after": ""
         },
         {
-          "before": "    public void setCaption(String caption) {",
-          "blank": null,
-          "after": ""
+          "before": "    public ",
+          "blank": {
+            "options": [
+              "void setCaption(String caption)",
+              "String setCaption(String caption)",
+              "void setCaption()",
+              "void setCaption(int caption)"
+            ],
+            "answer": "void setCaption(String caption)"
+          },
+          "after": " {"
         },
         {
           "before": "        ",
