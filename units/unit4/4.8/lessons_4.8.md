@@ -15,10 +15,10 @@
 - בזמן הכתיבה אין קבצים של 4.7, 4.9–4.12 באף ענף — השמות נבדקו מול 4.1–4.6.
 
 ### מקבץ 01 — `getters_4.8_01.json`
-- **מחלקות (מורכבת / פנימית):** `Concert`/`ShowTime` (`Lights` 20:15, 450), `Seminar`/`ClockMark` (`AI` 9:00,
-  4 ← `AI 2`, 6), `Rehearsal`/`DayTime` (`Hamlet` 9:45; כתובות 51200, 23480), `Meeting`/`HourMark` (`Budget`
+- **מחלקות (מורכבת / פנימית):** `Showcase`/`ShowTime` (`Lights` 20:15, 450), `Conference`/`ClockMark` (`AI` 9:00,
+  4 ← `AI 2`, 6), `Casting`/`CueTime` (`Hamlet` 9:45; כתובות 51200, 23480), `Appointment`/`MeetHour` (`Budget`
   10:30, `setHour(14)` — שאלות מזווגות 4–5), `Position` (הצהרת בנאי העתקה), `Dimensions` (30 x 40,
-  `setWidth(50)`), `Bookmark` (5/12, `test A`/`test B`), `Journey`/`Platform` (`Haifa`, 3 ← 5), `Tour`/`TourHour`
+  `setWidth(50)`), `Bookmark` (5/12, `test A`/`test B`), `Journey`/`Platform` (`Haifa`, 3 ← 5), `Outing`/`OutingTime`
   (`Old City` 16:40, `setMinute(0)`; קבועים `MAX_`/`DEF_`).
 - 5 השלמה (1, 7, 8, 9, 10), 5 MC. ללא שאלה מילולית.
 - **פתרונות כפולים שנמנעו בתכנון:** ב-`Dimensions` אין `d.getWidth()` כמסיח (גם הוא נכון). ב-`Tour` אין
@@ -43,3 +43,27 @@
 - `common.md` סעיף 4: להרחיב את כלל ה-`@` גם לצירוף לטיני שנפתח ב-`_` (שם תכונה): RLM ומיד אחריו LRM.
 - `validate.py`: לחייב RLM+LRM לפני `_` בתחילת צירוף, כמו לפני `@`.
 - תיקון המופעים הקיימים ב-4.1, 4.2, 4.4 (ובפרק 4.7, שבו המשתמש דיווח על אותה תקלה בהסברים).
+
+### התנגשות שמות עם 4.7 ו-4.10 (15.12.2026)
+- שלוש השיחות שמרו את מקבץ 01 בהפרש של פחות מדקה (14.12 בערב), ולכן לא ראו זו את זו. התנגשו: `Concert` (4.7, 4.10),
+  `DayTime` (4.7, 4.10), `Meeting` (4.7), `HourMark`, `Rehearsal`, `Seminar`, `Tour` (4.10).
+- **החלטת המשתמש:** 4.8 מחליף. `Concert` ← `Showcase`, `Seminar` ← `Conference` (בהסבר: "הכנס"), `Rehearsal` ← `Casting`,
+  `DayTime` ← `CueTime`, `Meeting` ← `Appointment`, `HourMark` ← `MeetHour`, `Tour`/`TourHour` ← `Outing`/`OutingTime`.
+  כל הקוד הורץ מחדש (כוח גס בכל שאלות ההשלמה, 3 ו-6 בבדיקה נפרדת), `validate.py` עבר.
+
+### מקבץ 02 — `getters_4.8_02.json`
+- **מחלקות:** `Expedition`/`GeoPoint` (שתי תכונות: `getBase` חושפת, `getCamp` מעתיקה), `Cinema`/`Screen` (`Lev`, 120 ← 80
+  בשרשור), `Marathon`/`Checkpoint` (ארבעה אובייקטים), `GridCell` (4-7 ← `4-0`), `Berth` (`b1._car` מ-`User`), `Satellite`/`Orbit`
+  (40100, 61250, 77830), `Relay`/`Marker` (`from km 5 to km 21`), `Voyage`/`PortTime` (`Rhodes` 7:50, שרשור `getDeparture().getHour()`),
+  `Museum`/`Hours` (`Tower` 10:00, `A: false`/`B: true`), `Dish`/`Price` (`Soup` 42.50, טרינרי לאגורות).
+- 4 השלמה (7–10), 6 MC — כפי שאושר בטבלה. ללא שאלה מילולית.
+- **פתרונות כפולים שנתפסו בכוח גס:**
+  - `Voyage` (8): המסיח `new PortTime(_departure.getMinute(), _departure.getHour())` יחד עם `getMinute()` בחור השני נתן
+    `hour 7` — שתי ההחלפות מבטלות זו את זו. הוחלף ב-`new PortTime()`.
+  - `Museum` (9): `_closing` ב-`getOpening` יחד עם `m.getClosing()` נתן אותו פלט (`h1` כינוי, `h2` עותק של אותה שעה, והשינוי
+    לא נוגע בפתיחה). הוחלף ב-`new Hours()`. **כלל:** בשאלה ש"המקורי לא השתנה" — כל getter שמחזיר עותק, של כל תכונה, עלול לעבור.
+  - `Dish` (10): `setShekels` דרס את השקלים בעותק, ולכן כל אפשרות בחור השקלים עברה. הסדר הוחלף: הדפסת העותק **לפני** השינוי.
+    **כלל:** בבדיקת בנאי העתקה — להציג את העותק לפני שמשנים בו תכונה.
+- **אימות:** 1, 2, 4 — הפלט תואם. 3 — מונה בנאים בגרסת בדיקה: `objects 4`. 5 — כל אפשרות קומפלה, רק `b1._car` נכשלת
+  (`_car has private access in Berth`). 6 — `o1` אינו `_orbit`, ו-`o1 == o2`. כוח גס: 7 — 16, 8 — 16, 9 — 16, 10 — 64 צירופים;
+  פתרון יחיד בכל אחת. `validate.py` עבר.

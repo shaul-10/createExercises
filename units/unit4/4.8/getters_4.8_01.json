@@ -22,12 +22,12 @@
         "    }",
         "}",
         "---",
-        "public class Concert {",
+        "public class Showcase {",
         "    private String _band;",
         "    private ShowTime _start;",
         "    private int _tickets;",
         "",
-        "    public Concert(String band, int hour, int minute, int tickets) {",
+        "    public Showcase(String band, int hour, int minute, int tickets) {",
         "        _band = band;",
         "        _start = new ShowTime(hour, minute);",
         "        _tickets = tickets;",
@@ -46,9 +46,9 @@
         "    }",
         "}",
         "---",
-        "public class ConcertUser {",
+        "public class ShowcaseUser {",
         "    public static void main(String [] args) {",
-        "        Concert c = new Concert(\"Lights\", 20, 15, 450);",
+        "        Showcase c = new Showcase(\"Lights\", 20, 15, 450);",
         "        System.out.println(\"band \" + c.getBand());",
         "        System.out.println(\"start \" + c.getStart());",
         "        System.out.println(\"tickets \" + c.getTickets());",
@@ -104,8 +104,8 @@
       "text": "מה יהיה הפלט של התוכנית?",
       "code": [
         "public class ClockMark {\n    private int _hour;\n    private int _minute;\n\n    public ClockMark(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
-        "public class Seminar {\n    private String _title;\n    private ClockMark _start;\n    private int _hours;\n\n    public Seminar(String title, int hour, int minute, int hours) {\n        _title = title;\n        _start = new ClockMark(hour, minute);\n        _hours = hours;\n    }\n\n    public String getTitle() {\n        return _title;\n    }\n\n    public int getHours() {\n        return _hours;\n    }\n\n    public String toString() {\n        return _title + \" at \" + _start + \", \" + _hours + \" hours\";\n    }\n}",
-        "public class SeminarUser {\n    public static void main(String [] args) {\n        Seminar s = new Seminar(\"AI\", 9, 0, 4);\n        String title = s.getTitle();\n        int hours = s.getHours();\n        title = \"AI 2\";\n        hours = 6;\n        System.out.println(title + \", \" + hours);\n        System.out.println(s);\n    }\n}"
+        "public class Conference {\n    private String _title;\n    private ClockMark _start;\n    private int _hours;\n\n    public Conference(String title, int hour, int minute, int hours) {\n        _title = title;\n        _start = new ClockMark(hour, minute);\n        _hours = hours;\n    }\n\n    public String getTitle() {\n        return _title;\n    }\n\n    public int getHours() {\n        return _hours;\n    }\n\n    public String toString() {\n        return _title + \" at \" + _start + \", \" + _hours + \" hours\";\n    }\n}",
+        "public class ConferenceUser {\n    public static void main(String [] args) {\n        Conference s = new Conference(\"AI\", 9, 0, 4);\n        String title = s.getTitle();\n        int hours = s.getHours();\n        title = \"AI 2\";\n        hours = 6;\n        System.out.println(title + \", \" + hours);\n        System.out.println(s);\n    }\n}"
       ],
       "options": [
         {
@@ -129,7 +129,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "המשתנים ‏title ו-‏hours קיבלו עותק של הערכים. השמה חדשה למשתנה משנה רק אותו, והתכונות של הסמינר נשארות כשהיו."
+          "text": "המשתנים ‏title ו-‏hours קיבלו עותק של הערכים. השמה חדשה למשתנה משנה רק אותו, והתכונות של הכנס נשארות כשהיו."
         },
         {
           "type": "code",
@@ -142,9 +142,9 @@
       "topic": "תמונת הזיכרון: ‏getter של אובייקט",
       "text": "אחרי יצירת ‏r, האובייקט ‏r נמצא בכתובת 51200, והאובייקט שהתכונה ‏‎_start שלו מצביעה עליו נמצא בכתובת 23480.\nמה יישמר במשתנה ‏st?",
       "code": [
-        "public class DayTime {\n    private int _hour;\n    private int _minute;\n\n    public DayTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
-        "public class Rehearsal {\n    private String _play;\n    private DayTime _start;\n\n    public Rehearsal(String play, int hour, int minute) {\n        _play = play;\n        _start = new DayTime(hour, minute);\n    }\n\n    public DayTime getStart() {\n        return _start;\n    }\n}",
-        "public class RehearsalUser {\n    public static void main(String [] args) {\n        Rehearsal r = new Rehearsal(\"Hamlet\", 9, 45);\n        DayTime st = r.getStart();\n    }\n}"
+        "public class CueTime {\n    private int _hour;\n    private int _minute;\n\n    public CueTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Casting {\n    private String _play;\n    private CueTime _start;\n\n    public Casting(String play, int hour, int minute) {\n        _play = play;\n        _start = new CueTime(hour, minute);\n    }\n\n    public CueTime getStart() {\n        return _start;\n    }\n}",
+        "public class CastingUser {\n    public static void main(String [] args) {\n        Casting r = new Casting(\"Hamlet\", 9, 45);\n        CueTime st = r.getStart();\n    }\n}"
       ],
       "options": [
         "הכתובת 23480 — אותו אובייקט שהתכונה ‏‎_start מצביעה עליו",
@@ -160,7 +160,7 @@
         },
         {
           "type": "code",
-          "text": "DayTime st = r.getStart();    // st = 23480, same as r._start"
+          "text": "CueTime st = r.getStart();    // st = 23480, same as r._start"
         }
       ]
     },
@@ -169,9 +169,9 @@
       "topic": "‏getter שמחזיר את התכונה",
       "text": "מה יהיה הפלט של התוכנית?",
       "code": [
-        "public class HourMark {\n    private int _hour;\n    private int _minute;\n\n    public HourMark(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
-        "public class Meeting {\n    private String _subject;\n    private HourMark _start;\n\n    public Meeting(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new HourMark(hour, minute);\n    }\n\n    public HourMark getStart() {\n        return _start;\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
-        "public class MeetingUser {\n    public static void main(String [] args) {\n        Meeting m = new Meeting(\"Budget\", 10, 30);\n        HourMark h = m.getStart();\n        h.setHour(14);\n        System.out.println(\"h = \" + h);\n        System.out.println(m);\n    }\n}"
+        "public class MeetHour {\n    private int _hour;\n    private int _minute;\n\n    public MeetHour(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Appointment {\n    private String _subject;\n    private MeetHour _start;\n\n    public Appointment(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new MeetHour(hour, minute);\n    }\n\n    public MeetHour getStart() {\n        return _start;\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
+        "public class AppointmentUser {\n    public static void main(String [] args) {\n        Appointment m = new Appointment(\"Budget\", 10, 30);\n        MeetHour h = m.getStart();\n        h.setHour(14);\n        System.out.println(\"h = \" + h);\n        System.out.println(m);\n    }\n}"
       ],
       "options": [
         {
@@ -199,7 +199,7 @@
         },
         {
           "type": "code",
-          "text": "HourMark h = m.getStart();    // h and m._start: the same object\nh.setHour(14);                // m: Budget at 14:30"
+          "text": "MeetHour h = m.getStart();    // h and m._start: the same object\nh.setHour(14);                // m: Budget at 14:30"
         }
       ]
     },
@@ -208,9 +208,9 @@
       "topic": "‏getter שמחזיר אובייקט חדש",
       "text": "מה יהיה הפלט של התוכנית?",
       "code": [
-        "public class HourMark {\n    private int _hour;\n    private int _minute;\n\n    public HourMark(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
-        "public class Meeting {\n    private String _subject;\n    private HourMark _start;\n\n    public Meeting(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new HourMark(hour, minute);\n    }\n\n    public HourMark getStart() {\n        return new HourMark(_start.getHour(), _start.getMinute());\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
-        "public class MeetingUser {\n    public static void main(String [] args) {\n        Meeting m = new Meeting(\"Budget\", 10, 30);\n        HourMark h = m.getStart();\n        h.setHour(14);\n        System.out.println(\"h = \" + h);\n        System.out.println(m);\n    }\n}"
+        "public class MeetHour {\n    private int _hour;\n    private int _minute;\n\n    public MeetHour(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Appointment {\n    private String _subject;\n    private MeetHour _start;\n\n    public Appointment(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new MeetHour(hour, minute);\n    }\n\n    public MeetHour getStart() {\n        return new MeetHour(_start.getHour(), _start.getMinute());\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
+        "public class AppointmentUser {\n    public static void main(String [] args) {\n        Appointment m = new Appointment(\"Budget\", 10, 30);\n        MeetHour h = m.getStart();\n        h.setHour(14);\n        System.out.println(\"h = \" + h);\n        System.out.println(m);\n    }\n}"
       ],
       "options": [
         {
@@ -238,7 +238,7 @@
         },
         {
           "type": "code",
-          "text": "HourMark h = m.getStart();    // h: a new object, 10:30\nh.setHour(14);                // m: Budget at 10:30"
+          "text": "MeetHour h = m.getStart();    // h: a new object, 10:30\nh.setHour(14);                // m: Budget at 10:30"
         }
       ]
     },
@@ -634,11 +634,11 @@
     {
       "type": "cloze",
       "topic": "‏getter שיוצר אובייקט חדש",
-      "text": "השלימו את המחלקה ‏Tour ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "text": "השלימו את המחלקה ‏Outing ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
       "output": "h = 16:00\nOld City at 16:40",
       "codeLines": [
         {
-          "before": "public class TourHour {",
+          "before": "public class OutingTime {",
           "blank": null,
           "after": ""
         },
@@ -683,7 +683,7 @@
           "after": ""
         },
         {
-          "before": "    public TourHour(int hour, int minute) {",
+          "before": "    public OutingTime(int hour, int minute) {",
           "blank": null,
           "after": ""
         },
@@ -829,7 +829,7 @@
         },
         "---",
         {
-          "before": "public class Tour {",
+          "before": "public class Outing {",
           "blank": null,
           "after": ""
         },
@@ -839,7 +839,7 @@
           "after": ""
         },
         {
-          "before": "    private TourHour _start;",
+          "before": "    private OutingTime _start;",
           "blank": null,
           "after": ""
         },
@@ -849,7 +849,7 @@
           "after": ""
         },
         {
-          "before": "    public Tour(String name, int hour, int minute) {",
+          "before": "    public Outing(String name, int hour, int minute) {",
           "blank": null,
           "after": ""
         },
@@ -859,7 +859,7 @@
           "after": ""
         },
         {
-          "before": "        _start = new TourHour(hour, minute);",
+          "before": "        _start = new OutingTime(hour, minute);",
           "blank": null,
           "after": ""
         },
@@ -874,12 +874,12 @@
           "after": ""
         },
         {
-          "before": "    public TourHour getStart() {",
+          "before": "    public OutingTime getStart() {",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        return new TourHour(",
+          "before": "        return new OutingTime(",
           "blank": {
             "options": [
               "_start.getHour(), _start.getMinute()",
@@ -923,7 +923,7 @@
         },
         "---",
         {
-          "before": "public class TourUser {",
+          "before": "public class OutingUser {",
           "blank": null,
           "after": ""
         },
@@ -933,18 +933,18 @@
           "after": ""
         },
         {
-          "before": "        Tour t = new Tour(\"Old City\", 16, 40);",
+          "before": "        Outing t = new Outing(\"Old City\", 16, 40);",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        TourHour h = ",
+          "before": "        OutingTime h = ",
           "blank": {
             "options": [
               "t.getStart();",
               "t._start;",
               "getStart(t);",
-              "new TourHour(t);"
+              "new OutingTime(t);"
             ],
             "answer": "t.getStart();"
           },
@@ -983,7 +983,7 @@
         },
         {
           "type": "code",
-          "text": "new TourHour(16, 40)    // h: a copy, 16:40 -> 16:00\nnew TourHour(40, 16)    // DEF_HOUR: 9:16"
+          "text": "new OutingTime(16, 40)    // h: a copy, 16:40 -> 16:00\nnew OutingTime(40, 16)    // DEF_HOUR: 9:16"
         }
       ]
     }

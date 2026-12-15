@@ -1,0 +1,833 @@
+{
+  "level": "02",
+  "topic": "שיטות אחזור — מעקב, עותקים ותמונת זיכרון",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "שתי קריאות לאותו ‏getter",
+      "text": "מה יהיה הפלט של התוכנית?",
+      "code": [
+        "public class GeoPoint {\n    private int _north;\n    private int _east;\n\n    public GeoPoint(int north, int east) {\n        _north = north;\n        _east = east;\n    }\n\n    public GeoPoint(GeoPoint p) {\n        _north = p._north;\n        _east = p._east;\n    }\n}",
+        "public class Expedition {\n    private String _name;\n    private GeoPoint _base;\n    private GeoPoint _camp;\n\n    public Expedition(String name, int baseN, int baseE, int campN, int campE) {\n        _name = name;\n        _base = new GeoPoint(baseN, baseE);\n        _camp = new GeoPoint(campN, campE);\n    }\n\n    public GeoPoint getBase() {\n        return _base;\n    }\n\n    public GeoPoint getCamp() {\n        return new GeoPoint(_camp);\n    }\n}",
+        "public class ExpeditionUser {\n    public static void main(String [] args) {\n        Expedition e = new Expedition(\"Arava\", 30, 35, 31, 34);\n        GeoPoint a1 = e.getBase();\n        GeoPoint a2 = e.getBase();\n        GeoPoint b1 = e.getCamp();\n        GeoPoint b2 = e.getCamp();\n        System.out.println(\"base: \" + (a1 == a2));\n        System.out.println(\"camp: \" + (b1 == b2));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "base: true\ncamp: false"
+        },
+        {
+          "type": "code",
+          "text": "base: false\ncamp: true"
+        },
+        {
+          "type": "code",
+          "text": "base: true\ncamp: true"
+        },
+        {
+          "type": "code",
+          "text": "base: false\ncamp: false"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏getBase מחזירה בכל קריאה את אותה כתובת של ‏‎_base. ‏getCamp יוצרת בכל קריאה עותק חדש, ולכן שני העותקים בכתובות שונות."
+        },
+        {
+          "type": "code",
+          "text": "a1 == a2    // true: both are e._base\nb1 == b2    // false: two new copies"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שרשור: ‏getter ואחריו ‏setter",
+      "text": "מה יהיה הפלט של התוכנית?",
+      "code": [
+        "public class Screen {\n    private int _number;\n    private int _seats;\n\n    public Screen(int number, int seats) {\n        _number = number;\n        _seats = seats;\n    }\n\n    public void setSeats(int seats) {\n        _seats = seats;\n    }\n\n    public String toString() {\n        return \"screen \" + _number + \", \" + _seats + \" seats\";\n    }\n}",
+        "public class Cinema {\n    private String _name;\n    private Screen _screen;\n\n    public Cinema(String name, int number, int seats) {\n        _name = name;\n        _screen = new Screen(number, seats);\n    }\n\n    public Screen getScreen() {\n        return _screen;\n    }\n\n    public String toString() {\n        return _name + \": \" + _screen;\n    }\n}",
+        "public class CinemaUser {\n    public static void main(String [] args) {\n        Cinema c = new Cinema(\"Lev\", 4, 120);\n        Screen s = c.getScreen();\n        c.getScreen().setSeats(80);\n        System.out.println(s);\n        System.out.println(c);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "screen 4, 80 seats\nLev: screen 4, 80 seats"
+        },
+        {
+          "type": "code",
+          "text": "screen 4, 120 seats\nLev: screen 4, 80 seats"
+        },
+        {
+          "type": "code",
+          "text": "screen 4, 80 seats\nLev: screen 4, 120 seats"
+        },
+        {
+          "type": "code",
+          "text": "screen 4, 120 seats\nLev: screen 4, 120 seats"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל קריאה ל-‏getScreen מחזירה את הכתובת של ‏‎_screen. ‏setSeats משנה את האובייקט היחיד, ו-‏s מצביע גם הוא עליו."
+        },
+        {
+          "type": "code",
+          "text": "Screen s = c.getScreen();       // s is c._screen\nc.getScreen().setSeats(80);     // the same object: 80 seats"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "כמה אובייקטים נוצרו",
+      "text": "כמה אובייקטים נוצרו בזיכרון האובייקטים עד סוף התוכנית?",
+      "code": [
+        "public class Checkpoint {\n    private int _km;\n\n    public Checkpoint(int km) {\n        _km = km;\n    }\n\n    public Checkpoint(Checkpoint c) {\n        _km = c._km;\n    }\n}",
+        "public class Marathon {\n    private String _city;\n    private Checkpoint _start;\n\n    public Marathon(String city, int km) {\n        _city = city;\n        _start = new Checkpoint(km);\n    }\n\n    public Checkpoint getStart() {\n        return new Checkpoint(_start);\n    }\n}",
+        "public class MarathonUser {\n    public static void main(String [] args) {\n        Marathon m = new Marathon(\"Tiberias\", 0);\n        Checkpoint c1 = m.getStart();\n        Checkpoint c2 = m.getStart();\n        Checkpoint c3 = c1;\n    }\n}"
+      ],
+      "options": [
+        "ארבעה",
+        "שלושה",
+        "חמישה",
+        "שניים"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל ‏new יוצר אובייקט: המרתון, התכונה שלו, ועותק בכל קריאה ל-‏getStart. ההשמה ‏c3 = c1 לא יוצרת אובייקט."
+        },
+        {
+          "type": "code",
+          "text": "new Marathon(...)      // 1 Marathon + 1 Checkpoint\nm.getStart(); x 2       // 2 new copies\nc3 = c1;               // no new object: 4 in total"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "בנאי העתקה חסר",
+      "text": "מה יהיה הפלט של התוכנית?",
+      "code": [
+        "public class GridCell {\n    private int _row;\n    private int _col;\n\n    public GridCell(int row, int col) {\n        _row = row;\n        _col = col;\n    }\n\n    public GridCell(GridCell c) {\n        _row = c._row;\n    }\n\n    public String toString() {\n        return \"cell \" + _row + \"-\" + _col;\n    }\n}",
+        "public class GridCellUser {\n    public static void main(String [] args) {\n        GridCell c1 = new GridCell(4, 7);\n        GridCell c2 = new GridCell(c1);\n        System.out.println(\"c1 = \" + c1);\n        System.out.println(\"c2 = \" + c2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "c1 = cell 4-7\nc2 = cell 4-0"
+        },
+        {
+          "type": "code",
+          "text": "c1 = cell 4-7\nc2 = cell 4-7"
+        },
+        {
+          "type": "code",
+          "text": "c1 = cell 4-7\nc2 = cell 4-4"
+        },
+        "התוכנית לא מתקמפלת — בנאי ההעתקה לא נותן ערך לתכונה ‏‎_col"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בנאי ההעתקה מעתיק רק את השורה. התכונה ‏‎_col לא קיבלה ערך, ולכן נשארה עם ערך ברירת המחדל של ‏int, אפס."
+        },
+        {
+          "type": "code",
+          "text": "_row = c._row;    // 4\n// _col: no assignment, stays 0"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "גישה לתכונה פרטית של אובייקט אחר",
+      "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
+      "code": [
+        "public class Berth {\n    private int _car;\n    private int _number;\n\n    public Berth(int car, int number) {\n        _car = car;\n        _number = number;\n    }\n\n    public Berth(Berth b) {\n        _car = b._car;\n        _number = b._number;\n    }\n\n    public int getCar() {\n        return _car;\n    }\n}",
+        "public class BerthUser {\n    public static void main(String [] args) {\n        Berth b1 = new Berth(6, 21);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "int car = b1._car;"
+        },
+        {
+          "type": "code",
+          "text": "int car = b1.getCar();"
+        },
+        {
+          "type": "code",
+          "text": "Berth b2 = new Berth(b1);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(new Berth(b1).getCar());"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בנאי ההעתקה נמצא בתוך המחלקה, ולכן מותר לו לגשת לתכונה ‏‎_car של הפרמטר. מחוץ למחלקה התכונה פרטית, והגישה אליה היא דרך ‏getCar."
+        },
+        {
+          "type": "code",
+          "text": "_car = b._car;        // inside Berth: allowed\nint car = b1._car;    // in BerthUser: _car has private access"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "תמונת הזיכרון: עותק והשמה",
+      "text": "האובייקט ‏s נמצא בכתובת 40100, האובייקט שהתכונה ‏‎_orbit שלו מצביעה עליו נמצא בכתובת 61250, והעותק שנוצר בקריאה ל-‏getOrbit נמצא בכתובת 77830.\nמה יישמר במשתנים ‏o1 ו-‏o2?",
+      "code": [
+        "public class Orbit {\n    private int _height;\n    private int _minutes;\n\n    public Orbit(int height, int minutes) {\n        _height = height;\n        _minutes = minutes;\n    }\n\n    public Orbit(Orbit o) {\n        _height = o._height;\n        _minutes = o._minutes;\n    }\n}",
+        "public class Satellite {\n    private String _name;\n    private Orbit _orbit;\n\n    public Satellite(String name, int height, int minutes) {\n        _name = name;\n        _orbit = new Orbit(height, minutes);\n    }\n\n    public Orbit getOrbit() {\n        return new Orbit(_orbit);\n    }\n}",
+        "public class SatelliteUser {\n    public static void main(String [] args) {\n        Satellite s = new Satellite(\"Ofek\", 600, 96);\n        Orbit o1 = s.getOrbit();\n        Orbit o2 = o1;\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "o1 = 77830\no2 = 77830"
+        },
+        {
+          "type": "code",
+          "text": "o1 = 61250\no2 = 61250"
+        },
+        {
+          "type": "code",
+          "text": "o1 = 77830\no2 = 61250"
+        },
+        {
+          "type": "code",
+          "text": "o1 = 61250\no2 = 77830"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏getOrbit מחזירה את כתובת העותק, לא את כתובת התכונה. ההשמה ‏o2 = o1 מעתיקה את הכתובת, ולא יוצרת עותק נוסף."
+        },
+        {
+          "type": "code",
+          "text": "Orbit o1 = s.getOrbit();    // o1 = 77830 (the copy)\nOrbit o2 = o1;              // o2 = 77830, s._orbit is still 61250"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "‏getter שחושף מול ‏getter שמעתיק",
+      "text": "השלימו את שתי שיטות האחזור כך שהתוכנית תדפיס את הפלט:",
+      "output": "from km 5 to km 21",
+      "codeLines": [
+        "public class Marker {",
+        "    private int _km;",
+        "",
+        "    public Marker(int km) {",
+        "        _km = km;",
+        "    }",
+        "",
+        "    public Marker(Marker m) {",
+        "        _km = m._km;",
+        "    }",
+        "",
+        "    public void setKm(int km) {",
+        "        _km = km;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"km \" + _km;",
+        "    }",
+        "}",
+        "---",
+        "public class Relay {",
+        "    private Marker _start;",
+        "    private Marker _finish;",
+        "",
+        "    public Relay(int start, int finish) {",
+        "        _start = new Marker(start);",
+        "        _finish = new Marker(finish);",
+        "    }",
+        "",
+        "    public Marker getStart() {",
+        "        return [[1]];",
+        "    }",
+        "",
+        "    public Marker getFinish() {",
+        "        return [[2]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"from \" + _start + \" to \" + _finish;",
+        "    }",
+        "}",
+        "---",
+        "public class RelayUser {",
+        "    public static void main(String [] args) {",
+        "        Relay r = new Relay(0, 21);",
+        "        Marker a = r.getStart();",
+        "        a.setKm(5);",
+        "        Marker b = r.getFinish();",
+        "        b.setKm(30);",
+        "        System.out.println(r);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_start",
+            "new Marker(_start)",
+            "_finish",
+            "new Marker(_finish)"
+          ],
+          "answer": "_start"
+        },
+        {
+          "id": 2,
+          "options": [
+            "new Marker(_finish)",
+            "_finish",
+            "_start",
+            "new Marker()"
+          ],
+          "answer": "new Marker(_finish)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "נקודת ההתחלה השתנתה, ולכן ‏getStart החזירה את התכונה עצמה. נקודת הסיום לא השתנתה, ולכן ‏getFinish החזירה עותק."
+        },
+        {
+          "type": "code",
+          "text": "a.setKm(5);     // a is r._start: start changes\nb.setKm(30);    // b is a copy: finish stays km 21"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "שרשור קריאות דרך ‏getter",
+      "text": "השלימו את המחלקה ‏Voyage ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "output": "hour 7\nto Rhodes at 7:50",
+      "codeLines": [
+        {
+          "before": "public class PortTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public PortTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public PortTime(PortTime t) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = t._hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = t._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setHour(int hour) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Voyage {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _port;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private PortTime _departure;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Voyage(String port, int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _port = port;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _departure = new PortTime(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public PortTime getDeparture() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "new PortTime(_departure);",
+              "_departure;",
+              "new PortTime();",
+              "this;"
+            ],
+            "answer": "new PortTime(_departure);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"to \" + _port + \" at \" + _departure;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class VoyageUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Voyage v = new Voyage(\"Rhodes\", 7, 50);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int h = ",
+          "blank": {
+            "options": [
+              "v.getDeparture().getHour();",
+              "v.getDeparture().getMinute();",
+              "v._departure.getHour();",
+              "v.getHour();"
+            ],
+            "answer": "v.getDeparture().getHour();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        v.getDeparture().setHour(h + 2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"hour \" + h);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(v);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏getDeparture מחזירה אובייקט, ועליו אפשר מיד לזמן ‏getHour. מכיוון שהיא מחזירה עותק, ‏setHour משנה רק את העותק וההפלגה נשארת כשהייתה."
+        },
+        {
+          "type": "code",
+          "text": "v.getDeparture().getHour()        // h = 7\nv.getDeparture().setHour(h + 2);  // a copy: v is still 7:50"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "עותקים מ-‏getter: ‏== מול ‏equals",
+      "text": "השלימו את המחלקה ‏Museum ואת התוכנית כך שיתקמפלו וידפיסו את הפלט:",
+      "output": "A: false\nB: true\nTower opens 10:00",
+      "codeLines": [
+        "public class Hours {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public Hours(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public Hours(Hours h) {",
+        "        _hour = h._hour;",
+        "        _minute = h._minute;",
+        "    }",
+        "",
+        "    public void setHour(int hour) {",
+        "        _hour = hour;",
+        "    }",
+        "",
+        "    public boolean equals(Hours other) {",
+        "        return _hour == other._hour && _minute == other._minute;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class Museum {",
+        "    private String _name;",
+        "    private Hours _opening;",
+        "    private Hours _closing;",
+        "",
+        "    public Museum(String name, int openH, int openM, int closeH, int closeM) {",
+        "        _name = name;",
+        "        _opening = new Hours(openH, openM);",
+        "        _closing = new Hours(closeH, closeM);",
+        "    }",
+        "",
+        "    public Hours getOpening() {",
+        "        return [[2]];",
+        "    }",
+        "",
+        "    public Hours getClosing() {",
+        "        return new Hours(_closing);",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \" opens \" + _opening;",
+        "    }",
+        "}",
+        "---",
+        "public class MuseumUser {",
+        "    public static void main(String [] args) {",
+        "        Museum m = new Museum(\"Tower\", 10, 0, 18, 0);",
+        "        Hours h1 = m.getOpening();",
+        "        Hours h2 = [[1]];",
+        "        System.out.println(\"A: \" + (h1 == h2));",
+        "        System.out.println(\"B: \" + h1.equals(h2));",
+        "        h1.setHour(8);",
+        "        System.out.println(m);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "m.getOpening()",
+            "h1",
+            "m.getClosing()",
+            "new Hours(10, 30)"
+          ],
+          "answer": "m.getOpening()"
+        },
+        {
+          "id": 2,
+          "options": [
+            "new Hours(_opening)",
+            "_opening",
+            "new Hours()",
+            "this"
+          ],
+          "answer": "new Hours(_opening)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל קריאה ל-‏getOpening יוצרת עותק חדש: שני עותקים עם אותו תוכן בכתובות שונות. שינוי ‏h1 לא מגיע לשעת הפתיחה של המוזיאון."
+        },
+        {
+          "type": "code",
+          "text": "h1 == h2         // false: two copies\nh1.equals(h2)    // true: both 10:00\nh1.setHour(8);   // m still opens 10:00"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "בנאי העתקה ו-‏getter",
+      "text": "השלימו את בנאי ההעתקה ואת שיטת האחזור כך שהתוכנית תתקמפל ותדפיס את הפלט:",
+      "output": "p = 42.50 NIS\nSoup 42.50 NIS",
+      "codeLines": [
+        "public class Price {",
+        "    private int _shekels;",
+        "    private int _agorot;",
+        "",
+        "    public Price(int shekels, int agorot) {",
+        "        _shekels = shekels;",
+        "        _agorot = agorot;",
+        "    }",
+        "",
+        "    public Price(Price p) {",
+        "        _shekels = [[1]];",
+        "        _agorot = [[2]];",
+        "    }",
+        "",
+        "    public void setShekels(int shekels) {",
+        "        _shekels = shekels;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _shekels + \".\" + (_agorot < 10 ? \"0\" : \"\") + _agorot + \" NIS\";",
+        "    }",
+        "}",
+        "---",
+        "public class Dish {",
+        "    private String _name;",
+        "    private Price _price;",
+        "",
+        "    public Dish(String name, int shekels, int agorot) {",
+        "        _name = name;",
+        "        _price = new Price(shekels, agorot);",
+        "    }",
+        "",
+        "    public Price getPrice() {",
+        "        return [[3]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \" \" + _price;",
+        "    }",
+        "}",
+        "---",
+        "public class DishUser {",
+        "    public static void main(String [] args) {",
+        "        Dish d = new Dish(\"Soup\", 42, 50);",
+        "        Price p = d.getPrice();",
+        "        System.out.println(\"p = \" + p);",
+        "        p.setShekels(39);",
+        "        System.out.println(d);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "p._shekels",
+            "p._agorot",
+            "_shekels",
+            "shekels"
+          ],
+          "answer": "p._shekels"
+        },
+        {
+          "id": 2,
+          "options": [
+            "p._agorot",
+            "p._shekels",
+            "_agorot",
+            "agorot"
+          ],
+          "answer": "p._agorot"
+        },
+        {
+          "id": 3,
+          "options": [
+            "new Price(_price)",
+            "_price",
+            "new Price()",
+            "this"
+          ],
+          "answer": "new Price(_price)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בנאי ההעתקה לוקח כל ערך מהתכונה המתאימה של הפרמטר ‏p. שיטת האחזור מחזירה עותק, ולכן שינוי המחיר דרך ‏p לא משנה את המנה."
+        },
+        {
+          "type": "code",
+          "text": "return new Price(_price);    // p: a copy, 42.50 NIS\np.setShekels(39);            // d is still 42.50 NIS"
+        }
+      ]
+    }
+  ]
+}
