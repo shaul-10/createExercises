@@ -22,10 +22,10 @@
 - בזמן החלוקה לא היו קבצים של 4.7–4.12 באף ענף.
 
 ### מקבץ 01 — `compositeMethods_4.11_01.json` (15.12.2026)
-- **מחלקות (פנימית / מורכבת):** `DayTime`/`Lecture` (איזו שיטה של התכונה), `ClockTime`/`Concert` (19:30 + 150 ←
-  `22:00`), `TimeOfDay`/`Seminar` (`getEndTime` לא משנה — `Biology at 08:45`), `WallTime`/`Meeting` (`m._start` מבחוץ),
-  `HourMark`/`Rehearsal` (סוגי ההחזרה של שלוש השיטות), `TimeMark`/`Webinar` (16:40 + 35), `DialTime`/`Hike`
-  (`hike 07:30 - 11:15`), `ClockMark`/`Screening` (overlap: 09:10/80 מול 11:00/45 ו-10:00/60), `TimeSpot`/`Tour`
+- **מחלקות (פנימית / מורכבת):** `TimeTick`/`Briefing` (איזו שיטה של התכונה), `HourDot`/`Opera` (19:30 + 150 ←
+  `22:00`), `TimePin`/`Lab` (`getEndTime` לא משנה — `Biology at 08:45`), `WallTime`/`Interview` (`m._start` מבחוץ),
+  `MinuteMark`/`Ballet` (סוגי ההחזרה של שלוש השיטות), `TimeMark`/`Broadcast` (16:40 + 35), `DialTime`/`Sailing`
+  (`sailing 07:30 - 11:15`), `ClockPin`/`Screening` (overlap: 09:10/80 מול 11:00/45 ו-10:00/60), `TimeSpot`/`CityWalk`
   (difference 40), `TimeOfClass`/`Yoga` (18:15/75 מול `pilates` 19:00/45; `DEF_HOUR` במסגרת ה-API).
 - 4 השלמה (5, 10 gapselect; 6, 7 cloze), 6 MC. בלי חצות, בלי התחלה זהה ובלי אירועים נוגעים.
 - **נבנה מסקריפט:** המחלקה הפנימית נוצרת ממפרט אחד — מימוש מלא להרצה ומסגרת API לשאלה.
@@ -34,3 +34,10 @@
 - **`validate.py`:** הערה בסוף שורת `} else if (...) {` נכשלת — ההערות "this one is first" עברו לשורה משלהן.
 - **אימות:** 1, 2, 3, 8, 9 — הרצה; 4 — כל אפשרות קומפלה, רק `m._start` נכשלת; כוח גס: 5 — 64, 6 — 16, 7 — 16,
   10 — 64 צירופים, פתרון יחיד בכל אחת. `validate.py` עבר.
+- **15.12.2026 — שמות ששונו:** אחרי הקומיט נמצאו 13 שמות שכבר נוצלו ב-4.7, 4.8 ו-4.10 (בענפים שלהם, בקומיטים
+  מוקדמים יותר): `DayTime`, `Lecture`, `ClockTime`, `Concert`, `TimeOfDay`, `Seminar`, `Meeting`, `HourMark`,
+  `Rehearsal`, `Webinar`, `Hike`, `ClockMark`, `Tour`. הוחלפו (הרשימה למעלה), כותרות `Carmen`, `safety`,
+  `sailing`. כל המקבץ הורץ מחדש: אותן תוצאות, כוח גס 64/16/16/64 — פתרון יחיד. **לבדוק שמות בכל הענפים גם
+  רגע לפני ה-JSON, לא רק לפני הטבלה.**
+- **כלל כיווניות חדש (שיחת הבקרה, `unit4_shared.md`, קומיט `e7d4961`):** שם תכונה בקו תחתון בטקסט עברי —
+  RLM ומיד LRM (`‏‎_start`). הוחל ב-01 (5 מופעים); `validate.py` עבר.

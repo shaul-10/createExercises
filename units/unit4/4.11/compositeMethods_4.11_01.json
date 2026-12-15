@@ -5,10 +5,10 @@
     {
       "type": "multichoice",
       "topic": "שיטה של התכונה",
-      "text": "המחלקה ‏DayTime מוצגת רק דרך התיעוד שלה, והמחלקה ‏Lecture משתמשת בה כתכונה.\nבאיזו שיטה של ‏DayTime כדאי להשתמש כדי לממש את ‏getEndTime?",
+      "text": "המחלקה ‏TimeTick מוצגת רק דרך התיעוד שלה, והמחלקה ‏Briefing משתמשת בה כתכונה.\nבאיזו שיטה של ‏TimeTick כדאי להשתמש כדי לממש את ‏getEndTime?",
       "code": [
-        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class DayTime {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public DayTime(int hour, int minute) { ... }\n\n    /**\n     * Returns a new DayTime that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new DayTime, minutes later\n     */\n    public DayTime getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(DayTime t) { ... }\n\n    /**\n     * Returns the number of minutes between this time and the given time.\n     * @param t the other time\n     * @return the number of minutes between the two times (0 or more)\n     */\n    public int difference(DayTime t) { ... }\n\n    /**\n     * Returns the number of minutes since midnight.\n     * @return the number of minutes since midnight\n     */\n    public int minFromMid() { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
-        "public class Lecture {\n    private String _title;\n    private DayTime _start;\n    private int _length;    // minutes\n\n    public Lecture(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new DayTime(hour, minute);\n        _length = length;\n    }\n\n    public DayTime getEndTime() {\n        // the end time is _length minutes after _start\n    }\n}"
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class TimeTick {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public TimeTick(int hour, int minute) { ... }\n\n    /**\n     * Returns a new TimeTick that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new TimeTick, minutes later\n     */\n    public TimeTick getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(TimeTick t) { ... }\n\n    /**\n     * Returns the number of minutes between this time and the given time.\n     * @param t the other time\n     * @return the number of minutes between the two times (0 or more)\n     */\n    public int difference(TimeTick t) { ... }\n\n    /**\n     * Returns the number of minutes since midnight.\n     * @return the number of minutes since midnight\n     */\n    public int minFromMid() { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Briefing {\n    private String _title;\n    private TimeTick _start;\n    private int _length;    // minutes\n\n    public Briefing(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimeTick(hour, minute);\n        _length = length;\n    }\n\n    public TimeTick getEndTime() {\n        // the end time is _length minutes after _start\n    }\n}"
       ],
       "options": [
         {
@@ -17,7 +17,7 @@
         },
         {
           "type": "code",
-          "text": "difference(DayTime t)"
+          "text": "difference(TimeTick t)"
         },
         {
           "type": "code",
@@ -25,14 +25,14 @@
         },
         {
           "type": "code",
-          "text": "before(DayTime t)"
+          "text": "before(TimeTick t)"
         }
       ],
       "answer": 0,
       "explanation": [
         {
           "type": "he",
-          "text": "שעת הסיום היא ‏_length דקות אחרי ‏_start. השיטה ‏getNext מחזירה זמן חדש במרחק הדקות שמקבלת, ולכן היא מחשבת את שעת הסיום."
+          "text": "שעת הסיום היא ‏‎_length דקות אחרי ‏‎_start. השיטה ‏getNext מחזירה זמן חדש במרחק הדקות שמקבלת, ולכן היא מחשבת את שעת הסיום."
         },
         {
           "type": "code",
@@ -45,9 +45,9 @@
       "topic": "ערך של שעת הסיום",
       "text": "מה יהיה פלט התוכנית?",
       "code": [
-        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class ClockTime {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public ClockTime(int hour, int minute) { ... }\n\n    /**\n     * Returns a new ClockTime that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new ClockTime, minutes later\n     */\n    public ClockTime getNext(int minutes) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
-        "public class Concert {\n    private String _title;\n    private ClockTime _start;\n    private int _length;    // minutes\n\n    public Concert(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new ClockTime(hour, minute);\n        _length = length;\n    }\n\n    public ClockTime getEndTime() {\n        return _start.getNext(_length);\n    }\n}",
-        "public class ConcertUser {\n    public static void main(String [] args) {\n        Concert c = new Concert(\"jazz\", 19, 30, 150);\n        System.out.println(\"ends at \" + c.getEndTime());\n    }\n}"
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class HourDot {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public HourDot(int hour, int minute) { ... }\n\n    /**\n     * Returns a new HourDot that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new HourDot, minutes later\n     */\n    public HourDot getNext(int minutes) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Opera {\n    private String _title;\n    private HourDot _start;\n    private int _length;    // minutes\n\n    public Opera(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourDot(hour, minute);\n        _length = length;\n    }\n\n    public HourDot getEndTime() {\n        return _start.getNext(_length);\n    }\n}",
+        "public class OperaUser {\n    public static void main(String [] args) {\n        Opera c = new Opera(\"Carmen\", 19, 30, 150);\n        System.out.println(\"ends at \" + c.getEndTime());\n    }\n}"
       ],
       "options": [
         {
@@ -71,7 +71,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏getEndTime מפעילה את ‏getNext על שעת ההתחלה עם משך הקונצרט. 150 דקות הן שעתיים ו-30 דקות, ולא שעה ו-50 דקות."
+          "text": "‏getEndTime מפעילה את ‏getNext על שעת ההתחלה עם משך האופרה. 150 דקות הן שעתיים ו-30 דקות, ולא שעה ו-50 דקות."
         },
         {
           "type": "code",
@@ -84,9 +84,9 @@
       "topic": "‏getEndTime לא משנה את האירוע",
       "text": "מה יהיה פלט התוכנית?",
       "code": [
-        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class TimeOfDay {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public TimeOfDay(int hour, int minute) { ... }\n\n    /**\n     * Returns a new TimeOfDay that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new TimeOfDay, minutes later\n     */\n    public TimeOfDay getNext(int minutes) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
-        "public class Seminar {\n    private String _title;\n    private TimeOfDay _start;\n    private int _length;    // minutes\n\n    public Seminar(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimeOfDay(hour, minute);\n        _length = length;\n    }\n\n    public TimeOfDay getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public String toString() {\n        return _title + \" at \" + _start;\n    }\n}",
-        "public class SeminarUser {\n    public static void main(String [] args) {\n        Seminar s = new Seminar(\"Biology\", 8, 45, 100);\n        System.out.println(\"end \" + s.getEndTime());\n        System.out.println(s);\n    }\n}"
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class TimePin {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public TimePin(int hour, int minute) { ... }\n\n    /**\n     * Returns a new TimePin that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new TimePin, minutes later\n     */\n    public TimePin getNext(int minutes) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Lab {\n    private String _title;\n    private TimePin _start;\n    private int _length;    // minutes\n\n    public Lab(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimePin(hour, minute);\n        _length = length;\n    }\n\n    public TimePin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public String toString() {\n        return _title + \" at \" + _start;\n    }\n}",
+        "public class LabUser {\n    public static void main(String [] args) {\n        Lab s = new Lab(\"Biology\", 8, 45, 100);\n        System.out.println(\"end \" + s.getEndTime());\n        System.out.println(s);\n    }\n}"
       ],
       "options": [
         {
@@ -110,7 +110,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏getNext מחזירה אובייקט חדש ואינה משנה את הזמן שעליו הופעלה. לכן שעת ההתחלה של הסמינר נשארת 08:45 גם אחרי הזימון."
+          "text": "‏getNext מחזירה אובייקט חדש ואינה משנה את הזמן שעליו הופעלה. לכן שעת ההתחלה של המעבדה נשארת 08:45 גם אחרי הזימון."
         },
         {
           "type": "code",
@@ -124,8 +124,8 @@
       "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
       "code": [
         "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class WallTime {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public WallTime(int hour, int minute) { ... }\n\n    /**\n     * Returns the hour.\n     * @return the hour (0-23)\n     */\n    public int getHour() { ... }\n\n    /**\n     * Returns a new WallTime that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new WallTime, minutes later\n     */\n    public WallTime getNext(int minutes) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
-        "public class Meeting {\n    private String _title;\n    private WallTime _start;\n    private int _length;    // minutes\n\n    public Meeting(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new WallTime(hour, minute);\n        _length = length;\n    }\n\n    public int getLength() {\n        return _length;\n    }\n\n    public WallTime getEndTime() {\n        return _start.getNext(_length);\n    }\n}",
-        "public class MeetingUser {\n    public static void main(String [] args) {\n        Meeting m = new Meeting(\"team\", 14, 20, 40);\n        // new line here\n    }\n}"
+        "public class Interview {\n    private String _title;\n    private WallTime _start;\n    private int _length;    // minutes\n\n    public Interview(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new WallTime(hour, minute);\n        _length = length;\n    }\n\n    public int getLength() {\n        return _length;\n    }\n\n    public WallTime getEndTime() {\n        return _start.getNext(_length);\n    }\n}",
+        "public class InterviewUser {\n    public static void main(String [] args) {\n        Interview m = new Interview(\"team\", 14, 20, 40);\n        // new line here\n    }\n}"
       ],
       "options": [
         {
@@ -149,61 +149,61 @@
       "explanation": [
         {
           "type": "he",
-          "text": "התכונה ‏_start היא ‏private, ולכן אין גישה אליה מחוץ למחלקה ‏Meeting. את שעת הסיום מבקשים מהאובייקט בעזרת ‏getEndTime."
+          "text": "התכונה ‏‎_start היא ‏private, ולכן אין גישה אליה מחוץ למחלקה ‏Interview. את שעת הסיום מבקשים מהאובייקט בעזרת ‏getEndTime."
         },
         {
           "type": "code",
-          "text": "m._start    // error: _start has private access in Meeting"
+          "text": "m._start    // error: _start has private access in Interview"
         }
       ]
     },
     {
       "type": "gapselect",
       "topic": "הצהרות השיטות",
-      "text": "המחלקה ‏HourMark מוצגת רק דרך התיעוד שלה.\nהשלימו את הסוג המוחזר בכל הצהרה כך שהתוכנית תדפיס את הפלט:",
+      "text": "המחלקה ‏MinuteMark מוצגת רק דרך התיעוד שלה.\nהשלימו את הסוג המוחזר בכל הצהרה כך שהתוכנית תדפיס את הפלט:",
       "output": "end 10:50\noverlap false\ngap 40",
       "codeLines": [
         "// API only - the code is not given",
         "/**",
         " * A time of day on a 24-hour clock, shown as HH:MM.",
         " */",
-        "public class HourMark {",
+        "public class MinuteMark {",
         "",
         "    /**",
         "     * Constructs a time with the given hour and minute.",
         "     * @param hour the hour (0-23)",
         "     * @param minute the minute (0-59)",
         "     */",
-        "    public HourMark(int hour, int minute) { ... }",
+        "    public MinuteMark(int hour, int minute) { ... }",
         "",
         "    /**",
-        "     * Returns a new HourMark that is the given number of minutes later.",
+        "     * Returns a new MinuteMark that is the given number of minutes later.",
         "     * After 23:59 the time continues from 00:00.",
         "     * @param minutes the number of minutes to add (0 or more)",
-        "     * @return a new HourMark, minutes later",
+        "     * @return a new MinuteMark, minutes later",
         "     */",
-        "    public HourMark getNext(int minutes) { ... }",
+        "    public MinuteMark getNext(int minutes) { ... }",
         "",
         "    /**",
         "     * Checks whether this time is before the given time.",
         "     * @param t the time to compare with",
         "     * @return true if this time is before t",
         "     */",
-        "    public boolean before(HourMark t) { ... }",
+        "    public boolean before(MinuteMark t) { ... }",
         "",
         "    /**",
         "     * Checks whether this time is after the given time.",
         "     * @param t the time to compare with",
         "     * @return true if this time is after t",
         "     */",
-        "    public boolean after(HourMark t) { ... }",
+        "    public boolean after(MinuteMark t) { ... }",
         "",
         "    /**",
         "     * Returns the number of minutes between this time and the given time.",
         "     * @param t the other time",
         "     * @return the number of minutes between the two times (0 or more)",
         "     */",
-        "    public int difference(HourMark t) { ... }",
+        "    public int difference(MinuteMark t) { ... }",
         "",
         "    /**",
         "     * Returns the time as HH:MM.",
@@ -212,14 +212,14 @@
         "    public String toString() { ... }",
         "}",
         "---",
-        "public class Rehearsal {",
+        "public class Ballet {",
         "    private String _title;",
-        "    private HourMark _start;",
+        "    private MinuteMark _start;",
         "    private int _length;    // minutes",
         "",
-        "    public Rehearsal(String title, int hour, int minute, int length) {",
+        "    public Ballet(String title, int hour, int minute, int length) {",
         "        _title = title;",
-        "        _start = new HourMark(hour, minute);",
+        "        _start = new MinuteMark(hour, minute);",
         "        _length = length;",
         "    }",
         "",
@@ -227,34 +227,34 @@
         "        return _start.getNext(_length);",
         "    }",
         "",
-        "    public [[2]] overlap(Rehearsal r) {",
+        "    public [[2]] overlap(Ballet r) {",
         "        return _start.after(r._start) && _start.before(r.getEndTime()) ||",
         "               r._start.after(_start) && r._start.before(getEndTime());",
         "    }",
         "",
-        "    public boolean before(Rehearsal r) {",
+        "    public boolean before(Ballet r) {",
         "        return _start.before(r._start);",
         "    }",
         "",
-        "    public [[3]] difference(Rehearsal r) {",
+        "    public [[3]] difference(Ballet r) {",
         "        int diff;",
         "        if (overlap(r)) {",
         "            diff = 0;",
         "        } else if (before(r)) {",
-        "        // this one is first",
+        "            // this one is first",
         "            diff = getEndTime().difference(r._start);",
         "        } else {",
-        "        // the parameter is first",
+        "            // the parameter is first",
         "            diff = r.getEndTime().difference(_start);",
         "        }",
         "        return diff;",
         "    }",
         "}",
         "---",
-        "public class RehearsalUser {",
+        "public class BalletUser {",
         "    public static void main(String [] args) {",
-        "        Rehearsal r1 = new Rehearsal(\"scene 1\", 10, 0, 50);",
-        "        Rehearsal r2 = new Rehearsal(\"scene 2\", 11, 30, 40);",
+        "        Ballet r1 = new Ballet(\"scene 1\", 10, 0, 50);",
+        "        Ballet r2 = new Ballet(\"scene 2\", 11, 30, 40);",
         "        System.out.println(\"end \" + r1.getEndTime());",
         "        System.out.println(\"overlap \" + r1.overlap(r2));",
         "        System.out.println(\"gap \" + r1.difference(r2));",
@@ -265,19 +265,19 @@
         {
           "id": 1,
           "options": [
-            "HourMark",
-            "Rehearsal",
+            "MinuteMark",
+            "Ballet",
             "int",
             "void"
           ],
-          "answer": "HourMark"
+          "answer": "MinuteMark"
         },
         {
           "id": 2,
           "options": [
             "boolean",
             "int",
-            "HourMark",
+            "MinuteMark",
             "void"
           ],
           "answer": "boolean"
@@ -288,7 +288,7 @@
             "int",
             "double",
             "boolean",
-            "HourMark"
+            "MinuteMark"
           ],
           "answer": "int"
         }
@@ -296,11 +296,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "שעת הסיום היא זמן, ולכן מסוג ‏HourMark. חפיפה היא תשובת כן או לא, והמרווח הוא מספר דקות שלם — עם ‏double יודפס ‏40.0."
+          "text": "שעת הסיום היא זמן, ולכן מסוג ‏MinuteMark. חפיפה היא תשובת כן או לא, והמרווח הוא מספר דקות שלם — עם ‏double יודפס ‏40.0."
         },
         {
           "type": "code",
-          "text": "public HourMark getEndTime()\npublic boolean overlap(Rehearsal r)\npublic int difference(Rehearsal r)"
+          "text": "public MinuteMark getEndTime()\npublic boolean overlap(Ballet r)\npublic int difference(Ballet r)"
         }
       ],
       "code": null
@@ -483,7 +483,7 @@
         },
         "---",
         {
-          "before": "public class Webinar {",
+          "before": "public class Broadcast {",
           "blank": null,
           "after": ""
         },
@@ -508,7 +508,7 @@
           "after": ""
         },
         {
-          "before": "    public Webinar(String title, int hour, int minute, int length) {",
+          "before": "    public Broadcast(String title, int hour, int minute, int length) {",
           "blank": null,
           "after": ""
         },
@@ -567,7 +567,7 @@
         },
         "---",
         {
-          "before": "public class WebinarUser {",
+          "before": "public class BroadcastUser {",
           "blank": null,
           "after": ""
         },
@@ -577,7 +577,7 @@
           "after": ""
         },
         {
-          "before": "        Webinar w = new Webinar(\"AI tools\", 16, 40, 35);",
+          "before": "        Broadcast w = new Broadcast(\"AI tools\", 16, 40, 35);",
           "blank": null,
           "after": ""
         },
@@ -613,7 +613,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "במחלקה מפעילים את ‏getNext על התכונה ‏_start עם המשך. בתוכנית מבקשים את שעת הסיום מהאובייקט ‏w, עם סוגריים."
+          "text": "במחלקה מפעילים את ‏getNext על התכונה ‏‎_start עם המשך. בתוכנית מבקשים את שעת הסיום מהאובייקט ‏w, עם סוגריים."
         },
         {
           "type": "code",
@@ -626,7 +626,7 @@
       "type": "cloze",
       "topic": "השלמת ‏toString",
       "text": "המחלקה ‏DialTime מוצגת רק דרך התיעוד שלה.\nהשלימו את ‏toString כך שהתוכנית תדפיס את הפלט:",
-      "output": "hike 07:30 - 11:15",
+      "output": "sailing 07:30 - 11:15",
       "codeLines": [
         {
           "before": "// API only - the code is not given",
@@ -765,7 +765,7 @@
         },
         "---",
         {
-          "before": "public class Hike {",
+          "before": "public class Sailing {",
           "blank": null,
           "after": ""
         },
@@ -790,7 +790,7 @@
           "after": ""
         },
         {
-          "before": "    public Hike(String title, int hour, int minute, int length) {",
+          "before": "    public Sailing(String title, int hour, int minute, int length) {",
           "blank": null,
           "after": ""
         },
@@ -887,7 +887,7 @@
         },
         "---",
         {
-          "before": "public class HikeUser {",
+          "before": "public class SailingUser {",
           "blank": null,
           "after": ""
         },
@@ -897,7 +897,7 @@
           "after": ""
         },
         {
-          "before": "        Hike h = new Hike(\"hike\", 7, 30, 225);",
+          "before": "        Sailing h = new Sailing(\"sailing\", 7, 30, 225);",
           "blank": null,
           "after": ""
         },
@@ -920,7 +920,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "שעת ההתחלה היא התכונה ‏_start, ואת שעת הסיום מחשבת ‏getEndTime. משתנה מסוג ‏String מקבל את המחרוזת שמחזירה ‏toString של הזמן."
+          "text": "שעת ההתחלה היא התכונה ‏‎_start, ואת שעת הסיום מחשבת ‏getEndTime. משתנה מסוג ‏String מקבל את המחרוזת שמחזירה ‏toString של הזמן."
         },
         {
           "type": "code",
@@ -934,8 +934,8 @@
       "topic": "ערך של ‏overlap",
       "text": "מה יהיה פלט התוכנית?",
       "code": [
-        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class ClockMark {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public ClockMark(int hour, int minute) { ... }\n\n    /**\n     * Returns a new ClockMark that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new ClockMark, minutes later\n     */\n    public ClockMark getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(ClockMark t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(ClockMark t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
-        "public class Screening {\n    private String _title;\n    private ClockMark _start;\n    private int _length;    // minutes\n\n    public Screening(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new ClockMark(hour, minute);\n        _length = length;\n    }\n\n    public ClockMark getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Screening s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n}",
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class ClockPin {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public ClockPin(int hour, int minute) { ... }\n\n    /**\n     * Returns a new ClockPin that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new ClockPin, minutes later\n     */\n    public ClockPin getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(ClockPin t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(ClockPin t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Screening {\n    private String _title;\n    private ClockPin _start;\n    private int _length;    // minutes\n\n    public Screening(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new ClockPin(hour, minute);\n        _length = length;\n    }\n\n    public ClockPin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Screening s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n}",
         "public class ScreeningUser {\n    public static void main(String [] args) {\n        Screening a = new Screening(\"film A\", 9, 10, 80);\n        Screening b = new Screening(\"film B\", 11, 0, 45);\n        Screening c = new Screening(\"film C\", 10, 0, 60);\n        System.out.println(\"a and b: \" + a.overlap(b));\n        System.out.println(\"a and c: \" + a.overlap(c));\n    }\n}"
       ],
       "options": [
@@ -974,8 +974,8 @@
       "text": "מה יהיה פלט התוכנית?",
       "code": [
         "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class TimeSpot {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public TimeSpot(int hour, int minute) { ... }\n\n    /**\n     * Returns a new TimeSpot that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new TimeSpot, minutes later\n     */\n    public TimeSpot getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(TimeSpot t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(TimeSpot t) { ... }\n\n    /**\n     * Returns the number of minutes between this time and the given time.\n     * @param t the other time\n     * @return the number of minutes between the two times (0 or more)\n     */\n    public int difference(TimeSpot t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
-        "public class Tour {\n    private String _title;\n    private TimeSpot _start;\n    private int _length;    // minutes\n\n    public Tour(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimeSpot(hour, minute);\n        _length = length;\n    }\n\n    public TimeSpot getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Tour t) {\n        return _start.after(t._start) && _start.before(t.getEndTime()) ||\n               t._start.after(_start) && t._start.before(getEndTime());\n    }\n\n    public boolean before(Tour t) {\n        return _start.before(t._start);\n    }\n\n    public int difference(Tour t) {\n        int diff;\n        if (overlap(t)) {\n            diff = 0;\n        } else if (before(t)) {\n        // this one is first\n            diff = getEndTime().difference(t._start);\n        } else {\n        // the parameter is first\n            diff = t.getEndTime().difference(_start);\n        }\n        return diff;\n    }\n}",
-        "public class TourUser {\n    public static void main(String [] args) {\n        Tour t1 = new Tour(\"old city\", 9, 0, 50);\n        Tour t2 = new Tour(\"market\", 10, 30, 60);\n        System.out.println(\"gap \" + t1.difference(t2));\n    }\n}"
+        "public class CityWalk {\n    private String _title;\n    private TimeSpot _start;\n    private int _length;    // minutes\n\n    public CityWalk(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimeSpot(hour, minute);\n        _length = length;\n    }\n\n    public TimeSpot getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(CityWalk t) {\n        return _start.after(t._start) && _start.before(t.getEndTime()) ||\n               t._start.after(_start) && t._start.before(getEndTime());\n    }\n\n    public boolean before(CityWalk t) {\n        return _start.before(t._start);\n    }\n\n    public int difference(CityWalk t) {\n        int diff;\n        if (overlap(t)) {\n            diff = 0;\n        } else if (before(t)) {\n            // this one is first\n            diff = getEndTime().difference(t._start);\n        } else {\n            // the parameter is first\n            diff = t.getEndTime().difference(_start);\n        }\n        return diff;\n    }\n}",
+        "public class CityWalkUser {\n    public static void main(String [] args) {\n        CityWalk t1 = new CityWalk(\"old city\", 9, 0, 50);\n        CityWalk t2 = new CityWalk(\"market\", 10, 30, 60);\n        System.out.println(\"gap \" + t1.difference(t2));\n    }\n}"
       ],
       "options": [
         {
