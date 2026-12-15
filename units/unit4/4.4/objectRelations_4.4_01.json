@@ -154,7 +154,7 @@
     {
       "type": "multichoice",
       "topic": "אובייקט נוכחי ואובייקט פרמטר",
-      "text": "בזמן הזימון ‏b2.bigger(b1)‎ בתוכנית הבאה, מה הערך של ‏_ml ומה הערך של ‏other._ml?",
+      "text": "בזמן הזימון ‏b2.bigger(b1)‎ בתוכנית הבאה, מה הערך של ‏‎_ml ומה הערך של ‏other._ml?",
       "code": [
         "public class Bottle {\n    private int _ml;\n\n    public Bottle(int ml) {\n        _ml = ml;\n    }\n\n    public boolean bigger(Bottle other) {\n        if (_ml > other._ml) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
         "public class BottleUser {\n    public static void main(String [] args) {\n        Bottle b1 = new Bottle(500);\n        Bottle b2 = new Bottle(750);\n        System.out.println(b2.bigger(b1));\n    }\n}"

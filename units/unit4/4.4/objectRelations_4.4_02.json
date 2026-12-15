@@ -42,7 +42,7 @@
     },
     {
       "type": "multichoice",
-      "topic": "‏this._km מול ‏_km",
+      "topic": "‏this._km מול ‏‎_km",
       "text": "לפניכם השיטה ‏shorter של המחלקה ‏Route.\nאיזו שורה יכולה להחליף את השורה המסומנת בהערה ‏line A, כך שהשיטה תחזיר תמיד את אותו ערך?",
       "code": "public class Route {\n    private int _km;\n\n    public Route(int km) {\n        _km = km;\n    }\n\n    public boolean shorter(Route r) {\n        return _km < r._km;    // line A\n    }\n}",
       "options": [
@@ -67,7 +67,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏this מצביע על האובייקט הנוכחי, ולכן ‏this._km ו-‏_km הם אותה תכונה. ‏r._km היא התכונה של הפרמטר."
+          "text": "‏this מצביע על האובייקט הנוכחי, ולכן ‏this._km ו-‏‎_km הם אותה תכונה. ‏r._km היא התכונה של הפרמטר."
         },
         {
           "type": "code",
@@ -278,7 +278,7 @@
     {
       "type": "cloze",
       "topic": "סידור כשיש שוויון",
-      "text": "התוכנית מדפיסה כל זוג מבקרים לפי שעת ההגעה (‏_arrival בדקות). כשהשעה שווה, המבקר שנוצר ראשון מודפס ראשון.\nהשלימו את התנאים כך שהתוכנית תדפיס את הפלט:",
+      "text": "התוכנית מדפיסה כל זוג מבקרים לפי שעת ההגעה (‏‎_arrival בדקות). כשהשעה שווה, המבקר שנוצר ראשון מודפס ראשון.\nהשלימו את התנאים כך שהתוכנית תדפיס את הפלט:",
       "output": "Tal Ron\nMia Ben",
       "codeLines": [
         {
