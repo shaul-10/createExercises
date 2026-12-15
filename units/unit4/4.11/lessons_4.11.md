@@ -49,3 +49,18 @@
 `TimeDot`/`Barbecue`, `TimeTag`/`Gala`, `TimeSign`/`Nap`, `DayMark`/`Stroll`, `HourTag`/`Debate`,
 `ClockTag`/`Recording`, `HourSign`/`Checkup`, `ClockDot`/`Training`, `TimeKey`/`StreetFair`,
 `MinuteTag`/`WeddingDinner` (ו-`<Class>User` לכל אחת). `Picnic`, `Parade`, `Banquet` הוחלפו — שמורים ל-4.7/02.
+
+### מקבץ 02 — `compositeMethods_4.11_02.json` (15.12.2026)
+- 5 השלמה (6, 10 cloze; 7, 8, 9 gapselect), 5 MC. נושאים: חפיפה מלאה בשני הכיוונים (`Barbecue`), נוגעים ←
+  `overlap false`, `gap 0` (`Gala`), חצות `nap 23:10 - 00:40`, `getEndTime` עם `moveForward` שמזיזה את `_start`
+  (`Stroll`), התחלה זהה ← `false` בשני הכיוונים (`Debate`, מעקב בלבד), השלמת `overlap`, `endsBefore`, `endMinutes`
+  (23:30/60 ← 30), ענפי `difference` ותנאיה (נוגעים ← 0).
+- **פתרונות כפולים שנתפסו בכוח גס:**
+  - **6 (`overlap`):** בגרסה הראשונה 10 פתרונות. כל חצי של ה-`||` לבד הספיק לזוגות שנבדקו, ו-`r.getEndTime().after(_start)`
+    בחצי השני הוא בעצמו תנאי חפיפה נכון. תוקן: זוג `c a` (הנשאל מתחיל אחרי סוף הפרמטר) שופס את `getEndTime()` בשני
+    החורים, והמסיח `r.getEndTime()` הוצא מהחור השני. **לקח:** בהשלמת `overlap` — זוג לכל חצי שבו רק הוא מתקיים, וזוג
+    שבו הנשאל מתחיל אחרי סוף הפרמטר.
+  - **9 (`difference`):** אורך האירוע `a` (30) היה שווה למרווח (30), ולכן `getEndTime().difference(_start)` נתן אותו ערך.
+    האורך שונה ל-40 (מרווח 20). **לקח:** משך אירוע ≠ המרווח בבדיקה.
+- **אימות:** 1–5 הרצה; כוח גס: 6 — 16, 7 — 64, 8 — 16, 9 — 64, 10 — 16 צירופים, פתרון יחיד בכל אחת. `validate.py` עבר.
+- **התנגשות שם:** `Training` נוצל ב-4.9/02 (08:53, לפני השריון כאן) — הוצעה החלפה ל-`NightRun`, ממתין לאישור.
