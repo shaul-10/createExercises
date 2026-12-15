@@ -500,8 +500,16 @@
           "after": ""
         },
         {
-          "before": "        return _title.equals(other._title)",
-          "blank": null,
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_title.equals(other._title)",
+              "_title.equals(_title)",
+              "other._title.equals(other._title)",
+              "!_title.equals(other._title)"
+            ],
+            "answer": "_title.equals(other._title)"
+          },
           "after": ""
         },
         {
@@ -621,8 +629,8 @@
     {
       "type": "cloze",
       "topic": "השיטה ‏after ומועדים שווים",
-      "text": "המחלקה ‏MarchTime מוצגת רק דרך התיעוד שלה.\nהשלימו את השיטה ‏after כך שהתוכנית תדפיס את הפלט:",
-      "output": "p2 after p1 true\np1 after p2 false\np3 after p1 false\np1 after p3 false",
+      "text": "המחלקה ‏MarchTime מוצגת רק דרך התיעוד שלה.\nהשלימו את הקוד כך שהתוכנית תדפיס את הפלט:",
+      "output": "p1 before p2 true\np2 after p1 true\np1 after p2 false\np3 after p1 false\np1 after p3 false",
       "code": null,
       "codeLines": [
         {
@@ -782,8 +790,16 @@
           "after": ""
         },
         {
-          "before": "        return _start.before(other._start);",
-          "blank": null,
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_start.before(other._start);",
+              "other._start.before(_start);",
+              "_start.before(_start);",
+              "other._start.before(other._start);"
+            ],
+            "answer": "_start.before(other._start);"
+          },
           "after": ""
         },
         {
@@ -846,7 +862,20 @@
           "after": ""
         },
         {
-          "before": "        Parade p3 = new Parade(\"Carnival\", 10, 0, 60);",
+          "before": "        Parade p3 = new Parade(\"Carnival\", ",
+          "blank": {
+            "options": [
+              "10, 0, 60",
+              "9, 30, 60",
+              "10, 30, 60",
+              "new MarchTime(10, 0), 60"
+            ],
+            "answer": "10, 0, 60"
+          },
+          "after": ");"
+        },
+        {
+          "before": "        System.out.println(\"p1 before p2 \" + p1.before(p2));",
           "blank": null,
           "after": ""
         },
@@ -962,7 +991,7 @@
         "        Picnic p2 = new Picnic(\"Yarkon\", 13, 30, 6);",
         "        System.out.println(\"before \" + p1.equals(p2));",
         "        [[1]].setStart([[2]]);",
-        "        System.out.println(\"after \" + p1.equals(p2));",
+        "        System.out.println(\"after \" + [[3]]);",
         "        System.out.println(\"p1 \" + p1);",
         "    }",
         "}"
@@ -987,6 +1016,16 @@
             "p1"
           ],
           "answer": "new PicnicTime(12, 0)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "p1.equals(p2)",
+            "p1 == p2",
+            "p1._start.equals(p2._start)",
+            "p1.equals(p2) && p1 == p2"
+          ],
+          "answer": "p1.equals(p2)"
         }
       ],
       "explanation": [
@@ -1004,7 +1043,7 @@
       "type": "cloze",
       "topic": "שתי תכונות מאותה מחלקה",
       "text": "המחלקה ‏ClockIn מוצגת רק דרך התיעוד שלה. לכל יום עבודה יש שעת כניסה ושעת יציאה.\nהשלימו את השיטה ‏equals כך שהתוכנית תדפיס את הפלט:",
-      "output": "w1 w2 true\nw1 w3 false\nw1 w4 false\nw1 w5 false",
+      "output": "w1 w2 true\nw1 w3 false\nw1 w4 false\nw1 w5 false\nw1 w6 false",
       "code": null,
       "codeLines": [
         {
@@ -1164,8 +1203,16 @@
           "after": ""
         },
         {
-          "before": "        return _worker.equals(other._worker)",
-          "blank": null,
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_worker.equals(other._worker)",
+              "_worker.equals(_worker)",
+              "other._worker.equals(other._worker)",
+              "!_worker.equals(other._worker)"
+            ],
+            "answer": "_worker.equals(other._worker)"
+          },
           "after": ""
         },
         {
@@ -1241,6 +1288,11 @@
           "after": ""
         },
         {
+          "before": "        Workday w6 = new Workday(\"Noa\", 8, 0, 16, 0);",
+          "blank": null,
+          "after": ""
+        },
+        {
           "before": "        System.out.println(\"w1 w2 \" + w1.equals(w2));",
           "blank": null,
           "after": ""
@@ -1257,6 +1309,11 @@
         },
         {
           "before": "        System.out.println(\"w1 w5 \" + w1.equals(w5));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"w1 w6 \" + w1.equals(w6));",
           "blank": null,
           "after": ""
         },

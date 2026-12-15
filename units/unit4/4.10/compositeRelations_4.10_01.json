@@ -375,9 +375,17 @@
           "after": ""
         },
         {
-          "before": "        System.out.println(\"h2 longer h1 \" + h2.longer(h1));",
-          "blank": null,
-          "after": ""
+          "before": "        System.out.println(\"h2 longer h1 \" + ",
+          "blank": {
+            "options": [
+              "h2.longer(h1)",
+              "h1.longer(h2)",
+              "h3.longer(h2)",
+              "h2.longer(h1._km)"
+            ],
+            "answer": "h2.longer(h1)"
+          },
+          "after": ");"
         },
         {
           "before": "        System.out.println(\"h1 longer h3 \" + h1.longer(h3));",
@@ -848,9 +856,17 @@
           "after": ""
         },
         {
-          "before": "        System.out.println(\"r2 after r1 \" + r2.after(r1));",
-          "blank": null,
-          "after": ""
+          "before": "        System.out.println(\"r2 after r1 \" + ",
+          "blank": {
+            "options": [
+              "r2.after(r1)",
+              "r1.after(r2)",
+              "r2.before(r1)",
+              "r2.after(r2)"
+            ],
+            "answer": "r2.after(r1)"
+          },
+          "after": ");"
         },
         {
           "before": "        System.out.println(\"r1 after r2 \" + r1.after(r2));",
