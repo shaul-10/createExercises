@@ -5,12 +5,12 @@
     {
       "type": "multichoice",
       "topic": "מהי מחלקה מורכבת",
-      "text": "המחלקה ‏DayTime נכתבה בפרויקט, והמחלקה ‏Concert משתמשת בה.\nאיזו מהתכונות הופכת את ‏Concert למחלקה מורכבת?",
-      "code": "public class Concert {\n    private String _band;\n    private DayTime _start;\n    private int _tickets;\n    private double _price;\n\n    public Concert(String band, int hour, int minute, int tickets, double price) {\n        _band = band;\n        _start = new DayTime(hour, minute);\n        _tickets = tickets;\n        _price = price;\n    }\n}",
+      "text": "המחלקה ‏DayClock נכתבה בפרויקט, והמחלקה ‏Festival משתמשת בה.\nאיזו מהתכונות הופכת את ‏Festival למחלקה מורכבת?",
+      "code": "public class Festival {\n    private String _band;\n    private DayClock _start;\n    private int _tickets;\n    private double _price;\n\n    public Festival(String band, int hour, int minute, int tickets, double price) {\n        _band = band;\n        _start = new DayClock(hour, minute);\n        _tickets = tickets;\n        _price = price;\n    }\n}",
       "options": [
         {
           "type": "code",
-          "text": "private DayTime _start;"
+          "text": "private DayClock _start;"
         },
         {
           "type": "code",
@@ -26,23 +26,23 @@
       "explanation": [
         {
           "type": "he",
-          "text": "מחלקה מורכבת היא מחלקה שלפחות תכונה אחת שלה היא אובייקט. התכונה ‏‎_start היא אובייקט של המחלקה ‏DayTime."
+          "text": "מחלקה מורכבת היא מחלקה שלפחות תכונה אחת שלה היא אובייקט. התכונה ‏‎_start היא אובייקט של המחלקה ‏DayClock."
         },
         {
           "type": "code",
-          "text": "private DayTime _start;    // an object\nprivate int _tickets;      // a primitive value"
+          "text": "private DayClock _start;    // an object\nprivate int _tickets;      // a primitive value"
         }
       ]
     },
     {
       "type": "multichoice",
       "topic": "הצהרת תכונה שהיא אובייקט",
-      "text": "המחלקה ‏Cruise משתמשת במחלקה ‏DayTime.\nאיזו הצהרה, אם תיכתב במקום ההערה, תאפשר למחלקה ‏Cruise להתקמפל?",
-      "code": "public class Cruise {\n    private String _port;\n    // the declaration of _departure is written here\n\n    public Cruise(String port, int hour, int minute) {\n        _port = port;\n        _departure = new DayTime(hour, minute);\n    }\n\n    public String toString() {\n        return \"Cruise from \" + _port + \" at \" + _departure;\n    }\n}",
+      "text": "המחלקה ‏Cruise משתמשת במחלקה ‏DayClock.\nאיזו הצהרה, אם תיכתב במקום ההערה, תאפשר למחלקה ‏Cruise להתקמפל?",
+      "code": "public class Cruise {\n    private String _port;\n    // the declaration of _departure is written here\n\n    public Cruise(String port, int hour, int minute) {\n        _port = port;\n        _departure = new DayClock(hour, minute);\n    }\n\n    public String toString() {\n        return \"Cruise from \" + _port + \" at \" + _departure;\n    }\n}",
       "options": [
         {
           "type": "code",
-          "text": "private DayTime _departure;"
+          "text": "private DayClock _departure;"
         },
         {
           "type": "code",
@@ -54,18 +54,18 @@
         },
         {
           "type": "code",
-          "text": "private DayTime(hour, minute) _departure;"
+          "text": "private DayClock(hour, minute) _departure;"
         }
       ],
       "answer": 0,
       "explanation": [
         {
           "type": "he",
-          "text": "סוג התכונה הוא שם המחלקה של האובייקט שנשמר בה. לתכונה מסוג ‏int או ‏String אי אפשר להציב אובייקט ‏DayTime."
+          "text": "סוג התכונה הוא שם המחלקה של האובייקט שנשמר בה. לתכונה מסוג ‏int או ‏String אי אפשר להציב אובייקט ‏DayClock."
         },
         {
           "type": "code",
-          "text": "private DayTime _departure;\n_departure = new DayTime(hour, minute);"
+          "text": "private DayClock _departure;\n_departure = new DayClock(hour, minute);"
         }
       ]
     },
@@ -112,22 +112,22 @@
       "topic": "‏toString של תכונה שהיא אובייקט",
       "text": "מה יהיה הפלט של התוכנית הבאה?",
       "code": [
-        "public class DayTime {\n    private int _hour;\n    private int _minute;\n\n    public DayTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
-        "public class Lecture {\n    private String _course;\n    private DayTime _start;\n    private int _room;\n\n    public Lecture(String course, int hour, int minute, int room) {\n        _course = course;\n        _start = new DayTime(hour, minute);\n        _room = room;\n    }\n\n    public String toString() {\n        return \"Lecture \" + _course + \" at \" + _start + \" in room \" + _room;\n    }\n}",
-        "public class LectureUser {\n    public static void main(String [] args) {\n        Lecture lec = new Lecture(\"Java\", 9, 5, 12);\n        System.out.println(lec);\n    }\n}"
+        "public class DayClock {\n    private int _hour;\n    private int _minute;\n\n    public DayClock(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Symposium {\n    private String _course;\n    private DayClock _start;\n    private int _room;\n\n    public Symposium(String course, int hour, int minute, int room) {\n        _course = course;\n        _start = new DayClock(hour, minute);\n        _room = room;\n    }\n\n    public String toString() {\n        return \"Symposium \" + _course + \" at \" + _start + \" in room \" + _room;\n    }\n}",
+        "public class SymposiumUser {\n    public static void main(String [] args) {\n        Symposium lec = new Symposium(\"Java\", 9, 5, 12);\n        System.out.println(lec);\n    }\n}"
       ],
       "options": [
         {
           "type": "code",
-          "text": "Lecture Java at 09:05 in room 12"
+          "text": "Symposium Java at 09:05 in room 12"
         },
         {
           "type": "code",
-          "text": "Lecture Java at 9:5 in room 12"
+          "text": "Symposium Java at 9:5 in room 12"
         },
         {
           "type": "code",
-          "text": "Lecture Java at DayTime@1b6d3586 in room 12    (the numbers can be different)"
+          "text": "Symposium Java at DayClock@1b6d3586 in room 12    (the numbers can be different)"
         },
         "אין פלט — התוכנית לא מתקמפלת"
       ],
@@ -135,7 +135,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "בשרשור של ‏‎_start מופעלת אוטומטית ‏toString של ‏DayTime. היא זו שמוסיפה את האפס המוביל, לא המחלקה ‏Lecture."
+          "text": "בשרשור של ‏‎_start מופעלת אוטומטית ‏toString של ‏DayClock. היא זו שמוסיפה את האפס המוביל, לא המחלקה ‏Symposium."
         },
         {
           "type": "code",
@@ -222,9 +222,9 @@
       "topic": "כמה אובייקטים נוצרים",
       "text": "כמה אובייקטים בסך הכול נוצרים במהלך ריצת התוכנית?",
       "code": [
-        "public class DayTime {\n    private int _hour;\n    private int _minute;\n\n    public DayTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
-        "public class Meeting {\n    private String _subject;\n    private DayTime _start;\n\n    public Meeting(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new DayTime(hour, minute);\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
-        "public class MeetingUser {\n    public static void main(String [] args) {\n        Meeting m1 = new Meeting(\"Budget\", 10, 30);\n        Meeting m2 = new Meeting(\"Design\", 14, 0);\n        System.out.println(m1);\n        System.out.println(m2);\n    }\n}"
+        "public class DayClock {\n    private int _hour;\n    private int _minute;\n\n    public DayClock(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Briefing {\n    private String _subject;\n    private DayClock _start;\n\n    public Briefing(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new DayClock(hour, minute);\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
+        "public class BriefingUser {\n    public static void main(String [] args) {\n        Briefing m1 = new Briefing(\"Budget\", 10, 30);\n        Briefing m2 = new Briefing(\"Design\", 14, 0);\n        System.out.println(m1);\n        System.out.println(m2);\n    }\n}"
       ],
       "options": [
         "4",
@@ -236,11 +236,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "כל זימון של הבנאי של ‏Meeting יוצר בתוכו אובייקט ‏DayTime חדש. לכן לכל פגישה יש שעת התחלה משלה."
+          "text": "כל זימון של הבנאי של ‏Briefing יוצר בתוכו אובייקט ‏DayClock חדש. לכן לכל פגישה יש שעת התחלה משלה."
         },
         {
           "type": "code",
-          "text": "new Meeting(...)   // + new DayTime(10, 30)\nnew Meeting(...)   // + new DayTime(14, 0)\n2 Meeting + 2 DayTime = 4 objects"
+          "text": "new Briefing(...)   // + new DayClock(10, 30)\nnew Briefing(...)   // + new DayClock(14, 0)\n2 Briefing + 2 DayClock = 4 objects"
         }
       ]
     },
@@ -251,7 +251,7 @@
       "output": "Shuttle to Airport at 06:45, 14 seats",
       "codeLines": [
         {
-          "before": "public class DayTime {",
+          "before": "public class DayClock {",
           "blank": null,
           "after": ""
         },
@@ -271,7 +271,7 @@
           "after": ""
         },
         {
-          "before": "    public DayTime(int hour, int minute) {",
+          "before": "    public DayClock(int hour, int minute) {",
           "blank": null,
           "after": ""
         },
@@ -327,7 +327,7 @@
           "after": ""
         },
         {
-          "before": "    private DayTime _dep;",
+          "before": "    private DayClock _dep;",
           "blank": null,
           "after": ""
         },
@@ -352,7 +352,7 @@
           "after": ""
         },
         {
-          "before": "        _dep = new DayTime(hour, minute);",
+          "before": "        _dep = new DayClock(hour, minute);",
           "blank": null,
           "after": ""
         },
@@ -383,7 +383,7 @@
               "_dep;",
               "dep;",
               "\"_dep\";",
-              "DayTime;"
+              "DayClock;"
             ],
             "answer": "_dep;"
           },
@@ -630,7 +630,7 @@
       "output": "Pottery at 10:15 (3 hours)",
       "codeLines": [
         {
-          "before": "public class DayTime {",
+          "before": "public class DayClock {",
           "blank": null,
           "after": ""
         },
@@ -650,7 +650,7 @@
           "after": ""
         },
         {
-          "before": "    public DayTime(int hour, int minute) {",
+          "before": "    public DayClock(int hour, int minute) {",
           "blank": null,
           "after": ""
         },
@@ -696,7 +696,7 @@
         },
         "---",
         {
-          "before": "public class Workshop {",
+          "before": "public class Masterclass {",
           "blank": null,
           "after": ""
         },
@@ -709,12 +709,12 @@
           "before": "    private ",
           "blank": {
             "options": [
-              "DayTime _start;",
+              "DayClock _start;",
               "int _start;",
               "String _start;",
-              "DayTime(hour, minute) _start;"
+              "DayClock(hour, minute) _start;"
             ],
-            "answer": "DayTime _start;"
+            "answer": "DayClock _start;"
           },
           "after": ""
         },
@@ -729,7 +729,7 @@
           "after": ""
         },
         {
-          "before": "    public Workshop(String topic, int hour, int minute, int hours) {",
+          "before": "    public Masterclass(String topic, int hour, int minute, int hours) {",
           "blank": null,
           "after": ""
         },
@@ -742,12 +742,12 @@
           "before": "        ",
           "blank": {
             "options": [
-              "_start = new DayTime(hour, minute);",
-              "_start = new DayTime(minute, hour);",
-              "_start = DayTime(hour, minute);",
-              "_start = new DayTime();"
+              "_start = new DayClock(hour, minute);",
+              "_start = new DayClock(minute, hour);",
+              "_start = DayClock(hour, minute);",
+              "_start = new DayClock();"
             ],
-            "answer": "_start = new DayTime(hour, minute);"
+            "answer": "_start = new DayClock(hour, minute);"
           },
           "after": ""
         },
@@ -796,7 +796,7 @@
         },
         "---",
         {
-          "before": "public class WorkshopUser {",
+          "before": "public class MasterclassUser {",
           "blank": null,
           "after": ""
         },
@@ -806,7 +806,7 @@
           "after": ""
         },
         {
-          "before": "        Workshop w = new Workshop(\"Pottery\", 10, 15, 3);",
+          "before": "        Masterclass w = new Masterclass(\"Pottery\", 10, 15, 3);",
           "blank": null,
           "after": ""
         },
@@ -829,11 +829,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "התכונה מוגדרת מסוג ‏DayTime, הבנאי יוצר אותה בעזרת ‏new מהשעה והדקה בסדר הנכון, ו-‏toString משרשרת אותה."
+          "text": "התכונה מוגדרת מסוג ‏DayClock, הבנאי יוצר אותה בעזרת ‏new מהשעה והדקה בסדר הנכון, ו-‏toString משרשרת אותה."
         },
         {
           "type": "code",
-          "text": "private DayTime _start;\n_start = new DayTime(hour, minute);   // 10:15"
+          "text": "private DayClock _start;\n_start = new DayClock(hour, minute);   // 10:15"
         }
       ]
     }

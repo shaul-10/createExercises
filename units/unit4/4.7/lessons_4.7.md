@@ -13,9 +13,13 @@
   זימון לפלט · איתור תקלה (ברירת מחדל אחרי התנאי, `_start` במקום `_end`, סדר הפוך) · טרינרי ב-`toString`.
 
 ### מקבץ 01 — `compositeClass_4.7_01.json` (14.12.2026)
-- **מחלקות פנימיות:** `DayTime` (שעה ודקה, אפס מוביל בטרינרי, בלי חוקיות), `Score` (`2-1`), `Size` (`40 x 60`).
-- **מחלקות מורכבות:** `Concert`, `Cruise`, `Match`, `Lecture`, `Poster`, `Meeting`, `Shuttle`, `Painting`,
-  `Derby`, `Workshop` — עם `<Class>User` לכל אחת שיש בה `main`.
+- **מחלקות פנימיות:** `DayClock` (שעה ודקה, אפס מוביל בטרינרי, בלי חוקיות), `Score` (`2-1`), `Size` (`40 x 60`).
+- **מחלקות מורכבות:** `Festival`, `Cruise`, `Match`, `Symposium`, `Poster`, `Briefing`, `Shuttle`, `Painting`,
+  `Derby`, `Masterclass` — עם `<Class>User` לכל אחת שיש בה `main`.
+- **התנגשות שמות (15.12.2026, החלטת המשתמש):** 01 נכתב במקביל ל-4.8 ול-4.10, וחמישה שמות היו משותפים.
+  4.7 החליף: `DayTime` ← `DayClock`, `Concert` ← `Festival`, `Meeting` ← `Briefing`, `Lecture` ← `Symposium`
+  (גם בפלט: `Symposium Java at 09:05 in room 12`), `Workshop` ← `Masterclass`. `Gig`, `Talk`, `Webinar` נפסלו
+  (קיימים ב-4.9/4.10). המקבץ אומת מחדש במלואו (אותן תוצאות, אותו מספר צירופים).
 - 5 MC (1–4, 6), 3 gapselect (5, 8, 9), 2 cloze (7, 10). בלי שאלה מילולית.
 - **מסיחים שנפסלו מראש (פתרון כפול):** `_dep.toString()` לצד `_dep` (7) · `p.toString()` לצד `p` (8) ·
   `int height, int width` בכותרת יחד עם `new Size(height, width)` (5) · `"Haifa", 1, 2` בזימון יחד עם
