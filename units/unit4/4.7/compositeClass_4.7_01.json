@@ -26,7 +26,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "מחלקה מורכבת היא מחלקה שלפחות תכונה אחת שלה היא אובייקט. התכונה ‏_start היא אובייקט של המחלקה ‏DayTime."
+          "text": "מחלקה מורכבת היא מחלקה שלפחות תכונה אחת שלה היא אובייקט. התכונה ‏‎_start היא אובייקט של המחלקה ‏DayTime."
         },
         {
           "type": "code",
@@ -99,7 +99,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "התכונה ‏_home היא ‏private במחלקה ‏Score, ולכן גם המחלקה ‏Match אינה ניגשת אליה. היא מבקשת מהאובייקט להציג את עצמו."
+          "text": "התכונה ‏‎_home היא ‏private במחלקה ‏Score, ולכן גם המחלקה ‏Match אינה ניגשת אליה. היא מבקשת מהאובייקט להציג את עצמו."
         },
         {
           "type": "code",
@@ -135,7 +135,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "בשרשור של ‏_start מופעלת אוטומטית ‏toString של ‏DayTime. היא זו שמוסיפה את האפס המוביל, לא המחלקה ‏Lecture."
+          "text": "בשרשור של ‏‎_start מופעלת אוטומטית ‏toString של ‏DayTime. היא זו שמוסיפה את האפס המוביל, לא המחלקה ‏Lecture."
         },
         {
           "type": "code",
@@ -220,17 +220,17 @@
     {
       "type": "multichoice",
       "topic": "כמה אובייקטים נוצרים",
-      "text": "כמה אובייקטים של המחלקות ‏Meeting ו-‏DayTime נוצרים בתוכנית בסך הכול?",
+      "text": "כמה אובייקטים בסך הכול נוצרים במהלך ריצת התוכנית?",
       "code": [
         "public class DayTime {\n    private int _hour;\n    private int _minute;\n\n    public DayTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
         "public class Meeting {\n    private String _subject;\n    private DayTime _start;\n\n    public Meeting(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new DayTime(hour, minute);\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
         "public class MeetingUser {\n    public static void main(String [] args) {\n        Meeting m1 = new Meeting(\"Budget\", 10, 30);\n        Meeting m2 = new Meeting(\"Design\", 14, 0);\n        System.out.println(m1);\n        System.out.println(m2);\n    }\n}"
       ],
       "options": [
-        "ארבעה",
-        "שניים",
-        "שלושה",
-        "אחד"
+        "4",
+        "2",
+        "3",
+        "1"
       ],
       "answer": 0,
       "explanation": [
@@ -240,7 +240,7 @@
         },
         {
           "type": "code",
-          "text": "new Meeting(...)   // + new DayTime(10, 30)\nnew Meeting(...)   // + new DayTime(14, 0)"
+          "text": "new Meeting(...)   // + new DayTime(10, 30)\nnew Meeting(...)   // + new DayTime(14, 0)\n2 Meeting + 2 DayTime = 4 objects"
         }
       ]
     },
@@ -447,7 +447,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "התכונה ‏_dep משורשרת כמו כל תכונה, ו-‏toString שלה מופעלת אוטומטית. הפרמטרים של הבנאי אינם מוכרים בתוך ‏toString."
+          "text": "התכונה ‏‎_dep משורשרת כמו כל תכונה, ו-‏toString שלה מופעלת אוטומטית. הפרמטרים של הבנאי אינם מוכרים בתוך ‏toString."
         },
         {
           "type": "code",
@@ -615,7 +615,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "המשתמש שולח שני מספרים, והבנאי של ‏Derby יוצר מהם את ‏Score. ב-‏toString משרשרים את התכונה ‏_result, כי הפרמטרים אינם מוכרים שם."
+          "text": "המשתמש שולח שני מספרים, והבנאי של ‏Derby יוצר מהם את ‏Score. ב-‏toString משרשרים את התכונה ‏‎_result, כי הפרמטרים אינם מוכרים שם."
         },
         {
           "type": "code",
