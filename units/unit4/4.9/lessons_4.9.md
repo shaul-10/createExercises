@@ -44,6 +44,24 @@
   (`‏‎_start`). תוקן בשני מופעים (שאלות 1 ו-5). `validate.py` עבר.
 - **אימות אחרי החלפת השמות:** כל המקבץ הורץ מחדש — כל ה-MC תואמים, כוח גס 16/64/64/64, פתרון יחיד בכל אחת.
 
+### מקבץ 02 — `setters_4.9_02.json`
+- **מחלקות:** `Regatta` + `StartSignal` (בנאי עם השמה ישירה, 11:30 ← 11:45), `Ballet` (setter שמציב
+  ברירת מחדל; 120, 150, מינוס 5 ← 90), `Opera` + `CurtainTime` (שני setters, 20:00, 45 ← מתעלם, 170),
+  `Broadcast` (ערוץ מתעלם, עוצמה ← `DEF_VOLUME`; 7, 120, 15, 99 ← `channel 7 volume 5`), `Festival` +
+  `StageTime` (בנאי מעתיק, setter לא), `Voyage` + `PortTime` (ספירה: 3 אובייקטים), `Training` + `DrillTime`
+  (`this(...)` וחוקיות בבנאי הקיים; 20, 30, 90), `Ceremony` + `BellHour` (setter מעתיק, getter מחזיר את
+  התכונה ← 11:30), `Kiosk` + `OpenHour` (getter ו-setter עם עותק), `Parade` + `MarchTime` (`p1` משתף את `t`).
+- 5 השלמה (2, 7 cloze; 3, 9, 10 gapselect), 5 MC. ללא שאלה מילולית.
+- **נפסלו בתכנון (פתרון כפול):** `minutes > _minutes` בתנאי של `Opera` (שקול לתשובה ב-45 ו-170) ·
+  `new OpenHour(7, 30)` ב-setter של `Kiosk` (מדפיס בדיוק את התשובה) — הוחלף ב-`(17, 0)` ·
+  `new Parade("north", 11, 0)` · `new OpenHour(open.getHour(), open.getMinute())` (שקול לבנאי ההעתקה).
+- **`Broadcast`:** הבנאי לא מזמן את ה-setters — זימון שיטה של האובייקט מתוך הבנאי לא הוצג בשקפים.
+- **`this(topic, start, length)`** בבנאי שמקבל `(String, DrillTime, int)` — javac: `recursive constructor
+  invocation`. מסיח טוב שאינו מתקמפל.
+- **אימות:** כל הקוד הורץ מתוך ה-JSON. 1, 4, 5, 8 — הרצה, הפלט שווה לאפשרות הנכונה ושונה מהמסיחים.
+  6 — מונה סטטי זמני נוסף לבנאים של `PortTime` רק בקוד הבדיקה ← 3. כוח גס: 2, 3, 7, 9, 10 — 16 צירופים
+  כל אחת, פתרון יחיד. `validate.py` עבר.
+
 ### הצעה לשיחת הבקרה
 - ב-4.7, 4.8 ו-4.10 יש שמות משותפים גם ביניהם (`Lecture`, `Concert`, `Meeting`, `DayTime`, `Rehearsal`,
   `HourMark`, `Seminar`, `Tour`, `Workshop`, `ClockTime`). כדאי לבדוק מי מחליף.
