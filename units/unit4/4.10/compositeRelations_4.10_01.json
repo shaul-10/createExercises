@@ -5,15 +5,15 @@
     {
       "type": "multichoice",
       "topic": "הצהרת ‏before במחלקה מורכבת",
-      "text": "המחלקה ‏DayTime מוצגת רק דרך התיעוד שלה.\nאיזו הצהרה צריכה להיכתב במקום ההערה, כך שהמחלקה ‏Lesson והתוכנית יתקמפלו?",
+      "text": "המחלקה ‏PeriodStart מוצגת רק דרך התיעוד שלה.\nאיזו הצהרה צריכה להיכתב במקום ההערה, כך שהמחלקה ‏Lesson והתוכנית יתקמפלו?",
       "code": [
-        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class DayTime {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public DayTime(int hour, int minute) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(DayTime other) { ... }\n}",
-        "public class Lesson {\n    private String _subject;\n    private DayTime _start;\n    private int _minutes;\n\n    public Lesson(String subject, int hour, int minute, int minutes) {\n        _subject = subject;\n        _start = new DayTime(hour, minute);\n        _minutes = minutes;\n    }\n\n    // the declaration of before\n        return _start.before(other._start);\n    }\n}",
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class PeriodStart {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public PeriodStart(int hour, int minute) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(PeriodStart other) { ... }\n}",
+        "public class Lesson {\n    private String _subject;\n    private PeriodStart _start;\n    private int _minutes;\n\n    public Lesson(String subject, int hour, int minute, int minutes) {\n        _subject = subject;\n        _start = new PeriodStart(hour, minute);\n        _minutes = minutes;\n    }\n\n    // the declaration of before\n        return _start.before(other._start);\n    }\n}",
         "public class LessonUser {\n    public static void main(String [] args) {\n        Lesson math = new Lesson(\"Math\", 8, 15, 45);\n        Lesson art = new Lesson(\"Art\", 10, 0, 90);\n        System.out.println(\"math first \" + math.before(art));\n    }\n}"
       ],
       "options": [
         "public boolean before(Lesson other) {",
-        "public boolean before(DayTime other) {",
+        "public boolean before(PeriodStart other) {",
         "public int before(Lesson other) {",
         "public before(Lesson other) {"
       ],
@@ -73,8 +73,8 @@
       "text": "המחלקה ‏TimeOfDay מוצגת רק דרך התיעוד שלה.\nמה יהיה הפלט של התוכנית?",
       "code": [
         "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class TimeOfDay {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public TimeOfDay(int hour, int minute) { ... }\n\n    /**\n     * Checks whether this time is equal to the given time.\n     * @param other the time to compare with\n     * @return true if both times are equal, false otherwise\n     */\n    public boolean equals(TimeOfDay other) { ... }\n}",
-        "public class Seminar {\n    private String _topic;\n    private TimeOfDay _start;\n    private int _students;\n\n    public Seminar(String topic, int hour, int minute, int students) {\n        _topic = topic;\n        _start = new TimeOfDay(hour, minute);\n        _students = students;\n    }\n\n    public boolean equals(Seminar other) {\n        return _topic.equals(other._topic) && _start.equals(other._start)\n                && _students == other._students;\n    }\n}",
-        "public class SeminarUser {\n    public static void main(String [] args) {\n        Seminar s1 = new Seminar(\"Robots\", 10, 0, 40);\n        Seminar s2 = new Seminar(\"Robots\", 10, 0, 40);\n        System.out.println(\"same \" + (s1 == s2));\n        System.out.println(\"equal \" + s1.equals(s2));\n    }\n}"
+        "public class Webinar {\n    private String _topic;\n    private TimeOfDay _start;\n    private int _students;\n\n    public Webinar(String topic, int hour, int minute, int students) {\n        _topic = topic;\n        _start = new TimeOfDay(hour, minute);\n        _students = students;\n    }\n\n    public boolean equals(Webinar other) {\n        return _topic.equals(other._topic) && _start.equals(other._start)\n                && _students == other._students;\n    }\n}",
+        "public class WebinarUser {\n    public static void main(String [] args) {\n        Webinar s1 = new Webinar(\"Robots\", 10, 0, 40);\n        Webinar s2 = new Webinar(\"Robots\", 10, 0, 40);\n        System.out.println(\"same \" + (s1 == s2));\n        System.out.println(\"equal \" + s1.equals(s2));\n    }\n}"
       ],
       "options": [
         {
@@ -137,7 +137,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏‏g3 שונה מ-‏g1 רק בדקות של מועד הפתיחה, וזה מספיק: ‏equals של ‏Kickoff מחזירה ‏false, ולכן כל הביטוי ‏false."
+          "text": "‏g3 שונה מ-‏g1 רק בדקות של מועד הפתיחה, וזה מספיק: ‏equals של ‏Kickoff מחזירה ‏false, ולכן כל הביטוי ‏false."
         },
         {
           "type": "code",
@@ -151,8 +151,8 @@
       "text": "המחלקה ‏StartAt מוצגת רק דרך התיעוד שלה.\nמה יהיה הפלט של התוכנית?",
       "code": [
         "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class StartAt {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public StartAt(int hour, int minute) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(StartAt other) { ... }\n}",
-        "public class Lecture {\n    private String _course;\n    private StartAt _start;\n    private int _minutes;\n\n    public Lecture(String course, int hour, int minute, int minutes) {\n        _course = course;\n        _start = new StartAt(hour, minute);\n        _minutes = minutes;\n    }\n\n    public boolean before(Lecture other) {\n        return _start.before(other._start);\n    }\n\n    public boolean after(Lecture other) {\n        return other.before(this);\n    }\n}",
-        "public class LectureUser {\n    public static void main(String [] args) {\n        Lecture l1 = new Lecture(\"Physics\", 9, 30, 90);\n        Lecture l2 = new Lecture(\"History\", 11, 15, 45);\n        System.out.println(\"l1 before l2 \" + l1.before(l2));\n        System.out.println(\"l2 before l1 \" + l2.before(l1));\n        System.out.println(\"l2 after l1 \" + l2.after(l1));\n    }\n}"
+        "public class Talk {\n    private String _course;\n    private StartAt _start;\n    private int _minutes;\n\n    public Talk(String course, int hour, int minute, int minutes) {\n        _course = course;\n        _start = new StartAt(hour, minute);\n        _minutes = minutes;\n    }\n\n    public boolean before(Talk other) {\n        return _start.before(other._start);\n    }\n\n    public boolean after(Talk other) {\n        return other.before(this);\n    }\n}",
+        "public class TalkUser {\n    public static void main(String [] args) {\n        Talk l1 = new Talk(\"Physics\", 9, 30, 90);\n        Talk l2 = new Talk(\"History\", 11, 15, 45);\n        System.out.println(\"l1 before l2 \" + l1.before(l2));\n        System.out.println(\"l2 before l1 \" + l2.before(l1));\n        System.out.println(\"l2 after l1 \" + l2.after(l1));\n    }\n}"
       ],
       "options": [
         {
@@ -176,7 +176,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏‏l1 מתחילה לפני ‏l2, ולכן ‏before של ‏l1 מחזירה ‏true. השיטה ‏after מחזירה את התשובה של ‏before עם הסדר ההפוך."
+          "text": "‏l1 מתחילה לפני ‏l2, ולכן ‏before של ‏l1 מחזירה ‏true. השיטה ‏after מחזירה את התשובה של ‏before עם הסדר ההפוך."
         },
         {
           "type": "code",
@@ -412,8 +412,8 @@
       "text": "המחלקה ‏Departure מוצגת רק דרך התיעוד שלה.\nבזימון ‏t2.after(t1)‎ השיטה ‏after מזמנת את ‏before. איזה זימון של ‏before מתבצע בפועל?",
       "code": [
         "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class Departure {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public Departure(int hour, int minute) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(Departure other) { ... }\n}",
-        "public class Tour {\n    private String _route;\n    private Departure _start;\n    private int _minutes;\n\n    public Tour(String route, int hour, int minute, int minutes) {\n        _route = route;\n        _start = new Departure(hour, minute);\n        _minutes = minutes;\n    }\n\n    public boolean before(Tour other) {\n        return _start.before(other._start);\n    }\n\n    public boolean after(Tour other) {\n        return other.before(this);\n    }\n}",
-        "public class TourUser {\n    public static void main(String [] args) {\n        Tour t1 = new Tour(\"Old City\", 9, 0, 120);\n        Tour t2 = new Tour(\"Harbor\", 14, 30, 90);\n        System.out.println(\"t2 after t1 \" + t2.after(t1));\n    }\n}"
+        "public class Excursion {\n    private String _route;\n    private Departure _start;\n    private int _minutes;\n\n    public Excursion(String route, int hour, int minute, int minutes) {\n        _route = route;\n        _start = new Departure(hour, minute);\n        _minutes = minutes;\n    }\n\n    public boolean before(Excursion other) {\n        return _start.before(other._start);\n    }\n\n    public boolean after(Excursion other) {\n        return other.before(this);\n    }\n}",
+        "public class ExcursionUser {\n    public static void main(String [] args) {\n        Excursion t1 = new Excursion(\"Old City\", 9, 0, 120);\n        Excursion t2 = new Excursion(\"Harbor\", 14, 30, 90);\n        System.out.println(\"t2 after t1 \" + t2.after(t1));\n    }\n}"
       ],
       "options": [
         {
@@ -451,7 +451,7 @@
       "text": "איזו מהשורות הבאות תיצור שגיאת קומפילציה אם תיכתב במקום ההערה ‏new line here?",
       "code": [
         "public class Timing {\n    private int _hour;\n    private int _minute;\n\n    public Timing(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public boolean equals(Timing other) {\n        return _hour == other._hour && _minute == other._minute;\n    }\n}",
-        "public class Workshop {\n    private String _title;\n    private Timing _timing;\n    private int _minutes;\n\n    public Workshop(String title, int hour, int minute, int minutes) {\n        _title = title;\n        _timing = new Timing(hour, minute);\n        _minutes = minutes;\n    }\n\n    public boolean equals(Workshop other) {\n        // new line here\n        return _title.equals(other._title) && _timing.equals(other._timing)\n                && _minutes == other._minutes;\n    }\n}"
+        "public class Clinic {\n    private String _title;\n    private Timing _timing;\n    private int _minutes;\n\n    public Clinic(String title, int hour, int minute, int minutes) {\n        _title = title;\n        _timing = new Timing(hour, minute);\n        _minutes = minutes;\n    }\n\n    public boolean equals(Clinic other) {\n        // new line here\n        return _title.equals(other._title) && _timing.equals(other._timing)\n                && _minutes == other._minutes;\n    }\n}"
       ],
       "options": [
         "boolean sameHour = _timing._hour == other._timing._hour;",
@@ -463,11 +463,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏‏‎_hour היא תכונה ‏private של ‏Timing, ולכן היא נגישה רק בתוך ‏Timing. המחלקה ‏Workshop משתמשת בשיטות של ‏Timing, כמו ‏equals."
+          "text": "‏‎_hour היא תכונה ‏private של ‏Timing, ולכן היא נגישה רק בתוך ‏Timing. המחלקה ‏Clinic משתמשת בשיטות של ‏Timing, כמו ‏equals."
         },
         {
           "type": "code",
-          "text": "other._title      // Workshop attribute - OK\n_timing._hour     // private in Timing - error"
+          "text": "other._title      // Clinic attribute - OK\n_timing._hour     // private in Timing - error"
         }
       ]
     },
@@ -492,31 +492,31 @@
         "    }",
         "}",
         "---",
-        "public class Concert {",
+        "public class Gig {",
         "    private String _band;",
         "    private Venue _venue;",
         "    private int _price;",
         "",
-        "    public Concert(String band, String city, String hall, int price) {",
+        "    public Gig(String band, String city, String hall, int price) {",
         "        _band = band;",
         "        _venue = new Venue(city, hall);",
         "        _price = price;",
         "    }",
         "",
-        "    public boolean equals(Concert other) {",
+        "    public boolean equals(Gig other) {",
         "        return [[1]]",
         "                && [[2]]",
         "                && [[3]];",
         "    }",
         "}",
         "---",
-        "public class ConcertUser {",
+        "public class GigUser {",
         "    public static void main(String [] args) {",
-        "        Concert c1 = new Concert(\"Echo\", \"Haifa\", \"Main\", 120);",
-        "        Concert c2 = new Concert(\"Echo\", \"Haifa\", \"Main\", 120);",
-        "        Concert c3 = new Concert(\"Nova\", \"Haifa\", \"Main\", 120);",
-        "        Concert c4 = new Concert(\"Echo\", \"Haifa\", \"Small\", 120);",
-        "        Concert c5 = new Concert(\"Echo\", \"Haifa\", \"Main\", 90);",
+        "        Gig c1 = new Gig(\"Echo\", \"Haifa\", \"Main\", 120);",
+        "        Gig c2 = new Gig(\"Echo\", \"Haifa\", \"Main\", 120);",
+        "        Gig c3 = new Gig(\"Nova\", \"Haifa\", \"Main\", 120);",
+        "        Gig c4 = new Gig(\"Echo\", \"Haifa\", \"Small\", 120);",
+        "        Gig c5 = new Gig(\"Echo\", \"Haifa\", \"Main\", 90);",
         "        System.out.println(\"c1 c2 \" + c1.equals(c2));",
         "        System.out.println(\"c1 c3 \" + c1.equals(c3));",
         "        System.out.println(\"c1 c4 \" + c1.equals(c4));",
@@ -559,7 +559,7 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏‏‎_band ו-‏‎_venue הן אובייקטים, ומשווים אותן ב-‏equals. ‏‏‎_price בסיסית. התכונה ‏‎_city חסומה, כי היא ‏private במחלקה ‏Venue."
+          "text": "‏‎_band ו-‏‎_venue הן אובייקטים, ומשווים אותן ב-‏equals. ‏‎_price בסיסית. התכונה ‏‎_city חסומה, כי היא ‏private במחלקה ‏Venue."
         },
         {
           "type": "code",
@@ -570,7 +570,7 @@
     {
       "type": "cloze",
       "topic": "השלמת ‏before ו-‏after",
-      "text": "המחלקה ‏HourMark מוצגת רק דרך התיעוד שלה.\nהשלימו את הקוד כך שהתוכנית תדפיס את הפלט:",
+      "text": "המחלקה ‏CallTime מוצגת רק דרך התיעוד שלה.\nהשלימו את הקוד כך שהתוכנית תדפיס את הפלט:",
       "output": "r1 before r2 true\nr2 before r1 false\nr2 after r1 true\nr1 after r2 false",
       "code": null,
       "codeLines": [
@@ -595,7 +595,7 @@
           "after": ""
         },
         {
-          "before": "public class HourMark {",
+          "before": "public class CallTime {",
           "blank": null,
           "after": ""
         },
@@ -625,7 +625,7 @@
           "after": ""
         },
         {
-          "before": "    public HourMark(int hour, int minute) { ... }",
+          "before": "    public CallTime(int hour, int minute) { ... }",
           "blank": null,
           "after": ""
         },
@@ -660,7 +660,7 @@
           "after": ""
         },
         {
-          "before": "    public boolean equals(HourMark other) { ... }",
+          "before": "    public boolean equals(CallTime other) { ... }",
           "blank": null,
           "after": ""
         },
@@ -695,7 +695,7 @@
           "after": ""
         },
         {
-          "before": "    public boolean before(HourMark other) { ... }",
+          "before": "    public boolean before(CallTime other) { ... }",
           "blank": null,
           "after": ""
         },
@@ -706,7 +706,7 @@
         },
         "---",
         {
-          "before": "public class Rehearsal {",
+          "before": "public class Audition {",
           "blank": null,
           "after": ""
         },
@@ -716,7 +716,7 @@
           "after": ""
         },
         {
-          "before": "    private HourMark _start;",
+          "before": "    private CallTime _start;",
           "blank": null,
           "after": ""
         },
@@ -731,7 +731,7 @@
           "after": ""
         },
         {
-          "before": "    public Rehearsal(String group, int hour, int minute, int minutes) {",
+          "before": "    public Audition(String group, int hour, int minute, int minutes) {",
           "blank": null,
           "after": ""
         },
@@ -741,7 +741,7 @@
           "after": ""
         },
         {
-          "before": "        _start = new HourMark(hour, minute);",
+          "before": "        _start = new CallTime(hour, minute);",
           "blank": null,
           "after": ""
         },
@@ -761,7 +761,7 @@
           "after": ""
         },
         {
-          "before": "    public boolean before(Rehearsal other) {",
+          "before": "    public boolean before(Audition other) {",
           "blank": null,
           "after": ""
         },
@@ -789,7 +789,7 @@
           "after": ""
         },
         {
-          "before": "    public boolean after(Rehearsal other) {",
+          "before": "    public boolean after(Audition other) {",
           "blank": null,
           "after": ""
         },
@@ -818,7 +818,7 @@
         },
         "---",
         {
-          "before": "public class RehearsalUser {",
+          "before": "public class AuditionUser {",
           "blank": null,
           "after": ""
         },
@@ -828,12 +828,12 @@
           "after": ""
         },
         {
-          "before": "        Rehearsal r1 = new Rehearsal(\"Choir\", 17, 40, 60);",
+          "before": "        Audition r1 = new Audition(\"Choir\", 17, 40, 60);",
           "blank": null,
           "after": ""
         },
         {
-          "before": "        Rehearsal r2 = new Rehearsal(\"Band\", 18, 15, 90);",
+          "before": "        Audition r2 = new Audition(\"Band\", 18, 15, 90);",
           "blank": null,
           "after": ""
         },
@@ -871,11 +871,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "חזרה אחת לפני אחרת אם מועד ההתחלה שלה לפני מועד ההתחלה של האחרת. הנשאל אחרי הפרמטר כשהפרמטר לפני הנשאל."
+          "text": "אודישן אחד לפני אחר אם מועד ההתחלה שלו לפני מועד ההתחלה של האחר. הנשאל אחרי הפרמטר כשהפרמטר לפני הנשאל."
         },
         {
           "type": "code",
-          "text": "_start.before(other._start)   // HourMark.before\nr2.after(r1)  // r1.before(r2)"
+          "text": "_start.before(other._start)   // CallTime.before\nr2.after(r1)  // r1.before(r2)"
         }
       ]
     }
