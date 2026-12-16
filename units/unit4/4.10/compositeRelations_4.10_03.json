@@ -1,0 +1,1341 @@
+{
+  "level": "03",
+  "topic": "יחסים בין אובייקטים מורכבים — מפרט, שילוב יחסים ומעקב",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "‏equals חלקית",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nלפי המפרט, שתי בחינות שוות אם הנושא, שעת ההתחלה והמשך (בדקות) שווים. במימוש של ‏equals יש טעות.\nאיזו קריאה מחזירה ערך שונה ממה שהמפרט קובע?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class SlotTime {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public SlotTime(int hour, int minute) { ... }\n\n    /**\n     * Constructs a copy of the given time.\n     * @param other the time to copy\n     */\n    public SlotTime(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is equal to the given time.\n     * @param other the time to compare with\n     * @return true if both times are equal, false otherwise\n     */\n    public boolean equals(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(SlotTime other) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Exam {\n    private String _title;\n    private SlotTime _start;\n    private int _minutes;\n\n    public Exam(String title, int hour, int minute, int minutes) {\n        _title = title;\n        _start = new SlotTime(hour, minute);\n        _minutes = minutes;\n    }\n\n    public boolean equals(Exam other) {\n        return _title.equals(other._title) && _start.equals(other._start);\n    }\n}",
+        "public class ExamUser {\n    public static void main(String [] args) {\n        Exam e1 = new Exam(\"Math\", 9, 0, 120);\n        Exam e2 = new Exam(\"Math\", 9, 0, 120);\n        Exam e3 = new Exam(\"Math\", 10, 0, 120);\n        Exam e4 = new Exam(\"Math\", 9, 0, 90);\n        Exam e5 = new Exam(\"Bio\", 9, 0, 120);\n    }\n}"
+      ],
+      "options": [
+        "e1.equals(e4)",
+        "e1.equals(e2)",
+        "e1.equals(e3)",
+        "e1.equals(e5)"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השיטה אינה משווה את המשך. הטעות נחשפת רק בזוג שזהה בכל התכונות האחרות ושונה במשך בלבד."
+        },
+        {
+          "type": "code",
+          "text": "e1, e4:  Math, 09:00   // equal\n         120 vs 90      // not compared: true - wrong"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏after בעזרת שלילה של ‏before ו-‏equals",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nמה יהיה הפלט של התוכנית?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class SlotTime {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public SlotTime(int hour, int minute) { ... }\n\n    /**\n     * Constructs a copy of the given time.\n     * @param other the time to copy\n     */\n    public SlotTime(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is equal to the given time.\n     * @param other the time to compare with\n     * @return true if both times are equal, false otherwise\n     */\n    public boolean equals(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(SlotTime other) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Meetup {\n    private String _topic;\n    private SlotTime _start;\n    private int _guests;\n\n    public Meetup(String topic, int hour, int minute, int guests) {\n        _topic = topic;\n        _start = new SlotTime(hour, minute);\n        _guests = guests;\n    }\n\n    public boolean equals(Meetup other) {\n        return _topic.equals(other._topic) && _start.equals(other._start)\n                && _guests == other._guests;\n    }\n\n    public boolean before(Meetup other) {\n        return _start.before(other._start);\n    }\n\n    public boolean after(Meetup other) {\n        return !before(other) && !equals(other);\n    }\n}",
+        "public class MeetupUser {\n    public static void main(String [] args) {\n        Meetup m1 = new Meetup(\"AI\", 18, 0, 40);\n        Meetup m2 = new Meetup(\"AI\", 19, 30, 40);\n        Meetup m3 = new Meetup(\"Web\", 18, 0, 25);\n        System.out.println(\"m2 after m1 \" + m2.after(m1));\n        System.out.println(\"m1 after m2 \" + m1.after(m2));\n        System.out.println(\"m3 after m1 \" + m3.after(m1));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "m2 after m1 true\nm1 after m2 false\nm3 after m1 true"
+        },
+        {
+          "type": "code",
+          "text": "m2 after m1 true\nm1 after m2 false\nm3 after m1 false"
+        },
+        {
+          "type": "code",
+          "text": "m2 after m1 false\nm1 after m2 false\nm3 after m1 true"
+        },
+        {
+          "type": "code",
+          "text": "m2 after m1 true\nm1 after m2 true\nm3 after m1 true"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏equals משווה את כל התכונות, לא רק את הזמן. מפגשים באותה שעה עם נושא שונה אינם שווים, ולכן ‏after מחזירה ‏true בטעות."
+        },
+        {
+          "type": "code",
+          "text": "m3.after(m1):  !before -> true\n               !equals -> true   // Web vs AI\n18:00 is not after 18:00"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "יחס לפי מפרט עם שתי מחלקות פנימיות",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nלפי המפרט, שתי הזמנות מתנגשות אם הן באותו חדר ובאותה שעת התחלה, גם כשהמזמינים שונים.\nאיזו פקודה צריכה להיכתב במקום ההערה?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class SlotTime {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public SlotTime(int hour, int minute) { ... }\n\n    /**\n     * Constructs a copy of the given time.\n     * @param other the time to copy\n     */\n    public SlotTime(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is equal to the given time.\n     * @param other the time to compare with\n     * @return true if both times are equal, false otherwise\n     */\n    public boolean equals(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(SlotTime other) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "/**\n * A room in a building.\n */\npublic class Room {\n    private String _name;\n    private int _floor;\n\n    /**\n     * Constructs a room with the given name and floor.\n     * @param name the name of the room\n     * @param floor the floor of the room\n     */\n    public Room(String name, int floor) {\n        _name = name;\n        _floor = floor;\n    }\n\n    /**\n     * Checks whether this room is equal to the given room.\n     * @param other the room to compare with\n     * @return true if both rooms are equal, false otherwise\n     */\n    public boolean equals(Room other) {\n        return _name.equals(other._name) && _floor == other._floor;\n    }\n}",
+        "public class Booking {\n    private String _guest;\n    private SlotTime _start;\n    private Room _room;\n\n    public Booking(String guest, int hour, int minute, String room, int floor) {\n        _guest = guest;\n        _start = new SlotTime(hour, minute);\n        _room = new Room(room, floor);\n    }\n\n    public boolean clashes(Booking other) {\n        // the return statement\n    }\n}"
+      ],
+      "options": [
+        "return _room.equals(other._room) && _start.equals(other._start);",
+        "return _room.equals(other._room) || _start.equals(other._start);",
+        "return _room == other._room && _start.equals(other._start);",
+        "return _start.equals(other._start) && _guest.equals(other._guest);"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "שני התנאים חייבים להתקיים, ולכן ‏&&. כל הזמנה יוצרת ‏Room חדש, ולכן משווים ב-‏equals. שם המזמין אינו חלק מהמפרט."
+        },
+        {
+          "type": "code",
+          "text": "b1: Dana, 10:00, Lab 2\nb2: Omer, 10:00, Lab 2   // clash\n_room == other._room     // two objects: b1.clashes(b2) false"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "יחס לפי מפרט עם שתי תכונות-אובייקט",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nהשיטה ‏inside מחזירה ‏true אם המשמרת כולה בתוך המשמרת ‏other. משמרת שמתחילה או מסתיימת באותה שעה כמו ‏other נחשבת בתוכה.\nהשלימו את הקוד כך שהתוכנית תדפיס את הפלט:",
+      "output": "a true\nb true\nc false\nd false\ne false",
+      "code": null,
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time of day on a 24-hour clock.",
+        " */",
+        "public class SlotTime {",
+        "    /**",
+        "     * Constructs a time with the given hour and minute.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public SlotTime(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Constructs a copy of the given time.",
+        "     * @param other the time to copy",
+        "     */",
+        "    public SlotTime(SlotTime other) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is equal to the given time.",
+        "     * @param other the time to compare with",
+        "     * @return true if both times are equal, false otherwise",
+        "     */",
+        "    public boolean equals(SlotTime other) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is before the given time.",
+        "     * @param other the time to compare with",
+        "     * @return true if this time is before other, false otherwise",
+        "     */",
+        "    public boolean before(SlotTime other) { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class Shift {",
+        "    private SlotTime _start;",
+        "    private SlotTime _end;",
+        "",
+        "    public Shift(int startHour, int startMinute, int endHour, int endMinute) {",
+        "        _start = new SlotTime(startHour, startMinute);",
+        "        _end = new SlotTime(endHour, endMinute);",
+        "    }",
+        "",
+        "    public boolean inside(Shift other) {",
+        "        boolean startOk = [[1]];",
+        "        boolean endOk = [[2]];",
+        "        return [[3]];",
+        "    }",
+        "}",
+        "---",
+        "public class ShiftUser {",
+        "    public static void main(String [] args) {",
+        "        Shift day = new Shift(9, 0, 17, 0);",
+        "        Shift a = new Shift(10, 0, 15, 0);",
+        "        Shift b = new Shift(9, 0, 17, 0);",
+        "        Shift c = new Shift(8, 0, 12, 0);",
+        "        Shift d = new Shift(13, 0, 18, 0);",
+        "        Shift e = new Shift(7, 0, 19, 0);",
+        "        System.out.println(\"a \" + a.inside(day));",
+        "        System.out.println(\"b \" + b.inside(day));",
+        "        System.out.println(\"c \" + c.inside(day));",
+        "        System.out.println(\"d \" + d.inside(day));",
+        "        System.out.println(\"e \" + e.inside(day));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "!_start.before(other._start)",
+            "_start.before(other._start)",
+            "!other._start.before(_start)",
+            "other._start.before(_start)"
+          ],
+          "answer": "!_start.before(other._start)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "!other._end.before(_end)",
+            "other._end.before(_end)",
+            "!_end.before(other._end)",
+            "_end.before(other._end)"
+          ],
+          "answer": "!other._end.before(_end)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "startOk && endOk",
+            "startOk || endOk",
+            "startOk",
+            "endOk"
+          ],
+          "answer": "startOk && endOk"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ההתחלה אינה לפני ההתחלה של ‏other, והסוף של ‏other אינו לפני הסוף. השלילה של ‏before כוללת גם שעות שוות, כמו במשמרת ‏b."
+        },
+        {
+          "type": "code",
+          "text": "a: 10:00-15:00 in 09:00-17:00   // true\nb: 09:00-17:00 in 09:00-17:00   // equal edges: true\ne: 07:00-19:00                   // false\nstartOk || endOk                 // prints c true, d true"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "המוקדם מבין שלושה",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nהשיטה ‏earliest מחזירה את המרוץ שמתחיל הכי מוקדם מבין שלושת המרוצים.\nהשלימו את הקוד כך שהתוכנית תדפיס את הפלט:",
+      "output": "Relay\nMarathon\nRelay\nMarathon\nRelay\nMarathon",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A time of day on a 24-hour clock.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class SlotTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a time with the given hour and minute.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour (0-23)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute (0-59)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public SlotTime(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a copy of the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param other the time to copy",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public SlotTime(SlotTime other) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this time is equal to the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param other the time to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if both times are equal, false otherwise",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(SlotTime other) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this time is before the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param other the time to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if this time is before other, false otherwise",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean before(SlotTime other) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the time as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the time as HH:MM",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Race {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private SlotTime _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _laps;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Race(String name, int hour, int minute, int laps) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _name = name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new SlotTime(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _laps = laps;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String getName() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean before(Race other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _start.before(other._start);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class RaceUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static Race earliest(Race a, Race b, Race c) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Race first = a;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "b.before(first)",
+              "first.before(b)",
+              "b.before(c)",
+              "a.before(b)"
+            ],
+            "answer": "b.before(first)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            first = b;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "c.before(first)",
+              "first.before(c)",
+              "c.before(a)",
+              "c.before(b)"
+            ],
+            "answer": "c.before(first)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            first = c;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "first",
+              "a",
+              "b",
+              "c"
+            ],
+            "answer": "first"
+          },
+          "after": ";"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Race r1 = new Race(\"Sprint\", 9, 0, 4);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Race r2 = new Race(\"Relay\", 8, 30, 8);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Race r3 = new Race(\"Marathon\", 7, 15, 1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Race r4 = new Race(\"Kids\", 10, 0, 2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(earliest(r1, r2, r4).getName());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(earliest(r4, r1, r3).getName());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(earliest(r1, r4, r2).getName());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(earliest(r3, r2, r1).getName());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(earliest(r4, r2, r1).getName());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(earliest(r3, r4, r1).getName());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "המשתנה ‏first שומר את המוקדם עד עכשיו. כל מרוץ חדש מושווה אליו, ולא למרוץ מסוים, ובסוף מחזירים אותו."
+        },
+        {
+          "type": "code",
+          "text": "earliest(r4, r1, r3):\nfirst = Kids 10:00\nSprint 09:00 -> first\nMarathon 07:15 -> first\nc.before(b)   // earliest(r3, r4, r1): Sprint"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שילוב של ‏before ו-‏longer",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nמה יהיה הפלט של התוכנית?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class SlotTime {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public SlotTime(int hour, int minute) { ... }\n\n    /**\n     * Constructs a copy of the given time.\n     * @param other the time to copy\n     */\n    public SlotTime(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is equal to the given time.\n     * @param other the time to compare with\n     * @return true if both times are equal, false otherwise\n     */\n    public boolean equals(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(SlotTime other) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Course {\n    private String _name;\n    private SlotTime _start;\n    private int _hours;\n\n    public Course(String name, int hour, int minute, int hours) {\n        _name = name;\n        _start = new SlotTime(hour, minute);\n        _hours = hours;\n    }\n\n    public boolean before(Course other) {\n        return _start.before(other._start);\n    }\n\n    public boolean longer(Course other) {\n        return _hours > other._hours;\n    }\n\n    public boolean betterThan(Course other) {\n        return before(other) || _start.equals(other._start) && longer(other);\n    }\n}",
+        "public class CourseUser {\n    public static void main(String [] args) {\n        Course c1 = new Course(\"Java\", 9, 0, 4);\n        Course c2 = new Course(\"Python\", 9, 0, 3);\n        Course c3 = new Course(\"SQL\", 8, 0, 2);\n        Course c4 = new Course(\"Git\", 10, 0, 6);\n        System.out.println(\"c1 c2 \" + c1.betterThan(c2));\n        System.out.println(\"c2 c1 \" + c2.betterThan(c1));\n        System.out.println(\"c3 c1 \" + c3.betterThan(c1));\n        System.out.println(\"c4 c1 \" + c4.betterThan(c1));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "c1 c2 true\nc2 c1 false\nc3 c1 true\nc4 c1 false"
+        },
+        {
+          "type": "code",
+          "text": "c1 c2 true\nc2 c1 false\nc3 c1 true\nc4 c1 true"
+        },
+        {
+          "type": "code",
+          "text": "c1 c2 false\nc2 c1 false\nc3 c1 true\nc4 c1 false"
+        },
+        {
+          "type": "code",
+          "text": "c1 c2 true\nc2 c1 true\nc3 c1 true\nc4 c1 false"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "קורס עדיף אם הוא מתחיל קודם. האורך מכריע רק כששעות ההתחלה שוות, ולכן ‏Git הארוך אינו עדיף על ‏Java."
+        },
+        {
+          "type": "code",
+          "text": "c1 c2: 09:00 = 09:00, 4 > 3   // true\nc4 c1: 10:00 not before 09:00\n       starts differ          // false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מעקב: הצבעה כפולה, ‏setter ו-‏getter",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nמה יהיה הפלט של התוכנית?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class SlotTime {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public SlotTime(int hour, int minute) { ... }\n\n    /**\n     * Constructs a copy of the given time.\n     * @param other the time to copy\n     */\n    public SlotTime(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is equal to the given time.\n     * @param other the time to compare with\n     * @return true if both times are equal, false otherwise\n     */\n    public boolean equals(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(SlotTime other) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Show {\n    private String _title;\n    private SlotTime _start;\n    private int _seats;\n\n    public Show(String title, int hour, int minute, int seats) {\n        _title = title;\n        _start = new SlotTime(hour, minute);\n        _seats = seats;\n    }\n\n    public SlotTime getStart() {\n        return new SlotTime(_start);\n    }\n\n    public void setStart(SlotTime start) {\n        _start = new SlotTime(start);\n    }\n\n    public void setSeats(int seats) {\n        _seats = seats;\n    }\n\n    public boolean equals(Show other) {\n        return _title.equals(other._title) && _start.equals(other._start)\n                && _seats == other._seats;\n    }\n\n    public String toString() {\n        return _title + \" \" + _start + \" \" + _seats;\n    }\n}",
+        "public class ShowUser {\n    public static void main(String [] args) {\n        Show s1 = new Show(\"Hamlet\", 20, 0, 300);\n        Show s2 = new Show(\"Hamlet\", 21, 0, 300);\n        Show s3 = s1;\n        s3.setStart(s2.getStart());\n        System.out.println(\"1: \" + s1.equals(s2));\n        System.out.println(\"2: \" + (s1.getStart() == s2.getStart()));\n        s2.setSeats(250);\n        System.out.println(\"3: \" + s3.equals(s2));\n        System.out.println(\"4: \" + s1);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "1: true\n2: false\n3: false\n4: Hamlet 21:00 300"
+        },
+        {
+          "type": "code",
+          "text": "1: false\n2: false\n3: false\n4: Hamlet 20:00 300"
+        },
+        {
+          "type": "code",
+          "text": "1: true\n2: true\n3: false\n4: Hamlet 21:00 300"
+        },
+        {
+          "type": "code",
+          "text": "1: true\n2: false\n3: true\n4: Hamlet 21:00 250"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏s3 ו-‏s1 הם אותו אובייקט, ולכן השינוי דרך ‏s3 משנה את ‏s1. ‏getStart מחזירה עותק חדש בכל קריאה, ולכן == נותן ‏false."
+        },
+        {
+          "type": "code",
+          "text": "s3 = s1                 // one object\ns1: Hamlet 21:00 300    // after setStart\ns2.setSeats(250)        // 1 is true, 3 is false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "התאמת אובייקט לפלט",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nאיזו שורה צריכה להיכתב במקום ההערה, כך שהתוכנית תדפיס את הפלט?",
+      "output": "m1 before m2 false\nm2 before m1 false\nm1 equals m2 false",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock.\n */\npublic class SlotTime {\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public SlotTime(int hour, int minute) { ... }\n\n    /**\n     * Constructs a copy of the given time.\n     * @param other the time to copy\n     */\n    public SlotTime(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is equal to the given time.\n     * @param other the time to compare with\n     * @return true if both times are equal, false otherwise\n     */\n    public boolean equals(SlotTime other) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param other the time to compare with\n     * @return true if this time is before other, false otherwise\n     */\n    public boolean before(SlotTime other) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Match {\n    private String _rival;\n    private SlotTime _start;\n    private int _round;\n\n    public Match(String rival, int hour, int minute, int round) {\n        _rival = rival;\n        _start = new SlotTime(hour, minute);\n        _round = round;\n    }\n\n    public boolean equals(Match other) {\n        return _rival.equals(other._rival) && _start.equals(other._start)\n                && _round == other._round;\n    }\n\n    public boolean before(Match other) {\n        return _start.before(other._start);\n    }\n}",
+        "public class MatchUser {\n    public static void main(String [] args) {\n        Match m1 = new Match(\"Hapoel\", 19, 0, 3);\n        // the missing line\n        System.out.println(\"m1 before m2 \" + m1.before(m2));\n        System.out.println(\"m2 before m1 \" + m2.before(m1));\n        System.out.println(\"m1 equals m2 \" + m1.equals(m2));\n    }\n}"
+      ],
+      "options": [
+        "Match m2 = new Match(\"Hapoel\", 19, 0, 4);",
+        "Match m2 = new Match(\"Hapoel\", 19, 0, 3);",
+        "Match m2 = new Match(\"Hapoel\", 19, 30, 3);",
+        "Match m2 = new Match(\"Beitar\", 18, 45, 4);"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "אף משחק אינו לפני השני, ולכן שעות ההתחלה שוות. המשחקים אינם שווים, ולכן תכונה אחרת שונה, כאן המחזור."
+        },
+        {
+          "type": "code",
+          "text": "19:00 vs 19:00   // neither is before\nround 3 vs 4     // not equal\nround 3 and 3    // prints m1 equals m2 true"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "‏setter ו-‏getter בצד המשתמש",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nהשלימו את הקוד כך שהתוכנית תדפיס את הפלט:",
+      "output": "d1 d2 true\nd1 Maya 19:00\nd2 Maya 19:00",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A time of day on a 24-hour clock.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class SlotTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a time with the given hour and minute.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour (0-23)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute (0-59)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public SlotTime(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a copy of the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param other the time to copy",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public SlotTime(SlotTime other) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this time is equal to the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param other the time to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if both times are equal, false otherwise",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(SlotTime other) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this time is before the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param other the time to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if this time is before other, false otherwise",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean before(SlotTime other) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the time as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the time as HH:MM",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Dinner {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _host;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private SlotTime _time;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _guests;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Dinner(String host, int hour, int minute, int guests) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _host = host;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _time = new SlotTime(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _guests = guests;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public SlotTime getTime() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new SlotTime(_time);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setTime(SlotTime time) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _time = new SlotTime(time);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(Dinner other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _host.equals(other._host) && _time.equals(other._time)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "                && _guests == other._guests;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _host + \" \" + _time;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class DinnerUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Dinner d1 = new Dinner(\"Maya\", 19, 0, 6);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Dinner d2 = new Dinner(\"Maya\", 20, 30, 6);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Dinner d3 = d2;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        SlotTime t = ",
+          "blank": {
+            "options": [
+              "d1.getTime()",
+              "d2.getTime()",
+              "new SlotTime(d1)",
+              "d1"
+            ],
+            "answer": "d1.getTime()"
+          },
+          "after": ";"
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "d3",
+              "d1",
+              "SlotTime",
+              "Dinner"
+            ],
+            "answer": "d3"
+          },
+          "after": ".setTime(t);"
+        },
+        {
+          "before": "        System.out.println(\"d1 d2 \" + ",
+          "blank": {
+            "options": [
+              "d1.equals(d2)",
+              "d1 == d2",
+              "d1.getTime() == d2.getTime()",
+              "d1 == d3"
+            ],
+            "answer": "d1.equals(d2)"
+          },
+          "after": ");"
+        },
+        {
+          "before": "        System.out.println(\"d1 \" + d1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"d2 \" + d2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏d3 מצביע על אותו אובייקט כמו ‏d2, ולכן השינוי דרכו נראה בהדפסה של ‏d2. את שתי הארוחות משווים ב-‏equals."
+        },
+        {
+          "type": "code",
+          "text": "t = d1.getTime()   // copy of 19:00\nd3.setTime(t)      // d2 is now 19:00\nd1 == d2           // two objects: false"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "יחס בין שלושה אובייקטים מורכבים",
+      "text": "המחלקה ‏SlotTime מוצגת רק דרך התיעוד שלה.\nהשיטה ‏between מחזירה ‏true אם הפאנל מתחיל אחרי הפאנל ‏a ולפני הפאנל ‏b.\nהשלימו את הקוד כך שהתוכנית תדפיס את הפלט:",
+      "output": "p2 true\np4 false\np1 false\np3 true\np2 false",
+      "code": null,
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time of day on a 24-hour clock.",
+        " */",
+        "public class SlotTime {",
+        "    /**",
+        "     * Constructs a time with the given hour and minute.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public SlotTime(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Constructs a copy of the given time.",
+        "     * @param other the time to copy",
+        "     */",
+        "    public SlotTime(SlotTime other) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is equal to the given time.",
+        "     * @param other the time to compare with",
+        "     * @return true if both times are equal, false otherwise",
+        "     */",
+        "    public boolean equals(SlotTime other) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is before the given time.",
+        "     * @param other the time to compare with",
+        "     * @return true if this time is before other, false otherwise",
+        "     */",
+        "    public boolean before(SlotTime other) { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class Panel {",
+        "    private String _topic;",
+        "    private SlotTime _start;",
+        "    private int _minutes;",
+        "",
+        "    public Panel(String topic, int hour, int minute, int minutes) {",
+        "        _topic = topic;",
+        "        _start = new SlotTime(hour, minute);",
+        "        _minutes = minutes;",
+        "    }",
+        "",
+        "    public boolean before(Panel other) {",
+        "        return _start.before(other._start);",
+        "    }",
+        "",
+        "    public boolean between(Panel a, Panel b) {",
+        "        boolean afterA = [[1]];",
+        "        boolean beforeB = [[2]];",
+        "        return [[3]];",
+        "    }",
+        "}",
+        "---",
+        "public class PanelUser {",
+        "    public static void main(String [] args) {",
+        "        Panel p1 = new Panel(\"Ethics\", 9, 0, 45);",
+        "        Panel p2 = new Panel(\"Robots\", 10, 0, 60);",
+        "        Panel p3 = new Panel(\"Health\", 11, 0, 45);",
+        "        Panel p4 = new Panel(\"Space\", 12, 0, 30);",
+        "        System.out.println(\"p2 \" + p2.between(p1, p3));",
+        "        System.out.println(\"p4 \" + p4.between(p1, p3));",
+        "        System.out.println(\"p1 \" + p1.between(p2, p3));",
+        "        System.out.println(\"p3 \" + p3.between(p2, p4));",
+        "        System.out.println(\"p2 \" + p2.between(p3, p1));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "a.before(this)",
+            "before(a)",
+            "a.before(b)",
+            "this.before(this)"
+          ],
+          "answer": "a.before(this)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "before(b)",
+            "b.before(this)",
+            "a.before(b)",
+            "b.before(b)"
+          ],
+          "answer": "before(b)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "afterA && beforeB",
+            "afterA || beforeB",
+            "afterA",
+            "beforeB"
+          ],
+          "answer": "afterA && beforeB"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הנשאל אחרי ‏a כש-‏a לפניו, והוא לפני ‏b. שני התנאים חייבים להתקיים, ולכן ‏p2 בין ‏p3 ל-‏p1 אינו נכון."
+        },
+        {
+          "type": "code",
+          "text": "p2.between(p1, p3):  09:00 < 10:00 < 11:00   // true\np2.between(p3, p1):  11:00 is not before 10:00\nafterA || beforeB    // prints p4 true, p1 true"
+        }
+      ]
+    }
+  ]
+}

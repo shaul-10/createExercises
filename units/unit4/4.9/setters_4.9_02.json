@@ -1,0 +1,1100 @@
+{
+  "level": "02",
+  "topic": "שיטות קובעות — מעקב, מקרי קצה וטעויות נפוצות",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "הצבעה כפולה בבנאי שמקבל אובייקט",
+      "text": "מה יהיה פלט התוכנית?",
+      "code": [
+        "public class StartSignal {\n    private int _hour;\n    private int _minute;\n\n    public StartSignal(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public StartSignal(StartSignal other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public void setMinute(int minute) {\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Regatta {\n    private String _club;\n    private StartSignal _start;\n\n    public Regatta(String club, StartSignal start) {\n        _club = club;\n        _start = start;\n    }\n\n    public String toString() {\n        return _club + \" starts at \" + _start;\n    }\n}",
+        "public class RegattaUser {\n    public static void main(String [] args) {\n        StartSignal s = new StartSignal(11, 30);\n        Regatta r = new Regatta(\"Eilat\", s);\n        s.setMinute(45);\n        System.out.println(r);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Eilat starts at 11:45"
+        },
+        {
+          "type": "code",
+          "text": "Eilat starts at 11:30"
+        },
+        {
+          "type": "code",
+          "text": "Eilat starts at 45:30"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי מציב בתכונה את הכתובת שקיבל, ולכן ‏s והתכונה ‏‎_start מצביעים על אותו אובייקט. השינוי דרך ‏s נראה גם בתחרות."
+        },
+        {
+          "type": "code",
+          "text": "_start = start;      // same object as s\ns.setMinute(45);     // Eilat starts at 11:45"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "‏setter שמציב ברירת מחדל",
+      "text": "השלימו את השיטה כך שבקשה לא חוקית תציב את ברירת המחדל, והשלימו את התוכנית כך שתדפיס את הפלט:",
+      "output": "Giselle 120 min\nGiselle 150 min\nGiselle 90 min",
+      "codeLines": [
+        {
+          "before": "public class Ballet {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_LENGTH = 30;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_LENGTH = 180;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_LENGTH = 90;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Ballet(String title, int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _title = title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _length = DEF_LENGTH;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (validLength(length)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _length = length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setLength(int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_length = DEF_LENGTH;",
+              "_length = length;",
+              "length = DEF_LENGTH;",
+              "_length = MIN_LENGTH;"
+            ],
+            "answer": "_length = DEF_LENGTH;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "validLength(length)",
+              "!validLength(length)",
+              "validLength(_length)",
+              "validLength(DEF_LENGTH)"
+            ],
+            "answer": "validLength(length)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _length = length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private boolean validLength(int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return length >= MIN_LENGTH && length <= MAX_LENGTH;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _title + \" \" + _length + \" min\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class BalletUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Ballet b = new Ballet(\"Giselle\", 120);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(b);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "b.setLength(150);",
+              "b.setLength(15);",
+              "setLength(150);",
+              "b.setLength = 150;"
+            ],
+            "answer": "b.setLength(150);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(b);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        b.setLength(-5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(b);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "קודם מציבים את ברירת המחדל, ואחר כך מחליפים אותה בבקשה רק אם היא חוקית. כך בקשה לא חוקית משאירה 90."
+        },
+        {
+          "type": "code",
+          "text": "b.setLength(150);    // valid: 150\nb.setLength(-5);     // DEF_LENGTH = 90"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "השלמת שיטות קובעות ושיטת עזר",
+      "text": "השלימו את השיטות הקובעות ואת שיטת העזר כך שהתוכנית תדפיס את הפלט:",
+      "output": "Carmen 20:00 for 160 min\nCarmen 20:00 for 170 min",
+      "codeLines": [
+        "public class CurtainTime {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public CurtainTime(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public CurtainTime(CurtainTime other) {",
+        "        _hour = other._hour;",
+        "        _minute = other._minute;",
+        "    }",
+        "",
+        "    public void setHour(int hour) {",
+        "        _hour = hour;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class Opera {",
+        "    public static final int MIN_MINUTES = 60;",
+        "    public static final int DEF_MINUTES = 150;",
+        "",
+        "    private String _title;",
+        "    private CurtainTime _curtain;",
+        "    private int _minutes;",
+        "",
+        "    public Opera(String title, int hour, int minute, int minutes) {",
+        "        _title = title;",
+        "        _curtain = new CurtainTime(hour, minute);",
+        "        _minutes = DEF_MINUTES;",
+        "        if (validMinutes(minutes)) {",
+        "            _minutes = minutes;",
+        "        }",
+        "    }",
+        "",
+        "    public void setCurtain(CurtainTime curtain) {",
+        "        _curtain = [[1]];",
+        "    }",
+        "",
+        "    public void setMinutes(int minutes) {",
+        "        if ([[2]]) {",
+        "            _minutes = minutes;",
+        "        }",
+        "    }",
+        "",
+        "    private boolean validMinutes(int minutes) {",
+        "        return [[3]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _title + \" \" + _curtain + \" for \" + _minutes + \" min\";",
+        "    }",
+        "}",
+        "---",
+        "public class OperaUser {",
+        "    public static void main(String [] args) {",
+        "        Opera o = new Opera(\"Carmen\", 19, 30, 160);",
+        "        CurtainTime c = new CurtainTime(20, 0);",
+        "        o.setCurtain(c);",
+        "        o.setMinutes(45);",
+        "        System.out.println(o);",
+        "        c.setHour(21);",
+        "        o.setMinutes(170);",
+        "        System.out.println(o);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "new CurtainTime(curtain)",
+            "curtain",
+            "new CurtainTime(_curtain)",
+            "_curtain"
+          ],
+          "answer": "new CurtainTime(curtain)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "validMinutes(minutes)",
+            "validMinutes(_minutes)",
+            "!validMinutes(minutes)",
+            "validMinutes(MIN_MINUTES)"
+          ],
+          "answer": "validMinutes(minutes)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "minutes >= MIN_MINUTES",
+            "minutes <= MIN_MINUTES",
+            "minutes >= MIN_MINUTES && minutes <= DEF_MINUTES",
+            "_minutes >= MIN_MINUTES"
+          ],
+          "answer": "minutes >= MIN_MINUTES"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "התכונה מקבלת עותק של הפרמטר, ולכן שינוי ‏c אינו משפיע. שיטת העזר בודקת את הבקשה החדשה, לא את הערך הקיים."
+        },
+        {
+          "type": "code",
+          "text": "o.setMinutes(45);     // ignored, 160\nc.setHour(21);        // only c changes"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "רצף של שיטות קובעות",
+      "text": "מה יהיה פלט התוכנית?",
+      "code": [
+        "public class Broadcast {\n    public static final int MIN_CHANNEL = 1;\n    public static final int MAX_CHANNEL = 99;\n    public static final int MIN_VOLUME = 0;\n    public static final int MAX_VOLUME = 20;\n    public static final int DEF_VOLUME = 5;\n\n    private int _channel;\n    private int _volume;\n\n    public Broadcast(int channel, int volume) {\n        _channel = MIN_CHANNEL;\n        if (channel >= MIN_CHANNEL && channel <= MAX_CHANNEL) {\n            _channel = channel;\n        }\n        _volume = DEF_VOLUME;\n        if (volume >= MIN_VOLUME && volume <= MAX_VOLUME) {\n            _volume = volume;\n        }\n    }\n\n    public void setChannel(int channel) {\n        if (channel >= MIN_CHANNEL && channel <= MAX_CHANNEL) {\n            _channel = channel;\n        }\n    }\n\n    public void setVolume(int volume) {\n        _volume = DEF_VOLUME;\n        if (volume >= MIN_VOLUME && volume <= MAX_VOLUME) {\n            _volume = volume;\n        }\n    }\n\n    public String toString() {\n        return \"channel \" + _channel + \" volume \" + _volume;\n    }\n}",
+        "public class BroadcastUser {\n    public static void main(String [] args) {\n        Broadcast b = new Broadcast(3, 10);\n        b.setChannel(7);\n        b.setChannel(120);\n        b.setVolume(15);\n        b.setVolume(99);\n        System.out.println(b);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "channel 7 volume 5"
+        },
+        {
+          "type": "code",
+          "text": "channel 120 volume 99"
+        },
+        {
+          "type": "code",
+          "text": "channel 7 volume 15"
+        },
+        {
+          "type": "code",
+          "text": "channel 7 volume 99"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השיטה ‏setChannel מתעלמת מבקשה לא חוקית, ולכן הערוץ נשאר 7. השיטה ‏setVolume מציבה קודם את ברירת המחדל, ולכן העוצמה 5."
+        },
+        {
+          "type": "code",
+          "text": "b.setChannel(120);    // ignored, channel 7\nb.setVolume(99);      // DEF_VOLUME = 5"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "בנאי מעתיק ו-‏setter שאינו מעתיק",
+      "text": "מה יהיה פלט התוכנית?",
+      "code": [
+        "public class StageTime {\n    private int _hour;\n    private int _minute;\n\n    public StageTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public StageTime(StageTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Festival {\n    private String _genre;\n    private StageTime _stage;\n\n    public Festival(String genre, int hour, int minute) {\n        _genre = genre;\n        _stage = new StageTime(hour, minute);\n    }\n\n    public Festival(String genre, StageTime stage) {\n        _genre = genre;\n        _stage = new StageTime(stage);\n    }\n\n    public void setStage(StageTime stage) {\n        _stage = stage;\n    }\n\n    public String toString() {\n        return _genre + \" \" + _stage;\n    }\n}",
+        "public class FestivalUser {\n    public static void main(String [] args) {\n        StageTime t = new StageTime(18, 0);\n        Festival f1 = new Festival(\"Jazz\", t);\n        Festival f2 = new Festival(\"Rock\", 16, 30);\n        f2.setStage(t);\n        t.setHour(21);\n        System.out.println(f1);\n        System.out.println(f2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Jazz 18:00\nRock 21:00"
+        },
+        {
+          "type": "code",
+          "text": "Jazz 21:00\nRock 21:00"
+        },
+        {
+          "type": "code",
+          "text": "Jazz 18:00\nRock 18:00"
+        },
+        {
+          "type": "code",
+          "text": "Jazz 21:00\nRock 18:00"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי שומר עותק, ולכן ‏f1 אינו משתנה. ה-‏setter שומר את הכתובת של ‏t, ולכן השינוי של ‏t נראה ב-‏f2."
+        },
+        {
+          "type": "code",
+          "text": "Festival f1 = new Festival(\"Jazz\", t);    // a copy\nf2.setStage(t);                          // same object as t"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "ספירת אובייקטים בזיכרון",
+      "text": "כמה אובייקטים מהמחלקה ‏PortTime נוצרו עד סוף התוכנית?",
+      "code": [
+        "public class PortTime {\n    private int _hour;\n    private int _minute;\n\n    public PortTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public PortTime(PortTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Voyage {\n    private String _ship;\n    private PortTime _port;\n\n    public Voyage(String ship, PortTime port) {\n        _ship = ship;\n        _port = new PortTime(port);\n    }\n\n    public void setPort(PortTime port) {\n        _port = new PortTime(port);\n    }\n}",
+        "public class VoyageUser {\n    public static void main(String [] args) {\n        PortTime t = new PortTime(6, 15);\n        Voyage v = new Voyage(\"Aurora\", t);\n        v.setPort(t);\n        t.setHour(7);\n    }\n}"
+      ],
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל ‏new יוצר אובייקט: אחד בתוכנית, אחד בבנאי ואחד ב-‏setter. השינוי של השעה אינו יוצר אובייקט חדש."
+        },
+        {
+          "type": "code",
+          "text": "new PortTime(6, 15)      // 1, t\nnew PortTime(port)       // 2, constructor\nnew PortTime(port)       // 3, setPort"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "חוקיות דרך ‏this(...)‎",
+      "text": "השלימו את המחלקה כך שתתקמפל, והתוכנית תדפיס את הפלט:",
+      "output": "sprint 17:20 45 min\nswim 17:20 30 min\nbike 17:20 90 min",
+      "codeLines": [
+        {
+          "before": "public class DrillTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DrillTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Training {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_LENGTH = 30;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_LENGTH = 45;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _topic;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private DrillTime _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Training(String topic, int hour, int minute, int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _topic = topic;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = ",
+          "blank": {
+            "options": [
+              "new DrillTime(hour, minute);",
+              "new DrillTime(minute, minute);",
+              "new DrillTime(hour, hour);",
+              "DrillTime(hour, minute);"
+            ],
+            "answer": "new DrillTime(hour, minute);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _length = DEF_LENGTH;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "length >= MIN_LENGTH",
+              "length > MIN_LENGTH",
+              "_length >= MIN_LENGTH",
+              "length <= MIN_LENGTH"
+            ],
+            "answer": "length >= MIN_LENGTH"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _length = length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Training(String topic, DrillTime start, int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "this(topic, start.getHour(), start.getMinute(), length);",
+              "this(topic, start.getMinute(), start.getHour(), length);",
+              "this(topic, start, length);",
+              "this(topic, start.getHour(), start.getMinute(), DEF_LENGTH);"
+            ],
+            "answer": "this(topic, start.getHour(), start.getMinute(), length);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _topic + \" \" + _start + \" \" + _length + \" min\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class TrainingUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        DrillTime d = new DrillTime(17, 20);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Training a = new Training(\"sprint\", d, 20);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Training b = new Training(\"swim\", d, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Training c = new Training(\"bike\", d, 90);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(a);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(b);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(c);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי השני מעביר את כל הערכים לבנאי הראשון, ושם נבדקת החוקיות. הקריאה ‏this(topic, start, length)‎ הייתה מפעילה את הבנאי עצמו."
+        },
+        {
+          "type": "code",
+          "text": "this(\"sprint\", 17, 20, 20);    // 20 < MIN_LENGTH, so 45\nthis(\"swim\", 17, 20, 30);      // 30 >= MIN_LENGTH"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "‏getter שמחזיר את התכונה",
+      "text": "מה יהיה פלט התוכנית?",
+      "code": [
+        "public class BellHour {\n    private int _hour;\n    private int _minute;\n\n    public BellHour(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public BellHour(BellHour other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Ceremony {\n    private String _name;\n    private BellHour _bell;\n\n    public Ceremony(String name, int hour, int minute) {\n        _name = name;\n        _bell = new BellHour(hour, minute);\n    }\n\n    public BellHour getBell() {\n        return _bell;\n    }\n\n    public void setBell(BellHour bell) {\n        _bell = new BellHour(bell);\n    }\n\n    public String toString() {\n        return _name + \" at \" + _bell;\n    }\n}",
+        "public class CeremonyUser {\n    public static void main(String [] args) {\n        Ceremony c = new Ceremony(\"graduation\", 9, 0);\n        BellHour t = new BellHour(9, 30);\n        c.setBell(t);\n        t.setHour(10);\n        c.getBell().setHour(11);\n        System.out.println(c);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "graduation at 11:30"
+        },
+        {
+          "type": "code",
+          "text": "graduation at 10:30"
+        },
+        {
+          "type": "code",
+          "text": "graduation at 09:30"
+        },
+        {
+          "type": "code",
+          "text": "graduation at 09:00"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ה-‏setter שומר עותק, ולכן שינוי ‏t אינו משפיע. ה-‏getter מחזיר את התכונה עצמה, והשינוי דרכה משנה את הטקס."
+        },
+        {
+          "type": "code",
+          "text": "t.setHour(10);              // only t\nc.getBell().setHour(11);    // the attribute itself"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "‏getter ו-‏setter בלי הצבעה כפולה",
+      "text": "השלימו את המחלקה כך שתמנע הצבעה כפולה, והתוכנית תדפיס את הפלט:",
+      "output": "Lobby 07:30\nLobby 07:30",
+      "codeLines": [
+        "public class OpenHour {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public OpenHour(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public OpenHour(OpenHour other) {",
+        "        _hour = other._hour;",
+        "        _minute = other._minute;",
+        "    }",
+        "",
+        "    public void setHour(int hour) {",
+        "        _hour = hour;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class Kiosk {",
+        "    private String _place;",
+        "    private OpenHour _open;",
+        "",
+        "    public Kiosk(String place, int hour, int minute) {",
+        "        _place = place;",
+        "        _open = new OpenHour(hour, minute);",
+        "    }",
+        "",
+        "    public [[1]] getOpen() {",
+        "        return [[2]];",
+        "    }",
+        "",
+        "    public void setOpen(OpenHour open) {",
+        "        _open = [[3]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _place + \" \" + _open;",
+        "    }",
+        "}",
+        "---",
+        "public class KioskUser {",
+        "    public static void main(String [] args) {",
+        "        Kiosk k = new Kiosk(\"Lobby\", 8, 0);",
+        "        OpenHour t = new OpenHour(7, 30);",
+        "        k.setOpen(t);",
+        "        t.setHour(6);",
+        "        System.out.println(k);",
+        "        OpenHour h = k.getOpen();",
+        "        h.setHour(9);",
+        "        System.out.println(k);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "OpenHour",
+            "void",
+            "int",
+            "String"
+          ],
+          "answer": "OpenHour"
+        },
+        {
+          "id": 2,
+          "options": [
+            "new OpenHour(_open)",
+            "_open",
+            "new OpenHour(open)",
+            "new OpenHour()"
+          ],
+          "answer": "new OpenHour(_open)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "new OpenHour(open)",
+            "open",
+            "new OpenHour(_open)",
+            "new OpenHour(17, 0)"
+          ],
+          "answer": "new OpenHour(open)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "גם ה-‏setter וגם ה-‏getter עובדים עם עותק, ולכן המשתנים ‏t ו-‏h מצביעים על אובייקטים אחרים. הדוכן אינו משתנה."
+        },
+        {
+          "type": "code",
+          "text": "t.setHour(6);    // t is a different object\nh.setHour(9);    // h is a copy"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "אובייקט פנימי משותף",
+      "text": "השלימו את המחלקה ואת התוכנית כך שתדפיס את הפלט:",
+      "output": "north 11:00\nsouth 10:00",
+      "codeLines": [
+        "public class MarchTime {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public MarchTime(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public MarchTime(MarchTime other) {",
+        "        _hour = other._hour;",
+        "        _minute = other._minute;",
+        "    }",
+        "",
+        "    public int getHour() {",
+        "        return _hour;",
+        "    }",
+        "",
+        "    public int getMinute() {",
+        "        return _minute;",
+        "    }",
+        "",
+        "    public void setHour(int hour) {",
+        "        _hour = hour;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class Parade {",
+        "    private String _route;",
+        "    private MarchTime _time;",
+        "",
+        "    public Parade(String route, int hour, int minute) {",
+        "        _route = route;",
+        "        _time = new MarchTime(hour, minute);",
+        "    }",
+        "",
+        "    public Parade(String route, MarchTime time) {",
+        "        _route = route;",
+        "        _time = [[1]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _route + \" \" + _time;",
+        "    }",
+        "}",
+        "---",
+        "public class ParadeUser {",
+        "    public static void main(String [] args) {",
+        "        MarchTime t = new MarchTime(10, 0);",
+        "        Parade p1 = [[2]];",
+        "        Parade p2 = [[3]];",
+        "        t.setHour(11);",
+        "        System.out.println(p1);",
+        "        System.out.println(p2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "time",
+            "new MarchTime(time)",
+            "new MarchTime(10, 0)",
+            "new MarchTime(time.getHour(), 0)"
+          ],
+          "answer": "time"
+        },
+        {
+          "id": 2,
+          "options": [
+            "new Parade(\"north\", t)",
+            "new Parade(\"north\", new MarchTime(t))",
+            "new Parade(\"north\", t.getHour(), t.getMinute())",
+            "new Parade(\"north\", 10, 0)"
+          ],
+          "answer": "new Parade(\"north\", t)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "new Parade(\"south\", t.getHour(), t.getMinute())",
+            "new Parade(\"south\", t)",
+            "p1",
+            "new Parade(\"south\", 11, 0)"
+          ],
+          "answer": "new Parade(\"south\", t.getHour(), t.getMinute())"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי שמקבל אובייקט אינו מעתיק, ולכן ‏p1 משתף את ‏t ומשתנה איתו. הבנאי השני יוצר אובייקט חדש מהשעה והדקה."
+        },
+        {
+          "type": "code",
+          "text": "p1 = new Parade(\"north\", t);                        // same object as t\np2 = new Parade(\"south\", t.getHour(), t.getMinute());    // 10:00"
+        }
+      ]
+    }
+  ]
+}

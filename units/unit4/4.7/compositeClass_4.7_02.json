@@ -1,0 +1,1268 @@
+{
+  "level": "02",
+  "topic": "מחלקה מורכבת — חוקיות התכונות, מעקב ומקרי קצה",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "שעה לא חוקית לתכונה הפנימית",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class GateTime {\n    public static final int DEF_HOUR = 12;\n    public static final int DEF_MINUTE = 0;\n\n    private int _hour;\n    private int _minute;\n\n    public GateTime(int hour, int minute) {\n        _hour = DEF_HOUR;\n        if (hour >= 0 && hour <= 23) {\n            _hour = hour;\n        }\n        _minute = DEF_MINUTE;\n        if (minute >= 0 && minute <= 59) {\n            _minute = minute;\n        }\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Screening {\n    public static final int MIN_LENGTH = 30;\n    public static final int DEF_LENGTH = 90;\n\n    private String _movie;\n    private GateTime _start;\n    private int _length;\n\n    public Screening(String movie, int hour, int minute, int length) {\n        _movie = movie;\n        _start = new GateTime(hour, minute);\n        _length = DEF_LENGTH;\n        if (length >= MIN_LENGTH) {\n            _length = length;\n        }\n    }\n\n    public String toString() {\n        return _movie + \" at \" + _start + \", \" + _length + \" min\";\n    }\n}",
+        "public class ScreeningUser {\n    public static void main(String [] args) {\n        Screening s = new Screening(\"Up\", 25, 40, 95);\n        System.out.println(s);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Up at 12:40, 95 min"
+        },
+        {
+          "type": "code",
+          "text": "Up at 08:30, 95 min"
+        },
+        {
+          "type": "code",
+          "text": "Up at 25:40, 95 min"
+        },
+        {
+          "type": "code",
+          "text": "Up at 12:00, 95 min"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "את חוקיות התכונה ‏‎_start קובעת המחלקה ‏GateTime. השעה 25 מוחלפת בברירת המחדל שלה, והדקה 40 חוקית ונשארת."
+        },
+        {
+          "type": "code",
+          "text": "new GateTime(25, 40)   // _hour = DEF_HOUR = 12, _minute = 40"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "ערך לא חוקי לתכונה בסיסית",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class GateTime {\n    public static final int DEF_HOUR = 12;\n    public static final int DEF_MINUTE = 0;\n\n    private int _hour;\n    private int _minute;\n\n    public GateTime(int hour, int minute) {\n        _hour = DEF_HOUR;\n        if (hour >= 0 && hour <= 23) {\n            _hour = hour;\n        }\n        _minute = DEF_MINUTE;\n        if (minute >= 0 && minute <= 59) {\n            _minute = minute;\n        }\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Regatta {\n    public static final int MIN_BOATS = 2;\n    public static final int MAX_BOATS = 40;\n    public static final int DEF_BOATS = 10;\n\n    private String _place;\n    private GateTime _start;\n    private int _boats;\n\n    public Regatta(String place, int hour, int minute, int boats) {\n        _place = place;\n        _start = new GateTime(hour, minute);\n        _boats = DEF_BOATS;\n        if (boats >= MIN_BOATS && boats <= MAX_BOATS) {\n            _boats = boats;\n        }\n    }\n\n    public String toString() {\n        return \"Regatta \" + _place + \" at \" + _start + \", \" + _boats + \" boats\";\n    }\n}",
+        "public class RegattaUser {\n    public static void main(String [] args) {\n        Regatta r = new Regatta(\"Eilat\", 10, 15, 1);\n        System.out.println(r);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Regatta Eilat at 10:15, 10 boats"
+        },
+        {
+          "type": "code",
+          "text": "Regatta Eilat at 10:15, 2 boats"
+        },
+        {
+          "type": "code",
+          "text": "Regatta Eilat at 10:15, 1 boats"
+        },
+        {
+          "type": "code",
+          "text": "Regatta Eilat at 10:15, 0 boats"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "את חוקיות התכונה הבסיסית בודקת המחלקה המורכבת עצמה. הערך 1 קטן מ-‏MIN_BOATS, ולכן נשארת ברירת המחדל שהוצבה לפני התנאי."
+        },
+        {
+          "type": "code",
+          "text": "_boats = DEF_BOATS;   // 10\n1 >= MIN_BOATS       // false, _boats stays 10"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "תנאי החוקיות של תכונה בסיסית",
+      "text": "השלימו את הבנאי כך שהתוכנית תדפיס את הפלט:",
+      "output": "Tiberias at 06:30, 42 km\nJerusalem at 07:00, 10 km",
+      "codeLines": [
+        {
+          "before": "public class GateTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 12;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public GateTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = DEF_HOUR;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= 23) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = DEF_MINUTE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= 59) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Marathon {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_KM = 5;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_KM = 42;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_KM = 10;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _city;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private GateTime _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _km;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Marathon(String city, int hour, int minute, int km) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _city = city;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = ",
+          "blank": {
+            "options": [
+              "new GateTime(hour, minute);",
+              "new GateTime(minute, hour);",
+              "new GateTime(hour, km);",
+              "GateTime(hour, minute);"
+            ],
+            "answer": "new GateTime(hour, minute);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _km = ",
+          "blank": {
+            "options": [
+              "DEF_KM;",
+              "MIN_KM;",
+              "km;",
+              "MAX_KM;"
+            ],
+            "answer": "DEF_KM;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "km >= MIN_KM && km <= MAX_KM",
+              "km > MIN_KM && km < MAX_KM",
+              "km >= MIN_KM || km <= MAX_KM",
+              "km < MIN_KM || km > MAX_KM"
+            ],
+            "answer": "km >= MIN_KM && km <= MAX_KM"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _km = km;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _city + \" at \" + _start + \", \" + _km + \" km\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class MarathonUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Marathon m1 = new Marathon(\"Tiberias\", 6, 30, 42);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Marathon m2 = new Marathon(\"Jerusalem\", 7, 0, 50);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(m1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(m2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "מציבים קודם את ברירת המחדל, ומחליפים אותה רק כשהבקשה בטווח. הערך 42 שווה ל-‏MAX_KM, ולכן התנאי צריך לכלול אותו."
+        },
+        {
+          "type": "code",
+          "text": "42 <= MAX_KM   // true:  _km = 42\n50 <= MAX_KM   // false: _km = DEF_KM = 10"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שתי תכונות לא חוקיות",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class GateTime {\n    public static final int DEF_HOUR = 12;\n    public static final int DEF_MINUTE = 0;\n\n    private int _hour;\n    private int _minute;\n\n    public GateTime(int hour, int minute) {\n        _hour = DEF_HOUR;\n        if (hour >= 0 && hour <= 23) {\n            _hour = hour;\n        }\n        _minute = DEF_MINUTE;\n        if (minute >= 0 && minute <= 59) {\n            _minute = minute;\n        }\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Parade {\n    public static final int MIN_FLOATS = 1;\n    public static final int DEF_FLOATS = 12;\n\n    private String _name;\n    private GateTime _start;\n    private int _floats;\n\n    public Parade(String name, int hour, int minute, int floats) {\n        _name = name;\n        _start = new GateTime(hour, minute);\n        _floats = DEF_FLOATS;\n        if (floats >= MIN_FLOATS) {\n            _floats = floats;\n        }\n    }\n\n    public String toString() {\n        return _name + \" parade at \" + _start + \" with \" + _floats + \" floats\";\n    }\n}",
+        "public class ParadeUser {\n    public static void main(String [] args) {\n        Parade p = new Parade(\"Spring\", 9, 75, -3);\n        System.out.println(p);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Spring parade at 09:00 with 12 floats"
+        },
+        {
+          "type": "code",
+          "text": "Spring parade at 08:30 with 12 floats"
+        },
+        {
+          "type": "code",
+          "text": "Spring parade at 09:00 with 1 floats"
+        },
+        {
+          "type": "code",
+          "text": "Spring parade at 12:00 with 12 floats"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל תכונה מתוקנת בנפרד: הדקה 75 מוחלפת בברירת המחדל של ‏GateTime, והמספר השלילי מוחלף ב-‏DEF_FLOATS. השעה 9 חוקית ונשארת."
+        },
+        {
+          "type": "code",
+          "text": "new GateTime(9, 75)   // 09:00\n_floats = DEF_FLOATS  // 12"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "סדר הארגומנטים לבנאי הפנימי",
+      "text": "השלימו את המחלקה כך שהתוכנית תדפיס את הפלט:",
+      "output": "Vase from 14:30, opening bid 200",
+      "codeLines": [
+        "public class GateTime {",
+        "    public static final int DEF_HOUR = 12;",
+        "    public static final int DEF_MINUTE = 0;",
+        "",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public GateTime(int hour, int minute) {",
+        "        _hour = DEF_HOUR;",
+        "        if (hour >= 0 && hour <= 23) {",
+        "            _hour = hour;",
+        "        }",
+        "        _minute = DEF_MINUTE;",
+        "        if (minute >= 0 && minute <= 59) {",
+        "            _minute = minute;",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class Auction {",
+        "    private String _item;",
+        "    private GateTime _start;",
+        "    private int _bid;",
+        "",
+        "    public Auction(String item, int hour, int minute, int bid) {",
+        "        _item = item;",
+        "        _start = [[1]];",
+        "        _bid = [[3]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _item + \" from \" + [[2]] + \", opening bid \" + _bid;",
+        "    }",
+        "}",
+        "---",
+        "public class AuctionUser {",
+        "    public static void main(String [] args) {",
+        "        Auction a = new Auction(\"Vase\", 14, 30, 200);",
+        "        System.out.println(a);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "new GateTime(hour, minute)",
+            "new GateTime(minute, hour)",
+            "new GateTime(bid, minute)",
+            "GateTime(hour, minute)"
+          ],
+          "answer": "new GateTime(hour, minute)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_start",
+            "\"_start\"",
+            "_item",
+            "GateTime"
+          ],
+          "answer": "_start"
+        },
+        {
+          "id": 3,
+          "options": [
+            "bid",
+            "_bid",
+            "minute",
+            "\"bid\""
+          ],
+          "answer": "bid"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "בסדר הפוך השעה מקבלת 30, שאינה חוקית, ו-‏GateTime מציבה ברירת מחדל. הקוד מתקמפל, אבל הפלט שגוי."
+        },
+        {
+          "type": "code",
+          "text": "new GateTime(hour, minute)   // 14:30\nnew GateTime(minute, hour)   // 12:14"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "מחלקה פנימית בלי ‏toString",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class Coord {\n    private int _x;\n    private int _y;\n\n    public Coord(int x, int y) {\n        _x = x;\n        _y = y;\n    }\n}",
+        "public class Treasure {\n    private String _name;\n    private Coord _place;\n\n    public Treasure(String name, int x, int y) {\n        _name = name;\n        _place = new Coord(x, y);\n    }\n\n    public String toString() {\n        return \"Treasure \" + _name + \" at \" + _place;\n    }\n}",
+        "public class TreasureUser {\n    public static void main(String [] args) {\n        Treasure t = new Treasure(\"Gold\", 3, 7);\n        System.out.println(t);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Treasure Gold at Coord@4e50df2e    (the numbers can be different)"
+        },
+        {
+          "type": "code",
+          "text": "Treasure Gold at (3, 7)"
+        },
+        {
+          "type": "code",
+          "text": "Treasure Gold at 3 7"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "במחלקה ‏Coord אין ‏toString, ולכן בשרשור של ‏‎_place מודפסים שם המחלקה וכתובת האובייקט. המחלקה ‏Treasure אינה יודעת להציג את הנקודה."
+        },
+        {
+          "type": "code",
+          "text": "Coord        // class name\n4e50df2e     // address in memory"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "אפס מוביל במחלקה הפנימית",
+      "text": "השלימו את השיטה ‏toString של ‏GateTime כך שהתוכנית תדפיס את הפלט:",
+      "output": "Livestream Yoga at 07:05\nLivestream Chess at 10:30",
+      "codeLines": [
+        {
+          "before": "public class GateTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 12;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public GateTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = DEF_HOUR;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= 23) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = DEF_MINUTE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= 59) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        String h = ",
+          "blank": {
+            "options": [
+              "(_hour < 10 ? \"0\" : \"\") + _hour;",
+              "_hour < 10 ? \"0\" : \"\" + _hour;",
+              "(_hour <= 10 ? \"0\" : \"\") + _hour;",
+              "(_hour < 10 ? \"\" : \"0\") + _hour;"
+            ],
+            "answer": "(_hour < 10 ? \"0\" : \"\") + _hour;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        String m = ",
+          "blank": {
+            "options": [
+              "(_minute < 10 ? \"0\" : \"\") + _minute;",
+              "_minute < 10 ? \"0\" : \"\" + _minute;",
+              "(_minute < 10 ? \"0\" : \"\") + _hour;",
+              "(_minute > 10 ? \"0\" : \"\") + _minute;"
+            ],
+            "answer": "(_minute < 10 ? \"0\" : \"\") + _minute;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "h + \":\" + m;",
+              "m + \":\" + h;",
+              "\"h\" + \":\" + \"m\";",
+              "h + m;"
+            ],
+            "answer": "h + \":\" + m;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Livestream {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _topic;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private GateTime _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Livestream(String topic, int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _topic = topic;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new GateTime(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"Livestream \" + _topic + \" at \" + _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class LivestreamUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Livestream s1 = new Livestream(\"Yoga\", 7, 5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Livestream s2 = new Livestream(\"Chess\", 10, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "האפס המוביל נוסף ב-‏toString של ‏GateTime, והמחלקה המורכבת רק משרשרת את התכונה. בלי סוגריים, השרשור קודם לאופרטור הטרינרי."
+        },
+        {
+          "type": "code",
+          "text": "_hour < 10 ? \"0\" : (\"\" + _hour)   // 7 -> \"0\""
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "שני אובייקטים מורכבים",
+      "text": "מה יהיה הפלט של התוכנית הבאה?",
+      "code": [
+        "public class GateTime {\n    public static final int DEF_HOUR = 12;\n    public static final int DEF_MINUTE = 0;\n\n    private int _hour;\n    private int _minute;\n\n    public GateTime(int hour, int minute) {\n        _hour = DEF_HOUR;\n        if (hour >= 0 && hour <= 23) {\n            _hour = hour;\n        }\n        _minute = DEF_MINUTE;\n        if (minute >= 0 && minute <= 59) {\n            _minute = minute;\n        }\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Banquet {\n    private String _title;\n    private GateTime _start;\n\n    public Banquet(String title, int hour, int minute) {\n        _title = title;\n        _start = new GateTime(hour, minute);\n    }\n\n    public String toString() {\n        return _title + \" at \" + _start;\n    }\n}",
+        "public class BanquetUser {\n    public static void main(String [] args) {\n        int h = 19;\n        Banquet b1 = new Banquet(\"Wedding\", h, 30);\n        h = 21;\n        Banquet b2 = new Banquet(\"Gala\", h, 30);\n        System.out.println(b1);\n        System.out.println(b2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Wedding at 19:30\nGala at 21:30"
+        },
+        {
+          "type": "code",
+          "text": "Wedding at 21:30\nGala at 21:30"
+        },
+        {
+          "type": "code",
+          "text": "Wedding at 19:30\nGala at 19:30"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי מקבל עותק של הערך ‏h ויוצר ממנו אובייקט ‏GateTime חדש. שינוי ‏h אחר כך אינו משנה את האובייקט שכבר נוצר."
+        },
+        {
+          "type": "code",
+          "text": "b1: new GateTime(19, 30)\nh = 21;\nb2: new GateTime(21, 30)"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "חוקיות פנימית ובסיסית יחד",
+      "text": "השלימו את הבנאי כך שהתוכנית תדפיס את הפלט:",
+      "output": "Clowns: row 5 seat 12, price 80\nMagic: row 1 seat 12, price 50",
+      "codeLines": [
+        "public class Cell {",
+        "    public static final int MAX_ROW = 20;",
+        "    public static final int MAX_SEAT = 30;",
+        "    public static final int DEF_ROW = 1;",
+        "    public static final int DEF_SEAT = 1;",
+        "",
+        "    private int _row;",
+        "    private int _seat;",
+        "",
+        "    public Cell(int row, int seat) {",
+        "        _row = DEF_ROW;",
+        "        if (row >= 1 && row <= MAX_ROW) {",
+        "            _row = row;",
+        "        }",
+        "        _seat = DEF_SEAT;",
+        "        if (seat >= 1 && seat <= MAX_SEAT) {",
+        "            _seat = seat;",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"row \" + _row + \" seat \" + _seat;",
+        "    }",
+        "}",
+        "---",
+        "public class Carnival {",
+        "    public static final int MIN_PRICE = 20;",
+        "    public static final int MAX_PRICE = 300;",
+        "    public static final int DEF_PRICE = 50;",
+        "",
+        "    private String _show;",
+        "    private Cell _cell;",
+        "    private int _price;",
+        "",
+        "    public Carnival(String show, int row, int seat, int price) {",
+        "        _show = show;",
+        "        _cell = [[1]];",
+        "        _price = [[2]];",
+        "        if ([[3]]) {",
+        "            _price = price;",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _show + \": \" + _cell + \", price \" + _price;",
+        "    }",
+        "}",
+        "---",
+        "public class CarnivalUser {",
+        "    public static void main(String [] args) {",
+        "        Carnival c1 = new Carnival(\"Clowns\", 5, 12, 80);",
+        "        Carnival c2 = new Carnival(\"Magic\", 25, 12, 400);",
+        "        System.out.println(c1);",
+        "        System.out.println(c2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "new Cell(row, seat)",
+            "new Cell(seat, row)",
+            "new Cell(Cell.DEF_ROW, seat)",
+            "Cell(row, seat)"
+          ],
+          "answer": "new Cell(row, seat)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "DEF_PRICE",
+            "MIN_PRICE",
+            "price",
+            "MAX_PRICE"
+          ],
+          "answer": "DEF_PRICE"
+        },
+        {
+          "id": 3,
+          "options": [
+            "price >= MIN_PRICE && price <= MAX_PRICE",
+            "price >= MIN_PRICE || price <= MAX_PRICE",
+            "price < MIN_PRICE || price > MAX_PRICE",
+            "_price >= MIN_PRICE && _price <= MAX_PRICE"
+          ],
+          "answer": "price >= MIN_PRICE && price <= MAX_PRICE"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "את השורה 25 מתקנת המחלקה ‏Cell. את המחיר 400 מתקן הבנאי של ‏Carnival: ברירת מחדל לפני התנאי, ובדיקה של הפרמטר ולא של התכונה."
+        },
+        {
+          "type": "code",
+          "text": "new Cell(25, 12)   // row 1 seat 12\n_price = DEF_PRICE  // 400 > MAX_PRICE: stays 50"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "מי אחראי לחוקיות של כל תכונה",
+      "text": "השלימו את הבנאי כך שהתוכנית תדפיס את הפלט:",
+      "output": "Picnic Park at 12:15 for 15 people\nPicnic Beach at 18:45 for 20 people",
+      "codeLines": [
+        {
+          "before": "public class GateTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 12;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public GateTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = DEF_HOUR;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= 23) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = DEF_MINUTE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= 59) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Picnic {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_PEOPLE = 2;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_PEOPLE = 20;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _place;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private GateTime _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _people;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Picnic(String place, int hour, int minute, int people) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _place = place;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_start = new GateTime(hour, minute);",
+              "_start = new GateTime(8, 30);",
+              "_start = new GateTime(GateTime.DEF_HOUR, minute);",
+              "_start = new GateTime(DEF_HOUR, minute);"
+            ],
+            "answer": "_start = new GateTime(hour, minute);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_people = DEF_PEOPLE;",
+              "_people = people;",
+              "_people = MIN_PEOPLE;",
+              "DEF_PEOPLE = people;"
+            ],
+            "answer": "_people = DEF_PEOPLE;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "people >= MIN_PEOPLE",
+              "people > DEF_PEOPLE",
+              "_people >= MIN_PEOPLE",
+              "people < MIN_PEOPLE"
+            ],
+            "answer": "people >= MIN_PEOPLE"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _people = people;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"Picnic \" + _place + \" at \" + _start + \" for \" + _people + \" people\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class PicnicUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Picnic p1 = new Picnic(\"Park\", 26, 15, 15);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Picnic p2 = new Picnic(\"Beach\", 18, 45, 0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(p1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(p2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "הבנאי מעביר ל-‏GateTime את השעה והדקה כפי שהתקבלו, והיא מתקנת את השעה 26. את מספר המשתתפים מתקנת המחלקה ‏Picnic בעזרת ‏DEF_PEOPLE."
+        },
+        {
+          "type": "code",
+          "text": "new GateTime(26, 15)   // 12:15\n_people = DEF_PEOPLE;  // 0 < MIN_PEOPLE: stays 20"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,803 @@
+{
+  "level": "01",
+  "topic": "בדיקות אוטומטיות — ‏assertEquals, טבלת בדיקות ובדיקות בסיסיות",
+  "questionsHe": [
+    {
+      "type": "multichoice",
+      "topic": "פלט של ‏assertEquals",
+      "text": "מה יהיה הפלט של התוכנית?",
+      "code": [
+        "public class Robot {\n    public static final int MIN_SPEED = 1;\n    public static final int MAX_SPEED = 10;\n    public static final int DEF_SPEED = 3;\n\n    private int _speed;\n\n    public Robot(int speed) {\n        if (speed >= MIN_SPEED && speed <= MAX_SPEED) {\n            _speed = speed;\n        } else {\n            _speed = DEF_SPEED;\n        }\n    }\n\n    public int getSpeed() {\n        return _speed;\n    }\n}",
+        "public class RobotTester {\n    public static void main(String [] args) {\n        Robot r = new Robot(5);\n        assertEquals(\"robot speed\", 5, r.getSpeed());\n    }\n\n    public static void assertEquals(String msg, int exp, int act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "robot speed : exp=5, act=5 - pass"
+        },
+        {
+          "type": "code",
+          "text": "robot speed : exp=5, act=5 - Error"
+        },
+        {
+          "type": "code",
+          "text": "robot speed : exp=5, act=3 - Error"
+        },
+        {
+          "type": "code",
+          "text": "exp=5, act=5 - pass"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "השיטה מדפיסה את ההודעה, את הערך הצפוי ואת הערך בפועל, ואחריהם ‏pass כשהם שווים. 5 בטווח, ולכן נשמר."
+        },
+        {
+          "type": "code",
+          "text": "msg = \"robot speed\"\nexp = 5    // expected\nact = 5    // r.getSpeed()"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "הצהרת ‏assertEquals",
+      "text": "בתוכנית הבדיקות חסרה שורה, במקום ההערה ‏missing line.\nאיזו שורה תאפשר לתוכנית להתקמפל?",
+      "code": [
+        "public class Toaster {\n    public static final int MIN_LEVEL = 1;\n    public static final int MAX_LEVEL = 6;\n    public static final int DEF_LEVEL = 3;\n\n    private int _level;\n\n    public Toaster(int level) {\n        if (level >= MIN_LEVEL && level <= MAX_LEVEL) {\n            _level = level;\n        } else {\n            _level = DEF_LEVEL;\n        }\n    }\n\n    public int getLevel() {\n        return _level;\n    }\n}",
+        "public class ToasterTester {\n    public static void main(String [] args) {\n        Toaster t = new Toaster(4);\n        assertEquals(\"toaster level\", 4, t.getLevel());\n    }\n\n    // missing line\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        "public static void assertEquals(String msg, int exp, int act) {",
+        "public void assertEquals(String msg, int exp, int act) {",
+        "public static int assertEquals(String msg, int exp, int act) {",
+        "public static void assertEquals(int exp, int act, String msg) {"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏main סטטית, ולכן מזמנת בלי אובייקט רק שיטה סטטית. השיטה רק מדפיסה — ‏void. סדר הפרמטרים כמו בזימון."
+        },
+        {
+          "type": "code",
+          "text": "assertEquals(\"toaster level\", 4, t.getLevel());\n//           String msg,     exp, act"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "קצוות הטווח בטבלת בדיקות",
+      "text": "בטבלת הבדיקות של הבנאי חסרות שתי בדיקות של ערכים בקצוות הטווח החוקי.\nאילו ערכים של ‏seats יש לבדוק בהן?",
+      "code": "public class Canoe {\n    public static final int MIN_SEATS = 1;\n    public static final int MAX_SEATS = 4;\n    public static final int DEF_SEATS = 2;\n\n    private int _seats;\n\n    public Canoe(int seats) {\n        if (seats >= MIN_SEATS && seats <= MAX_SEATS) {\n            _seats = seats;\n        } else {\n            _seats = DEF_SEATS;\n        }\n    }\n\n    public int getSeats() {\n        return _seats;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "seats: 1, 4"
+        },
+        {
+          "type": "code",
+          "text": "seats: 0, 5"
+        },
+        {
+          "type": "code",
+          "text": "seats: 2, 3"
+        },
+        {
+          "type": "code",
+          "text": "seats: 1, 2"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "קצוות הטווח הם הערך הקטן והגדול ביותר שעדיין חוקיים. 0 ו-5 קרובים לקצוות, אבל מחוץ לטווח — הם בדיקות אחרות בטבלה."
+        },
+        {
+          "type": "code",
+          "text": "new Canoe(1)    // seats 1\nnew Canoe(4)    // seats 4\nnew Canoe(5)    // seats 2, out of range"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "בדיקה של ‏boolean",
+      "text": "מה יהיה הפלט של התוכנית?",
+      "code": [
+        "public class Tide {\n    private int _height;\n\n    public Tide(int height) {\n        _height = height;\n    }\n\n    public boolean higher(Tide other) {\n        return _height > other._height;\n    }\n}",
+        "public class TideTester {\n    public static void main(String [] args) {\n        Tide t1 = new Tide(120);\n        Tide t2 = new Tide(90);\n        assertEquals(\"t1 higher t2\", false, t1.higher(t2));\n    }\n\n    public static void assertEquals(String msg, boolean exp, boolean act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "t1 higher t2 : exp=false, act=true - Error"
+        },
+        {
+          "type": "code",
+          "text": "t1 higher t2 : exp=false, act=false - pass"
+        },
+        {
+          "type": "code",
+          "text": "t1 higher t2 : exp=true, act=true - pass"
+        },
+        {
+          "type": "code",
+          "text": "t1 higher t2 : exp=true, act=false - Error"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "120 גבוה מ-90, ולכן ‏higher מחזירה ‏true. המחלקה תקינה — הערך הצפוי שנכתב בבדיקה הוא השגוי."
+        },
+        {
+          "type": "code",
+          "text": "exp = false    // written in the test\nact = true     // t1.higher(t2)"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "תוצאה צפויה לבנאי",
+      "text": "בטבלת הבדיקות של הבנאי יש בדיקה של ‏new ParkingSpot(7, 25)‎.\nמהי התוצאה הצפויה שתירשם בטבלה?",
+      "code": "public class ParkingSpot {\n    public static final int MIN_FLOOR = 0;\n    public static final int MAX_FLOOR = 5;\n    public static final int DEF_FLOOR = 1;\n    public static final int MIN_SPOT = 1;\n    public static final int MAX_SPOT = 40;\n    public static final int DEF_SPOT = 10;\n\n    private int _floor;\n    private int _spot;\n\n    public ParkingSpot(int floor, int spot) {\n        if (floor >= MIN_FLOOR && floor <= MAX_FLOOR) {\n            _floor = floor;\n        } else {\n            _floor = DEF_FLOOR;\n        }\n        if (spot >= MIN_SPOT && spot <= MAX_SPOT) {\n            _spot = spot;\n        } else {\n            _spot = DEF_SPOT;\n        }\n    }\n\n    public int getFloor() {\n        return _floor;\n    }\n\n    public int getSpot() {\n        return _spot;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "floor 1, spot 25"
+        },
+        {
+          "type": "code",
+          "text": "floor 1, spot 10"
+        },
+        {
+          "type": "code",
+          "text": "floor 5, spot 25"
+        },
+        {
+          "type": "code",
+          "text": "floor 7, spot 25"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "כל תכונה נבדקת לחוד: הקומה 7 מחוץ לטווח ומוחלפת בברירת המחדל, והמקום 25 חוקי ונשמר."
+        },
+        {
+          "type": "code",
+          "text": "floor 7  -> DEF_FLOOR = 1\nspot 25  -> 25    // MIN_SPOT..MAX_SPOT"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "בדיקת ‏setter עם ערך לא חוקי",
+      "text": "הבדיקה מנסה לקבוע 9 מושבים — ערך מחוץ לטווח.\nהשלימו את התוכנית כך שתתקמפל והבדיקה תעבור (תדפיס ‏pass).",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Bench {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_SEATS = 2;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_SEATS = 6;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_SEATS = 4;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _seats;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Bench(int seats) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (seats >= MIN_SEATS && seats <= MAX_SEATS) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _seats = seats;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _seats = DEF_SEATS;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getSeats() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _seats;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setSeats(int seats) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (seats >= MIN_SEATS && seats <= MAX_SEATS) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _seats = seats;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class BenchTester {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Bench b = ",
+          "blank": {
+            "options": [
+              "new Bench(3)",
+              "Bench(3)",
+              "new Bench()",
+              "new Bench(3, 9)"
+            ],
+            "answer": "new Bench(3)"
+          },
+          "after": ";"
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "b.setSeats(9);",
+              "b.getSeats(9);",
+              "setSeats(9);",
+              "Bench.setSeats(9);"
+            ],
+            "answer": "b.setSeats(9);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        assertEquals(\"bench invalid seats\", ",
+          "blank": {
+            "options": [
+              "3",
+              "9",
+              "6",
+              "4"
+            ],
+            "answer": "3"
+          },
+          "after": ", b.getSeats());"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void assertEquals(String msg, int exp, int act) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏setSeats מתעלמת מבקשה מחוץ לטווח, ולכן הצפי הוא הערך שהיה לפני הזימון — לא 9 ולא ברירת המחדל."
+        },
+        {
+          "type": "code",
+          "text": "new Bench(3)      // seats 3\nb.setSeats(9);    // ignored, seats 3\nexp = 4           // not DEF_SEATS: the setter keeps 3 -> exp=4, act=3 - Error"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "השוואת ‏String בבדיקה",
+      "text": "מה יהיה הפלט של התוכנית?",
+      "code": [
+        "public class Guitar {\n    private String _model;\n    private int _strings;\n\n    public Guitar(String model, int strings) {\n        _model = model;\n        _strings = strings;\n    }\n\n    public String toString() {\n        return _model + \" \" + _strings + \" strings\";\n    }\n}",
+        "public class GuitarTester {\n    public static void main(String [] args) {\n        Guitar g = new Guitar(\"Ivy\", 6);\n        assertEquals(\"guitar text\", \"Ivy 6 strings\", g.toString());\n    }\n\n    public static void assertEquals(String msg, String exp, String act) {\n        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);\n        System.out.println(exp == act ? \" - pass\" : \" - Error\");\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "guitar text : exp=Ivy 6 strings, act=Ivy 6 strings - Error"
+        },
+        {
+          "type": "code",
+          "text": "guitar text : exp=Ivy 6 strings, act=Ivy 6 strings - pass"
+        },
+        {
+          "type": "code",
+          "text": "guitar text : exp=Ivy 6 strings, act=Guitar@1b6d3586 - Error"
+        },
+        "אין פלט — התוכנית לא מתקמפלת"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏toString בונה מחרוזת חדשה, ו-‏== משווה כתובות. התוכן זהה אבל הבדיקה נכשלת — מחרוזות משווים ב-‏equals."
+        },
+        {
+          "type": "code",
+          "text": "exp == act         // false: two objects\nexp.equals(act)    // true: same text"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "מימוש ‏assertEquals",
+      "text": "השלימו את תוכנית הבדיקות כך שתדפיס את הפלט:",
+      "output": "rocket fuel : exp=80, act=80 - pass\nrocket default : exp=50, act=50 - pass",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Rocket {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_FUEL = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_FUEL = 100;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_FUEL = 50;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _fuel;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Rocket(int fuel) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (fuel >= MIN_FUEL && fuel <= MAX_FUEL) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _fuel = fuel;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _fuel = DEF_FUEL;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getFuel() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _fuel;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class RocketTester {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Rocket r1 = new Rocket(80);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        assertEquals(\"rocket fuel\", 80, r1.getFuel());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Rocket r2 = new Rocket(120);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        assertEquals(\"rocket default\", 50, ",
+          "blank": {
+            "options": [
+              "r2.getFuel()",
+              "r1.getFuel()",
+              "r2.getFuel",
+              "r2._fuel"
+            ],
+            "answer": "r2.getFuel()"
+          },
+          "after": ");"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void assertEquals(String msg, int exp, int act) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+              "System.out.println(msg + \" : exp=\" + exp + \", act=\" + act);",
+              "System.out.print(\" : exp=\" + exp + \", act=\" + act);",
+              "System.out.print(msg + \" : exp=\" + exp + act);"
+            ],
+            "answer": "System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+              "System.out.println(exp != act ? \" - pass\" : \" - Error\");",
+              "System.out.println(exp = act ? \" - pass\" : \" - Error\");",
+              "System.out.println(act ? \" - pass\" : \" - Error\");"
+            ],
+            "answer": "System.out.println(exp == act ? \" - pass\" : \" - Error\");"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏print משאירה את הדיווח באותה שורה, ו-‏println מסיימת אותה. ‏pass מודפס כשהצפוי והערך בפועל שווים."
+        },
+        {
+          "type": "code",
+          "text": "print(msg + ...)    // rocket fuel : exp=80, act=80\nprintln(... - pass)  // same line, then a new line\nprintln(msg + ...)  // \" - pass\" moves to its own line"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "בדיקת בנאי דרך ‏getter",
+      "text": "השלימו את תוכנית הבדיקות כך שתתקמפל והבדיקה תעבור (תדפיס ‏pass).",
+      "code": null,
+      "codeLines": [
+        "public class Helmet {",
+        "    public static final int MIN_SIZE = 50;",
+        "    public static final int MAX_SIZE = 62;",
+        "    public static final int DEF_SIZE = 56;",
+        "",
+        "    private int _size;",
+        "",
+        "    public Helmet(int size) {",
+        "        if (size >= MIN_SIZE && size <= MAX_SIZE) {",
+        "            _size = size;",
+        "        } else {",
+        "            _size = DEF_SIZE;",
+        "        }",
+        "    }",
+        "",
+        "    public int getSize() {",
+        "        return _size;",
+        "    }",
+        "}",
+        "---",
+        "public class HelmetTester {",
+        "    public static void main(String [] args) {",
+        "        Helmet h = new Helmet(70);",
+        "        assertEquals(\"helmet size\", [[1]], [[2]]);",
+        "    }",
+        "",
+        "    [[3]] assertEquals(String msg, int exp, int act) {",
+        "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+        "        System.out.println(exp == act ? \" - pass\" : \" - Error\");",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "56",
+            "70",
+            "62",
+            "50"
+          ],
+          "answer": "56"
+        },
+        {
+          "id": 2,
+          "options": [
+            "h.getSize()",
+            "h._size",
+            "h.getSize",
+            "Helmet.getSize()"
+          ],
+          "answer": "h.getSize()"
+        },
+        {
+          "id": 3,
+          "options": [
+            "public static void",
+            "public void",
+            "public static int",
+            "public static boolean"
+          ],
+          "answer": "public static void"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "70 מחוץ לטווח, ולכן הצפי הוא ‏DEF_SIZE. את הערך בפועל מקבלים מה-‏getter — התכונה פרטית, ו-‏getSize שייכת לאובייקט."
+        },
+        {
+          "type": "code",
+          "text": "new Helmet(70)    // size DEF_SIZE = 56\nh.getSize()       // act = 56\nexp = 70          // out of range -> exp=70, act=56 - Error"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "העמסה של ‏assertEquals ל-‏boolean",
+      "text": "השלימו את תוכנית הבדיקות כך שתדפיס את הפלט:",
+      "output": "p1 equals p2 : exp=true, act=true - pass",
+      "code": null,
+      "codeLines": [
+        "public class Puzzle {",
+        "    private int _pieces;",
+        "    private String _theme;",
+        "",
+        "    public Puzzle(int pieces, String theme) {",
+        "        _pieces = pieces;",
+        "        _theme = theme;",
+        "    }",
+        "",
+        "    public boolean equals(Puzzle other) {",
+        "        return _pieces == other._pieces && _theme.equals(other._theme);",
+        "    }",
+        "}",
+        "---",
+        "public class PuzzleTester {",
+        "    public static void main(String [] args) {",
+        "        Puzzle p1 = new Puzzle(500, \"sea\");",
+        "        Puzzle p2 = new Puzzle(500, \"sea\");",
+        "        assertEquals(\"p1 equals p2\", [[1]]);",
+        "    }",
+        "",
+        "    public static void assertEquals(String msg, [[2]]) {",
+        "        System.out.print(msg + \" : exp=\" + exp + \", act=\" + act);",
+        "        System.out.println([[3]] ? \" - pass\" : \" - Error\");",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "true, p1.equals(p2)",
+            "\"true\", p1.equals(p2)",
+            "true, p1 == p2",
+            "p1.equals(p2)"
+          ],
+          "answer": "true, p1.equals(p2)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "boolean exp, boolean act",
+            "int exp, int act",
+            "String exp, String act",
+            "boolean exp, int act"
+          ],
+          "answer": "boolean exp, boolean act"
+        },
+        {
+          "id": 3,
+          "options": [
+            "exp == act",
+            "exp != act",
+            "exp.equals(act)",
+            "exp && !act"
+          ],
+          "answer": "exp == act"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏equals מחזירה ‏boolean, ולכן גם הצפי והפרמטרים מסוג ‏boolean. ‏== משווה כתובות של שני אובייקטים נפרדים ונותן ‏false."
+        },
+        {
+          "type": "code",
+          "text": "p1.equals(p2)    // true: same content\np1 == p2         // false: two objects\ntrue, p1 == p2   // two objects -> exp=true, act=false - Error"
+        }
+      ]
+    }
+  ]
+}
