@@ -34,11 +34,11 @@
       "explanation": [
         {
           "type": "he",
-          "text": "‏getStart מחזירה את הכתובת של ‏‎_start‎, ולכן השינוי של ‏reminder משנה את ההרצאה. עותק מבנאי ההעתקה מפריד בין השניים."
+          "text": "‏getStart מחזירה את ‏‎_start עצמה, ולכן ‏reminder משנה את ההרצאה. בנאי ההעתקה יוצר עותק. בסדר פרמטרים הפוך נוצרת השעה 15:10, ומודפס ‏reminder 15:00‎."
         },
         {
           "type": "code",
-          "text": "return _start;                  // reminder is lec._start: 10:00\nreturn new DayClock(_start);    // reminder is a copy: lec stays 10:15"
+          "text": "return _start;                  // reminder is lec._start: 10:00\nreturn new DayClock(_start);    // reminder is a copy: lec stays 10:15\nnew DayClock(15, 10)            // swapped: hour 15, minute 10 -> reminder 15:00"
         }
       ]
     },
