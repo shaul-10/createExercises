@@ -398,7 +398,7 @@
         },
         {
           "type": "code",
-          "text": "new Bench(3)      // seats 3\nb.setSeats(9);    // ignored, seats 3"
+          "text": "new Bench(3)      // seats 3\nb.setSeats(9);    // ignored, seats 3\nexp = 4           // not DEF_SEATS: the setter keeps 3 -> exp=4, act=3 - Error"
         }
       ]
     },
@@ -637,7 +637,7 @@
         },
         {
           "type": "code",
-          "text": "print(msg + ...)    // rocket fuel : exp=80, act=80\nprintln(... - pass)  // same line, then a new line"
+          "text": "print(msg + ...)    // rocket fuel : exp=80, act=80\nprintln(... - pass)  // same line, then a new line\nprintln(msg + ...)  // \" - pass\" moves to its own line"
         }
       ]
     },
@@ -718,7 +718,7 @@
         },
         {
           "type": "code",
-          "text": "new Helmet(70)    // size DEF_SIZE = 56\nh.getSize()       // act = 56"
+          "text": "new Helmet(70)    // size DEF_SIZE = 56\nh.getSize()       // act = 56\nexp = 70          // out of range -> exp=70, act=56 - Error"
         }
       ]
     },
@@ -795,7 +795,7 @@
         },
         {
           "type": "code",
-          "text": "p1.equals(p2)    // true: same content\np1 == p2         // false: two objects"
+          "text": "p1.equals(p2)    // true: same content\np1 == p2         // false: two objects\ntrue, p1 == p2   // two objects -> exp=true, act=false - Error"
         }
       ]
     }

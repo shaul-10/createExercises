@@ -6,6 +6,7 @@ placeholders; every combination of options is compiled and run.
 Run: python3 build_01.py  (writes the JSON next to this script)
 """
 import itertools
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import re
@@ -518,8 +519,10 @@ def verify(q, spec):
         # exactly one combination compiles and prints spec["lines"] lines, all "- pass".
         ids = sorted(spec["gaps"])
         hits, summary = [], {}
-        for combo in itertools.product(*[spec["gaps"][i] for i in ids]):
-            out = run_java(fill(spec["frames"], ids, combo))
+        combos = list(itertools.product(*[spec["gaps"][i] for i in ids]))
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            outs = list(pool.map(lambda c: run_java(fill(spec["frames"], ids, c)), combos))
+        for combo, out in zip(combos, outs):
             key = "COMPILE_ERROR" if out is None else out
             summary[key] = summary.get(key, 0) + 1
             if k == "brute":
@@ -534,6 +537,45 @@ def verify(q, spec):
         detail += "\n".join("   %3d  %r" % (n, o[:90]) for o, n in sorted(summary.items(), key=lambda x: -x[1]))
         return hits == [answer], detail
     raise ValueError(k)
+
+
+def with_gap(spec, gid, val):
+    """The program of a completion question with every blank correct except gid = val."""
+    ids = sorted(spec["gaps"])
+    combo = [val if i == gid else spec["gaps"][i][0] for i in ids]
+    return fill(spec["frames"], ids, combo)
+
+
+def apply_notes(q):
+    """Distractor lines for the explanation. Each note is (line, frames, expected output or None
+    for a compile error). The output is verified in Java, then the line is appended to the code
+    part of the explanation."""
+    notes = q.pop("notes", [])
+    ok, detail = True, []
+    for line, frames, expected in notes:
+        out = run_java(frames)
+        good = out == expected
+        ok = ok and good
+        detail.append("   note %s: %r" % ("OK" if good else "FAIL got", out if not good else line))
+        code = [e for e in q["explanation"] if e["type"] == "code"][-1]
+        code["text"] += "\n" + line
+    return ok, "\n".join(detail)
+
+
+def run_all(Q, out_path, level, topic):
+    bad = 0
+    for n, (q, spec) in enumerate(Q, 1):
+        ok, detail = verify(q, spec)
+        ok2, detail2 = apply_notes(q)
+        print("Q%d %s %s\n%s%s" % (n, q["type"], "OK" if ok and ok2 else "FAIL", detail,
+                                   "\n" + detail2 if detail2 else ""), flush=True)
+        bad += not (ok and ok2)
+    data = {"level": level, "topic": topic, "questionsHe": [to_json(q) for q, _ in Q]}
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print("written", out_path, "failures:", bad)
+    return bad
 
 
 def to_json(q):
@@ -571,16 +613,23 @@ def to_json(q):
     return {k: q[k] for k in order if k in q}
 
 
+# ================================================================ distractor lines (verified in Java)
+def note(Q, n, line, frames, expected):
+    Q[n - 1][0].setdefault("notes", []).append((line, frames, expected))
+
+
+S = {n: spec for n, (_, spec) in enumerate(Q, 1)}
+note(Q, 6, "exp = 4           // not DEF_SEATS: the setter keeps 3 -> exp=4, act=3 - Error",
+     with_gap(S[6], 2, "4"), "bench invalid seats : exp=4, act=3 - Error")
+note(Q, 8, "println(msg + ...)  // \" - pass\" moves to its own line",
+     with_gap(S[8], 1, rocket_gaps[1][1]),
+     "rocket fuel : exp=80, act=80\n - pass\nrocket default : exp=50, act=50\n - pass")
+note(Q, 9, "exp = 70          // out of range -> exp=70, act=56 - Error",
+     with_gap(S[9], 1, "70"), "helmet size : exp=70, act=56 - Error")
+note(Q, 10, "true, p1 == p2   // two objects -> exp=true, act=false - Error",
+     with_gap(S[10], 2, "true, p1 == p2"), "p1 equals p2 : exp=true, act=false - Error")
+
+
 if __name__ == "__main__":
-    bad = 0
-    for n, (q, spec) in enumerate(Q, 1):
-        ok, detail = verify(q, spec)
-        print("Q%d %s %s\n%s" % (n, q["type"], "OK" if ok else "FAIL", detail), flush=True)
-        bad += not ok
-    data = {"level": "01", "topic": he("בדיקות אוטומטיות — ~assertEquals, טבלת בדיקות ובדיקות בסיסיות"),
-            "questionsHe": [to_json(q) for q, _ in Q]}
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    print("written", OUT, "failures:", bad)
+    bad = run_all(Q, OUT, "01", he("בדיקות אוטומטיות — ~assertEquals, טבלת בדיקות ובדיקות בסיסיות"))
     sys.exit(1 if bad else 0)

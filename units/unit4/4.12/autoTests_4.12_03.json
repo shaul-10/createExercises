@@ -151,7 +151,7 @@
         },
         {
           "type": "code",
-          "text": "s.setStart(t);              // _start = t\nt.setMinute(20);            // the shift changes too\ns.getStart().getMinute()    // 20, expected 45"
+          "text": "s.setStart(t);              // _start = t\nt.setMinute(20);            // the shift changes too\ns.getStart().getMinute()    // 20, expected 45\ns.setStart(new HourMin(t));    // a copy hides the bug -> exp=45, act=45 - pass"
         }
       ]
     },
@@ -190,7 +190,7 @@
         },
         {
           "type": "code",
-          "text": "a.overlaps(d)                  // 08:00 and 08:00\n_start.before(other._start)    // false\nother._start.before(_start)    // false"
+          "text": "a.overlaps(d)                  // 08:00 and 08:00\n_start.before(other._start)    // false\nother._start.before(_start)    // false\nd starts 12:00                 // a ends 12:00, no overlap -> exp=false, act=false - pass"
         }
       ]
     },
@@ -228,7 +228,7 @@
         },
         {
           "type": "code",
-          "text": "10:30 before 10:45      // expected true\n_hour < other._hour     // 10 < 10 is false"
+          "text": "10:30 before 10:45      // expected true\n_hour < other._hour     // 10 < 10 is false\n10:45 before 10:30      // expected false, the bug also gives false -> pass"
         }
       ]
     },
@@ -626,7 +626,7 @@
         },
         {
           "type": "code",
-          "text": "exp.equals(act)    // true: 12:15 and 12:15\nexp == act         // false: two objects"
+          "text": "exp.equals(act)    // true: 12:15 and 12:15\nexp == act         // two objects -> exp=12:15, act=12:15 - Error"
         }
       ]
     },
@@ -1139,7 +1139,7 @@
         },
         {
           "type": "code",
-          "text": "t.setMinute(40);      // the shift stays 14:10\ns.setDuration(20);    // ignored, duration 300\ns.getEnd()            // 19:10"
+          "text": "t.setMinute(40);      // the shift stays 14:10\ns.setDuration(20);    // ignored, duration 300\ns.getEnd()            // 19:10\nexp = 40              // the shift keeps a copy of t -> exp=40, act=10 - Error"
         }
       ]
     },
@@ -1249,7 +1249,7 @@
         },
         {
           "type": "code",
-          "text": "HourMin t = s.getStart();    // a copy\nt.setMinute(50);             // t is 12:50\ns.getStart().getMinute()     // 30"
+          "text": "HourMin t = s.getStart();    // a copy\nt.setMinute(50);             // t is 12:50\ns.getStart().getMinute()     // 30\ns.getStart().setMinute(50);  // changes another copy -> t minute act=30 - Error"
         }
       ]
     },

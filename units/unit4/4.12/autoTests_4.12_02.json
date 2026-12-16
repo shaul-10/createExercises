@@ -152,7 +152,7 @@
         },
         {
           "type": "code",
-          "text": "new Metronome(100)    // tempo 100\nm.setTempo(150);      // tempo 150\nm.setTempo(250);      // ignored, tempo 150"
+          "text": "new Metronome(100)    // tempo 100\nm.setTempo(150);      // tempo 150\nm.setTempo(250);      // ignored, tempo 150\nexp = 100             // the last valid value stays -> exp=100, act=150 - Error"
         }
       ]
     },
@@ -363,7 +363,7 @@
         },
         {
           "type": "code",
-          "text": "r1.better(r2)    // 3 < 7  true\nr2.better(r1)    // 7 < 3  false\nr1.better(r3)    // 3 < 3  false"
+          "text": "r1.better(r2)    // 3 < 7  true\nr2.better(r1)    // 7 < 3  false\nr1.better(r3)    // 3 < 3  false\nr1 better r3: true   // equal places, 3 < 3 -> exp=true, act=false - Error"
         }
       ]
     },
@@ -527,7 +527,7 @@
         },
         {
           "type": "code",
-          "text": "exp.equals(act)    // true: same text\nexp == act         // false: two objects"
+          "text": "exp.equals(act)    // true: same text\nexp == act         // two objects -> act=Eilat, 2 stamps - Error"
         }
       ]
     },
@@ -651,7 +651,7 @@
         },
         {
           "type": "code",
-          "text": "p2 = new Pixel(5 + 8, 4)    // x 13, y 4\np1                          // x 5, unchanged"
+          "text": "p2 = new Pixel(5 + 8, 4)    // x 13, y 4\np1                          // x 5, unchanged\np1 x: 13                    // p1 does not move -> exp=13, act=5 - Error"
         }
       ]
     },
@@ -677,7 +677,7 @@
         },
         {
           "type": "code",
-          "text": "p.setLight(95);    // expected 40, actual 95\nlight >= MIN_LIGHT && light <= MAX_LIGHT    // fixed"
+          "text": "p.setLight(95);    // expected 40, actual 95\nlight >= MIN_LIGHT && light <= MAX_LIGHT    // fixed\np = new Projector(95);    // the constructor checks both limits -> exp=50, act=50 - pass"
         }
       ]
     },
@@ -784,7 +784,7 @@
         },
         {
           "type": "code",
-          "text": "t.setMinute(40);              // changes the copy only\ns.getOpens().getMinute()      // 15\nt.getMinute()                 // 40"
+          "text": "t.setMinute(40);              // changes the copy only\ns.getOpens().getMinute()      // 15\nt.getMinute()                 // the copy -> exp=15, act=40 - Error"
         }
       ]
     }

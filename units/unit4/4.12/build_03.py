@@ -5,7 +5,8 @@ import json
 import os
 import sys
 
-from build_01 import (ASSERT_BOOL, ASSERT_INT, HERE, he, run_java, tester, to_json, verify)
+from build_01 import (ASSERT_BOOL, ASSERT_INT, HERE, he, note, run_all, run_java, tester, to_json,
+                      verify, with_gap)
 
 OUT = os.path.join(HERE, "autoTests_4.12_03.json")
 ALLPASS = he("השלימו את הערכים הצפויים כך שכל הבדיקות יעברו (ידפיסו ~pass).")
@@ -174,15 +175,19 @@ def errors(out):
     return [ln for ln in out.split("\n") if ln.endswith(" - Error")]
 
 
-def extra_test_check(frames_fn, opts):
-    """Base program all pass; among the options, only the first adds an Error line."""
+def extra_test_check(frames_fn, opts, fixed_fn):
+    """Base program all pass; among the options, only the first adds an Error line.
+    On the fixed class every option passes (so its expected value is right)."""
     base = run_java(frames_fn(""))
-    res = []
+    res, fixed = [], []
     ok = base is not None and not errors(base)
     for o in opts:
         out = run_java(frames_fn(o))
         res.append(out is not None and len(errors(out)) == 1)
-    return ok and res == [True, False, False, False], "base=%r\nerrors per option=%s" % (base, res)
+        out = run_java(fixed_fn(o))
+        fixed.append(out is not None and not errors(out))
+    ok = ok and res == [True, False, False, False] and all(fixed)
+    return ok, "base=%r\nerrors per option=%s\nall pass on fixed class=%s" % (base, res, fixed)
 
 
 Q = []
@@ -255,8 +260,12 @@ sh3_opts = [
 
 
 def check_overlaps():
+    fixed = sh3.replace("return other._start.before(_start) && _start.before(other.getEnd());",
+                        "return _start.before(other.getEnd());")
+    assert fixed != sh3
     return extra_test_check(lambda o: [hm3, sh3, tester("Shift", sh3_body + ("\n" + o if o else ""), ASSERT_BOOL)],
-                            sh3_opts)
+                            sh3_opts,
+                            lambda o: [hm3, fixed, tester("Shift", sh3_body + "\n" + o, ASSERT_BOOL)])
 
 
 Q.append(({
@@ -289,8 +298,10 @@ hm4_opts = [
 
 
 def check_before():
+    fixed = hourmin(["before"])
     return extra_test_check(lambda o: [hm4, tester("HourMin", hm4_body + ("\n" + o if o else ""), ASSERT_BOOL)],
-                            hm4_opts)
+                            hm4_opts,
+                            lambda o: [fixed, tester("HourMin", hm4_body + "\n" + o, ASSERT_BOOL)])
 
 
 Q.append(({
@@ -371,7 +382,7 @@ Q.append(({
     "gaps": sh6_gaps,
     "explanation": [
         {"type": "he", "text": he("הצפי והערך בפועל הם מסוג ~HourMin. משווים תוכן ב-~equals, וההדפסה מפעילה את ~toString. ~== משווה כתובות ונותן ~Error.")},
-        {"type": "code", "text": "exp.equals(act)    // true: 12:15 and 12:15\nexp == act         // false: two objects"},
+        {"type": "code", "text": "exp.equals(act)    // true: 12:15 and 12:15"},
     ],
 }, {"kind": "brute", "frames": [hm6, sh6, sh6T], "gaps": sh6_gaps}))
 
@@ -515,16 +526,28 @@ Q.append(({
 }, {"kind": "custom", "fn": check_where}))
 
 
+# ================================================================ distractor lines (verified in Java)
+S = {n: spec for n, (_, spec) in enumerate(Q, 1)}
+note(Q, 2, "s.setStart(new HourMin(t));    // a copy hides the bug -> exp=45, act=45 - pass",
+     with_gap(S[2], 1, "s.setStart(new HourMin(t));"), "setStart aliasing : exp=45, act=45 - pass")
+note(Q, 3, "d starts 12:00                 // a ends 12:00, no overlap -> exp=false, act=false - pass",
+     [hm3, sh3, tester("Shift", sh3_body + "\n" + sh3_opts[1], ASSERT_BOOL)],
+     "a overlaps b : exp=true, act=true - pass\nb overlaps a : exp=true, act=true - pass\n"
+     "a overlaps c : exp=false, act=false - pass\na overlaps d : exp=false, act=false - pass")
+note(Q, 4, "10:45 before 10:30      // expected false, the bug also gives false -> pass",
+     [hm4, tester("HourMin", hm4_body + "\n" + hm4_opts[1], ASSERT_BOOL)],
+     "t1 before t2 : exp=true, act=true - pass\nt2 before t1 : exp=false, act=false - pass\n"
+     "t1 before t1 : exp=false, act=false - pass\nx : exp=false, act=false - pass")
+note(Q, 6, "exp == act         // two objects -> exp=12:15, act=12:15 - Error",
+     with_gap(S[6], 3, "exp == act"), "shift end : exp=12:15, act=12:15 - Error")
+note(Q, 8, "exp = 40              // the shift keeps a copy of t -> exp=40, act=10 - Error",
+     with_gap(S[8], 1, "40"),
+     "start minute : exp=40, act=10 - Error\nduration : exp=300, act=300 - pass\nend hour : exp=19, act=19 - pass")
+note(Q, 9, "s.getStart().setMinute(50);  // changes another copy -> t minute act=30 - Error",
+     with_gap(S[9], 2, "s.getStart().setMinute(50);"),
+     "t minute : exp=50, act=30 - Error\ngetStart aliasing : exp=30, act=30 - pass")
+
+
 if __name__ == "__main__":
-    bad = 0
-    for n, (q, spec) in enumerate(Q, 1):
-        ok, detail = verify(q, spec)
-        print("Q%d %s %s\n%s" % (n, q["type"], "OK" if ok else "FAIL", detail), flush=True)
-        bad += not ok
-    data = {"level": "03", "topic": he("בדיקות אוטומטיות — מחלקה מורכבת, איתור באגים ומעקב"),
-            "questionsHe": [to_json(q) for q, _ in Q]}
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    print("written", OUT, "failures:", bad)
+    bad = run_all(Q, OUT, "03", he("בדיקות אוטומטיות — מחלקה מורכבת, איתור באגים ומעקב"))
     sys.exit(1 if bad else 0)

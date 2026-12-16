@@ -5,7 +5,8 @@ import json
 import os
 import sys
 
-from build_01 import (ASSERT_BOOL, ASSERT_INT, HERE, he, run_java, tester, to_json, verify)
+from build_01 import (ASSERT_BOOL, ASSERT_INT, HERE, he, note, run_all, run_java, tester, to_json,
+                      verify, with_gap)
 
 OUT = os.path.join(HERE, "autoTests_4.12_02.json")
 ASSERT_STR = """    public static void assertEquals(String msg, String exp, String act) {
@@ -279,7 +280,7 @@ Q.append(({
     "gaps": post_gaps,
     "explanation": [
         {"type": "he", "text": he("~toString מחזירה ~String, ולכן הצפי והערך בפועל מסוג ~String. את התוכן משווים ב-~equals — ~== משווה כתובות ונותן ~Error.")},
-        {"type": "code", "text": "exp.equals(act)    // true: same text\nexp == act         // false: two objects"},
+        {"type": "code", "text": "exp.equals(act)    // true: same text"},
     ],
 }, {"kind": "brute", "frames": [postcard, postcardT], "gaps": post_gaps}))
 
@@ -406,8 +407,14 @@ def check_projector():
     for extra in proj_extra:
         out = run_java([proj, tester("Projector", projBody + "\n" + extra)])
         res.append(out.split("\n")[-1].endswith("- Error"))
-    ok = base is not None and all(x.endswith("- pass") for x in base.split("\n")) and res == [True, False, False, False]
-    return ok, "base=%r\nextra Error=%s" % (base, res)
+    fixed = proj.replace("if (light >= MIN_LIGHT) {", "if (light >= MIN_LIGHT && light <= MAX_LIGHT) {")
+    fixed_ok = []
+    for extra in proj_extra:
+        out = run_java([fixed, tester("Projector", projBody + "\n" + extra)])
+        fixed_ok.append(out is not None and all(x.endswith("- pass") for x in out.split("\n")))
+    ok = (base is not None and all(x.endswith("- pass") for x in base.split("\n"))
+          and res == [True, False, False, False] and all(fixed_ok))
+    return ok, "base=%r\nextra Error=%s\nall pass on fixed class=%s" % (base, res, fixed_ok)
 
 
 Q.append(({
@@ -481,21 +488,33 @@ Q.append(({
     "gaps": stall_gaps,
     "explanation": [
         {"type": "he", "text": he("משנים את האובייקט שהמשתמש קיבל, ושואלים שוב את הדוכן. אם ~getOpens מחזירה עותק, שעת הפתיחה בדוכן לא השתנתה.")},
-        {"type": "code", "text": "t.setMinute(40);              // changes the copy only\ns.getOpens().getMinute()      // 15\nt.getMinute()                 // 40"},
+        {"type": "code", "text": "t.setMinute(40);              // changes the copy only\ns.getOpens().getMinute()      // 15"},
     ],
 }, {"kind": "brute", "frames": [openhour, stall, stallT], "gaps": stall_gaps}))
 
 
+# ================================================================ distractor lines (verified in Java)
+S = {n: spec for n, (_, spec) in enumerate(Q, 1)}
+note(Q, 3, "exp = 100             // the last valid value stays -> exp=100, act=150 - Error",
+     with_gap(S[3], 2, "100"),
+     "after setTempo(150) : exp=150, act=150 - pass\nafter setTempo(250) : exp=100, act=150 - Error")
+note(Q, 5, "r1 better r3: true   // equal places, 3 < 3 -> exp=true, act=false - Error",
+     with_gap(S[5], 3, "true"),
+     "r1 better r2 : exp=true, act=true - pass\nr2 better r1 : exp=false, act=false - pass\n"
+     "r1 better r3 : exp=true, act=false - Error")
+note(Q, 6, "exp == act         // two objects -> act=Eilat, 2 stamps - Error",
+     with_gap(S[6], 2, post_gaps[2][1]), "postcard text : exp=Eilat, 2 stamps, act=Eilat, 2 stamps - Error")
+note(Q, 8, "p1 x: 13                    // p1 does not move -> exp=13, act=5 - Error",
+     with_gap(S[8], 3, "13"),
+     "p2 x : exp=13, act=13 - pass\np2 y : exp=4, act=4 - pass\np1 x : exp=13, act=5 - Error")
+note(Q, 9, "p = new Projector(95);    // the constructor checks both limits -> exp=50, act=50 - pass",
+     [proj, tester("Projector", projBody + "\n" + proj_extra[3])],
+     "setLight(10) : exp=10, act=10 - pass\nsetLight(90) : exp=90, act=90 - pass\n"
+     "setLight(40) : exp=40, act=40 - pass\nsetLight(5) : exp=40, act=40 - pass\nextra : exp=50, act=50 - pass")
+note(Q, 10, "t.getMinute()                 // the copy -> exp=15, act=40 - Error",
+     with_gap(S[10], 2, "t.getMinute()"), "getOpens aliasing : exp=15, act=40 - Error")
+
+
 if __name__ == "__main__":
-    bad = 0
-    for n, (q, spec) in enumerate(Q, 1):
-        ok, detail = verify(q, spec)
-        print("Q%d %s %s\n%s" % (n, q["type"], "OK" if ok else "FAIL", detail), flush=True)
-        bad += not ok
-    data = {"level": "02", "topic": he("בדיקות אוטומטיות — קריאה וכתיבה של תוכנית בדיקות"),
-            "questionsHe": [to_json(q) for q, _ in Q]}
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    print("written", OUT, "failures:", bad)
+    bad = run_all(Q, OUT, "02", he("בדיקות אוטומטיות — קריאה וכתיבה של תוכנית בדיקות"))
     sys.exit(1 if bad else 0)
