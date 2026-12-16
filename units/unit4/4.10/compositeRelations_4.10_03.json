@@ -91,7 +91,7 @@
         },
         {
           "type": "code",
-          "text": "b1: Dana, 10:00, Lab 2\nb2: Omer, 10:00, Lab 2   // clash\n_room == other._room     // two objects: false"
+          "text": "b1: Dana, 10:00, Lab 2\nb2: Omer, 10:00, Lab 2   // clash\n_room == other._room     // two objects: b1.clashes(b2) false"
         }
       ]
     },
@@ -212,7 +212,7 @@
         },
         {
           "type": "code",
-          "text": "a: 10:00-15:00 in 09:00-17:00   // true\nb: 09:00-17:00 in 09:00-17:00   // equal edges: true\ne: 07:00-19:00                   // false"
+          "text": "a: 10:00-15:00 in 09:00-17:00   // true\nb: 09:00-17:00 in 09:00-17:00   // equal edges: true\ne: 07:00-19:00                   // false\nstartOk || endOk                 // prints c true, d true"
         }
       ]
     },
@@ -667,7 +667,7 @@
         },
         {
           "type": "code",
-          "text": "earliest(r4, r1, r3):\nfirst = Kids 10:00\nSprint 09:00 -> first\nMarathon 07:15 -> first"
+          "text": "earliest(r4, r1, r3):\nfirst = Kids 10:00\nSprint 09:00 -> first\nMarathon 07:15 -> first\nc.before(b)   // earliest(r3, r4, r1): Sprint"
         }
       ]
     },
@@ -773,7 +773,7 @@
         },
         {
           "type": "code",
-          "text": "19:00 vs 19:00   // neither is before\nround 3 vs 4     // not equal"
+          "text": "19:00 vs 19:00   // neither is before\nround 3 vs 4     // not equal\nround 3 and 3    // prints m1 equals m2 true"
         }
       ]
     },
@@ -1333,7 +1333,7 @@
         },
         {
           "type": "code",
-          "text": "p2.between(p1, p3):  09:00 < 10:00 < 11:00   // true\np2.between(p3, p1):  11:00 is not before 10:00"
+          "text": "p2.between(p1, p3):  09:00 < 10:00 < 11:00   // true\np2.between(p3, p1):  11:00 is not before 10:00\nafterA || beforeB    // prints p4 true, p1 true"
         }
       ]
     }

@@ -25,7 +25,7 @@
         },
         {
           "type": "code",
-          "text": "math.before(art)    // art is a Lesson\nother._start        // a Lesson has _start"
+          "text": "math.before(art)    // art is a Lesson\nother._start        // a Lesson has _start\nbefore(PeriodStart other)  // math.before(art): compile error"
         }
       ]
     },
@@ -63,7 +63,7 @@
         },
         {
           "type": "code",
-          "text": "_seats == other._seats         // int\n_start.equals(other._start)    // ClockTime\n_start == other._start         // addresses: false"
+          "text": "_seats == other._seats         // int\n_start.equals(other._start)    // ClockTime\n_start == other._start         // addresses: equal recitals give false"
         }
       ]
     },
@@ -410,7 +410,7 @@
         },
         {
           "type": "code",
-          "text": "h1.longer(h3)   // 12 > 12 is false\n_km >= other._km  // would give true"
+          "text": "h1.longer(h3)     // 12 > 12 is false\n_km >= other._km  // prints h1 longer h3 true"
         }
       ]
     },
@@ -891,7 +891,7 @@
         },
         {
           "type": "code",
-          "text": "_start.before(other._start)   // CallTime.before\nr2.after(r1)  // r1.before(r2)"
+          "text": "_start.before(other._start)   // CallTime.before\nr2.after(r1)  // r1.before(r2)\nthis.before(other)  // prints r2 after r1 false"
         }
       ]
     }

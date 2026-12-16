@@ -170,7 +170,7 @@
         },
         {
           "type": "code",
-          "text": "t1.shorter(t3)   // t3.longer(t1): 3 > 3 is false\n!t1.longer(t3)   // true - wrong"
+          "text": "t1.shorter(t3)   // t3.longer(t1): 3 > 3 is false\n!longer(other)   // prints t1 shorter t3 true"
         }
       ]
     },
@@ -917,7 +917,7 @@
         },
         {
           "type": "code",
-          "text": "p3.after(p1)    // p1.before(p3): false\n!p3.before(p1)  // true - wrong"
+          "text": "p3.after(p1)    // p1.before(p3): false\n!before(other)  // prints p3 after p1 true"
         }
       ]
     },
@@ -1035,7 +1035,7 @@
         },
         {
           "type": "code",
-          "text": "p2.setStart(new PicnicTime(12, 0))   // p2 = 12:00\np1.setStart(new PicnicTime(13, 30))  // equal, but p1 = 13:30"
+          "text": "p2.setStart(new PicnicTime(12, 0))   // p2 = 12:00\np1.setStart(new PicnicTime(13, 30))  // prints p1 Yarkon at 13:30"
         }
       ]
     },
@@ -1335,7 +1335,7 @@
         },
         {
           "type": "code",
-          "text": "w1: in 08:00, out 16:00\nw4: in 16:00, out 08:00   // crossed: equal - wrong"
+          "text": "w1: in 08:00, out 16:00\nw4: in 16:00, out 08:00\n_in.equals(other._out)    // crossed: w1 w2 false, w1 w4 true"
         }
       ]
     }
