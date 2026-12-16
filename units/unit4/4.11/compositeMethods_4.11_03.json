@@ -37,6 +37,10 @@
         {
           "type": "code",
           "text": "a: 09:00 - 10:00\nb: 09:00 - 09:30\na.overlap(b)    // false, but they overlap"
+        },
+        {
+          "type": "code",
+          "text": "a: 09:00 - 10:00, b: 10:00 - 10:30    // false, and that is correct: they only touch"
         }
       ]
     },
@@ -427,6 +431,10 @@
         {
           "type": "code",
           "text": "_start.before(s.getEndTime()) && s._start.before(getEndTime())\na b: 09:00 before 09:30 && 09:00 before 10:00 -> true"
+        },
+        {
+          "type": "code",
+          "text": "startsBeforeEnd || endsAfterStart    // true also without overlap\n// output: a b: true\n// output: a c: true\n// output: c a: true\n// output: d a: true\n// output: e a: true"
         }
       ]
     },
@@ -466,6 +474,10 @@
         {
           "type": "code",
           "text": "b a: 10:45 to 09:00 = 105\nfix: diff = s.getEndTime().difference(_start);    // 09:40 to 10:00 = 20"
+        },
+        {
+          "type": "code",
+          "text": "diff = s._start.difference(getEndTime());    // correct: a b prints 20"
         }
       ]
     },
@@ -544,6 +556,10 @@
         {
           "type": "code",
           "text": "a: 08:00 - 09:00\nb: 08:30 - 09:30\nc: 10:00 - 10:30"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(a.difference(c));    // a ends at 09:00\n// output: false\n// output: 60"
         }
       ]
     },
@@ -666,6 +682,10 @@
         {
           "type": "code",
           "text": "!s._start.before(_start) && !getEndTime().before(s.getEndTime())\nlast: 12:00 before 12:00 -> false, so true"
+        },
+        {
+          "type": "code",
+          "text": "!getEndTime().before(s._start)    // checks only that s starts before the end\n// output: in: true\n// output: first: true\n// output: last: true\n// output: early: false\n// output: late: true\n// output: big: false"
         }
       ]
     },
@@ -1071,6 +1091,10 @@
         {
           "type": "code",
           "text": "end = getEndTime();           // 14:35\nnew Shift(\"evening\", 14, 35, 420)    // 14:35 - 21:35"
+        },
+        {
+          "type": "code",
+          "text": "new Shift(title, end.getHour(), minute, _length)    // the length of this shift\n// output: morning 06:45 - 14:35\n// output: evening 14:35 - 22:25"
         }
       ]
     },
@@ -1188,6 +1212,10 @@
         {
           "type": "code",
           "text": "_start.difference(_end)    // 08:00 to 09:30 = 90\n_start.before(other._end) && other._start.before(_end)"
+        },
+        {
+          "type": "code",
+          "text": "other._start.before(other._end)    // always true\n// output: math: 90\n// output: math art: true\n// output: art math: true\n// output: math gym: true\n// output: gym math: false"
         }
       ]
     },
@@ -1227,6 +1255,10 @@
         {
           "type": "code",
           "text": "a: 09:00 - 10:00    // its own time\nb: 09:30 - 10:00    // _start is t"
+        },
+        {
+          "type": "code",
+          "text": "_start = new HourMin(start.getHour(), start.getMinute());    // with a copy, b does not move\n// output: false\n// output: b 09:00 - 09:30\n// output: false\n// output: false"
         }
       ]
     },
@@ -1265,6 +1297,10 @@
         {
           "type": "code",
           "text": "x: 09:00 - 12:00    // touches a and b -> true\nz: 07:00 - 07:30    // before a -> false"
+        },
+        {
+          "type": "code",
+          "text": "a.getEndTime().before(_start) && ...    // x touches a, so false\n// output: false true false false"
         }
       ]
     }

@@ -37,6 +37,10 @@
         {
           "type": "code",
           "text": "return _start.getNext(_length);"
+        },
+        {
+          "type": "code",
+          "text": "difference(TimeTick t)    // returns minutes between two times, not a new TimeTick"
         }
       ]
     },
@@ -76,6 +80,10 @@
         {
           "type": "code",
           "text": "19:30 + 150 min = 19:30 + 2 h 30 min = 22:00"
+        },
+        {
+          "type": "code",
+          "text": "19:30 + 1 h 50 min = 21:20    // wrong: 150 min = 2 h 30 min"
         }
       ]
     },
@@ -115,6 +123,10 @@
         {
           "type": "code",
           "text": "s.getEndTime()    // a new object: 10:25\n_start            // still 08:45"
+        },
+        {
+          "type": "code",
+          "text": "Biology at 10:25    // wrong: getNext does not move _start"
         }
       ]
     },
@@ -154,6 +166,10 @@
         {
           "type": "code",
           "text": "m._start    // error: _start has private access in Interview"
+        },
+        {
+          "type": "code",
+          "text": "int h = m.getEndTime().getHour();    // compiles: getHour is public"
         }
       ]
     },
@@ -301,6 +317,10 @@
         {
           "type": "code",
           "text": "public MinuteMark getEndTime()\npublic boolean overlap(BalletShow r)\npublic int difference(BalletShow r)"
+        },
+        {
+          "type": "code",
+          "text": "public double difference(BalletShow r)    // the int is widened\n// output: end 10:50\n// output: overlap false\n// output: gap 40.0"
         }
       ],
       "code": null
@@ -626,6 +646,10 @@
         {
           "type": "code",
           "text": "new RadioShow(\"AI tools\", 16, 40, 35)\n_start.getNext(_length)    // 16:40 + 35 = 17:15\nw.getEndTime()"
+        },
+        {
+          "type": "code",
+          "text": "return _start.getNext();    // one minute later, not _length minutes\n// output: end 16:41"
         }
       ],
       "code": null
@@ -941,6 +965,10 @@
         {
           "type": "code",
           "text": "from = _start.toString();         // 07:30\nto = getEndTime().toString();     // 11:15\n_title                            // sailing"
+        },
+        {
+          "type": "code",
+          "text": "String to = \"\" + _length;    // the length, not the end time\n// output: sailing 07:30 - 225"
         }
       ],
       "code": null
@@ -981,6 +1009,10 @@
         {
           "type": "code",
           "text": "a: 09:10 - 10:30\nb: 11:00 - 11:45    // after a ends\nc: 10:00 - 11:00    // starts inside a"
+        },
+        {
+          "type": "code",
+          "text": "a and c: false    // wrong: c starts at 10:00, before a ends at 10:30"
         }
       ]
     },
@@ -1020,6 +1052,10 @@
         {
           "type": "code",
           "text": "t1: 09:00 - 09:50\nt2: 10:30 - 11:30\ngap: 09:50 to 10:30 = 40"
+        },
+        {
+          "type": "code",
+          "text": "09:00 to 10:30 = 90    // wrong: measured between the two starts"
         }
       ]
     },

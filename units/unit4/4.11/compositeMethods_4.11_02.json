@@ -38,6 +38,10 @@
         {
           "type": "code",
           "text": "a: 12:00 - 15:00\nb: 13:00 - 13:30    // inside a"
+        },
+        {
+          "type": "code",
+          "text": "a overlap b: false    // wrong: b starts after a starts and before a ends"
         }
       ]
     },
@@ -77,6 +81,10 @@
         {
           "type": "code",
           "text": "a: 18:00 - 19:30\nb: 19:30 - 20:30\ngap: 19:30 to 19:30 = 0"
+        },
+        {
+          "type": "code",
+          "text": "overlap true    // wrong: before is strict, 19:30 is not before 19:30"
         }
       ]
     },
@@ -606,6 +614,10 @@
         {
           "type": "code",
           "text": "first:  _start.before(r.getEndTime())    // this starts before r ends\nsecond: r._start.after(_start)           // r starts after this starts\n        r._start.before(getEndTime())    // and before this ends"
+        },
+        {
+          "type": "code",
+          "text": "_start.before(getEndTime())    // always true: compares this with itself\n// output: a b: true\n// output: b a: true\n// output: c a: true\n// output: a c: false\n// output: d a: true"
         }
       ]
     },
@@ -738,6 +750,10 @@
         {
           "type": "code",
           "text": "getEndTime().before(c._start)\na d: 08:30 before 08:30 -> false"
+        },
+        {
+          "type": "code",
+          "text": "_start.before(c._start)    // starts before c, not ends before c\n// output: a b: true\n// output: a c: true\n// output: a d: true\n// output: b a: false"
         }
       ]
     },
@@ -1005,6 +1021,10 @@
         {
           "type": "code",
           "text": "a b: a.end 09:40 to b.start 10:00 = 20\nb a: a.end 09:40 to b.start 10:00 = 20"
+        },
+        {
+          "type": "code",
+          "text": "diff = _start.difference(f._start);    // from start to start\n// output: a b: 60\n// output: b a: 20\n// output: a c: 0"
         }
       ]
     },
@@ -1540,6 +1560,10 @@
         {
           "type": "code",
           "text": "a b: overlap false, before true -> 13:00 to 13:00 = 0\ngetEndTime().before(w._start)    // false for a b"
+        },
+        {
+          "type": "code",
+          "text": "getEndTime().before(w._start)    // false when they touch\n// output: a b: 90\n// output: a c: 60\n// output: c a: 60\n// output: a d: 0"
         }
       ]
     }
