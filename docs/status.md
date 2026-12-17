@@ -53,7 +53,7 @@
 - **המיקום בגיט לפרסום ייקבע בסוף**, כשהכול מוכן — כדי לקבל קישור לאתר הקורס. עד אז הדפים נשארים
   בתיקיות הפרקים.
 
-**אחרי שהכלי ידווח:** שיחת הניהול כותבת את `instructions/translation.md`.
+**התהליך המלא מתועד ב-`instructions/translation.md`** (17.12).
 
 **בוצע (17.12.2026):**
 - המילון הושלם ואושר על ידי המורה (`translate-he-ar` קומיט 6b2beb2, 436/436 מאושרים).
@@ -103,7 +103,7 @@
 | 4 | חומר יחידה 3 ל-`units/unit3/` | ✅ |
 | 5 | `CLAUDE.md` | ✅ |
 | 6 | פתיחת שיחת הכלים | ✅ ההודעה ב-`docs/opening_messages.md` |
-| 7 | הוראות כלליות | ✅ `common`, `closed_questions`, `writing_exercises`, `unit_shared_template` · ⏳ `translation.md` — אחרי `build_quiz.py` |
+| 7 | הוראות כלליות | ✅ `common`, `closed_questions`, `writing_exercises`, `unit_shared_template` · ✅ `translation.md` (17.12) |
 | 8 | יחידה 4: מצגות, `unit4_shared.md`, הודעת פתיחה לשיחת הבקרה | ✅ |
 | 9 | `HANDOFF.md` לארכיון | ⏳ בסוף ההקמה |
 
