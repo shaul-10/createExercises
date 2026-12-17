@@ -1,0 +1,894 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "فحص الصلاحية في العملية البنائية",
+      "text": "ما ستكون مخرجات البرنامج التالي?",
+      "code": [
+        "public class Thermostat {\n    public static final int MIN_TEMP = 10;\n    public static final int MAX_TEMP = 30;\n    public static final int DEF_TEMP = 20;\n    private int _temp;\n\n    public Thermostat(int temp) {\n        if (MIN_TEMP <= temp && temp <= MAX_TEMP) {\n            _temp = temp;\n        } else {\n            _temp = DEF_TEMP;\n        }\n    }\n\n    public String toString() {\n        return \"temp \" + _temp;\n    }\n}",
+        "public class ThermostatUser {\n    public static void main(String [] args) {\n        Thermostat t1 = new Thermostat(35);\n        Thermostat t2 = new Thermostat(22);\n        System.out.println(t1);\n        System.out.println(t2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "temp 20\ntemp 22"
+        },
+        {
+          "type": "code",
+          "text": "temp 35\ntemp 22"
+        },
+        {
+          "type": "code",
+          "text": "temp 30\ntemp 22"
+        },
+        {
+          "type": "code",
+          "text": "temp 0\ntemp 22"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "القيمة المطلوبة 35 أكبر من MAX_TEMP، لذلك لا تقبلها العملية البنائية وتُجري تعويضًا بالقيمة الافتراضية DEF_TEMP. القيمة المطلوبة 22 صالحة، وتُجري العملية البنائية تعويضها للصفة."
+        },
+        {
+          "type": "code",
+          "text": "new Thermostat(35)   // 35 > MAX_TEMP -> _temp = DEF_TEMP (20)\nnew Thermostat(22)   // valid   -> _temp = 22"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عملية بنائية بدون ‏else",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Elevator {\n    public static final int MAX_FLOOR = 40;\n    public static final int MAX_PEOPLE = 12;\n    private int _floor;\n    private int _people;\n\n    public Elevator(int floor, int people) {\n        if (0 <= floor && floor <= MAX_FLOOR) {\n            _floor = floor;\n        }\n        if (0 <= people && people <= MAX_PEOPLE) {\n            _people = people;\n        }\n    }\n\n    public String toString() {\n        return \"floor \" + _floor + \", people \" + _people;\n    }\n}",
+        "public class ElevatorUser {\n    public static void main(String [] args) {\n        Elevator e = new Elevator(-2, 5);\n        System.out.println(e);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "floor 0, people 5"
+        },
+        {
+          "type": "code",
+          "text": "floor -2, people 5"
+        },
+        {
+          "type": "code",
+          "text": "floor 40, people 5"
+        },
+        "لا توجد مخرجات — البرنامج لا يتم ترجمته"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "القيمة ناقص 2 لم تجتز الفحص، لذلك لم يُجرَ تعويض للصفة ‏‎_floor. الصفة من نوع ‏int التي لم تحصل على قيمة تبقى 0."
+        },
+        {
+          "type": "code",
+          "text": "_floor    // no assignment -> 0 (default value of int)\n_people   // 5"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "الوصول إلى صفة خاصة",
+      "text": "أيّ من الأسطر التالية سيؤدي إلى خطأ في الترجمة إذا كُتب بدلًا من التعليق ‏new line here?",
+      "code": [
+        "public class Kettle {\n    public static final double MIN_LITERS = 0.5;\n    public static final double MAX_LITERS = 2.0;\n    public static final double DEF_LITERS = 1.0;\n    private double _liters;\n\n    public Kettle(double liters) {\n        if (MIN_LITERS <= liters && liters <= MAX_LITERS) {\n            _liters = liters;\n        } else {\n            _liters = DEF_LITERS;\n        }\n    }\n\n    public double getLiters() {\n        return _liters;\n    }\n\n    public String toString() {\n        return \"kettle \" + _liters + \" L\";\n    }\n}",
+        "public class KettleUser {\n    public static void main(String [] args) {\n        Kettle k = new Kettle(1.7);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "System.out.println(k._liters);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(k.getLiters());"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(k);"
+        },
+        {
+          "type": "code",
+          "text": "Kettle k2 = new Kettle(3.5);"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الصفة ‎_liters مُعرّفة على أنها private، ولذلك لا يمكن الوصول إليها من شفرة كُتبت خارج الفئة. يحصل المستخدم على قيمتها بواسطة ‎getLiters()‎."
+        },
+        {
+          "type": "code",
+          "text": "k._liters   // error: _liters has private access in Kettle"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تعريف ثابت",
+      "text": "في الخيمة Tent يمكن أن ينام بحد أقصى 6 أشخاص.\nأي سطر يعرّف هذا العدد كثابت للفئة، وفقًا للاتفاقيات التي تعلمناها?",
+      "code": null,
+      "options": [
+        {
+          "type": "code",
+          "text": "public static final int MAX_GUESTS = 6;"
+        },
+        {
+          "type": "code",
+          "text": "public static final int SIX = 6;"
+        },
+        {
+          "type": "code",
+          "text": "public static int MAX_GUESTS = 6;"
+        },
+        {
+          "type": "code",
+          "text": "public static final int maxGuests = 6;"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تحدد final أن القيمة لن تتغير أثناء التشغيل. يُكتب اسم الثابت بأحرف كبيرة، ويدل على وظيفته (العدد الأقصى للضيوف) وليس على قيمته."
+        },
+        {
+          "type": "code",
+          "text": "SIX          // tells the value, not the role\nstatic int   // not final: the value can change\nmaxGuests    // a constant is written in capital letters"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عملية setter تتجاهل الطلب",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Aquarium {\n    public static final int MAX_FISH = 50;\n    public static final int DEF_FISH = 10;\n    private int _fish;\n\n    public Aquarium(int fish) {\n        if (0 <= fish && fish <= MAX_FISH) {\n            _fish = fish;\n        } else {\n            _fish = DEF_FISH;\n        }\n    }\n\n    public int getFish() {\n        return _fish;\n    }\n\n    public void setFish(int fish) {\n        if (0 <= fish && fish <= MAX_FISH) {\n            _fish = fish;\n        }\n    }\n}",
+        "public class AquariumUser {\n    public static void main(String [] args) {\n        Aquarium a = new Aquarium(12);\n        a.setFish(30);\n        a.setFish(-4);\n        System.out.println(\"fish \" + a.getFish());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "fish 30"
+        },
+        {
+          "type": "code",
+          "text": "fish -4"
+        },
+        {
+          "type": "code",
+          "text": "fish 12"
+        },
+        {
+          "type": "code",
+          "text": "fish 10"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تقبل العملية setFish القيمة 30 لأنها ضمن النطاق. أما الطلب بالقيمة سالب 4 فترفضه، والطلب المرفوض لا يغيّر الكائن."
+        },
+        {
+          "type": "code",
+          "text": "a.setFish(30);   // valid   -> _fish = 30\na.setFish(-4);   // invalid -> no change"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "نوع القيمة لعملية ‏getter",
+      "text": "أكملوا أنواع القيم المُعادة بحيث يُترجم البرنامج ويطبع المخرجات:",
+      "output": "Ocean 22.5 true",
+      "codeLines": [
+        "public class Kayak {",
+        "    public static final double MIN_WEIGHT = 10.0;",
+        "    public static final double MAX_WEIGHT = 40.0;",
+        "    public static final double DEF_WEIGHT = 25.0;",
+        "    private String _model;",
+        "    private double _weight;",
+        "    private boolean _forTwo;",
+        "",
+        "    public Kayak(String model, double weight, boolean forTwo) {",
+        "        _model = model;",
+        "        if (MIN_WEIGHT <= weight && weight <= MAX_WEIGHT) {",
+        "            _weight = weight;",
+        "        } else {",
+        "            _weight = DEF_WEIGHT;",
+        "        }",
+        "        _forTwo = forTwo;",
+        "    }",
+        "",
+        "    public [[1]] getModel() {",
+        "        return _model;",
+        "    }",
+        "",
+        "    public [[2]] getWeight() {",
+        "        return _weight;",
+        "    }",
+        "",
+        "    public [[3]] getForTwo() {",
+        "        return _forTwo;",
+        "    }",
+        "}",
+        "---",
+        "public class KayakUser {",
+        "    public static void main(String [] args) {",
+        "        Kayak k = new Kayak(\"Ocean\", 22.5, true);",
+        "        System.out.println(k.getModel() + \" \" + k.getWeight() + \" \" + k.getForTwo());",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "String",
+            "char",
+            "int",
+            "void"
+          ],
+          "answer": "String"
+        },
+        {
+          "id": 2,
+          "options": [
+            "double",
+            "int",
+            "String",
+            "void"
+          ],
+          "answer": "double"
+        },
+        {
+          "id": 3,
+          "options": [
+            "boolean",
+            "String",
+            "int",
+            "void"
+          ],
+          "answer": "boolean"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُعيد عملية ‏getter قيمة الصفة، ولذلك فإن نوع القيمة المُعادة منها يطابق نوع الصفة. لا تستقبل العملية برامترات."
+        },
+        {
+          "type": "code",
+          "text": "private double _weight;   ->   public double getWeight()\nprivate boolean _forTwo;  ->   public boolean getForTwo()"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "تعريف ‏setter واستدعاؤه",
+      "text": "أكملوا الفئة والبرنامج بحيث يتم تجميعهما ويطبعا المخرجات:",
+      "output": "before 50\nafter 80",
+      "codeLines": [
+        {
+          "before": "public class Drone {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_ALTITUDE = 120;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_ALTITUDE = 50;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _altitude;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Drone(int altitude) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (0 <= altitude && altitude <= MAX_ALTITUDE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _altitude = altitude;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _altitude = DEF_ALTITUDE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getAltitude() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _altitude;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    ",
+          "blank": {
+            "options": [
+              "public void setAltitude(int altitude) {",
+              "public int setAltitude(int altitude) {",
+              "public void setAltitude() {",
+              "public void setAltitude(double altitude) {"
+            ],
+            "answer": "public void setAltitude(int altitude) {"
+          },
+          "after": ""
+        },
+        {
+          "before": "        if (0 <= altitude && altitude <= MAX_ALTITUDE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _altitude = altitude;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class DroneUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Drone d = new Drone(50);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"before \" + d.getAltitude());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "d.setAltitude(80);",
+              "d.setAltitude(800);",
+              "d._altitude = 80;",
+              "setAltitude(80);"
+            ],
+            "answer": "d.setAltitude(80);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"after \" + d.getAltitude());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "لا تعيد عملية ‏setter قيمة، ولذلك يكون نوعها ‏void، وهي تستقبل الطلب كبرامتر. يستدعيها المستخدم عبر الكائن، لأنه لا يملك وصولًا إلى الصفة الخاصة."
+        },
+        {
+          "type": "code",
+          "text": "d.setAltitude(800);   // invalid -> still 50\nd._altitude = 80;     // error: private access"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "ثابت القيمة الافتراضية",
+      "text": "أكملوا الفئة بحيث يُترجم البرنامج ويطبع المخرجات:",
+      "output": "oven 180\noven 50",
+      "codeLines": [
+        {
+          "before": "public class Oven {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_TEMP = 50;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_TEMP = 250;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    ",
+          "blank": {
+            "options": [
+              "public static final int DEF_TEMP = 180;",
+              "public static final int DEF_TEMP = 250;",
+              "public static final int DEF_TEMP;",
+              "public static final DEF_TEMP = 180;"
+            ],
+            "answer": "public static final int DEF_TEMP = 180;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    private int _temp;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Oven(int temp) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (MIN_TEMP <= temp && temp <= MAX_TEMP) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _temp = temp;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            ",
+          "blank": {
+            "options": [
+              "_temp = DEF_TEMP;",
+              "_temp = MAX_TEMP;",
+              "DEF_TEMP = temp;",
+              "_temp = temp;"
+            ],
+            "answer": "_temp = DEF_TEMP;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"oven \" + _temp;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class OvenUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Oven o1 = new Oven(300);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Oven o2 = new Oven(50);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(o1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(o2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يتلقى الثابت قيمة مرة واحدة، عند تعريفه، ولا يمكن تغييرها لاحقًا. عند طلب غير صالح، تعيّن العملية البنائية القيمة الافتراضية للصفة."
+        },
+        {
+          "type": "code",
+          "text": "new Oven(300)   // invalid -> _temp = DEF_TEMP (180)\nnew Oven(50)    // valid: MIN_TEMP <= 50"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عملية بنائية ذات قيمة افتراضية",
+      "text": "للدراجة من 1 إلى 30 ترسًا. أكملوا العملية البنائية بحيث يطبع البرنامج المخرجات:",
+      "output": "red bike, 21 gears\nblue bike, 7 gears",
+      "codeLines": [
+        "public class Bicycle {",
+        "    public static final int MIN_GEARS = 1;",
+        "    public static final int MAX_GEARS = 30;",
+        "    public static final int DEF_GEARS = 7;",
+        "    private String _color;",
+        "    private int _gears;",
+        "",
+        "    public Bicycle(String color, int gears) {",
+        "        _color = color;",
+        "        if ([[1]]) {",
+        "            _gears = gears;",
+        "        } else {",
+        "            [[2]]",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _color + \" bike, \" + _gears + \" gears\";",
+        "    }",
+        "}",
+        "---",
+        "public class BicycleUser {",
+        "    public static void main(String [] args) {",
+        "        Bicycle b1 = new Bicycle(\"red\", 21);",
+        "        Bicycle b2 = new Bicycle(\"blue\", 45);",
+        "        System.out.println(b1);",
+        "        System.out.println(b2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "MIN_GEARS <= gears && gears <= MAX_GEARS",
+            "MIN_GEARS <= gears || gears <= MAX_GEARS",
+            "MIN_GEARS <= _gears && _gears <= MAX_GEARS",
+            "gears <= MIN_GEARS && gears >= MAX_GEARS"
+          ],
+          "answer": "MIN_GEARS <= gears && gears <= MAX_GEARS"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_gears = DEF_GEARS;",
+            "_gears = gears;",
+            "DEF_GEARS = gears;",
+            "gears = DEF_GEARS;"
+          ],
+          "answer": "_gears = DEF_GEARS;"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تتحقق العملية البنائية من الطلب، أي من البرامتر ‏gears، وليس من الصفة التي لا تزال قيمتها 0. في طلب غير صالح، تحصل الصفة على القيمة الافتراضية."
+        },
+        {
+          "type": "code",
+          "text": "new Bicycle(\"blue\", 45)   // 45 > MAX_GEARS -> _gears = DEF_GEARS\ngears = DEF_GEARS;        // changes the parameter, _gears stays 0"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "‏getter و-‏setter",
+      "text": "أكملوا الفئة بحيث يُصرَّف البرنامج ويطبع المخرجات:",
+      "output": "charge 75\ncharge 75",
+      "codeLines": [
+        {
+          "before": "public class Battery {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_CHARGE = 100;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_CHARGE = 50;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _charge;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Battery(int charge) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (0 <= charge && charge <= MAX_CHARGE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _charge = charge;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _charge = DEF_CHARGE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getCharge() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "return _charge;",
+              "return charge;",
+              "return \"_charge\";",
+              "System.out.println(_charge);"
+            ],
+            "answer": "return _charge;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setCharge(int charge) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (0 <= charge && charge <= MAX_CHARGE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            ",
+          "blank": {
+            "options": [
+              "_charge = charge;",
+              "charge = _charge;",
+              "_charge = MAX_CHARGE;",
+              "return charge;"
+            ],
+            "answer": "_charge = charge;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class BatteryUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Battery b = new Battery(40);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        b.setCharge(75);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"charge \" + b.getCharge());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        b.setCharge(130);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"charge \" + b.getCharge());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تعيد الـ getter الصفة، بينما تُجري الـ setter تعويضًا في الصفة بالقيمة المطلوبة فقط إذا كانت صالحة. تُرفض القيمة 130، ولا يتغير الكائن."
+        },
+        {
+          "type": "code",
+          "text": "b.setCharge(75);    // valid   -> _charge = 75\nb.setCharge(130);   // invalid -> no change\ncharge = _charge;   // changes the parameter only"
+        }
+      ]
+    }
+  ]
+}

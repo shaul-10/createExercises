@@ -1,0 +1,1690 @@
+{
+  "questionsAr": [
+    {
+      "type": "gapselect",
+      "topic": "فئة مركّبة وفقًا للمواصفات",
+      "text": "تمثّل الفئة ‏Shift وردية عمل: اسم العامل، وقت البداية وعدد الساعات. عدد الساعات الصالح هو بين 1 و12. في العملية البنائية، القيمة غير الصالحة تُعيَّن إلى 8، وفي الـ setter يتم تجاهلها. العملية البنائية الثانية تستدعي الأولى.\nأكملوا الفئة والبرنامج بحيث يطبع البرنامج المخرجات:",
+      "output": "Dana 07:30 for 8 h\nDana 07:30 for 12 h\nDana 07:30 for 12 h\nDana 07:30 for 1 h",
+      "codeLines": [
+        "public class WatchTime {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public WatchTime(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public WatchTime(WatchTime other) {",
+        "        _hour = other._hour;",
+        "        _minute = other._minute;",
+        "    }",
+        "",
+        "    public int getHour() {",
+        "        return _hour;",
+        "    }",
+        "",
+        "    public int getMinute() {",
+        "        return _minute;",
+        "    }",
+        "",
+        "    public void setHour(int hour) {",
+        "        _hour = hour;",
+        "    }",
+        "",
+        "    public void setMinute(int minute) {",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class Shift {",
+        "    public static final int MIN_HOURS = 1;",
+        "    public static final int MAX_HOURS = 12;",
+        "    public static final int DEF_HOURS = 8;",
+        "",
+        "    private String _worker;",
+        "    private WatchTime _start;",
+        "    private int _hours;",
+        "",
+        "    public Shift(String worker, int hour, int minute, int hours) {",
+        "        _worker = worker;",
+        "        _start = new WatchTime(hour, minute);",
+        "        _hours = DEF_HOURS;",
+        "        if (validHours(hours)) {",
+        "            _hours = hours;",
+        "        }",
+        "    }",
+        "",
+        "    public Shift(String worker, WatchTime start, int hours) {",
+        "        [[1]];",
+        "    }",
+        "",
+        "    public void setHours(int hours) {",
+        "        if ([[2]]) {",
+        "            _hours = hours;",
+        "        }",
+        "    }",
+        "",
+        "    private boolean validHours(int hours) {",
+        "        return [[3]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _worker + \" \" + _start + \" for \" + _hours + \" h\";",
+        "    }",
+        "}",
+        "---",
+        "public class ShiftUser {",
+        "    public static void main(String [] args) {",
+        "        WatchTime t = new WatchTime(7, 30);",
+        "        Shift s = new Shift(\"Dana\", t, 0);",
+        "        System.out.println(s);",
+        "        [[4]];",
+        "        System.out.println(s);",
+        "        s.setHours(13);",
+        "        System.out.println(s);",
+        "        s.setHours(1);",
+        "        System.out.println(s);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "this(worker, start.getHour(), start.getMinute(), hours)",
+            "this(worker, start.getMinute(), start.getHour(), hours)",
+            "this(worker, start, hours)",
+            "this(worker, start.getHour(), 0, hours)"
+          ],
+          "answer": "this(worker, start.getHour(), start.getMinute(), hours)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "validHours(hours)",
+            "validHours(_hours)",
+            "!validHours(hours)",
+            "hours >= MIN_HOURS"
+          ],
+          "answer": "validHours(hours)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "hours >= MIN_HOURS && hours <= MAX_HOURS",
+            "hours > MIN_HOURS && hours < MAX_HOURS",
+            "hours >= MIN_HOURS || hours <= MAX_HOURS",
+            "hours <= MAX_HOURS"
+          ],
+          "answer": "hours >= MIN_HOURS && hours <= MAX_HOURS"
+        },
+        {
+          "id": 4,
+          "options": [
+            "s.setHours(12)",
+            "s.setHours(13)",
+            "s.setHours(-12)",
+            "s.setHours(DEF_HOURS)"
+          ],
+          "answer": "s.setHours(12)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تمرّر العملية البنائية الثانية الساعة والدقيقة إلى العملية البنائية الأولى، وهناك تُستبدل القيمة 0 بـ 8. كلا الحدّين، 1 و12، صالحان، بينما 13 غير صالح."
+        },
+        {
+          "type": "code",
+          "text": "new Shift(\"Dana\", t, 0);    // DEF_HOURS = 8\ns.setHours(12);             // valid\ns.setHours(13);             // ignored"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تتبّع: ‏t.setHour‎ مقابل ‏t = new",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "public class WatchTime {\n    private int _hour;\n    private int _minute;\n\n    public WatchTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public WatchTime(WatchTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public void setMinute(int minute) {\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Shift {\n    public static final int MIN_HOURS = 1;\n    public static final int MAX_HOURS = 12;\n    public static final int DEF_HOURS = 8;\n\n    private String _worker;\n    private WatchTime _start;\n    private int _hours;\n\n    public Shift(String worker, int hour, int minute, int hours) {\n        _worker = worker;\n        _start = new WatchTime(hour, minute);\n        _hours = DEF_HOURS;\n        if (validHours(hours)) {\n            _hours = hours;\n        }\n    }\n\n    public Shift(String worker, WatchTime start, int hours) {\n        this(worker, start.getHour(), start.getMinute(), hours);\n    }\n\n    public void setStart(WatchTime start) {\n        _start = new WatchTime(start);\n    }\n\n    public void setHours(int hours) {\n        if (validHours(hours)) {\n            _hours = hours;\n        }\n    }\n\n    private boolean validHours(int hours) {\n        return hours >= MIN_HOURS && hours <= MAX_HOURS;\n    }\n\n    public String toString() {\n        return _worker + \" \" + _start + \" for \" + _hours + \" h\";\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        WatchTime t = new WatchTime(6, 0);\n        Shift s = new Shift(\"Omer\", t, 8);\n        t.setHour(7);\n        s.setStart(t);\n        t = new WatchTime(9, 15);\n        t.setMinute(45);\n        s.setHours(10);\n        s.setHours(15);\n        System.out.println(s);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Omer 07:00 for 10 h"
+        },
+        {
+          "type": "code",
+          "text": "Omer 06:00 for 10 h"
+        },
+        {
+          "type": "code",
+          "text": "Omer 09:45 for 10 h"
+        },
+        {
+          "type": "code",
+          "text": "Omer 07:00 for 15 h"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تحفظ عملية الـsetter نسخة من 07:00. بعد ذلك يشير المتغير t إلى كائن جديد، ولا تتأثر الوردية. الطلب 15 غير صالح."
+        },
+        {
+          "type": "code",
+          "text": "s.setStart(t);              // copy of 07:00\nt = new WatchTime(9, 15);   // t is a new object\ns.setHours(15);             // ignored"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "أي فحص يكشف الخطأ",
+      "text": "توجد مشكلة في العملية ‏setHours. أي سطر، إذا كُتب بدل التعليق ‏new test here، سيطبع مخرجات مختلفة عن مخرجات فئة سليمة?",
+      "code": [
+        "public class WatchTime {\n    private int _hour;\n    private int _minute;\n\n    public WatchTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public WatchTime(WatchTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public void setMinute(int minute) {\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Shift {\n    public static final int MIN_HOURS = 1;\n    public static final int MAX_HOURS = 12;\n    public static final int DEF_HOURS = 8;\n\n    private String _worker;\n    private WatchTime _start;\n    private int _hours;\n\n    public Shift(String worker, int hour, int minute, int hours) {\n        _worker = worker;\n        _start = new WatchTime(hour, minute);\n        _hours = DEF_HOURS;\n        if (validHours(hours)) {\n            _hours = hours;\n        }\n    }\n\n    public void setHours(int hours) {\n        if (hours > MIN_HOURS && hours <= MAX_HOURS) {\n            _hours = hours;\n        }\n    }\n\n    private boolean validHours(int hours) {\n        return hours >= MIN_HOURS && hours <= MAX_HOURS;\n    }\n\n    public String toString() {\n        return _worker + \" \" + _start + \" for \" + _hours + \" h\";\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        Shift s = new Shift(\"Dana\", 7, 30, 6);\n        // new test here\n        System.out.println(s);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "s.setHours(1);"
+        },
+        {
+          "type": "code",
+          "text": "s.setHours(12);"
+        },
+        {
+          "type": "code",
+          "text": "s.setHours(13);"
+        },
+        {
+          "type": "code",
+          "text": "s.setHours(0);"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الشرط ‏hours > MIN_HOURS‎ يرفض العدد 1، وهو قيمة صالحة. فحص الحد الأدنى فقط يكشف الخطأ."
+        },
+        {
+          "type": "code",
+          "text": "s.setHours(1);    // buggy: 6 h, correct: 1 h"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "إدخال باستخدام ‏Scanner",
+      "text": "يقرأ البرنامج المدخلات ‏8 45 6. أكملوه بحيث يطبع المخرجات:",
+      "output": "Noa 08:45 for 6 h\nNoa 08:45 for 9 h",
+      "codeLines": [
+        {
+          "before": "public class WatchTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public WatchTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public WatchTime(WatchTime other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = other._hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setHour(int hour) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMinute(int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Shift {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_HOURS = 1;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_HOURS = 12;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOURS = 8;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _worker;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private WatchTime _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Shift(String worker, int hour, int minute, int hours) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _worker = worker;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new WatchTime(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hours = DEF_HOURS;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (validHours(hours)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hours = hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Shift(String worker, WatchTime start, int hours) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        this(worker, start.getHour(), start.getMinute(), hours);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setHours(int hours) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (validHours(hours)) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hours = hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private boolean validHours(int hours) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return hours >= MIN_HOURS && hours <= MAX_HOURS;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _worker + \" \" + _start + \" for \" + _hours + \" h\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "import java.util.Scanner;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class ShiftUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Scanner in = new Scanner(System.in);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int hour = in.nextInt();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int minute = in.nextInt();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int hours = in.nextInt();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        WatchTime start = new WatchTime(",
+          "blank": {
+            "options": [
+              "hour, minute",
+              "minute, hour",
+              "hour, hours",
+              "hours, minute"
+            ],
+            "answer": "hour, minute"
+          },
+          "after": ");"
+        },
+        {
+          "before": "        Shift s = new Shift(\"Noa\", ",
+          "blank": {
+            "options": [
+              "start, hours",
+              "start, hour",
+              "hours, start",
+              "start, minute"
+            ],
+            "answer": "start, hours"
+          },
+          "after": ");"
+        },
+        {
+          "before": "        System.out.println(s);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "s.setHours(hours + 3);",
+              "s.setHours(hours * 3);",
+              "s.setHours(hours - 6);",
+              "s.setHours(hour + hours);"
+            ],
+            "answer": "s.setHours(hours + 3);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُقرأ المدخلات بالترتيب: الساعة 8، الدقيقة 45 وعدد الساعات 6. الطلب ‏6 + 3‎ صالح، أما الطلبات الأخرى فأكبر من 12 أو أصغر من 1."
+        },
+        {
+          "type": "code",
+          "text": "new WatchTime(8, 45);    // 08:45\ns.setHours(9);           // valid"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "مخطط ذاكرة مع عناوين",
+      "text": "افترضوا أن كل كائن جديد من النوع ‏WatchTime يحصل على العنوان التالي في القائمة، وفقًا لترتيب إنشائه: 45821، 32516، 29647، 42775.\nأي عنوان محفوظ في الصفة ‏‎_start للكائن ‏s في نهاية البرنامج?",
+      "code": [
+        "public class WatchTime {\n    private int _hour;\n    private int _minute;\n\n    public WatchTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public WatchTime(WatchTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public void setMinute(int minute) {\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Shift {\n    public static final int MIN_HOURS = 1;\n    public static final int MAX_HOURS = 12;\n    public static final int DEF_HOURS = 8;\n\n    private String _worker;\n    private WatchTime _start;\n    private int _hours;\n\n    public Shift(String worker, int hour, int minute, int hours) {\n        _worker = worker;\n        _start = new WatchTime(hour, minute);\n        _hours = DEF_HOURS;\n        if (validHours(hours)) {\n            _hours = hours;\n        }\n    }\n\n    public Shift(String worker, WatchTime start, int hours) {\n        this(worker, start.getHour(), start.getMinute(), hours);\n    }\n\n    public void setStart(WatchTime start) {\n        _start = new WatchTime(start);\n    }\n\n    private boolean validHours(int hours) {\n        return hours >= MIN_HOURS && hours <= MAX_HOURS;\n    }\n\n    public String toString() {\n        return _worker + \" \" + _start + \" for \" + _hours + \" h\";\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        WatchTime t = new WatchTime(6, 15);\n        Shift s = new Shift(\"Lior\", t, 6);\n        s.setStart(t);\n        t = new WatchTime(8, 0);\n    }\n}"
+      ],
+      "options": [
+        "29647",
+        "32516",
+        "45821",
+        "42775"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الكائن الأول هو ‏t. العملية البنائية تنشئ الكائن الثاني، وعملية الـsetter تنشئ الكائن الثالث وتحفظه، أما الكائن الرابع فيخص ‏t فقط."
+        },
+        {
+          "type": "code",
+          "text": "new WatchTime(6, 15)       // 45821, t\nnew WatchTime(hour, minute) // 32516, constructor\nnew WatchTime(start)       // 29647, setStart\nnew WatchTime(8, 0)        // 42775, t"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "صلاحية تعتمد على صفة أخرى",
+      "text": "في المساق يوجد عدد أدنى وأقصى من المشاركين. لا يمكن أن يكون الحد الأدنى أكبر من الحد الأقصى، ولا يمكن أن يكون الحد الأقصى أصغر من الحد الأدنى أو أكبر من 60. أكملوا الفئة والبرنامج بحيث يطبع البرنامج المخرجات:",
+      "output": "Java 40-40\nJava 40-40\nJava 20-20\nJava 20-20",
+      "codeLines": [
+        "public class Course {",
+        "    public static final int MIN_SIZE = 1;",
+        "    public static final int MAX_SIZE = 60;",
+        "",
+        "    private String _name;",
+        "    private int _minSize;",
+        "    private int _maxSize;",
+        "",
+        "    public Course(String name) {",
+        "        _name = name;",
+        "        _minSize = 10;",
+        "        _maxSize = 30;",
+        "    }",
+        "",
+        "    public void setMin(int min) {",
+        "        if ([[1]]) {",
+        "            _minSize = min;",
+        "        }",
+        "    }",
+        "",
+        "    public void setMax(int max) {",
+        "        if ([[2]]) {",
+        "            _maxSize = max;",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \" \" + _minSize + \"-\" + _maxSize;",
+        "    }",
+        "}",
+        "---",
+        "public class CourseUser {",
+        "    public static void main(String [] args) {",
+        "        Course c = new Course(\"Java\");",
+        "        [[3]];",
+        "        [[4]];",
+        "        System.out.println(c);",
+        "        c.setMax(35);",
+        "        System.out.println(c);",
+        "        c.setMin(20);",
+        "        c.setMax(20);",
+        "        System.out.println(c);",
+        "        c.setMin(50);",
+        "        System.out.println(c);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "min >= MIN_SIZE && min <= _maxSize",
+            "min >= MIN_SIZE && min <= MAX_SIZE",
+            "min >= MIN_SIZE && min <= _minSize",
+            "min >= MIN_SIZE && min < _maxSize"
+          ],
+          "answer": "min >= MIN_SIZE && min <= _maxSize"
+        },
+        {
+          "id": 2,
+          "options": [
+            "max >= _minSize && max <= MAX_SIZE",
+            "max >= MIN_SIZE && max <= MAX_SIZE",
+            "max > _minSize && max <= MAX_SIZE",
+            "max >= _maxSize && max <= MAX_SIZE"
+          ],
+          "answer": "max >= _minSize && max <= MAX_SIZE"
+        },
+        {
+          "id": 3,
+          "options": [
+            "c.setMax(40)",
+            "c.setMin(40)",
+            "c.setMax(35)",
+            "c.setMin(20)"
+          ],
+          "answer": "c.setMax(40)"
+        },
+        {
+          "id": 4,
+          "options": [
+            "c.setMin(40)",
+            "c.setMax(40)",
+            "c.setMin(30)",
+            "c.setMax(25)"
+          ],
+          "answer": "c.setMin(40)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "كل عملية setter تفحص القيمة الجديدة مقابل الصفة الأخرى. لذلك الترتيب مهم: نزيد أولًا الحد الأقصى إلى 40، وعندها فقط يكون الحد الأدنى 40 صالحًا."
+        },
+        {
+          "type": "code",
+          "text": "c.setMax(40);    // 10-40\nc.setMin(40);    // 40 <= _maxSize, 40-40\nc.setMax(35);    // 35 < _minSize, ignored"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "فئة داخلية عبر الواجهة",
+      "text": "تُعرض الفئة ‏WatchTime فقط عبر واجهتها. أكملوا الـ‏setter للفئة ‏Ferry بحيث يحفظ نسخة فقط إذا كانت الساعة بين ‏FIRST_HOUR و‏LAST_HOUR، وأكملوا البرنامج بحيث يطبع المخرجات:",
+      "output": "Akko 07:15\nAkko 09:10",
+      "codeLines": [
+        {
+          "before": "public class WatchTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public WatchTime(int hour, int minute)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public WatchTime(WatchTime other)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour()",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute()",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setHour(int hour)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMinute(int minute)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString()    // \"08:05\"",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Ferry {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int FIRST_HOUR = 6;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int LAST_HOUR = 22;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _port;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private WatchTime _departure;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Ferry(String port, int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _port = port;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _departure = new WatchTime(FIRST_HOUR, 0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= FIRST_HOUR && hour <= LAST_HOUR) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _departure = new WatchTime(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setDeparture(WatchTime d) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "d.getHour() >= FIRST_HOUR && d.getHour() <= LAST_HOUR",
+              "_departure.getHour() >= FIRST_HOUR && _departure.getHour() <= LAST_HOUR",
+              "d.getMinute() >= FIRST_HOUR && d.getMinute() <= LAST_HOUR",
+              "d >= FIRST_HOUR && d <= LAST_HOUR"
+            ],
+            "answer": "d.getHour() >= FIRST_HOUR && d.getHour() <= LAST_HOUR"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _departure = ",
+          "blank": {
+            "options": [
+              "new WatchTime(d.getHour(), d.getMinute());",
+              "d;",
+              "new WatchTime(d.getMinute(), d.getHour());",
+              "new WatchTime(d.getHour(), 0);"
+            ],
+            "answer": "new WatchTime(d.getHour(), d.getMinute());"
+          },
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _port + \" \" + _departure;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class FerryUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Ferry f = new Ferry(\"Akko\", 7, 15);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        WatchTime d = new WatchTime(23, 10);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        f.setDeparture(d);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(f);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        d.setHour(9);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "f.setDeparture(d);",
+              "f.setDeparture(new WatchTime(9, 0));",
+              "f.setDeparture(9, 10);",
+              "setDeparture(d);"
+            ],
+            "answer": "f.setDeparture(d);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        d.setMinute(40);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(f);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الساعة 23 غير صالحة، لذلك تبقى ساعة المغادرة 07:15. بعد ذلك تُحفظ نسخة من 09:10، ولا يؤثر تغيير ‏d فيها."
+        },
+        {
+          "type": "code",
+          "text": "f.setDeparture(d);    // 23:10, ignored\nf.setDeparture(d);    // copy of 09:10\nd.setMinute(40);      // only d changes"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "الصلاحية في العملية البنائية القائمة عبر ‏this(...)‎",
+      "text": "أكملوا الفئة والبرنامج بحيث يطبع البرنامج المخرجات:",
+      "output": "Haifa 22:30\nEilat 06:00",
+      "codeLines": [
+        {
+          "before": "public class WatchTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public WatchTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public WatchTime(WatchTime other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = other._hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setHour(int hour) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMinute(int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Ferry {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int FIRST_HOUR = 6;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int LAST_HOUR = 22;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _port;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private WatchTime _departure;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Ferry(String port, int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _port = port;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _departure = new WatchTime(FIRST_HOUR, 0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "hour >= FIRST_HOUR && hour <= LAST_HOUR",
+              "hour > FIRST_HOUR && hour < LAST_HOUR",
+              "hour >= FIRST_HOUR || hour <= LAST_HOUR",
+              "minute >= FIRST_HOUR && minute <= LAST_HOUR"
+            ],
+            "answer": "hour >= FIRST_HOUR && hour <= LAST_HOUR"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _departure = new WatchTime(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Ferry(String port, WatchTime d) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "this(port, d.getHour(), d.getMinute());",
+              "this(port, d.getMinute(), d.getHour());",
+              "this(port, d);",
+              "this(port, d.getHour(), 0);"
+            ],
+            "answer": "this(port, d.getHour(), d.getMinute());"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _port + \" \" + _departure;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class FerryUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        WatchTime a = new WatchTime(22, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        WatchTime b = new WatchTime(5, 50);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Ferry f1 = new Ferry(\"Haifa\", a);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Ferry f2 = ",
+          "blank": {
+            "options": [
+              "new Ferry(\"Eilat\", b);",
+              "new Ferry(\"Eilat\", a);",
+              "new Ferry(\"Eilat\", 6, b.getMinute());",
+              "new Ferry(\"Eilat\", a.getHour(), b.getMinute());"
+            ],
+            "answer": "new Ferry(\"Eilat\", b);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(f1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(f2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تمرّر العملية البنائية الثانية الساعة والدقيقة إلى العملية البنائية الأولى، وهناك يتم فحص الساعة. القيمة 22 صالحة، أما 5 فليست صالحة، ولذلك تبقى القيمة الافتراضية."
+        },
+        {
+          "type": "code",
+          "text": "this(\"Haifa\", 22, 30);    // 22 <= LAST_HOUR\nthis(\"Eilat\", 5, 50);     // 5 < FIRST_HOUR, 06:00"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "إكمال برنامج الفحص",
+      "text": "أكملوا برنامج الفحص بالترتيب: طلب عند الحد الأعلى، طلب غير صالح فوق الحد، فحص التأشير المزدوج عبر العملية البنائية وفحص التأشير المزدوج عبر الـ getter. يجب أن يطبع البرنامج المخرجات:",
+      "output": "Yoni 14:00 for 6 h\nYoni 14:00 for 12 h\nYoni 14:00 for 12 h\nYoni 14:00 for 12 h\nYoni 14:00 for 12 h",
+      "codeLines": [
+        "public class WatchTime {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public WatchTime(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public WatchTime(WatchTime other) {",
+        "        _hour = other._hour;",
+        "        _minute = other._minute;",
+        "    }",
+        "",
+        "    public int getHour() {",
+        "        return _hour;",
+        "    }",
+        "",
+        "    public int getMinute() {",
+        "        return _minute;",
+        "    }",
+        "",
+        "    public void setHour(int hour) {",
+        "        _hour = hour;",
+        "    }",
+        "",
+        "    public void setMinute(int minute) {",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class Shift {",
+        "    public static final int MIN_HOURS = 1;",
+        "    public static final int MAX_HOURS = 12;",
+        "    public static final int DEF_HOURS = 8;",
+        "",
+        "    private String _worker;",
+        "    private WatchTime _start;",
+        "    private int _hours;",
+        "",
+        "    public Shift(String worker, int hour, int minute, int hours) {",
+        "        _worker = worker;",
+        "        _start = new WatchTime(hour, minute);",
+        "        _hours = DEF_HOURS;",
+        "        if (validHours(hours)) {",
+        "            _hours = hours;",
+        "        }",
+        "    }",
+        "",
+        "    public Shift(String worker, WatchTime start, int hours) {",
+        "        this(worker, start.getHour(), start.getMinute(), hours);",
+        "    }",
+        "",
+        "    public WatchTime getStart() {",
+        "        return new WatchTime(_start);",
+        "    }",
+        "",
+        "    public int getHours() {",
+        "        return _hours;",
+        "    }",
+        "",
+        "    public void setStart(WatchTime start) {",
+        "        _start = new WatchTime(start);",
+        "    }",
+        "",
+        "    public void setHours(int hours) {",
+        "        if (validHours(hours)) {",
+        "            _hours = hours;",
+        "        }",
+        "    }",
+        "",
+        "    private boolean validHours(int hours) {",
+        "        return hours >= MIN_HOURS && hours <= MAX_HOURS;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _worker + \" \" + _start + \" for \" + _hours + \" h\";",
+        "    }",
+        "}",
+        "---",
+        "public class ShiftUser {",
+        "    public static void main(String [] args) {",
+        "        WatchTime t = new WatchTime(14, 0);",
+        "        Shift s = new Shift(\"Yoni\", t, 6);",
+        "        System.out.println(s);",
+        "        [[1]];",
+        "        System.out.println(s);",
+        "        [[2]];",
+        "        System.out.println(s);",
+        "        [[3]];",
+        "        System.out.println(s);",
+        "        [[4]];",
+        "        System.out.println(s);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "s.setHours(12)",
+            "s.setHours(11)",
+            "s.setHours(1)",
+            "s.setHours(-12)"
+          ],
+          "answer": "s.setHours(12)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "s.setHours(13)",
+            "s.setHours(3)",
+            "s.setHours(10)",
+            "s.setStart(new WatchTime(13, 0))"
+          ],
+          "answer": "s.setHours(13)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "t.setHour(15)",
+            "s.setStart(new WatchTime(15, 0))",
+            "s.setHours(5)",
+            "s.setHours(t.getHour() - 10)"
+          ],
+          "answer": "t.setHour(15)"
+        },
+        {
+          "id": 4,
+          "options": [
+            "s.getStart().setHour(16)",
+            "s.setStart(new WatchTime(16, 0))",
+            "s.setHours(s.getHours() - 1)",
+            "s.setHours(s.getHours() / 2)"
+          ],
+          "answer": "s.getStart().setHour(16)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تمر الفحوصات الثلاثة الأخيرة عندما لا تتغير الوردية. تحفظ العملية البنائية نسخة، ويُرجع الـ getter نسخة، لذلك فإن تغيير t أو النسخة لا يؤثر."
+        },
+        {
+          "type": "code",
+          "text": "s.setHours(13);              // ignored\nt.setHour(15);               // only t changes\ns.getStart().setHour(16);    // only the copy changes"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "استدعاء ‏setter مع برامتر مناسب",
+      "text": "أيّ من الأسطر التالية سيؤدي إلى خطأ في الترجمة إذا كُتب مكان التعليق ‏new line here?",
+      "code": [
+        "public class WatchTime {\n    private int _hour;\n    private int _minute;\n\n    public WatchTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public WatchTime(WatchTime other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public void setMinute(int minute) {\n        _minute = minute;\n    }\n\n    public String toString() {\n        return (_hour < 10 ? \"0\" : \"\") + _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Shift {\n    public static final int MIN_HOURS = 1;\n    public static final int MAX_HOURS = 12;\n    public static final int DEF_HOURS = 8;\n\n    private String _worker;\n    private WatchTime _start;\n    private int _hours;\n\n    public Shift(String worker, int hour, int minute, int hours) {\n        _worker = worker;\n        _start = new WatchTime(hour, minute);\n        _hours = DEF_HOURS;\n        if (validHours(hours)) {\n            _hours = hours;\n        }\n    }\n\n    public WatchTime getStart() {\n        return new WatchTime(_start);\n    }\n\n    public int getHours() {\n        return _hours;\n    }\n\n    public void setStart(WatchTime start) {\n        _start = new WatchTime(start);\n    }\n\n    public void setHours(int hours) {\n        if (validHours(hours)) {\n            _hours = hours;\n        }\n    }\n\n    private boolean validHours(int hours) {\n        return hours >= MIN_HOURS && hours <= MAX_HOURS;\n    }\n\n    public String toString() {\n        return _worker + \" \" + _start + \" for \" + _hours + \" h\";\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        Shift s = new Shift(\"Rina\", 8, 0, 6);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "s.setStart(9, 30);"
+        },
+        {
+          "type": "code",
+          "text": "s.setStart(new WatchTime(9, 30));"
+        },
+        {
+          "type": "code",
+          "text": "s.setHours(s.getHours() + 1);"
+        },
+        {
+          "type": "code",
+          "text": "s.setStart(s.getStart());"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "العملية ‏setStart تستقبل كائنًا واحدًا من نوع ‏WatchTime، وليس ساعة ودقيقة. أما الأسطر الأخرى فتمرر برامترًا من النوع الصحيح."
+        },
+        {
+          "type": "code",
+          "text": "s.setStart(9, 30);    // error: setStart(WatchTime) cannot be applied to (int, int)"
+        }
+      ]
+    }
+  ]
+}

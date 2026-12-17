@@ -1,0 +1,802 @@
+{
+  "questionsAr": [
+    {
+      "type": "cloze",
+      "topic": "إكمال ‎getNext مع برامتر",
+      "text": "أكملوا العملية بحيث تُرجع الوقت بعد عدد الساعات الموجود في البرامتر، ويطبع البرنامج المخرجات:",
+      "output": "day 1, 6:00\nday 7, 23:00",
+      "codeLines": [
+        {
+          "before": "public class WeekTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int HOURS_IN_DAY = 24;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DAYS_IN_WEEK = 7;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _day;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public WeekTime(int day, int hour) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _day = day;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public WeekTime getNext(int hours) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int total = ",
+          "blank": {
+            "options": [
+              "(_day - 1) * HOURS_IN_DAY + _hour + hours;",
+              "_day * HOURS_IN_DAY + _hour + hours;",
+              "(_day - 1) * HOURS_IN_DAY + _hour;",
+              "_hour + hours;"
+            ],
+            "answer": "(_day - 1) * HOURS_IN_DAY + _hour + hours;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        int hour = ",
+          "blank": {
+            "options": [
+              "total % HOURS_IN_DAY;",
+              "total / HOURS_IN_DAY;",
+              "total;",
+              "total % DAYS_IN_WEEK;"
+            ],
+            "answer": "total % HOURS_IN_DAY;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        int day = ",
+          "blank": {
+            "options": [
+              "total / HOURS_IN_DAY % DAYS_IN_WEEK + 1;",
+              "total / HOURS_IN_DAY % DAYS_IN_WEEK;",
+              "total / HOURS_IN_DAY + 1;",
+              "total % DAYS_IN_WEEK + 1;"
+            ],
+            "answer": "total / HOURS_IN_DAY % DAYS_IN_WEEK + 1;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "return new WeekTime(day, hour);",
+              "return new WeekTime(hour, day);",
+              "return this;",
+              "new WeekTime(day, hour);"
+            ],
+            "answer": "return new WeekTime(day, hour);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"day \" + _day + \", \" + _hour + \":00\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class WeekTimeUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        WeekTime w = new WeekTime(7, 20);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(w.getNext(10));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(w.getNext(3));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "نعدّ الساعات منذ بداية الأسبوع ونضيف البرامتر. الباقي هو الساعة، والناتج ضمن دورة من 7 هو اليوم. نضيف 1 لأن الأيام تبدأ من 1."
+        },
+        {
+          "type": "code",
+          "text": "total = 6 * 24 + 20 + 10 = 174\nhour = 174 % 24 = 6\nday = 174 / 24 % 7 + 1 = 1"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "التحميل الزائد الذي يستعين بنسخة أخرى",
+      "text": "أكملوا النسخة الثانية من ‏getNext بحيث تستعين بالنسخة الأولى، ويطبع البرنامج المخرجات:",
+      "output": "2 m 5 cm\n4 m 15 cm",
+      "codeLines": [
+        "public class Height {",
+        "    private int _meters;",
+        "    private int _cm;",
+        "",
+        "    public Height(int meters, int cm) {",
+        "        _meters = meters;",
+        "        _cm = cm;",
+        "    }",
+        "",
+        "    public Height getNext(int cm) {",
+        "        int total = _meters * 100 + _cm + cm;",
+        "        return new Height(total / 100, total % 100);",
+        "    }",
+        "",
+        "    public [[1]] getNext(int meters, int cm) {",
+        "        return [[2]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _meters + \" m \" + _cm + \" cm\";",
+        "    }",
+        "}",
+        "---",
+        "public class HeightUser {",
+        "    public static void main(String [] args) {",
+        "        Height h = new Height(1, 75);",
+        "        System.out.println(h.getNext(30));",
+        "        System.out.println(h.getNext(2, 40));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "Height",
+            "void",
+            "int",
+            "double"
+          ],
+          "answer": "Height"
+        },
+        {
+          "id": 2,
+          "options": [
+            "getNext(meters * 100 + cm)",
+            "getNext(meters + cm * 100)",
+            "new Height(meters, cm)",
+            "getNext(cm)",
+            "new Height(_meters + meters, _cm + cm)",
+            "getNext(meters * 100) + cm"
+          ],
+          "answer": "getNext(meters * 100 + cm)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تحوّل النسخة الثانية كل شيء إلى سنتيمترات وتستدعي الأولى، التي تعرف مسبقًا كيف تنتقل إلى المتر التالي. الجمع المباشر للخصائص يترك 115 سنتيمترًا."
+        },
+        {
+          "type": "code",
+          "text": "getNext(2, 40)  ->  getNext(2 * 100 + 40)  ->  getNext(240)\n175 + 240 = 415    // 4 m 15 cm"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "قيمة سالبة في برامتر",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Compass {\n    public static final int FULL_CIRCLE = 360;\n    public static final int DEF_DEGREES = 0;\n\n    private int _degrees;\n\n    public Compass(int degrees) {\n        if (degrees >= 0 && degrees < FULL_CIRCLE) {\n            _degrees = degrees;\n        } else {\n            _degrees = DEF_DEGREES;\n        }\n    }\n\n    public Compass getNext(int turn) {\n        return new Compass((_degrees + turn) % FULL_CIRCLE);\n    }\n\n    public String toString() {\n        return \"heading \" + _degrees;\n    }\n}",
+        "public class CompassUser {\n    public static void main(String [] args) {\n        Compass c = new Compass(30);\n        System.out.println(c.getNext(-90));\n    }\n}"
+      ],
+      "options": [
+        "heading 0",
+        "heading 300",
+        "heading -60",
+        "heading 60"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "في Java، الباقي لعدد سالب يكون سالبًا، ولذلك نحصل على سالب 60. تتلقى العملية البنائية قيمة غير صالحة وتختار القيمة الافتراضية."
+        },
+        {
+          "type": "code",
+          "text": "(30 + -90) % 360 = -60    // not valid -> DEF_DEGREES = 0"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "تصحيح إلى قيمة سالبة",
+      "text": "أكملوا ‏getNext بحيث تتعامل أيضًا مع انعطاف سلبي، حتى دورة كاملة، ويطبع البرنامج المخرجات:",
+      "output": "heading 300\nheading 75",
+      "codeLines": [
+        "public class Compass {",
+        "    public static final int FULL_CIRCLE = 360;",
+        "    public static final int DEF_DEGREES = 0;",
+        "",
+        "    private int _degrees;",
+        "",
+        "    public Compass(int degrees) {",
+        "        if (degrees >= 0 && degrees < FULL_CIRCLE) {",
+        "            _degrees = degrees;",
+        "        } else {",
+        "            _degrees = DEF_DEGREES;",
+        "        }",
+        "    }",
+        "",
+        "    public Compass getNext(int turn) {",
+        "        return new Compass((_degrees + turn + [[1]]) [[2]] FULL_CIRCLE);",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"heading \" + _degrees;",
+        "    }",
+        "}",
+        "---",
+        "public class CompassUser {",
+        "    public static void main(String [] args) {",
+        "        Compass c = new Compass(30);",
+        "        System.out.println(c.getNext(-90));",
+        "        System.out.println(c.getNext(45));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "FULL_CIRCLE",
+            "180",
+            "-FULL_CIRCLE",
+            "0"
+          ],
+          "answer": "FULL_CIRCLE"
+        },
+        {
+          "id": 2,
+          "options": [
+            "%",
+            "/",
+            "-",
+            "*"
+          ],
+          "answer": "%"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "إضافة دورة كاملة لا تغيّر الاتجاه، لكنها تجعل المجموع موجبًا قبل حساب الباقي. وهكذا يتحول سالب 60 إلى 300."
+        },
+        {
+          "type": "code",
+          "text": "(30 - 90 + 360) % 360 = 300    // turn -90\n(30 + 45 + 360) % 360 = 75     // turn 45"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "أي نسخة يتم تشغيلها",
+      "text": "أيّ من السطور التالية، إذا كُتب مكان التعليق ‏new line here، سيطبع المخرجات?",
+      "output": "4 min 30 sec",
+      "code": [
+        "public class Video {\n    private int _minutes;\n    private int _seconds;\n\n    public Video(int minutes, int seconds) {\n        _minutes = minutes;\n        _seconds = seconds;\n    }\n\n    public Video getNext() {\n        return getNext(1);\n    }\n\n    public Video getNext(int seconds) {\n        int total = _minutes * 60 + _seconds + seconds;\n        return new Video(total / 60, total % 60);\n    }\n\n    public Video getNext(int minutes, int seconds) {\n        return getNext(minutes * 60 + seconds);\n    }\n\n    public String toString() {\n        return _minutes + \" min \" + _seconds + \" sec\";\n    }\n}",
+        "public class VideoUser {\n    public static void main(String [] args) {\n        Video v = new Video(3, 50);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "System.out.println(v.getNext(40));"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(v.getNext(1, 40));"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(v.getNext(4, 30));"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(v.getNext(40, 0));"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "برامتر واحد يشغّل النسخة الخاصة بالثواني: 230 زائد 40 يساوي 270 ثانية. عند الاستدعاء ببرامترين، الأول هو الدقائق."
+        },
+        {
+          "type": "code",
+          "text": "v.getNext(40)       // 3:50 + 0:40 -> 4 min 30 sec\nv.getNext(1, 40)    // 3:50 + 1:40 -> 5 min 30 sec\nv.getNext(4, 30)    // 3:50 + 4:30 -> 8 min 20 sec"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "اكتشاف خطأ",
+      "text": "لا يطبع البرنامج المخرجات المطلوبة.\nفي أي أسطر يجب استبدال جسم العملية ‏getNext لكي يطبعها?",
+      "output": "q1 = number 17\nq2 = number 18",
+      "code": [
+        "public class QueueNumber {\n    private int _number;\n\n    public QueueNumber(int number) {\n        _number = number;\n    }\n\n    public QueueNumber getNext() {\n        _number = _number + 1;\n        return new QueueNumber(_number);\n    }\n\n    public String toString() {\n        return \"number \" + _number;\n    }\n}",
+        "public class QueueNumberUser {\n    public static void main(String [] args) {\n        QueueNumber q1 = new QueueNumber(17);\n        QueueNumber q2 = q1.getNext();\n        System.out.println(\"q1 = \" + q1);\n        System.out.println(\"q2 = \" + q2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "return new QueueNumber(_number + 1);"
+        },
+        {
+          "type": "code",
+          "text": "return this;"
+        },
+        {
+          "type": "code",
+          "text": "_number++;\nreturn this;"
+        },
+        {
+          "type": "code",
+          "text": "return new QueueNumber(_number++);"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يجب أن تنشئ ‏getNext كائنًا جديدًا من دون تغيير الكائن المُستعلَم عنه. في الشفرة الأصلية، التعويض للصفة يغيّر أيضًا ‏q1."
+        },
+        {
+          "type": "code",
+          "text": "_number = _number + 1;                  // q1 changes too\nreturn new QueueNumber(_number + 1);    // q1 unchanged"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "التحميل الزائد وترتيب الأنواع",
+      "text": "أكملوا البرنامج بحيث يطبع المخرجات:",
+      "output": "total 35.0\ntotal 24.0",
+      "codeLines": [
+        "public class Delivery {",
+        "    private double _fee;",
+        "",
+        "    public Delivery(double fee) {",
+        "        _fee = fee;",
+        "    }",
+        "",
+        "    public double charge(int count, double each) {",
+        "        return count * each + _fee;",
+        "    }",
+        "",
+        "    public double charge(double kg, int perKg) {",
+        "        return kg * perKg;",
+        "    }",
+        "}",
+        "---",
+        "public class DeliveryUser {",
+        "    public static void main(String [] args) {",
+        "        Delivery d = new Delivery(5.0);",
+        "        System.out.println(\"total \" + d.charge([[1]]));",
+        "        System.out.println(\"total \" + d.charge([[2]]));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "3, 10.0",
+            "3.0, 10",
+            "3, 10",
+            "3.0, 10.0"
+          ],
+          "answer": "3, 10.0"
+        },
+        {
+          "id": 2,
+          "options": [
+            "1.5, 16",
+            "1, 16.0",
+            "1.5, 16.0",
+            "16, 1.5"
+          ],
+          "answer": "1.5, 16"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُختار النسخة وفق ترتيب الأنواع: عدد صحيح ثم عدد حقيقي، أو عدد حقيقي ثم عدد صحيح. عند وجود عددين صحيحين، تكون النسختان ملائمتين، ولا يتم تجميع الاستدعاء."
+        },
+        {
+          "type": "code",
+          "text": "charge(3, 10.0)    // (int, double): 3 * 10.0 + 5.0 = 35.0\ncharge(1.5, 16)    // (double, int): 1.5 * 16 = 24.0\ncharge(3, 10)      // ambiguous - error"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تتبّع مدمج",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Slot {\n    public static final int DAYS = 5;\n    public static final int SLOTS = 8;\n\n    private int _day;\n    private int _slot;\n\n    public Slot(int day, int slot) {\n        _day = day;\n        _slot = slot;\n    }\n\n    public void moveToNext() {\n        if (_slot < SLOTS) {\n            _slot++;\n        } else {\n            _slot = 1;\n            _day = _day % DAYS + 1;\n        }\n    }\n\n    public Slot getNext() {\n        Slot s = new Slot(_day, _slot);\n        s.moveToNext();\n        return s;\n    }\n\n    public boolean equals(Slot other) {\n        return _day == other._day && _slot == other._slot;\n    }\n\n    public boolean before(Slot other) {\n        return _day < other._day || (_day == other._day && _slot < other._slot);\n    }\n\n    public String toString() {\n        return \"day \" + _day + \" slot \" + _slot;\n    }\n}",
+        "public class SlotUser {\n    public static void main(String [] args) {\n        Slot s1 = new Slot(2, 8);\n        Slot s2 = s1.getNext();\n        Slot s3 = s2;\n        s1.moveToNext();\n        s2.moveToNext();\n        System.out.println(s1);\n        System.out.println(s3);\n        System.out.println(s1.equals(s2) + \" \" + s1.before(s3));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "day 3 slot 1\nday 3 slot 2\nfalse true"
+        },
+        {
+          "type": "code",
+          "text": "day 3 slot 1\nday 3 slot 1\ntrue false"
+        },
+        {
+          "type": "code",
+          "text": "day 3 slot 1\nday 3 slot 2\ntrue false"
+        },
+        {
+          "type": "code",
+          "text": "day 2 slot 8\nday 3 slot 2\nfalse true"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُقدِّم العملية getNext نسخة جديدة، لذلك يبدأ s2 في اليوم 3 والحصة 1. يشير s3 إلى الكائن نفسه الذي يشير إليه s2، ولذلك يرى التقدّم."
+        },
+        {
+          "type": "code",
+          "text": "s2 = s1.getNext();    // new: day 3 slot 1\ns1.moveToNext();      // s1: day 3 slot 1\ns2.moveToNext();      // s2 and s3: day 3 slot 2"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "فئة وفقًا للمخرجات",
+      "text": "أكملوا الفئة بحيث يطبع البرنامج المخرجات:",
+      "output": "difference 21\n5 boxes 1 units",
+      "codeLines": [
+        {
+          "before": "public class Inventory {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int UNITS_PER_BOX = 12;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _boxes;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _units;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Inventory(int boxes, int units) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _boxes = boxes;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _units = units;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int toUnits() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_boxes * UNITS_PER_BOX + _units;",
+              "_units * UNITS_PER_BOX + _boxes;",
+              "_boxes + _units;",
+              "_boxes * UNITS_PER_BOX;"
+            ],
+            "answer": "_boxes * UNITS_PER_BOX + _units;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int difference(Inventory other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "Math.abs(toUnits() - other.toUnits());",
+              "toUnits() - other.toUnits();",
+              "Math.abs(_units - other._units);",
+              "Math.abs(toUnits() - toUnits());"
+            ],
+            "answer": "Math.abs(toUnits() - other.toUnits());"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Inventory getNext(int units) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int total = toUnits() + units;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "new Inventory(total / UNITS_PER_BOX, total % UNITS_PER_BOX);",
+              "new Inventory(total % UNITS_PER_BOX, total / UNITS_PER_BOX);",
+              "new Inventory(_boxes, _units + units);",
+              "this;"
+            ],
+            "answer": "new Inventory(total / UNITS_PER_BOX, total % UNITS_PER_BOX);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _boxes + \" boxes \" + _units + \" units\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class InventoryUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Inventory a = new Inventory(3, 5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Inventory b = new Inventory(5, 2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"difference \" + a.difference(b));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(a.getNext(20));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تعتمد العمليتان على ‏toUnits: يُؤخذ الفرق بالقيمة المطلقة، ويُفكَّك المخزون الجديد مجددًا إلى صناديق ووحدات باستخدام القسمة والباقي."
+        },
+        {
+          "type": "code",
+          "text": "a: 3 * 12 + 5 = 41, b: 5 * 12 + 2 = 62    // difference 21\n41 + 20 = 61    // 61 / 12 = 5 boxes, 61 % 12 = 1 units"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "مطابقة المدخلات بالمخرجات",
+      "text": "يستقبل البرنامج عددين في سطر واحد. في كم من المدخلات A حتى D، الموجودة في بداية البرنامج، ستتم طباعة المخرجات?",
+      "output": "lap 7:05",
+      "code": [
+        "public class Lap {\n    private int _minutes;\n    private int _seconds;\n\n    public Lap(int minutes, int seconds) {\n        _minutes = minutes;\n        _seconds = seconds;\n    }\n\n    public Lap getNext(int seconds) {\n        int total = _minutes * 60 + _seconds + seconds;\n        return new Lap(total / 60, total % 60);\n    }\n\n    public String toString() {\n        return \"lap \" + _minutes + \":\" + (_seconds < 10 ? \"0\" : \"\") + _seconds;\n    }\n}",
+        "import java.util.Scanner;\n\n// input A:  1 15\n// input B:  0 75\n// input C:  75 0\n// input D:  2 -45\npublic class LapUser {\n    public static void main(String [] args) {\n        Scanner in = new Scanner(System.in);\n        Lap lap = new Lap(5, 50);\n        int minutes = in.nextInt();\n        int seconds = in.nextInt();\n        System.out.println(lap.getNext(minutes * 60 + seconds));\n    }\n}"
+      ],
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تستقبل العملية المجموع بالثواني فقط. في ثلاثة مدخلات يكون المجموع 75 ثانية، أما في المدخل C فهو 75 دقيقة."
+        },
+        {
+          "type": "code",
+          "text": "1 * 60 + 15 = 75      // input A\n0 * 60 + 75 = 75      // input B\n75 * 60 + 0 = 4500    // input C\n2 * 60 - 45 = 75      // input D"
+        }
+      ]
+    }
+  ]
+}

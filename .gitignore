@@ -25,3 +25,6 @@ outputs.json
 
 # Windows download markers
 *:Zone.Identifier
+
+# Translation review files (not used: the Arabic JSON is the source for the HTML)
+*_review.xlsx

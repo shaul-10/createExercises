@@ -1,0 +1,1015 @@
+{
+  "questionsAr": [
+    {
+      "type": "gapselect",
+      "topic": "النوع المُعاد من عملية getter",
+      "text": "أكملوا النوع المُعاد من كل عملية استرجاع، بحيث يُترجم البرنامج ويطبع المخرجات:",
+      "output": "band Lights\nstart 20:15\ntickets 450",
+      "codeLines": [
+        "public class ShowTime {",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public ShowTime(int hour, int minute) {",
+        "        _hour = hour;",
+        "        _minute = minute;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class Showcase {",
+        "    private String _band;",
+        "    private ShowTime _start;",
+        "    private int _tickets;",
+        "",
+        "    public Showcase(String band, int hour, int minute, int tickets) {",
+        "        _band = band;",
+        "        _start = new ShowTime(hour, minute);",
+        "        _tickets = tickets;",
+        "    }",
+        "",
+        "    public [[1]] getBand() {",
+        "        return _band;",
+        "    }",
+        "",
+        "    public [[2]] getStart() {",
+        "        return _start;",
+        "    }",
+        "",
+        "    public [[3]] getTickets() {",
+        "        return _tickets;",
+        "    }",
+        "}",
+        "---",
+        "public class ShowcaseUser {",
+        "    public static void main(String [] args) {",
+        "        Showcase c = new Showcase(\"Lights\", 20, 15, 450);",
+        "        System.out.println(\"band \" + c.getBand());",
+        "        System.out.println(\"start \" + c.getStart());",
+        "        System.out.println(\"tickets \" + c.getTickets());",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "String",
+            "ShowTime",
+            "int",
+            "double"
+          ],
+          "answer": "String"
+        },
+        {
+          "id": 2,
+          "options": [
+            "ShowTime",
+            "String",
+            "int",
+            "double"
+          ],
+          "answer": "ShowTime"
+        },
+        {
+          "id": 3,
+          "options": [
+            "int",
+            "double",
+            "String",
+            "ShowTime"
+          ],
+          "answer": "int"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "كل عملية getter تُعيد قيمة من نوع صفتها. الصفة ‎_start هي كائن، ولذلك فإن النوع المُعاد هو اسم الفئة ShowTime."
+        },
+        {
+          "type": "code",
+          "text": "public String getBand()       // _band is a String\npublic ShowTime getStart()    // _start is a ShowTime\npublic int getTickets()       // double prints 450.0"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تغيير المتغير الذي تم الحصول عليه من getter",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "public class ClockMark {\n    private int _hour;\n    private int _minute;\n\n    public ClockMark(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Conference {\n    private String _title;\n    private ClockMark _start;\n    private int _hours;\n\n    public Conference(String title, int hour, int minute, int hours) {\n        _title = title;\n        _start = new ClockMark(hour, minute);\n        _hours = hours;\n    }\n\n    public String getTitle() {\n        return _title;\n    }\n\n    public int getHours() {\n        return _hours;\n    }\n\n    public String toString() {\n        return _title + \" at \" + _start + \", \" + _hours + \" hours\";\n    }\n}",
+        "public class ConferenceUser {\n    public static void main(String [] args) {\n        Conference s = new Conference(\"AI\", 9, 0, 4);\n        String title = s.getTitle();\n        int hours = s.getHours();\n        title = \"AI 2\";\n        hours = 6;\n        System.out.println(title + \", \" + hours);\n        System.out.println(s);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "AI 2, 6\nAI at 9:00, 4 hours"
+        },
+        {
+          "type": "code",
+          "text": "AI 2, 6\nAI 2 at 9:00, 6 hours"
+        },
+        {
+          "type": "code",
+          "text": "AI 2, 6\nAI 2 at 9:00, 4 hours"
+        },
+        {
+          "type": "code",
+          "text": "AI 2, 6\nAI at 9:00, 6 hours"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "حصل المتغيران title وhours على نسخة من القيم. التعويض الجديد للمتغير يغيّر هذا المتغير فقط، وتبقى خصائص المؤتمر كما كانت."
+        },
+        {
+          "type": "code",
+          "text": "title = \"AI 2\";    // s._title is still \"AI\"\nhours = 6;         // s._hours is still 4"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "صورة الذاكرة: ‏getter لكائن",
+      "text": "بعد إنشاء ‏r، يوجد الكائن ‏r في العنوان 51200، ويوجد الكائن الذي تشير إليه الصفة ‏‎_start في العنوان 23480.\nماذا سيُخزَّن في المتغير ‏st?",
+      "code": [
+        "public class CueTime {\n    private int _hour;\n    private int _minute;\n\n    public CueTime(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Casting {\n    private String _play;\n    private CueTime _start;\n\n    public Casting(String play, int hour, int minute) {\n        _play = play;\n        _start = new CueTime(hour, minute);\n    }\n\n    public CueTime getStart() {\n        return _start;\n    }\n}",
+        "public class CastingUser {\n    public static void main(String [] args) {\n        Casting r = new Casting(\"Hamlet\", 9, 45);\n        CueTime st = r.getStart();\n    }\n}"
+      ],
+      "options": [
+        "العنوان 23480 — الكائن نفسه الذي تشير إليه الصفة ‏‎_start",
+        "العنوان 51200 — الكائن ‏r",
+        "عنوان جديد — لنسخة من الكائن الذي تشير إليه الصفة ‏‎_start",
+        "الساعة نفسها، من دون عنوان"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "قيمة الصفة ‏‎_start هي عنوان. تُرجع العملية هذا العنوان، ولذلك يشير ‏st و-‏‎_start إلى الكائن نفسه."
+        },
+        {
+          "type": "code",
+          "text": "CueTime st = r.getStart();    // st = 23480, same as r._start"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عملية getter تُرجع الصفة",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "public class MeetHour {\n    private int _hour;\n    private int _minute;\n\n    public MeetHour(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Appointment {\n    private String _subject;\n    private MeetHour _start;\n\n    public Appointment(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new MeetHour(hour, minute);\n    }\n\n    public MeetHour getStart() {\n        return _start;\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
+        "public class AppointmentUser {\n    public static void main(String [] args) {\n        Appointment m = new Appointment(\"Budget\", 10, 30);\n        MeetHour h = m.getStart();\n        h.setHour(14);\n        System.out.println(\"h = \" + h);\n        System.out.println(m);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "h = 14:30\nBudget at 14:30"
+        },
+        {
+          "type": "code",
+          "text": "h = 14:30\nBudget at 10:30"
+        },
+        {
+          "type": "code",
+          "text": "h = 10:30\nBudget at 14:30"
+        },
+        {
+          "type": "code",
+          "text": "h = 10:30\nBudget at 10:30"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُرجع العملية عنوان الصفة _start، ولذلك يشير h إلى الكائن نفسه. التغيير بواسطة h يغيّر الموعد أيضًا."
+        },
+        {
+          "type": "code",
+          "text": "MeetHour h = m.getStart();    // h and m._start: the same object\nh.setHour(14);                // m: Budget at 14:30"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عملية getter تُرجع كائنًا جديدًا",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "public class MeetHour {\n    private int _hour;\n    private int _minute;\n\n    public MeetHour(int hour, int minute) {\n        _hour = hour;\n        _minute = minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        _hour = hour;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Appointment {\n    private String _subject;\n    private MeetHour _start;\n\n    public Appointment(String subject, int hour, int minute) {\n        _subject = subject;\n        _start = new MeetHour(hour, minute);\n    }\n\n    public MeetHour getStart() {\n        return new MeetHour(_start.getHour(), _start.getMinute());\n    }\n\n    public String toString() {\n        return _subject + \" at \" + _start;\n    }\n}",
+        "public class AppointmentUser {\n    public static void main(String [] args) {\n        Appointment m = new Appointment(\"Budget\", 10, 30);\n        MeetHour h = m.getStart();\n        h.setHour(14);\n        System.out.println(\"h = \" + h);\n        System.out.println(m);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "h = 14:30\nBudget at 10:30"
+        },
+        {
+          "type": "code",
+          "text": "h = 14:30\nBudget at 14:30"
+        },
+        {
+          "type": "code",
+          "text": "h = 10:30\nBudget at 14:30"
+        },
+        {
+          "type": "code",
+          "text": "h = 10:30\nBudget at 10:30"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُنشئ العملية كائنًا جديدًا بالساعة نفسها وتُعيده. يشير h إلى النسخة، لذلك لا يصل التغيير إلى صفة الموعد."
+        },
+        {
+          "type": "code",
+          "text": "MeetHour h = m.getStart();    // h: a new object, 10:30\nh.setHour(14);                // m: Budget at 10:30"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "التصريح عن عملية بنائية للنسخ",
+      "text": "تُضاف إلى الفئة ‏Position عملية بنائية للنسخ، تنشئ كائنًا جديدًا مطابقًا لكائن البرامتر.\nأيّ من السطور التالية يجب أن يُكتب مكان الملاحظة ‏new line here?",
+      "code": "public class Position {\n    private int _x;\n    private int _y;\n\n    public Position(int x, int y) {\n        _x = x;\n        _y = y;\n    }\n\n    // new line here\n        _x = p._x;\n        _y = p._y;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "public Position(Position p) {"
+        },
+        {
+          "type": "code",
+          "text": "public void Position(Position p) {"
+        },
+        {
+          "type": "code",
+          "text": "public Position copy(Position p) {"
+        },
+        {
+          "type": "code",
+          "text": "public Position(int x, int y, Position p) {"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "العملية البنائية للنسخ هي عملية بنائية: اسم الفئة، من دون نوع مُعاد. برامترها الوحيد هو كائن من الفئة نفسها، يتم نسخه."
+        },
+        {
+          "type": "code",
+          "text": "Position p2 = new Position(p1);    // p2: a new object, same x and y"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "جسم العملية البنائية للنسخ",
+      "text": "أكملوا العملية البنائية للنسخ والبرنامج بحيث يمكن ترجمتهما ويطبعا المخرجات:",
+      "output": "d1 = 50 x 40\nd2 = 30 x 40",
+      "codeLines": [
+        {
+          "before": "public class Dimensions {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _height;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Dimensions(int width, int height) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _width = width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _height = height;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Dimensions(Dimensions d) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_width = d._width;",
+              "_width = d._height;",
+              "d._width = _width;",
+              "_width = width;"
+            ],
+            "answer": "_width = d._width;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_height = d._height;",
+              "_height = d._width;",
+              "d._height = _height;",
+              "_height = height;"
+            ],
+            "answer": "_height = d._height;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setWidth(int width) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _width = width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _width + \" x \" + _height;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class DimensionsUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Dimensions d1 = new Dimensions(30, 40);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Dimensions d2 = ",
+          "blank": {
+            "options": [
+              "new Dimensions(d1);",
+              "d1;",
+              "new Dimensions(40, 30);",
+              "new Dimensions();"
+            ],
+            "answer": "new Dimensions(d1);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        d1.setWidth(50);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"d1 = \" + d1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"d2 = \" + d2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "كل صفة في الكائن الجديد تحصل على قيمة الصفة المناسبة للبرامتر. من داخل الفئة يُسمح بالوصول إلى صفات ‏d."
+        },
+        {
+          "type": "code",
+          "text": "Dimensions d2 = new Dimensions(d1);    // d2: 30 x 40, a new object\nd1.setWidth(50);                       // d2 is still 30 x 40"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "نسخة: ‏equals مقابل ‏==",
+      "text": "أكملوا البرنامج بحيث يُترجم ويطبع المخرجات:",
+      "output": "test A: false\ntest B: true",
+      "codeLines": [
+        "public class Bookmark {",
+        "    private int _page;",
+        "    private int _line;",
+        "",
+        "    public Bookmark(int page, int line) {",
+        "        _page = page;",
+        "        _line = line;",
+        "    }",
+        "",
+        "    public Bookmark(Bookmark b) {",
+        "        _page = b._page;",
+        "        _line = b._line;",
+        "    }",
+        "",
+        "    public boolean equals(Bookmark other) {",
+        "        return _page == other._page && _line == other._line;",
+        "    }",
+        "}",
+        "---",
+        "public class BookmarkUser {",
+        "    public static void main(String [] args) {",
+        "        Bookmark b1 = new Bookmark(5, 12);",
+        "        Bookmark b2 = [[1]];",
+        "        System.out.println(\"test A: \" + ([[2]]));",
+        "        System.out.println(\"test B: \" + ([[3]]));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "new Bookmark(b1)",
+            "b1",
+            "new Bookmark(12, 5)",
+            "Bookmark(b1)"
+          ],
+          "answer": "new Bookmark(b1)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "b1 == b2",
+            "b1.equals(b2)",
+            "b2.equals(b1)",
+            "b1.equals(b1)"
+          ],
+          "answer": "b1 == b2"
+        },
+        {
+          "id": 3,
+          "options": [
+            "b1.equals(b2)",
+            "b1 == b2",
+            "b2 == b1",
+            "b1.equals(new Bookmark(12, 5))"
+          ],
+          "answer": "b1.equals(b2)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "العملية البنائية للنسخ تنشئ كائنًا جديدًا بالمحتوى نفسه. لذلك يقارن ‏== العناوين ويعطي ‏false، بينما تقارن ‏equals المحتوى وتعطي ‏true."
+        },
+        {
+          "type": "code",
+          "text": "Bookmark b2 = new Bookmark(b1);    // a new object: 5, 12\nb1 == b2          // false: two addresses\nb1.equals(b2)     // true: same page and line"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "‏getter مع عملية بنائية للنسخ",
+      "text": "أكملوا العملية ‏getPlatform والبرنامج بحيث يتم تجميعهما ويطبعا المخرجات:",
+      "output": "platform 5\nto Haifa from platform 3",
+      "codeLines": [
+        "public class Platform {",
+        "    private int _number;",
+        "",
+        "    public Platform(int number) {",
+        "        _number = number;",
+        "    }",
+        "",
+        "    public Platform(Platform p) {",
+        "        _number = p._number;",
+        "    }",
+        "",
+        "    public void setNumber(int number) {",
+        "        _number = number;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"platform \" + _number;",
+        "    }",
+        "}",
+        "---",
+        "public class Journey {",
+        "    private String _destination;",
+        "    private Platform _platform;",
+        "",
+        "    public Journey(String destination, int platform) {",
+        "        _destination = destination;",
+        "        _platform = new Platform(platform);",
+        "    }",
+        "",
+        "    public [[1]] getPlatform() {",
+        "        return [[2]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"to \" + _destination + \" from \" + _platform;",
+        "    }",
+        "}",
+        "---",
+        "public class JourneyUser {",
+        "    public static void main(String [] args) {",
+        "        Journey j = new Journey(\"Haifa\", 3);",
+        "        Platform p = j.getPlatform();",
+        "        p.setNumber(5);",
+        "        System.out.println([[3]]);",
+        "        System.out.println(j);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "Platform",
+            "void",
+            "int",
+            "Journey"
+          ],
+          "answer": "Platform"
+        },
+        {
+          "id": 2,
+          "options": [
+            "new Platform(_platform)",
+            "_platform",
+            "new Platform()",
+            "this"
+          ],
+          "answer": "new Platform(_platform)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "p",
+            "j.getPlatform()",
+            "j",
+            "5"
+          ],
+          "answer": "p"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تنشئ العملية البنائية للنسخ نسخة من الصفة، ويحصل المستخدم على النسخة. إن إرجاع ‏‎_platform نفسها كان سيسمح بتغيير الرحلة."
+        },
+        {
+          "type": "code",
+          "text": "return new Platform(_platform);    // p: a copy\np.setNumber(5);                    // j: still platform 3"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "عملية get تُنشئ كائنًا جديدًا",
+      "text": "أكملوا الفئة ‏Outing والبرنامج بحيث يتم تجميعهما ويطبعا المخرجات:",
+      "output": "h = 16:00\nOld City at 16:40",
+      "codeLines": [
+        {
+          "before": "public class OutingTime {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_HOUR = 23;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_MINUTE = 59;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 9;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public OutingTime(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = DEF_HOUR;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= MAX_HOUR) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = DEF_MINUTE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMinute(int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Outing {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private OutingTime _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Outing(String name, int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _name = name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new OutingTime(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public OutingTime getStart() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new OutingTime(",
+          "blank": {
+            "options": [
+              "_start.getHour(), _start.getMinute()",
+              "_start.getMinute(), _start.getHour()",
+              "getHour(), getMinute()",
+              "_start._hour, _start._minute"
+            ],
+            "answer": "_start.getHour(), _start.getMinute()"
+          },
+          "after": ");"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _name + \" at \" + _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class OutingUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Outing t = new Outing(\"Old City\", 16, 40);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        OutingTime h = ",
+          "blank": {
+            "options": [
+              "t.getStart();",
+              "t._start;",
+              "getStart(t);",
+              "new OutingTime(t);"
+            ],
+            "answer": "t.getStart();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "h.setMinute(0);",
+              "h.setMinute(16);",
+              "t.setMinute(0);",
+              "h.setHour(16);"
+            ],
+            "answer": "h.setMinute(0);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"h = \" + h);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(t);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُنشئ العملية كائنًا جديدًا من الساعة والدقيقة الخاصتين بـ _start، عبر عمليتي الإرجاع الخاصتين به. الترتيب المعكوس يعطي الساعة 40، وتضع العملية البنائية القيمة الافتراضية."
+        },
+        {
+          "type": "code",
+          "text": "new OutingTime(16, 40)    // h: a copy, 16:40 -> 16:00\nnew OutingTime(40, 16)    // DEF_HOUR: 9:16"
+        }
+      ]
+    }
+  ]
+}

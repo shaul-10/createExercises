@@ -1,0 +1,533 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "مكونات واجهة الـAPI",
+      "text": "أمامكم الفئة Lamp.\nأيّ من المكونات التالية لن يظهر في صفحة التوثيق الخاصة بالفئة?",
+      "code": "public class Lamp {\n    public static final int MAX_WATTS = 100;\n    private int _watts;\n\n    public Lamp(int watts) {\n        if (validWatts(watts)) {\n            _watts = watts;\n        } else {\n            _watts = MAX_WATTS;\n        }\n    }\n\n    public int getWatts() {\n        return _watts;\n    }\n\n    private boolean validWatts(int watts) {\n        return watts > 0 && watts <= MAX_WATTS;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "private boolean validWatts(int watts)"
+        },
+        {
+          "type": "code",
+          "text": "public static final int MAX_WATTS"
+        },
+        {
+          "type": "code",
+          "text": "public Lamp(int watts)"
+        },
+        {
+          "type": "code",
+          "text": "public int getWatts()"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تعرض صفحة التوثيق فقط المكونات التي عُرّفت بأنها public. العملية المساعدة والصفة معرفتان على أنهما private، ولذلك فهما جزء من التنفيذ وليس من الواجهة."
+        },
+        {
+          "type": "code",
+          "text": "private  -> hidden from the user\npublic   -> in the API"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تعليق توثيقي",
+      "text": "أمامكم الفئة ‏Cake.\nأيّ من التعليقات التالية، إذا كُتب فوق العملية ‏getPrice، سيظهر في صفحة التوثيق الخاصة بالفئة?",
+      "code": "public class Cake {\n    private double _price;\n\n    public Cake(double price) {\n        _price = price;\n    }\n\n    public double getPrice() {\n        return _price;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "/** Returns the price. */"
+        },
+        {
+          "type": "code",
+          "text": "/* Returns the price. */"
+        },
+        {
+          "type": "code",
+          "text": "// Returns the price."
+        },
+        {
+          "type": "code",
+          "text": "/* @return the price */"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "فقط التعليق الذي يبدأ بالرمز /** يظهر في صفحة التوثيق. أمّا التعليق العادي فهو مخصّص للمبرمج فقط، حتى عندما يحتوي على وسم مثل ‏‎@return."
+        },
+        {
+          "type": "code",
+          "text": "/** ... */   // documentation\n/* ... */    // regular comment\n// ...       // regular comment"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "الوسمان ‏‎@author و-‏‎@version",
+      "text": "تعرض صفحة التوثيق للفئة ‏Kettle التفاصيل التالية.\nأي تعليق، كُتب فوق تعريف الفئة، أنشأها?",
+      "code": "Class Kettle\n\nA kettle that boils water.\n\nVersion:\nv-1.2 2026\nAuthor:\nNoa Cohen",
+      "options": [
+        {
+          "type": "code",
+          "text": "/** A kettle that boils water.\n * @author Noa Cohen\n * @version v-1.2 2026 */"
+        },
+        {
+          "type": "code",
+          "text": "/** A kettle that boils water.\n * @author v-1.2 2026\n * @version Noa Cohen */"
+        },
+        {
+          "type": "code",
+          "text": "/** A kettle that boils water.\n * @param Noa Cohen\n * @return v-1.2 2026 */"
+        },
+        {
+          "type": "code",
+          "text": "/* A kettle that boils water.\n * @author Noa Cohen\n * @version v-1.2 2026 */"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الوسم ‏‎@author يحدد كاتب الفئة، والوسم ‏‎@version يحدد الإصدار. الوسمان ‏‎@param و-‏‎@return خاصان بالعمليات، أما التعليق العادي فلا يظهر في الصفحة."
+        },
+        {
+          "type": "code",
+          "text": "@author  -> Author:\n@version -> Version:"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "الوسمان ‏‎@param و-‏‎@return",
+      "text": "أمامكم الفئة ‏Speaker، مع تعليق التوثيق الخاص بالعملية ‏setVolume.\nأيّ من السطور في التعليق لا يناسب العملية?",
+      "code": "public class Speaker {\n    private int _volume;\n\n    public Speaker() {\n        _volume = 0;\n    }\n\n    /**\n     * Sets the volume of the speaker.\n     * If the value is out of range, the volume is not changed.\n     *\n     * @param volume the new volume, between 0 and 100\n     * @return the new volume\n     */\n    public void setVolume(int volume) {\n        if (volume >= 0 && volume <= 100) {\n            _volume = volume;\n        }\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "@return the new volume"
+        },
+        {
+          "type": "code",
+          "text": "@param volume the new volume, between 0 and 100"
+        },
+        {
+          "type": "code",
+          "text": "Sets the volume of the speaker."
+        },
+        {
+          "type": "code",
+          "text": "If the value is out of range, the volume is not changed."
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "العملية معرّفة بأنها ‏void ولا تُرجع قيمة، لذلك لا يوجد لها وسم ‏‎@return. لكل برامتر نكتب وسم ‏‎@param مع اسمه."
+        },
+        {
+          "type": "code",
+          "text": "public void setVolume(int volume)   // no return value"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "الفئة كمنتج",
+      "text": "تمت كتابة وتوثيق الفئة ‏Drone في مشروع آخر.\nأي ملف يجب نسخه إلى مجلد مشروع جديد لاستخدامها، دون وصول إلى شفرتها?",
+      "code": null,
+      "options": [
+        "Drone.class",
+        "Drone.java",
+        "Drone.html",
+        "DroneUser.class"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُنشئ عملية الترجمة البرمجية الملف ‏Drone.class، وهو ملف تشغيل الفئة. يكفي هذا الملف لاستخدامها، بينما تبقى الشفرة في ‏Drone.java لدى المبرمج الذي كتبها."
+        },
+        {
+          "type": "code",
+          "text": "Drone.java   // source code\nDrone.class  // compiled class\nDrone.html   // documentation page"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "الاستخدام وفقًا لـ API",
+      "text": "تُعرض الفئة ‏Bottle من خلال توثيقها فقط.\nما هي المخرجات التي سينتجها البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A water bottle with a fixed capacity, in ml.\n */\npublic class Bottle {\n    /**\n     * Constructs an empty bottle with the given capacity.\n     * @param capacity the capacity of the bottle in ml\n     */\n    public Bottle(int capacity) { ... }\n\n    /**\n     * Adds water to the bottle.\n     * @param ml the amount of water to add, in ml\n     */\n    public void fill(int ml) { ... }\n\n    /**\n     * Returns the amount of water in the bottle.\n     * @return the amount of water in ml\n     */\n    public int getAmount() { ... }\n}",
+        "public class BottleUser {\n    public static void main(String [] args) {\n        Bottle b = new Bottle(750);\n        b.fill(200);\n        b.fill(100);\n        System.out.println(\"amount \" + b.getAmount());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "amount 300"
+        },
+        {
+          "type": "code",
+          "text": "amount 100"
+        },
+        {
+          "type": "code",
+          "text": "amount 750"
+        },
+        {
+          "type": "code",
+          "text": "amount 1050"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "وفقًا للتوثيق، تُنشأ الزجاجة فارغة، وعملية fill تضيف ماءً إلى الكمية الموجودة فيها بالفعل. السعة 750 ليست كمية الماء الموجودة في الزجاجة."
+        },
+        {
+          "type": "code",
+          "text": "new Bottle(750)   // amount = 0\nfill(200)         // amount = 200\nfill(100)         // amount = 300"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "ثابت في API",
+      "text": "تُعرض الفئة ‏Elevator من خلال توثيقها فقط.\nأيّ من الأسطر التالية، إذا كُتب بدلاً من التعليق ‏new line here، سيطبع الطابق الأعلى في المبنى?",
+      "code": [
+        "// API only - the code is not given\n/**\n * An elevator in a building with floors from MIN_FLOOR to MAX_FLOOR.\n */\npublic class Elevator {\n    /** The lowest floor */\n    public static final int MIN_FLOOR = 0;\n    /** The highest floor */\n    public static final int MAX_FLOOR = 12;\n\n    /**\n     * Constructs an elevator at the given floor.\n     * @param floor the floor of the elevator\n     */\n    public Elevator(int floor) { ... }\n\n    /**\n     * Returns the current floor.\n     * @return the current floor\n     */\n    public int getFloor() { ... }\n}",
+        "public class ElevatorUser {\n    public static void main(String [] args) {\n        Elevator e = new Elevator(3);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "System.out.println(Elevator.MAX_FLOOR);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(MAX_FLOOR);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(e.getMaxFloor());"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(e.getFloor());"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الثابت معرّف على أنه public static، ولذلك فهو مكشوف للمستخدم. من خارج الفئة نصل إليه بواسطة اسم الفئة. العملية getMaxFloor لا تظهر في API."
+        },
+        {
+          "type": "code",
+          "text": "Elevator.MAX_FLOOR   // 12\ne.getFloor()         // 3, current floor"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "الاستدعاء وفق ‏API",
+      "text": "تُعرض الفئة ‏Fan من خلال توثيقها فقط.\nأكملوا البرنامج بحيث يطبع المخرجات:",
+      "output": "speed 4",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A fan with speeds from 1 to 5.",
+        " */",
+        "public class Fan {",
+        "    /**",
+        "     * Constructs a fan with the given speed.",
+        "     * @param speed the speed of the fan (1-5)",
+        "     */",
+        "    public Fan(int speed) { ... }",
+        "",
+        "    /**",
+        "     * Raises the speed by 1. If the speed is 5, it does not change.",
+        "     */",
+        "    public void faster() { ... }",
+        "",
+        "    /**",
+        "     * Returns the speed of the fan.",
+        "     * @return the speed of the fan",
+        "     */",
+        "    public int getSpeed() { ... }",
+        "}",
+        "---",
+        "public class FanUser {",
+        "    public static void main(String [] args) {",
+        "        Fan f = [[1]];",
+        "        [[2]];",
+        "        f.faster();",
+        "        System.out.println(\"speed \" + [[3]]);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "new Fan(2)",
+            "Fan(2)",
+            "new Fan()",
+            "new Fan(1)"
+          ],
+          "answer": "new Fan(2)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "f.faster()",
+            "Fan.faster()",
+            "faster()",
+            "f.getSpeed()"
+          ],
+          "answer": "f.faster()"
+        },
+        {
+          "id": 3,
+          "options": [
+            "f.getSpeed()",
+            "f.getSpeed",
+            "f._speed",
+            "f"
+          ],
+          "answer": "f.getSpeed()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ننشئ كائنًا باستخدام ‏new وعملية بنائية من الـ‏API، ونستدعي عملية عبر الكائن، مع أقواس. السرعة 2 وزيادتان تعطيان 4."
+        },
+        {
+          "type": "code",
+          "text": "Fan f = new Fan(2);   // speed 2\nf.faster();           // speed 3\nf.faster();           // speed 4"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "إكمال تعليق توثيقي",
+      "text": "أكملوا التعليق التوثيقي للعملية ‏addPoints بحيث تعرض صفحة التوثيق التفاصيل التالية:",
+      "output": "Parameters:\npoints - the number of points to add\nReturns:\nthe new score",
+      "codeLines": [
+        {
+          "before": "public class Scoreboard {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _score;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Adds points to the score.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     *",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * ",
+          "blank": {
+            "options": [
+              "@param points",
+              "@param int",
+              "@return points",
+              "@param addPoints"
+            ],
+            "answer": "@param points"
+          },
+          "after": " the number of points to add"
+        },
+        {
+          "before": "     * ",
+          "blank": {
+            "options": [
+              "@return the new score",
+              "@param score the new score",
+              "@version the new score",
+              "@author the new score"
+            ],
+            "answer": "@return the new score"
+          },
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int addPoints(int points) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _score = _score + points;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _score;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "بعد الوسم ‏‎@param يأتي اسم البرامتر كما هو في التعريف، ثم الوصف. يصف الوسم ‏‎@return القيمة المُعادة، أما ‏‎@author و-‏‎@version فيتبعان الفئة."
+        },
+        {
+          "type": "code",
+          "text": "@param points the number of points to add\n@return the new score"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "اختيار عملية وفقًا لـ API",
+      "text": "تُعرض الفئة Thermostat من خلال توثيقها فقط.\nأكملوا البرنامج بحيث يطبع المخرجات:",
+      "output": "set to 24 C\ndegrees 21",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A thermostat that keeps a room at a set temperature.",
+        " */",
+        "public class Thermostat {",
+        "    /**",
+        "     * Constructs a thermostat set to the given degrees.",
+        "     * @param degrees the temperature to set, in degrees Celsius",
+        "     */",
+        "    public Thermostat(int degrees) { ... }",
+        "",
+        "    /**",
+        "     * Raises the set temperature.",
+        "     * @param by the number of degrees to add",
+        "     */",
+        "    public void raise(int by) { ... }",
+        "",
+        "    /**",
+        "     * Lowers the set temperature.",
+        "     * @param by the number of degrees to subtract",
+        "     */",
+        "    public void lower(int by) { ... }",
+        "",
+        "    /**",
+        "     * Returns the set temperature.",
+        "     * @return the set temperature in degrees Celsius",
+        "     */",
+        "    public int getDegrees() { ... }",
+        "",
+        "    /**",
+        "     * Returns a string in the form \"set to 22 C\".",
+        "     * @return a string that describes the thermostat",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class ThermostatUser {",
+        "    public static void main(String [] args) {",
+        "        Thermostat th = new Thermostat(22);",
+        "        [[1]];",
+        "        System.out.println([[2]]);",
+        "        [[3]];",
+        "        System.out.println(\"degrees \" + [[4]]);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "th.raise(2)",
+            "th.lower(2)",
+            "th.raise(24)",
+            "th.getDegrees() + 2"
+          ],
+          "answer": "th.raise(2)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "th",
+            "th.getDegrees()",
+            "\"th\"",
+            "th.raise(2)"
+          ],
+          "answer": "th"
+        },
+        {
+          "id": 3,
+          "options": [
+            "th.lower(3)",
+            "th.lower(21)",
+            "th.raise(3)",
+            "th.getDegrees() - 3"
+          ],
+          "answer": "th.lower(3)"
+        },
+        {
+          "id": 4,
+          "options": [
+            "th.getDegrees()",
+            "th",
+            "th.getDegrees",
+            "th.lower(1)"
+          ],
+          "answer": "th.getDegrees()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "وفقًا للتوثيق، تضيف raise درجات وتطرح lower درجات. تؤدي طباعة الكائن إلى تشغيل toString، بينما تعيد getDegrees عددًا فقط."
+        },
+        {
+          "type": "code",
+          "text": "th.raise(2);   // 24\nth.lower(3);   // 21"
+        }
+      ]
+    }
+  ]
+}

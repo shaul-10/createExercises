@@ -1,0 +1,1306 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "اكتشاف خطأ في overlap",
+      "text": "يجب أن تُرجع العملية overlap القيمة true عندما تتداخل ورديتان، ولو لمدة دقيقة واحدة.\nفي أي زوج من الورديات سيكشف الاستدعاء a.overlap(b) أن العملية خاطئة?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class HourMin {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public HourMin(int hour, int minute) { ... }\n\n    /**\n     * Returns a new HourMin that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new HourMin, minutes later\n     */\n    public HourMin getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(HourMin t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(HourMin t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    private String _title;\n    private HourMin _start;\n    private int _length;    // minutes\n\n    public Shift(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourMin(hour, minute);\n        _length = length;\n    }\n\n    public HourMin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Shift s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Shift a = new Shift(\"a\", 9, 0, 60);\nShift b = new Shift(\"b\", 9, 0, 30);"
+        },
+        {
+          "type": "code",
+          "text": "Shift a = new Shift(\"a\", 9, 0, 60);\nShift b = new Shift(\"b\", 9, 30, 60);"
+        },
+        {
+          "type": "code",
+          "text": "Shift a = new Shift(\"a\", 9, 0, 120);\nShift b = new Shift(\"b\", 10, 0, 30);"
+        },
+        {
+          "type": "code",
+          "text": "Shift a = new Shift(\"a\", 9, 0, 60);\nShift b = new Shift(\"b\", 10, 0, 30);"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "عندما تبدأ الورديتان عند 09:00، تُرجع after القيمة false في كلا الشرطين، ولذلك تُرجع العملية false رغم أن الورديتين متداخلتان."
+        },
+        {
+          "type": "code",
+          "text": "a: 09:00 - 10:00\nb: 09:00 - 09:30\na.overlap(b)    // false, but they overlap"
+        },
+        {
+          "type": "code",
+          "text": "a: 09:00 - 10:00, b: 10:00 - 10:30    // false, and that is correct: they only touch"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "تصحيح overlap",
+      "text": "تُعرض الفئة HourMin من خلال توثيقها فقط.\nتعيد العملية overlap القيمة true عندما تتداخل ورديتان، ولو لدقيقة واحدة.\nأكملوها بحيث يطبع البرنامج المخرجات:",
+      "output": "a b: true\na c: false\nc a: false\nd a: true\ne a: false",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A time of day on a 24-hour clock, shown as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class HourMin {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a time with the given hour and minute.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour (0-23)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute (0-59)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns a new HourMin that is the given number of minutes later.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * After 23:59 the time continues from 00:00.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minutes the number of minutes to add (0 or more)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return a new HourMin, minutes later",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin getNext(int minutes) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this time is before the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param t the time to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if this time is before t",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean before(HourMin t) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the time as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the time as HH:MM",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Shift {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private HourMin _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _length;    // minutes",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Shift(String title, int hour, int minute, int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _title = title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new HourMin(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _length = length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin getEndTime() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _start.getNext(_length);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean overlap(Shift s) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        boolean startsBeforeEnd = ",
+          "blank": {
+            "options": [
+              "_start",
+              "s._start",
+              "getEndTime()",
+              "s.getEndTime()"
+            ],
+            "answer": "_start"
+          },
+          "after": ".before(s.getEndTime());"
+        },
+        {
+          "before": "        boolean endsAfterStart = s._start.before(",
+          "blank": {
+            "options": [
+              "getEndTime()",
+              "_start",
+              "s.getEndTime()",
+              "s._start"
+            ],
+            "answer": "getEndTime()"
+          },
+          "after": ");"
+        },
+        {
+          "before": "        return startsBeforeEnd ",
+          "blank": {
+            "options": [
+              "&&",
+              "||",
+              "!=",
+              "&& !"
+            ],
+            "answer": "&&"
+          },
+          "after": " endsAfterStart;"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ShiftUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift a = new Shift(\"a\", 9, 0, 60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift b = new Shift(\"b\", 9, 0, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift c = new Shift(\"c\", 10, 0, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift d = new Shift(\"d\", 9, 30, 60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift e = new Shift(\"e\", 11, 0, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a b: \" + a.overlap(b));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a c: \" + a.overlap(c));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c a: \" + c.overlap(a));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"d a: \" + d.overlap(a));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"e a: \" + e.overlap(a));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تتداخل ورديتان إذا كانت كل واحدة منهما تبدأ قبل أن تنتهي الأخرى. يعالج الشرط أيضًا حالة البدء في الوقت نفسه، وكذلك الورديات التي تلامس بعضها بعضًا."
+        },
+        {
+          "type": "code",
+          "text": "_start.before(s.getEndTime()) && s._start.before(getEndTime())\na b: 09:00 before 09:30 && 09:00 before 10:00 -> true"
+        },
+        {
+          "type": "code",
+          "text": "startsBeforeEnd || endsAfterStart    // true also without overlap\n// output: a b: true\n// output: a c: true\n// output: c a: true\n// output: d a: true\n// output: e a: true"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تحديد خطأ في difference",
+      "text": "يجب أن تُرجع العملية difference عدد الدقائق من نهاية الوردية الأولى حتى بداية الثانية.\nيطبع البرنامج:\n‏a b: 20\n‏b a: 105\nأي سطر في العملية خاطئ?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class HourMin {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public HourMin(int hour, int minute) { ... }\n\n    /**\n     * Returns a new HourMin that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new HourMin, minutes later\n     */\n    public HourMin getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(HourMin t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(HourMin t) { ... }\n\n    /**\n     * Returns the number of minutes between this time and the given time.\n     * @param t the other time\n     * @return the number of minutes between the two times (0 or more)\n     */\n    public int difference(HourMin t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    private String _title;\n    private HourMin _start;\n    private int _length;    // minutes\n\n    public Shift(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourMin(hour, minute);\n        _length = length;\n    }\n\n    public HourMin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Shift s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n\n    public boolean before(Shift s) {\n        return _start.before(s._start);\n    }\n\n    public int difference(Shift s) {\n        int diff;\n        if (overlap(s)) {\n            diff = 0;\n        } else if (before(s)) {\n            // this one is first\n            diff = s._start.difference(getEndTime());\n        } else {\n            // the parameter is first\n            diff = getEndTime().difference(s._start);\n        }\n        return diff;\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        Shift a = new Shift(\"a\", 9, 0, 40);\n        Shift b = new Shift(\"b\", 10, 0, 45);\n        System.out.println(\"a b: \" + a.difference(b));\n        System.out.println(\"b a: \" + b.difference(a));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "diff = getEndTime().difference(s._start);"
+        },
+        {
+          "type": "code",
+          "text": "diff = s._start.difference(getEndTime());"
+        },
+        {
+          "type": "code",
+          "text": "} else if (before(s)) {"
+        },
+        {
+          "type": "code",
+          "text": "if (overlap(s)) {"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "عندما يكون البرامتر هو الأول، تُقاس الفترة من نهاية البرامتر حتى بداية الكائن الذي استُدعيت عليه العملية. السطر الخاطئ يقيس من نهاية الكائن الذي استُدعيت عليه العملية حتى بداية البرامتر."
+        },
+        {
+          "type": "code",
+          "text": "b a: 10:45 to 09:00 = 105\nfix: diff = s.getEndTime().difference(_start);    // 09:40 to 10:00 = 20"
+        },
+        {
+          "type": "code",
+          "text": "diff = s._start.difference(getEndTime());    // correct: a b prints 20"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عبور منتصف الليل",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class HourMin {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public HourMin(int hour, int minute) { ... }\n\n    /**\n     * Returns a new HourMin that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new HourMin, minutes later\n     */\n    public HourMin getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(HourMin t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(HourMin t) { ... }\n\n    /**\n     * Returns the number of minutes between this time and the given time.\n     * @param t the other time\n     * @return the number of minutes between the two times (0 or more)\n     */\n    public int difference(HourMin t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    private String _title;\n    private HourMin _start;\n    private int _length;    // minutes\n\n    public Shift(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourMin(hour, minute);\n        _length = length;\n    }\n\n    public HourMin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Shift s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n\n    public boolean before(Shift s) {\n        return _start.before(s._start);\n    }\n\n    public int difference(Shift s) {\n        int diff;\n        if (overlap(s)) {\n            diff = 0;\n        } else if (before(s)) {\n            // this one is first\n            diff = getEndTime().difference(s._start);\n        } else {\n            // the parameter is first\n            diff = s.getEndTime().difference(_start);\n        }\n        return diff;\n    }\n\n    public String toString() {\n        return _title + \" \" + _start + \" - \" + getEndTime();\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        Shift a = new Shift(\"night\", 23, 30, 60);\n        Shift b = new Shift(\"early\", 0, 10, 30);\n        System.out.println(a);\n        System.out.println(\"overlap \" + a.overlap(b));\n        System.out.println(\"gap \" + a.difference(b));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "night 23:30 - 00:30\noverlap false\ngap 1370"
+        },
+        {
+          "type": "code",
+          "text": "night 23:30 - 00:30\noverlap true\ngap 0"
+        },
+        {
+          "type": "code",
+          "text": "night 23:30 - 00:30\noverlap false\ngap 40"
+        },
+        {
+          "type": "code",
+          "text": "night 23:30 - 24:30\noverlap true\ngap 0"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يمتد وقت الانتهاء إلى 00:30، لكن العمليتين before وafter تقارنان الأوقات ضمن اليوم نفسه. يُعتبر 00:10 قبل 23:30، ولذلك لا يتم اكتشاف التداخل."
+        },
+        {
+          "type": "code",
+          "text": "a: 23:30 - 00:30, b: 00:10 - 00:40\noverlap: false\ngap: 00:40 to 23:30 = 1370"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "مطابقة الاستدعاء بالمخرجات",
+      "text": "أي الأسطر، إذا كُتبت بدلاً من التعليق ‏new lines here، ستجعل البرنامج يطبع:\n‏false\n30",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class HourMin {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public HourMin(int hour, int minute) { ... }\n\n    /**\n     * Returns a new HourMin that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new HourMin, minutes later\n     */\n    public HourMin getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(HourMin t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(HourMin t) { ... }\n\n    /**\n     * Returns the number of minutes between this time and the given time.\n     * @param t the other time\n     * @return the number of minutes between the two times (0 or more)\n     */\n    public int difference(HourMin t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    private String _title;\n    private HourMin _start;\n    private int _length;    // minutes\n\n    public Shift(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourMin(hour, minute);\n        _length = length;\n    }\n\n    public HourMin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Shift s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n\n    public boolean before(Shift s) {\n        return _start.before(s._start);\n    }\n\n    public int difference(Shift s) {\n        int diff;\n        if (overlap(s)) {\n            diff = 0;\n        } else if (before(s)) {\n            // this one is first\n            diff = getEndTime().difference(s._start);\n        } else {\n            // the parameter is first\n            diff = s.getEndTime().difference(_start);\n        }\n        return diff;\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        Shift a = new Shift(\"a\", 8, 0, 60);\n        Shift b = new Shift(\"b\", 8, 30, 60);\n        Shift c = new Shift(\"c\", 10, 0, 30);\n        // new lines here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "System.out.println(a.overlap(c));\nSystem.out.println(b.difference(c));"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(a.overlap(b));\nSystem.out.println(b.difference(c));"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(a.overlap(c));\nSystem.out.println(a.difference(c));"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(b.overlap(c));\nSystem.out.println(a.difference(b));"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الوردّيتان ‏a و‏c لا تتداخلان، ولذلك تكون النتيجة ‏false. تنتهي الوردية ‏b عند 09:30، وتبدأ ‏c عند 10:00، ولذلك الفارق هو 30."
+        },
+        {
+          "type": "code",
+          "text": "a: 08:00 - 09:00\nb: 08:30 - 09:30\nc: 10:00 - 10:30"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(a.difference(c));    // a ends at 09:00\n// output: false\n// output: 60"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عملية وفقًا للمواصفات — ‏contains",
+      "text": "تُعرض الفئة ‏HourMin من خلال توثيقها فقط.\nتُرجع العملية ‏contains القيمة ‏true إذا كانت الوردية ‏s موجودة بالكامل داخل الوردية التي يتم السؤال عنها. تُعدّ الحافة المشتركة ضمنها.\nأكملوا العملية بحيث يطبع البرنامج المخرجات:",
+      "output": "in: true\nfirst: true\nlast: true\nearly: false\nlate: false\nbig: false",
+      "code": null,
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time of day on a 24-hour clock, shown as HH:MM.",
+        " */",
+        "public class HourMin {",
+        "",
+        "    /**",
+        "     * Constructs a time with the given hour and minute.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public HourMin(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Returns a new HourMin that is the given number of minutes later.",
+        "     * After 23:59 the time continues from 00:00.",
+        "     * @param minutes the number of minutes to add (0 or more)",
+        "     * @return a new HourMin, minutes later",
+        "     */",
+        "    public HourMin getNext(int minutes) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is before the given time.",
+        "     * @param t the time to compare with",
+        "     * @return true if this time is before t",
+        "     */",
+        "    public boolean before(HourMin t) { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class Shift {",
+        "    private String _title;",
+        "    private HourMin _start;",
+        "    private int _length;    // minutes",
+        "",
+        "    public Shift(String title, int hour, int minute, int length) {",
+        "        _title = title;",
+        "        _start = new HourMin(hour, minute);",
+        "        _length = length;",
+        "    }",
+        "",
+        "    public HourMin getEndTime() {",
+        "        return _start.getNext(_length);",
+        "    }",
+        "",
+        "    public boolean contains(Shift s) {",
+        "        return ![[1]].before(_start) && ![[2]].before([[3]]);",
+        "    }",
+        "}",
+        "---",
+        "public class ShiftUser {",
+        "    public static void main(String [] args) {",
+        "        Shift big = new Shift(\"big\", 9, 0, 180);",
+        "        Shift in = new Shift(\"in\", 10, 0, 30);",
+        "        Shift first = new Shift(\"first\", 9, 0, 60);",
+        "        Shift last = new Shift(\"last\", 11, 0, 60);",
+        "        Shift early = new Shift(\"early\", 8, 30, 60);",
+        "        Shift late = new Shift(\"late\", 11, 30, 60);",
+        "        System.out.println(\"in: \" + big.contains(in));",
+        "        System.out.println(\"first: \" + big.contains(first));",
+        "        System.out.println(\"last: \" + big.contains(last));",
+        "        System.out.println(\"early: \" + big.contains(early));",
+        "        System.out.println(\"late: \" + big.contains(late));",
+        "        System.out.println(\"big: \" + in.contains(big));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "s._start",
+            "_start",
+            "s.getEndTime()",
+            "getEndTime()"
+          ],
+          "answer": "s._start"
+        },
+        {
+          "id": 2,
+          "options": [
+            "getEndTime()",
+            "s.getEndTime()",
+            "_start",
+            "s._start"
+          ],
+          "answer": "getEndTime()"
+        },
+        {
+          "id": 3,
+          "options": [
+            "s.getEndTime()",
+            "getEndTime()",
+            "s._start",
+            "_start"
+          ],
+          "answer": "s.getEndTime()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تكون ‏s في الداخل إذا لم تبدأ قبل الوردية التي يتم السؤال عنها، وإذا لم تنتهِ الوردية التي يتم السؤال عنها قبلها. نفي ‏before يشمل الحافة المشتركة."
+        },
+        {
+          "type": "code",
+          "text": "!s._start.before(_start) && !getEndTime().before(s.getEndTime())\nlast: 12:00 before 12:00 -> false, so true"
+        },
+        {
+          "type": "code",
+          "text": "!getEndTime().before(s._start)    // checks only that s starts before the end\n// output: in: true\n// output: first: true\n// output: last: true\n// output: early: false\n// output: late: true\n// output: big: false"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "عملية تُرجع وردية جديدة",
+      "text": "تُعرض الفئة ‏HourMin من خلال توثيقها فقط.\nتُرجع العملية ‏followUp وردية جديدة تبدأ عندما تنتهي الوردية المعنية.\nأكملوا العملية بحيث يطبع البرنامج المخرجات:",
+      "output": "morning 06:45 - 14:35\nevening 14:35 - 21:35",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A time of day on a 24-hour clock, shown as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class HourMin {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a time with the given hour and minute.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour (0-23)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute (0-59)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the hour.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the hour (0-23)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the minute.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the minute (0-59)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns a new HourMin that is the given number of minutes later.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * After 23:59 the time continues from 00:00.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minutes the number of minutes to add (0 or more)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return a new HourMin, minutes later",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin getNext(int minutes) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the time as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the time as HH:MM",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Shift {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private HourMin _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _length;    // minutes",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Shift(String title, int hour, int minute, int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _title = title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new HourMin(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _length = length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMin getEndTime() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _start.getNext(_length);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Shift followUp(String title, int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        HourMin end = ",
+          "blank": {
+            "options": [
+              "getEndTime()",
+              "_start",
+              "_start.getNext(length)",
+              "getNext(_length)"
+            ],
+            "answer": "getEndTime()"
+          },
+          "after": ";"
+        },
+        {
+          "before": "        int minute = ",
+          "blank": {
+            "options": [
+              "end.getMinute()",
+              "_start.getMinute()",
+              "end.getHour()",
+              "getMinute()"
+            ],
+            "answer": "end.getMinute()"
+          },
+          "after": ";"
+        },
+        {
+          "before": "        return new Shift(title, end.getHour(), minute, ",
+          "blank": {
+            "options": [
+              "length",
+              "_length",
+              "minute",
+              "0"
+            ],
+            "answer": "length"
+          },
+          "after": ");"
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _title + \" \" + _start + \" - \" + getEndTime();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ShiftUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift s = new Shift(\"morning\", 6, 45, 470);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift n = s.followUp(\"evening\", 420);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(n);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "وقت بداية الوردية الجديدة هو وقت انتهاء الوردية المعنية. نستخرج منها الساعة والدقيقة، أما المدة فهي البرامتر ‏length."
+        },
+        {
+          "type": "code",
+          "text": "end = getEndTime();           // 14:35\nnew Shift(\"evening\", 14, 35, 420)    // 14:35 - 21:35"
+        },
+        {
+          "type": "code",
+          "text": "new Shift(title, end.getHour(), minute, _length)    // the length of this shift\n// output: morning 06:45 - 14:35\n// output: evening 14:35 - 22:25"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "صفتان من الفئة نفسها",
+      "text": "تُعرض الفئة ‏HourMin من خلال توثيقها فقط.\nفي الفئة ‏Lesson توجد صفتان من نوع ‏HourMin: وقت البداية ووقت النهاية.\nأكملوا الفئة بحيث يطبع البرنامج المخرجات:",
+      "output": "math: 90\nmath art: true\nart math: true\nmath gym: false\ngym math: false",
+      "code": null,
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time of day on a 24-hour clock, shown as HH:MM.",
+        " */",
+        "public class HourMin {",
+        "",
+        "    /**",
+        "     * Constructs a time with the given hour and minute.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public HourMin(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is before the given time.",
+        "     * @param t the time to compare with",
+        "     * @return true if this time is before t",
+        "     */",
+        "    public boolean before(HourMin t) { ... }",
+        "",
+        "    /**",
+        "     * Returns the number of minutes between this time and the given time.",
+        "     * @param t the other time",
+        "     * @return the number of minutes between the two times (0 or more)",
+        "     */",
+        "    public int difference(HourMin t) { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class Lesson {",
+        "    private String _subject;",
+        "    private HourMin _start;",
+        "    private HourMin _end;",
+        "",
+        "    public Lesson(String subject, int startHour, int startMinute, int endHour, int endMinute) {",
+        "        _subject = subject;",
+        "        _start = new HourMin(startHour, startMinute);",
+        "        _end = new HourMin(endHour, endMinute);",
+        "    }",
+        "",
+        "    public int getLength() {",
+        "        return _start.difference([[1]]);",
+        "    }",
+        "",
+        "    public boolean overlap(Lesson other) {",
+        "        return _start.before([[2]]) && other._start.before([[3]]);",
+        "    }",
+        "}",
+        "---",
+        "public class LessonUser {",
+        "    public static void main(String [] args) {",
+        "        Lesson math = new Lesson(\"math\", 8, 0, 9, 30);",
+        "        Lesson art = new Lesson(\"art\", 9, 0, 10, 0);",
+        "        Lesson gym = new Lesson(\"gym\", 9, 30, 10, 15);",
+        "        System.out.println(\"math: \" + math.getLength());",
+        "        System.out.println(\"math art: \" + math.overlap(art));",
+        "        System.out.println(\"art math: \" + art.overlap(math));",
+        "        System.out.println(\"math gym: \" + math.overlap(gym));",
+        "        System.out.println(\"gym math: \" + gym.overlap(math));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_end",
+            "_start",
+            "_end.getHour()",
+            "getEnd()"
+          ],
+          "answer": "_end"
+        },
+        {
+          "id": 2,
+          "options": [
+            "other._end",
+            "_end",
+            "other._start",
+            "_start"
+          ],
+          "answer": "other._end"
+        },
+        {
+          "id": 3,
+          "options": [
+            "_end",
+            "other._end",
+            "_start",
+            "other._start"
+          ],
+          "answer": "_end"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "وقت النهاية محفوظ في الصفة ‏‏‎_end، ولذلك لا حاجة إلى حسابه. الطول هو الفرق بين الصفتين، والتداخل يقارن بداية كل درس بنهاية الدرس الآخر."
+        },
+        {
+          "type": "code",
+          "text": "_start.difference(_end)    // 08:00 to 09:30 = 90\n_start.before(other._end) && other._start.before(_end)"
+        },
+        {
+          "type": "code",
+          "text": "other._start.before(other._end)    // always true\n// output: math: 90\n// output: math art: true\n// output: art math: true\n// output: math gym: true\n// output: gym math: false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تتبّع — ‏setStart و-‏overlap",
+      "text": "ما ستكون مخرجات البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class HourMin {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public HourMin(int hour, int minute) { ... }\n\n    /**\n     * Returns the hour.\n     * @return the hour (0-23)\n     */\n    public int getHour() { ... }\n\n    /**\n     * Returns the minute.\n     * @return the minute (0-59)\n     */\n    public int getMinute() { ... }\n\n    /**\n     * Returns a new HourMin that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new HourMin, minutes later\n     */\n    public HourMin getNext(int minutes) { ... }\n\n    /**\n     * Moves this time the given number of minutes forward.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     */\n    public void moveForward(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(HourMin t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(HourMin t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    private String _title;\n    private HourMin _start;\n    private int _length;    // minutes\n\n    public Shift(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourMin(hour, minute);\n        _length = length;\n    }\n\n    public Shift(String title, HourMin start, int length) {\n        this(title, start.getHour(), start.getMinute(), length);\n    }\n\n    public void setStart(HourMin start) {\n        _start = start;\n    }\n\n    public HourMin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Shift s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n\n    public boolean before(Shift s) {\n        return _start.before(s._start);\n    }\n\n    public String toString() {\n        return _title + \" \" + _start + \" - \" + getEndTime();\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        HourMin t = new HourMin(9, 0);\n        Shift a = new Shift(\"a\", t, 60);\n        Shift b = new Shift(\"b\", 10, 0, 30);\n        System.out.println(a.overlap(b));\n        b.setStart(t);\n        t.moveForward(30);\n        System.out.println(b);\n        System.out.println(a.overlap(b));\n        System.out.println(b.before(a));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "false\nb 09:30 - 10:00\ntrue\nfalse"
+        },
+        {
+          "type": "code",
+          "text": "false\nb 09:00 - 09:30\nfalse\nfalse"
+        },
+        {
+          "type": "code",
+          "text": "false\nb 09:30 - 10:00\nfalse\nfalse"
+        },
+        {
+          "type": "code",
+          "text": "false\nb 10:30 - 11:00\nfalse\nfalse"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تحفظ ‏setStart المرجع ‏t نفسه، ولذلك فإن ‏moveForward تحرّك أيضًا ‏b. أنشأت العملية البنائية لـ ‏a وقتًا جديدًا، ولذلك لا تتحرّك ‏a."
+        },
+        {
+          "type": "code",
+          "text": "a: 09:00 - 10:00    // its own time\nb: 09:30 - 10:00    // _start is t"
+        },
+        {
+          "type": "code",
+          "text": "_start = new HourMin(start.getHour(), start.getMinute());    // with a copy, b does not move\n// output: false\n// output: b 09:00 - 09:30\n// output: false\n// output: false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تنفيذ وفقًا للتوثيق",
+      "text": "يتم عرض الفئة ‏HourMin من خلال توثيقها فقط.\nأي تنفيذ لـ ‏fitsBetween يطابق توثيقها?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class HourMin {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public HourMin(int hour, int minute) { ... }\n\n    /**\n     * Returns a new HourMin that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new HourMin, minutes later\n     */\n    public HourMin getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(HourMin t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(HourMin t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    private String _title;\n    private HourMin _start;\n    private int _length;    // minutes\n\n    public Shift(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourMin(hour, minute);\n        _length = length;\n    }\n\n    public HourMin getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Shift s) {\n        return _start.after(s._start) && _start.before(s.getEndTime()) ||\n               s._start.after(_start) && s._start.before(getEndTime());\n    }\n\n    /**\n     * Checks whether this shift fits between a and b:\n     * it starts no earlier than a ends,\n     * and ends no later than b starts.\n     * @param a the shift before\n     * @param b the shift after\n     * @return true if this shift fits between a and b\n     */\n    public boolean fitsBetween(Shift a, Shift b) {\n        // ...\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "return !_start.before(a.getEndTime()) && !b._start.before(getEndTime());"
+        },
+        {
+          "type": "code",
+          "text": "return a.getEndTime().before(_start) && getEndTime().before(b._start);"
+        },
+        {
+          "type": "code",
+          "text": "return !overlap(a) && !overlap(b);"
+        },
+        {
+          "type": "code",
+          "text": "return !_start.before(b.getEndTime()) && !a._start.before(getEndTime());"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُكتب عبارة «ليس قبل» بنفي ‏before، وهكذا تُقبل المناوبة التي تلامس ‏a أو ‏b. وعدم وجود تداخل وحده لا يكفي: فالمناوبة التي تسبق ‏a ستُعدّ مناسبة."
+        },
+        {
+          "type": "code",
+          "text": "x: 09:00 - 12:00    // touches a and b -> true\nz: 07:00 - 07:30    // before a -> false"
+        },
+        {
+          "type": "code",
+          "text": "a.getEndTime().before(_start) && ...    // x touches a, so false\n// output: false true false false"
+        }
+      ]
+    }
+  ]
+}

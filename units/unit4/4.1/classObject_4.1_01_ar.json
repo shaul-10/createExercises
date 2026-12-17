@@ -1,0 +1,453 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "أجزاء الفئة",
+      "text": "أمامكم الفئة ‏Song.\nماذا يعرّف السطر المشار إليه بالتعليق ‏line A?",
+      "code": "public class Song {\n    private String _title;\n    private int _seconds;\n\n    public Song(String title, int seconds) {    // line A\n        _title = title;\n        _seconds = seconds;\n    }\n\n    public String toString() {\n        return _title + \" (\" + _seconds + \" sec)\";\n    }\n}",
+      "options": [
+        "عملية بنائية — بواسطتها يُنشأ كائن من الفئة",
+        "صفة للفئة",
+        "عملية تُرجع قيمة من نوع ‏Song",
+        "كائن من الفئة ‏Song"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "اسم العملية البنائية مطابق لاسم الفئة، وليس لها نوع مُرجَع. تستقبل العملية البنائية القيم وتُجري تعويضها في الصفات."
+        },
+        {
+          "type": "code",
+          "text": "new Song(\"Imagine\", 183)    // runs the constructor"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تعريف الصفات",
+      "text": "تمثل الفئة ‏Book كتابًا في متجر. لكل كتاب اسم، وعدد صفحات، وسعر بالشيكل، مثل 59.90.\nأي تعريف للصفات مناسب للفئة?",
+      "code": null,
+      "options": [
+        {
+          "type": "code",
+          "text": "private String _title;\nprivate int _pages;\nprivate double _price;"
+        },
+        {
+          "type": "code",
+          "text": "private String _title;\nprivate double _pages;\nprivate int _price;"
+        },
+        {
+          "type": "code",
+          "text": "private int _title;\nprivate int _pages;\nprivate double _price;"
+        },
+        {
+          "type": "code",
+          "text": "private String _title;\nprivate String _pages;\nprivate String _price;"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "نختار لكل صفة نوعًا وفقًا للمعلومات التي تحفظها: الاسم هو نص، وعدد الصفحات هو عدد صحيح، والسعر هو عدد حقيقي."
+        },
+        {
+          "type": "code",
+          "text": "_pages = 412;      // int\n_price = 59.9;     // double"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "فئة وكائن",
+      "text": "كم فئة مُعرّفة في الكود التالي، وكم كائنًا يتم إنشاؤه فيه?",
+      "code": [
+        "public class Dog {\n    private String _name;\n    private int _age;\n\n    public Dog(String name, int age) {\n        _name = name;\n        _age = age;\n    }\n\n    public String toString() {\n        return _name + \", age \" + _age;\n    }\n}",
+        "public class DogUser {\n    public static void main(String [] args) {\n        Dog d1 = new Dog(\"Rex\", 3);\n        Dog d2 = new Dog(\"Luna\", 5);\n        Dog d3 = new Dog(\"Max\", 2);\n        System.out.println(\"first: \" + d1);\n        System.out.println(\"last: \" + d3);\n    }\n}"
+      ],
+      "options": [
+        "فئتان وثلاثة كائنات",
+        "فئة واحدة وثلاثة كائنات",
+        "فئتان وكائنان",
+        "ثلاث فئات وثلاثة كائنات"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الفئتان هما Dog وDogUser. كل ‎new‎ ينشئ كائنًا جديدًا من Dog، حتى إن لم تتم طباعته."
+        },
+        {
+          "type": "code",
+          "text": "new Dog(...)    // x 3 objects"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تعريف العملية البنائية",
+      "text": "أمامكم بداية الفئة ‏Song.\nأيّ من السطور التالية هو تعريف عملية بنائية للفئة?",
+      "code": "public class Song {\n    private String _title;\n    private int _seconds;\n\n    // constructor here\n}",
+      "options": [
+        "public Song(String title, int seconds) {",
+        "public void Song(String title, int seconds) {",
+        "public song(String title, int seconds) {",
+        "public Song(_title, _seconds) {"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "اسم العملية البنائية مطابق تمامًا لاسم الفئة، وليس لها نوع مُعاد — ولا حتى ‏void. لكل برامتر نكتب نوعًا واسمًا."
+        },
+        {
+          "type": "code",
+          "text": "public Song(String title, int seconds) {"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عرض كائن",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Rectangle {\n    private int _width;\n    private int _height;\n\n    public Rectangle(int width, int height) {\n        _width = width;\n        _height = height;\n    }\n\n    public String toString() {\n        return _width + \" x \" + _height;\n    }\n}",
+        "public class RectangleUser {\n    public static void main(String [] args) {\n        Rectangle r1 = new Rectangle(4, 7);\n        Rectangle r2 = new Rectangle(10, 3);\n        System.out.println(\"r1 = \" + r1);\n        System.out.println(\"r2 = \" + r2.toString());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "r1 = 4 x 7\nr2 = 10 x 3"
+        },
+        {
+          "type": "code",
+          "text": "r1 = 7 x 4\nr2 = 3 x 10"
+        },
+        {
+          "type": "code",
+          "text": "r1 = 4 x 7\nr2 = 4 x 7"
+        },
+        "لا توجد مخرجات — لا يتم ترجمة البرنامج"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "لكل كائن قيمه الخاصة. يتم تشغيل ‎toString‎ تلقائيًا عند الربط، ويمكن أيضًا استدعاؤها بشكل صريح — والنتيجة متطابقة."
+        },
+        {
+          "type": "code",
+          "text": "\"r1 = \" + r1             // r1.toString() runs\n\"r2 = \" + r2.toString()  // same result"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "طباعة كائن",
+      "text": "ما هي المخرجات التي سينتجها البرنامج التالي?",
+      "code": [
+        "public class Car {\n    private String _plate;\n    private String _maker;\n\n    public Car(String plate, String maker) {\n        _plate = plate;\n        _maker = maker;\n    }\n}",
+        "public class CarUser {\n    public static void main(String [] args) {\n        Car c1 = new Car(\"123-22-203\", \"Toyota\");\n        System.out.println(\"car: \" + c1);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "car: Car@251a69d7    (the numbers can be different)"
+        },
+        {
+          "type": "code",
+          "text": "car: 123-22-203 Toyota"
+        },
+        {
+          "type": "code",
+          "text": "car: c1"
+        },
+        "لا توجد مخرجات — لا يتم ترجمة البرنامج"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "لا توجد عملية ‏toString في الفئة ‏Car. لذلك تتم طباعة اسم الفئة، والرمز @، وعنوان الكائن في الذاكرة، الذي يتغير بين عمليات التشغيل."
+        },
+        {
+          "type": "code",
+          "text": "Car          // class name\n251a69d7     // address in memory"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عامل ثلاثي داخل toString",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Ticket {\n    private String _name;\n    private int _age;\n\n    public Ticket(String name, int age) {\n        _name = name;\n        _age = age;\n    }\n\n    public String toString() {\n        return _name + \": \" + (_age < 12 ? 20 : 35) + \" NIS\";\n    }\n}",
+        "public class TicketUser {\n    public static void main(String [] args) {\n        Ticket t1 = new Ticket(\"Noa\", 9);\n        Ticket t2 = new Ticket(\"Omer\", 12);\n        System.out.println(t1);\n        System.out.println(t2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Noa: 20 NIS\nOmer: 35 NIS"
+        },
+        {
+          "type": "code",
+          "text": "Noa: 35 NIS\nOmer: 20 NIS"
+        },
+        {
+          "type": "code",
+          "text": "Noa: 20 NIS\nOmer: 20 NIS"
+        },
+        {
+          "type": "code",
+          "text": "Noa: 35 NIS\nOmer: 35 NIS"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "عندما يتحقق الشرط، تكون قيمة التعبير هي القيمة التي بعد علامة الاستفهام، وإلا فهي القيمة التي بعد النقطتين. العمر 12 ليس أصغر من 12."
+        },
+        {
+          "type": "code",
+          "text": "t1: _age < 12    // true  -> 20\nt2: _age < 12    // false -> 35"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "إنشاء كائن",
+      "text": "أيّ من الأسطر التالية سيؤدي إلى خطأ في الترجمة إذا كُتب مكان التعليق ‏new line here?",
+      "code": [
+        "public class Player {\n    private String _name;\n    private int _score;\n\n    public Player(String name, int score) {\n        _name = name;\n        _score = score;\n    }\n\n    public String toString() {\n        return _name + \": \" + _score + \" points\";\n    }\n}",
+        "public class PlayerUser {\n    public static void main(String [] args) {\n        Player p1 = new Player(\"Dana\", 120);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        "Player p2 = Player(\"Avi\", 95);",
+        "Player p2 = new Player(\"Avi\", 95);",
+        "System.out.println(p1);",
+        "System.out.println(p1.toString());"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "إنشاء كائن يشغّل العملية البنائية، ولذلك يجب كتابة ‏new. من دون ‏new، تبحث ‏Java عن عملية باسم ‏Player."
+        },
+        {
+          "type": "code",
+          "text": "Player p2 = new Player(\"Avi\", 95);"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "العملية البنائية وإنشاء كائن",
+      "text": "أكملوا العملية البنائية وإنشاء الكائن بحيث يطبع البرنامج المخرجات:",
+      "output": "d1: Rex, age 3",
+      "codeLines": [
+        "public class Dog {",
+        "    private String _name;",
+        "    private int _age;",
+        "",
+        "    public [[1]]([[2]] name, int age) {",
+        "        _name = name;",
+        "        _age = age;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \", age \" + _age;",
+        "    }",
+        "}",
+        "---",
+        "public class DogUser {",
+        "    public static void main(String [] args) {",
+        "        Dog d1 = new Dog([[3]]);",
+        "        System.out.println(\"d1: \" + d1);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "Dog",
+            "void",
+            "dog",
+            "DogUser"
+          ],
+          "answer": "Dog"
+        },
+        {
+          "id": 2,
+          "options": [
+            "String",
+            "int",
+            "char",
+            "double"
+          ],
+          "answer": "String"
+        },
+        {
+          "id": 3,
+          "options": [
+            "\"Rex\", 3",
+            "3, \"Rex\"",
+            "\"Rex\"",
+            "Rex, 3"
+          ],
+          "answer": "\"Rex\", 3"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "اسم العملية البنائية هو اسم الفئة، ونوع البرامتر هو نوع الصفة. عند الاستدعاء نرسل قيمة لكل برامتر، بالترتيب نفسه وبالنوع نفسه."
+        },
+        {
+          "type": "code",
+          "text": "public Dog(String name, int age)\nnew Dog(\"Rex\", 3)"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "كتابة ‏toString",
+      "text": "أكملوا الفئة والبرنامج بحيث يتم تجميعهما ويطبعان المخرجات:",
+      "output": "Dune - 412 pages",
+      "codeLines": [
+        {
+          "before": "public class Book {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _pages;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Book(String title, int pages) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _title = title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _pages = pages;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_title + \" - \" + _pages + \" pages\";",
+              "title + \" - \" + pages + \" pages\";",
+              "\"_title - _pages pages\";",
+              "_title + \" - \" + _pages;"
+            ],
+            "answer": "_title + \" - \" + _pages + \" pages\";"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class BookUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Book b1 = new Book(\"Dune\", ",
+          "blank": {
+            "options": [
+              "412);",
+              "\"412\");",
+              "412.0);",
+              "214);"
+            ],
+            "answer": "412);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(",
+          "blank": {
+            "options": [
+              "b1);",
+              "\"b1\");",
+              "Book);",
+              "b1.toString);"
+            ],
+            "answer": "b1);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تبني ‏toString نصًا من الخصائص، لأن برامترات العملية البنائية موجودة داخلها فقط. تستقبل العملية البنائية عددًا صحيحًا، وفي الطباعة نكتب اسم الكائن."
+        },
+        {
+          "type": "code",
+          "text": "new Book(\"Dune\", 412);   // int, not \"412\"\nSystem.out.println(b1);    // toString runs"
+        }
+      ]
+    }
+  ]
+}

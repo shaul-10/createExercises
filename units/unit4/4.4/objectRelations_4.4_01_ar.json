@@ -1,0 +1,564 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "العلاقة مُعرَّفة في الفئة",
+      "text": "في الفئة ‏Time التي تعلمتموها توجد العمليتان ‏before و-‏equals.\nأيّ من الأسطر التالية سيؤدي إلى خطأ في الترجمة إذا كُتب مكان التعليق ‏new line here?",
+      "code": "public class TimeUser {\n    public static void main(String [] args) {\n        Time t1 = new Time(16, 20);\n        Time t2 = new Time(8, 5);\n        // new line here\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "boolean b = t1 < t2;"
+        },
+        {
+          "type": "code",
+          "text": "boolean b = t1.before(t2);"
+        },
+        {
+          "type": "code",
+          "text": "boolean b = !t2.before(t1);"
+        },
+        {
+          "type": "code",
+          "text": "boolean b = t1.equals(t2);"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "العامل ‏< مُعرَّف فقط للأعداد والرموز، وليس للكائنات. العلاقة بين الكائنات تُعرَّف في الفئة، بعملية مثل ‏before."
+        },
+        {
+          "type": "code",
+          "text": "t1 < t2           // error: bad operand types\nt1.before(t2)     // a method of Time"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تعريف عملية مقارنة",
+      "text": "في الفئة Candle توجد عملية تتحقق مما إذا كانت الشمعة الحالية أطول من شمعة أخرى.\nأي تعريف مناسب للعملية لكي يتم تجميع البرنامج?",
+      "code": [
+        "public class Candle {\n    private int _height;\n\n    public Candle(int height) {\n        _height = height;\n    }\n\n    // declaration here\n        return _height > c._height;\n    }\n}",
+        "public class CandleUser {\n    public static void main(String [] args) {\n        Candle c1 = new Candle(20);\n        Candle c2 = new Candle(15);\n        if (c1.taller(c2)) {\n            System.out.println(\"c1 is taller\");\n        }\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "public boolean taller(Candle c) {"
+        },
+        {
+          "type": "code",
+          "text": "public boolean taller(Candle c1, Candle c2) {"
+        },
+        {
+          "type": "code",
+          "text": "public void taller(Candle c) {"
+        },
+        {
+          "type": "code",
+          "text": "public boolean taller() {"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "نسأل الشمعة الحالية، لذلك تستقبل العملية الشمعة الثانية فقط كبرامتر. الإجابة هي نعم أو لا، لذلك تُرجع boolean."
+        },
+        {
+          "type": "code",
+          "text": "c1.taller(c2)    // c1 is asked, c2 is the parameter"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "قيمة ‏before",
+      "text": "فيما يلي العملية ‏before التابعة للفئة ‏Time من الدرس.\nما ستكون مخرجات البرنامج التالي?",
+      "code": [
+        "public class Time {\n    // attributes, constructor and toString from the lesson\n\n    public boolean before(Time t) {\n        if (_hour < t._hour || (_hour == t._hour && _minute < t._minute)) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class TimeUser {\n    public static void main(String [] args) {\n        Time t1 = new Time(14, 10);\n        Time t2 = new Time(9, 45);\n        Time t3 = new Time(14, 5);\n        System.out.println(\"a = \" + t1.before(t2));\n        System.out.println(\"b = \" + t3.before(t1));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a = false\nb = true"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = false"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = true"
+        },
+        {
+          "type": "code",
+          "text": "a = false\nb = false"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "نقارن أولًا الساعات، والوقت ذو الساعة الأصغر هو الأول. فقط عندما تكون الساعات متساوية، تحدد الدقيقة الأصغر النتيجة."
+        },
+        {
+          "type": "code",
+          "text": "a: 14 < 9                  // false, 14 == 9 false\nb: 14 < 14 false, 14 == 14 && 5 < 10   // true"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "أوقات متساوية",
+      "text": "أمامكم العمليتان before و-equals للفئة Time من الدرس.\nما ستكون مخرجات البرنامج التالي?",
+      "code": [
+        "public class Time {\n    // attributes, constructor and toString from the lesson\n\n    public boolean before(Time t) {\n        if (_hour < t._hour || (_hour == t._hour && _minute < t._minute)) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n\n    public boolean equals(Time t) {\n        if (_hour == t._hour && _minute == t._minute) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class TimeUser {\n    public static void main(String [] args) {\n        Time t1 = new Time(7, 40);\n        Time t2 = new Time(7, 40);\n        System.out.println(\"a = \" + t1.before(t2));\n        System.out.println(\"b = \" + t2.before(t1));\n        System.out.println(\"c = \" + t1.equals(t2));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a = false\nb = false\nc = true"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = true\nc = true"
+        },
+        {
+          "type": "code",
+          "text": "a = true\nb = false\nc = true"
+        },
+        {
+          "type": "code",
+          "text": "a = false\nb = false\nc = false"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الوقت المتساوي لا يسبق الوقت الآخر، لذلك تُرجع before القيمة false في كلا الاتجاهين. تقارن equals بين الخصائص وتُرجع true."
+        },
+        {
+          "type": "code",
+          "text": "7 < 7 false, 7 == 7 && 40 < 40 false   // before -> false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "الكائن الحالي وكائن البرامتر",
+      "text": "أثناء استدعاء ‏b2.bigger(b1)‎ في البرنامج التالي، ما قيمة ‏‎_ml وما قيمة ‏other._ml?",
+      "code": [
+        "public class Bottle {\n    private int _ml;\n\n    public Bottle(int ml) {\n        _ml = ml;\n    }\n\n    public boolean bigger(Bottle other) {\n        if (_ml > other._ml) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class BottleUser {\n    public static void main(String [] args) {\n        Bottle b1 = new Bottle(500);\n        Bottle b2 = new Bottle(750);\n        System.out.println(b2.bigger(b1));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "_ml = 750\nother._ml = 500"
+        },
+        {
+          "type": "code",
+          "text": "_ml = 500\nother._ml = 750"
+        },
+        {
+          "type": "code",
+          "text": "_ml = 750\nother._ml = 750"
+        },
+        {
+          "type": "code",
+          "text": "_ml = 500\nother._ml = 500"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الصفة التي تظهر دون اسم كائن تنتمي إلى الكائن الحالي، أي الكائن الذي قبل النقطة. ‏other هو الكائن الذي تم استقباله كبرامتر."
+        },
+        {
+          "type": "code",
+          "text": "b2.bigger(b1)    // current: b2, other: b1"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "إرجاع مختصر",
+      "text": "أمامك العملية ‏heavier التابعة للفئة ‏Suitcase.\nأي سطر يمكن أن يحل محل جسم العملية بالكامل، بحيث تُرجع العملية دائمًا القيمة نفسها?",
+      "code": "public class Suitcase {\n    private int _weight;\n\n    public Suitcase(int weight) {\n        _weight = weight;\n    }\n\n    public boolean heavier(Suitcase s) {\n        if (_weight > s._weight) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "return _weight > s._weight;"
+        },
+        {
+          "type": "code",
+          "text": "return s._weight > _weight;"
+        },
+        {
+          "type": "code",
+          "text": "return _weight >= s._weight;"
+        },
+        {
+          "type": "code",
+          "text": "return _weight > _weight;"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُرجع العملية قيمة الشرط نفسها تمامًا، ولذلك يمكن إرجاع التعبير المنطقي نفسه، من دون ‏if."
+        },
+        {
+          "type": "code",
+          "text": "return _weight > s._weight;   // true or false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "المؤشر this",
+      "text": "أمامكم العملية after التابعة للفئة Time من الدرس.\nعند استدعاء a.after(b) في البرنامج، إلى أي كائن يشير this وإلى أي كائن يشير t?",
+      "code": [
+        "public class Time {\n    // attributes, constructor and toString from the lesson\n\n    public boolean before(Time t) {\n        if (_hour < t._hour || (_hour == t._hour && _minute < t._minute)) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n\n    public boolean after(Time t) {\n        return t.before(this);\n    }\n}",
+        "public class TimeUser {\n    public static void main(String [] args) {\n        Time a = new Time(18, 30);\n        Time b = new Time(6, 15);\n        System.out.println(a.after(b));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "this -> a\nt -> b"
+        },
+        {
+          "type": "code",
+          "text": "this -> b\nt -> a"
+        },
+        {
+          "type": "code",
+          "text": "this -> a\nt -> a"
+        },
+        {
+          "type": "code",
+          "text": "this -> Time\nt -> b"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يشير this إلى الكائن الحالي، أي الكائن الذي استُدعيت العملية عليه. ويشير t إلى الكائن الذي أُرسل كبرامتر في الاستدعاء."
+        },
+        {
+          "type": "code",
+          "text": "a.after(b)        // this = a, t = b\nt.before(this)    // b.before(a) -> true"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "مقارنة حسب صفة واحدة",
+      "text": "العدّاء أسرع من عدّاء آخر إذا كان زمن ركضه أقصر.\nأكملوا العملية ‏faster والشرط في البرنامج بحيث يطبع البرنامج المخرجات:",
+      "output": "winner: Dana 58 sec\nNoa faster than Gil: true",
+      "codeLines": [
+        "public class Runner {",
+        "    private String _name;",
+        "    private int _seconds;",
+        "",
+        "    public Runner(String name, int seconds) {",
+        "        _name = name;",
+        "        _seconds = seconds;",
+        "    }",
+        "",
+        "    public boolean faster(Runner r) {",
+        "        return [[1]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \" \" + _seconds + \" sec\";",
+        "    }",
+        "}",
+        "---",
+        "public class RunnerUser {",
+        "    public static void main(String [] args) {",
+        "        Runner r1 = new Runner(\"Dana\", 58);",
+        "        Runner r2 = new Runner(\"Gil\", 61);",
+        "        Runner r3 = new Runner(\"Noa\", 59);",
+        "        if ([[2]]) {",
+        "            System.out.println(\"winner: \" + r1);",
+        "        } else {",
+        "            System.out.println(\"winner: \" + r2);",
+        "        }",
+        "        System.out.println(\"Noa faster than Gil: \" + r3.faster(r2));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_seconds < r._seconds",
+            "_seconds > r._seconds",
+            "r._seconds < _seconds",
+            "_seconds < _seconds"
+          ],
+          "answer": "_seconds < r._seconds"
+        },
+        {
+          "id": 2,
+          "options": [
+            "r1.faster(r2)",
+            "r2.faster(r1)",
+            "r1.faster(r1)",
+            "faster(r1, r2)"
+          ],
+          "answer": "r1.faster(r2)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الزمن الأقصر يعني أسرع، ولذلك نقارن باستخدام ‏<. في البرنامج نسأل ‏r1 إن كان أسرع من ‏r2."
+        },
+        {
+          "type": "code",
+          "text": "r1.faster(r2)    // 58 < 61 -> true\nr3.faster(r2)    // 59 < 61 -> true"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "عملية تستعين بعملية أخرى",
+      "text": "يجب أن تستخدم العملية ‏higher العملية ‏lower فقط.\nأكملوها بحيث يطبع البرنامج المخرجات:",
+      "output": "tower higher than mall: true\nmall higher than tower: false\ntower higher than hotel: false",
+      "codeLines": [
+        {
+          "before": "public class Building {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _floors;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Building(String name, int floors) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _name = name;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _floors = floors;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean lower(Building b) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _floors < b._floors;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean higher(Building b) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "b.lower(this);",
+              "this.lower(b);",
+              "!lower(b);",
+              "lower(this);"
+            ],
+            "answer": "b.lower(this);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class BuildingUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Building tower = new Building(\"Tower\", 40);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Building mall = new Building(\"Mall\", 4);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Building hotel = new Building(\"Hotel\", 40);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"tower higher than mall: \" + tower.higher(mall));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"mall higher than tower: \" + mall.higher(tower));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"tower higher than hotel: \" + tower.higher(hotel));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يكون المبنى الحالي أعلى من ‏b تحديدًا عندما يكون ‏b أقل ارتفاعًا من المبنى الحالي. لذلك نبدّل الأدوار، ويُرسَل المبنى الحالي كبرامتر باستخدام ‏this."
+        },
+        {
+          "type": "code",
+          "text": "tower.higher(hotel)    // hotel.lower(tower): 40 < 40 -> false"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عمليتا مقارنة",
+      "text": "أكملوا العمليتين sameValue و-worthMore بحيث يطبع البرنامج المخرجات:",
+      "output": "a = true\nb = false\nc = true\nd = false",
+      "codeLines": [
+        "public class Coin {",
+        "    private int _value;",
+        "",
+        "    public Coin(int value) {",
+        "        _value = value;",
+        "    }",
+        "",
+        "    public boolean sameValue(Coin c) {",
+        "        return [[1]];",
+        "    }",
+        "",
+        "    public boolean worthMore(Coin c) {",
+        "        return [[2]];",
+        "    }",
+        "}",
+        "---",
+        "public class CoinUser {",
+        "    public static void main(String [] args) {",
+        "        Coin c1 = new Coin(5);",
+        "        Coin c2 = new Coin(10);",
+        "        Coin c3 = new Coin(5);",
+        "        System.out.println(\"a = \" + c1.sameValue(c3));",
+        "        System.out.println(\"b = \" + c1.sameValue(c2));",
+        "        System.out.println(\"c = \" + c2.worthMore(c1));",
+        "        System.out.println(\"d = \" + c1.worthMore(c3));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_value == c._value",
+            "_value = c._value",
+            "_value == _value",
+            "_value != c._value"
+          ],
+          "answer": "_value == c._value"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_value > c._value",
+            "_value >= c._value",
+            "c._value > _value",
+            "_value > _value"
+          ],
+          "answer": "_value > c._value"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "كل عملية تُرجع تعبيرًا منطقيًا يقارن صفة الكائن الحالي بصفة البرامتر. العملات ذات القيمة المتساوية ليست أعلى قيمة من بعضها بعضًا، لذلك تكون d هي false."
+        },
+        {
+          "type": "code",
+          "text": "c1.worthMore(c3)    // 5 > 5 -> false"
+        }
+      ]
+    }
+  ]
+}

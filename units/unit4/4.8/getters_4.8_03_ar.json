@@ -1,0 +1,2143 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "تحديد خطأ من المخرجات المطلوبة",
+      "text": "يطبع البرنامج في السطر الثاني ‏Graphs at 10:00‎، وليس المخرجات المطلوبة. بأي كود يجب استبدال سطر ‏return في العملية ‏getStart للحصول على المخرجات المطلوبة?",
+      "output": "reminder 10:00\nGraphs at 10:15",
+      "code": [
+        "public class DayClock {\n    public static final int MAX_HOUR = 23;\n    public static final int MAX_MINUTE = 59;\n    public static final int DEF_HOUR = 0;\n    public static final int DEF_MINUTE = 0;\n\n    private int _hour;\n    private int _minute;\n\n    public DayClock(int hour, int minute) {\n        _hour = DEF_HOUR;\n        if (hour >= 0 && hour <= MAX_HOUR) {\n            _hour = hour;\n        }\n        _minute = DEF_MINUTE;\n        if (minute >= 0 && minute <= MAX_MINUTE) {\n            _minute = minute;\n        }\n    }\n\n    public DayClock(DayClock other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        if (hour >= 0 && hour <= MAX_HOUR) {\n            _hour = hour;\n        }\n    }\n\n    public void setMinute(int minute) {\n        if (minute >= 0 && minute <= MAX_MINUTE) {\n            _minute = minute;\n        }\n    }\n\n    public boolean equals(DayClock other) {\n        return _hour == other._hour && _minute == other._minute;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Lecture {\n    private String _title;\n    private DayClock _start;\n\n    public Lecture(String title, int hour, int minute) {\n        _title = title;\n        _start = new DayClock(hour, minute);\n    }\n\n    public DayClock getStart() {\n        return _start;\n    }\n\n    public String toString() {\n        return _title + \" at \" + _start;\n    }\n}",
+        "public class LectureUser {\n    public static void main(String [] args) {\n        Lecture lec = new Lecture(\"Graphs\", 10, 15);\n        DayClock reminder = lec.getStart();\n        reminder.setMinute(0);\n        System.out.println(\"reminder \" + reminder);\n        System.out.println(lec);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "return new DayClock(_start);"
+        },
+        {
+          "type": "code",
+          "text": "return new DayClock(_start.getMinute(), _start.getHour());"
+        },
+        {
+          "type": "code",
+          "text": "DayClock copy = _start;\nreturn copy;"
+        },
+        {
+          "type": "code",
+          "text": "return new DayClock();"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُرجع ‏getStart الكائن ‏‎_start نفسه، ولذلك يغيّر ‏reminder المحاضرة. تُنشئ العملية البنائية للنسخ نسخة. عند عكس ترتيب البرامترات، يُنشأ الوقت 15:10، وتتم طباعة ‏reminder 15:00‎."
+        },
+        {
+          "type": "code",
+          "text": "return _start;                  // reminder is lec._start: 10:00\nreturn new DayClock(_start);    // reminder is a copy: lec stays 10:15\nnew DayClock(15, 10)            // swapped: hour 15, minute 10 -> reminder 15:00"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "مطابقة الكود مع المخرجات",
+      "text": "طبع البرنامج المخرجات أدناه. أي نسخة من ‏getOpen كانت موجودة في البرنامج?",
+      "output": "t = 9:00\nDental opens 8:30",
+      "code": [
+        "public class DayClock {\n    public static final int MAX_HOUR = 23;\n    public static final int MAX_MINUTE = 59;\n    public static final int DEF_HOUR = 0;\n    public static final int DEF_MINUTE = 0;\n\n    private int _hour;\n    private int _minute;\n\n    public DayClock(int hour, int minute) {\n        _hour = DEF_HOUR;\n        if (hour >= 0 && hour <= MAX_HOUR) {\n            _hour = hour;\n        }\n        _minute = DEF_MINUTE;\n        if (minute >= 0 && minute <= MAX_MINUTE) {\n            _minute = minute;\n        }\n    }\n\n    public DayClock(DayClock other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        if (hour >= 0 && hour <= MAX_HOUR) {\n            _hour = hour;\n        }\n    }\n\n    public void setMinute(int minute) {\n        if (minute >= 0 && minute <= MAX_MINUTE) {\n            _minute = minute;\n        }\n    }\n\n    public boolean equals(DayClock other) {\n        return _hour == other._hour && _minute == other._minute;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Clinic {\n    private String _name;\n    private DayClock _open;\n\n    public Clinic(String name, int hour, int minute) {\n        _name = name;\n        _open = new DayClock(hour, minute);\n    }\n\n    public DayClock getOpen() {\n        // one of the four versions below\n    }\n\n    public String toString() {\n        return _name + \" opens \" + _open;\n    }\n}",
+        "public class ClinicUser {\n    public static void main(String [] args) {\n        Clinic c = new Clinic(\"Dental\", 8, 30);\n        DayClock t = c.getOpen();\n        t.setHour(9);\n        System.out.println(\"t = \" + t);\n        System.out.println(c);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "return new DayClock(_open.getHour(), 0);"
+        },
+        {
+          "type": "code",
+          "text": "return _open;"
+        },
+        {
+          "type": "code",
+          "text": "return new DayClock(_open);"
+        },
+        {
+          "type": "code",
+          "text": "return new DayClock(_open.getMinute(), _open.getHour());"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "لم تتغير العيادة، لذلك تم الحصول على نسخة. دقائق النسخة هي 0، لذا بُنيت من الساعة فقط. في الترتيب المعكوس، الساعة 30 غير صالحة."
+        },
+        {
+          "type": "code",
+          "text": "return _open;                          // t = 9:30, Dental opens 9:30\nreturn new DayClock(_open);            // t = 9:30, Dental opens 8:30\nnew DayClock(_open.getHour(), 0)       // t = 9:00, Dental opens 8:30\nnew DayClock(30, 8)                    // 0:08 -> t = 9:08"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "فئة مركّبة وفقًا للمواصفات",
+      "text": "مواصفات ‏Delivery‎: تستقبل العملية البنائية عنوانًا وساعة ودقيقة، وتنشئ موعد التوصيل. تُرجع ‏getSlot نسخة من موعد التوصيل. أكملوا الفئة والبرنامج بحيث يتم تجميعهما وتتم طباعة المخرجات:",
+      "output": "Herzl 12: 15:45\nHerzl 12 at 14:45",
+      "codeLines": [
+        {
+          "before": "public class DayClock {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_HOUR = 23;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_MINUTE = 59;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayClock(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = DEF_HOUR;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= MAX_HOUR) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = DEF_MINUTE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayClock(DayClock other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = other._hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setHour(int hour) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= MAX_HOUR) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMinute(int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(DayClock other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour == other._hour && _minute == other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Delivery {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _address;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private DayClock _slot;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Delivery(String address, int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _address = address;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_slot = new DayClock(hour, minute);",
+              "_slot = new DayClock(minute, hour);",
+              "_slot = new DayClock(hour, 0);",
+              "_slot = DayClock(hour, minute);"
+            ],
+            "answer": "_slot = new DayClock(hour, minute);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String getAddress() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _address;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayClock getSlot() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "return new DayClock(_slot);",
+              "return _slot;",
+              "return new DayClock(_slot.getHour(), 0);",
+              "return DayClock(_slot);"
+            ],
+            "answer": "return new DayClock(_slot);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _address + \" at \" + _slot;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class DeliveryUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Delivery d = new Delivery(\"Herzl 12\", 14, 45);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        DayClock s = ",
+          "blank": {
+            "options": [
+              "d.getSlot();",
+              "d._slot;",
+              "new DayClock(16, 45);",
+              "d.getSlot;"
+            ],
+            "answer": "d.getSlot();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        s.setHour(",
+          "blank": {
+            "options": [
+              "s.getHour() + 1);",
+              "s.getHour());",
+              "s.getMinute() + 1);",
+              "d.getHour() + 1);"
+            ],
+            "answer": "s.getHour() + 1);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(d.getAddress() + \": \" + s);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(d);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تنشئ العملية البنائية ‏‎_slot من الساعة والدقيقة. تُرجع ‏getSlot نسخة، ولذلك فإن تغيير ‏s لا يغيّر التوصيل. لا تحتوي ‏Delivery على ‏getHour‎."
+        },
+        {
+          "type": "code",
+          "text": "_slot = new DayClock(14, 45);\ns = d.getSlot();         // a copy\ns.setHour(s.getHour() + 1);  // s = 15:45, d stays 14:45"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "فئة داخلية جديدة: عملية بنائية للنسخ وعمليات الاسترجاع",
+      "text": "أكملوا العملية البنائية للنسخ الخاصة بـ Coord، وgetFrom والبرنامج، بحيث يتم تجميعها وتطبع المخرجات:",
+      "output": "a = (0, 3)\nto (8, 5)\nroute (2, 3) -> (8, 5)",
+      "codeLines": [
+        {
+          "before": "public class Coord {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _x;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _y;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Coord(int x, int y) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _x = x;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _y = y;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Coord(Coord c) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_x = c._x;",
+              "_x = c._y;",
+              "c._x = _x;",
+              "_x = x;"
+            ],
+            "answer": "_x = c._x;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_y = c._y;",
+              "_y = c._x;",
+              "c._y = _y;",
+              "_y = y;"
+            ],
+            "answer": "_y = c._y;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setX(int x) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _x = x;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"(\" + _x + \", \" + _y + \")\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Route {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private Coord _from;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private Coord _to;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Route(int x1, int y1, int x2, int y2) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _from = new Coord(x1, y1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _to = new Coord(x2, y2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Coord getFrom() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "new Coord(_from);",
+              "_from;",
+              "new Coord(_to);",
+              "new Coord();"
+            ],
+            "answer": "new Coord(_from);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Coord getTo() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new Coord(_to);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"route \" + _from + \" -> \" + _to;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class RouteUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Route r = new Route(2, 3, 8, 5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Coord a = ",
+          "blank": {
+            "options": [
+              "r.getFrom();",
+              "r.getTo();",
+              "r._from;",
+              "new Coord(r);"
+            ],
+            "answer": "r.getFrom();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        a.setX(0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a = \" + a);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"to \" + r.getTo());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(r);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تنسخ العملية البنائية للنسخ كل صفة من البرامتر c. تُرجع getFrom نسخة، ولذلك فإن a.setX(0) تغيّر a فقط ويبقى المسار كما كان."
+        },
+        {
+          "type": "code",
+          "text": "a = r.getFrom();     // a copy: (2, 3)\na.setX(0);           // a = (0, 3)\nr.getTo()            // a copy: (8, 5)"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "تتبّع طويل: القيم الافتراضية، فحص النطاق والنسخة",
+      "text": "أكملوا ‏Shift والبرنامج بحيث يتم تجميعهما وتتم طباعة المخرجات:",
+      "output": "t = 22:05\nDana from 22:30, 8 hours",
+      "codeLines": [
+        {
+          "before": "public class DayClock {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_HOUR = 23;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_MINUTE = 59;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayClock(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = DEF_HOUR;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= MAX_HOUR) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = DEF_MINUTE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayClock(DayClock other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = other._hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setHour(int hour) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= MAX_HOUR) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMinute(int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(DayClock other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour == other._hour && _minute == other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Shift {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_HOURS = 4;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_HOURS = 12;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOURS = 8;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _worker;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private DayClock _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Shift(String worker, int hour, int minute, int hours) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _worker = worker;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new DayClock(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hours = DEF_HOURS;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hours >= MIN_HOURS && hours <= MAX_HOURS) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hours = hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayClock getStart() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new DayClock(_start);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHours() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hours;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _worker + \" from \" + _start + \", \" + ",
+          "blank": {
+            "options": [
+              "_hours + \" hours\";",
+              "hours + \" hours\";",
+              "_start.getHour() + \" hours\";",
+              "_hours + _start.getHour() + \" hours\";"
+            ],
+            "answer": "_hours + \" hours\";"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ShiftUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Shift s = new Shift(\"Dana\", 22, 30, ",
+          "blank": {
+            "options": [
+              "15);",
+              "10);",
+              "4);",
+              "MAX_HOURS);"
+            ],
+            "answer": "15);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        DayClock t = s.getStart();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        t.setHour(",
+          "blank": {
+            "options": [
+              "t.getHour() + 3);",
+              "t.getHour() + 1);",
+              "s.getHours() + 3);",
+              "s.getStart() + 3);"
+            ],
+            "answer": "t.getHour() + 3);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        t.setMinute(",
+          "blank": {
+            "options": [
+              "t.getMinute() / 6);",
+              "t.getMinute() % 6);",
+              "t.getMinute() * 6);",
+              "s.getHours() / 6);"
+            ],
+            "answer": "t.getMinute() / 6);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"t = \" + t);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "15 ساعة خارج النطاق، لذلك تبقى القيمة الافتراضية 8. الساعة 25 غير صالحة ولا يتم تعيينها. ‏30 / 6 تساوي 5. ‏t نسخة، ولا تتغير الوردية."
+        },
+        {
+          "type": "code",
+          "text": "new Shift(\"Dana\", 22, 30, 15)    // _hours = DEF_HOURS = 8\nt.setHour(22 + 3);                // 25: not set, t = 22:30\nt.setMinute(30 / 6);              // t = 22:05"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "نسخة من دون عملية بنائية للنسخ: بحسب الـAPI",
+      "text": "هنا ‏DayClock هي نسخة من دون عملية بنائية للنسخ، ويُعرض فقط الـAPI الخاص بها. أكملوا ‏getDeparture بحيث تعيد نسخة، وأكملوا البرنامج بحيث يُترجم ويطبع المخرجات:",
+      "output": "d = 6:55\nline S5 at 6:40",
+      "codeLines": [
+        "// DayClock: the API only",
+        "public class DayClock {",
+        "    public DayClock(int hour, int minute)",
+        "    public int getHour()",
+        "    public int getMinute()",
+        "    public void setHour(int hour)",
+        "    public void setMinute(int minute)",
+        "    public String toString()",
+        "}",
+        "---",
+        "public class Train {",
+        "    private String _line;",
+        "    private DayClock _departure;",
+        "",
+        "    public Train(String line, int hour, int minute) {",
+        "        _line = line;",
+        "        _departure = new DayClock(hour, minute);",
+        "    }",
+        "",
+        "    public [[1]] getDeparture() {",
+        "        return [[2]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"line \" + _line + \" at \" + _departure;",
+        "    }",
+        "}",
+        "---",
+        "public class TrainUser {",
+        "    public static void main(String [] args) {",
+        "        Train t = new Train(\"S5\", 6, 40);",
+        "        DayClock d = t.getDeparture();",
+        "        d.setMinute(55);",
+        "        System.out.println(\"d = \" + [[3]]);",
+        "        System.out.println(t);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "DayClock",
+            "void",
+            "Train",
+            "int"
+          ],
+          "answer": "DayClock"
+        },
+        {
+          "id": 2,
+          "options": [
+            "new DayClock(_departure.getHour(), _departure.getMinute())",
+            "new DayClock(_departure)",
+            "_departure",
+            "new DayClock(_departure.getMinute(), _departure.getHour())"
+          ],
+          "answer": "new DayClock(_departure.getHour(), _departure.getMinute())"
+        },
+        {
+          "id": 3,
+          "options": [
+            "d",
+            "t.getDeparture()",
+            "t",
+            "d.getMinute()"
+          ],
+          "answer": "d"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "لا توجد في الـAPI عملية بنائية للنسخ، لذلك تُبنى النسخة من الساعة والدقيقة اللتين تعيدهما عمليتا الاسترجاع. ‏d هو النسخة، ويبقى القطار عند 6:40."
+        },
+        {
+          "type": "code",
+          "text": "new DayClock(_departure.getHour(), _departure.getMinute())   // a copy: 6:40\nd.setMinute(55);     // d = 6:55, t stays 6:40"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عمليات الاسترجاع على مستويين",
+      "text": "أكملوا ‏Stage والبرنامج بحيث يتم تجميعهما ويطبعان المخرجات:",
+      "output": "t = 19:30\nJazz: Main 19:00",
+      "codeLines": [
+        "public class DayClock {",
+        "    public static final int MAX_HOUR = 23;",
+        "    public static final int MAX_MINUTE = 59;",
+        "    public static final int DEF_HOUR = 0;",
+        "    public static final int DEF_MINUTE = 0;",
+        "",
+        "    private int _hour;",
+        "    private int _minute;",
+        "",
+        "    public DayClock(int hour, int minute) {",
+        "        _hour = DEF_HOUR;",
+        "        if (hour >= 0 && hour <= MAX_HOUR) {",
+        "            _hour = hour;",
+        "        }",
+        "        _minute = DEF_MINUTE;",
+        "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+        "            _minute = minute;",
+        "        }",
+        "    }",
+        "",
+        "    public DayClock(DayClock other) {",
+        "        _hour = other._hour;",
+        "        _minute = other._minute;",
+        "    }",
+        "",
+        "    public int getHour() {",
+        "        return _hour;",
+        "    }",
+        "",
+        "    public int getMinute() {",
+        "        return _minute;",
+        "    }",
+        "",
+        "    public void setHour(int hour) {",
+        "        if (hour >= 0 && hour <= MAX_HOUR) {",
+        "            _hour = hour;",
+        "        }",
+        "    }",
+        "",
+        "    public void setMinute(int minute) {",
+        "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+        "            _minute = minute;",
+        "        }",
+        "    }",
+        "",
+        "    public boolean equals(DayClock other) {",
+        "        return _hour == other._hour && _minute == other._minute;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+        "    }",
+        "}",
+        "---",
+        "public class Stage {",
+        "    private String _name;",
+        "    private DayClock _opening;",
+        "",
+        "    public Stage(String name, int hour, int minute) {",
+        "        _name = name;",
+        "        _opening = new DayClock(hour, minute);",
+        "    }",
+        "",
+        "    public DayClock getOpening() {",
+        "        return [[1]];",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _name + \" \" + [[3]];",
+        "    }",
+        "}",
+        "---",
+        "public class Festival {",
+        "    private String _title;",
+        "    private Stage _stage;",
+        "",
+        "    public Festival(String title, String stage, int hour, int minute) {",
+        "        _title = title;",
+        "        _stage = new Stage(stage, hour, minute);",
+        "    }",
+        "",
+        "    public Stage getStage() {",
+        "        return _stage;",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _title + \": \" + _stage;",
+        "    }",
+        "}",
+        "---",
+        "public class FestivalUser {",
+        "    public static void main(String [] args) {",
+        "        Festival f = new Festival(\"Jazz\", \"Main\", 19, 0);",
+        "        f.getStage().getOpening().setHour(21);",
+        "        DayClock t = f.getStage().getOpening();",
+        "        t.setMinute(30);",
+        "        System.out.println(\"t = \" + [[2]]);",
+        "        System.out.println(f);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "new DayClock(_opening)",
+            "_opening",
+            "new DayClock(_opening.getMinute(), _opening.getHour())",
+            "this"
+          ],
+          "answer": "new DayClock(_opening)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "t",
+            "f.getStage().getOpening()",
+            "f.getStage()",
+            "t.getHour()"
+          ],
+          "answer": "t"
+        },
+        {
+          "id": 3,
+          "options": [
+            "_opening",
+            "_opening.getHour()",
+            "_opening.getMinute()",
+            "opening"
+          ],
+          "answer": "_opening"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تعيد ‏getStage المنصة نفسها، لكن ‏getOpening تعيد نسخة. لذلك فإن ‏setHour(21)‎ و-‏setMinute(30)‎ تغيّران النسخ، ويبقى المهرجان عند 19:00."
+        },
+        {
+          "type": "code",
+          "text": "f.getStage()                 // the stage itself\n.getOpening()                // a copy of 19:00\n.setHour(21);                // the copy only\nt.setMinute(30);             // t = 19:30"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "صورة الذاكرة: مرجع مقابل نسخة",
+      "text": "بعد إنشاء ‏s‎، تكون الصفة ‏‎_open في العنوان 30410 والصفة ‏‎_close في العنوان 37650. كل كائن جديد بعد ذلك يحصل على العنوان الشاغر التالي: 51200، 64320، 70960. ما هي العناوين في المتغيرات في نهاية البرنامج?",
+      "code": [
+        "public class DayClock {\n    public static final int MAX_HOUR = 23;\n    public static final int MAX_MINUTE = 59;\n    public static final int DEF_HOUR = 0;\n    public static final int DEF_MINUTE = 0;\n\n    private int _hour;\n    private int _minute;\n\n    public DayClock(int hour, int minute) {\n        _hour = DEF_HOUR;\n        if (hour >= 0 && hour <= MAX_HOUR) {\n            _hour = hour;\n        }\n        _minute = DEF_MINUTE;\n        if (minute >= 0 && minute <= MAX_MINUTE) {\n            _minute = minute;\n        }\n    }\n\n    public DayClock(DayClock other) {\n        _hour = other._hour;\n        _minute = other._minute;\n    }\n\n    public int getHour() {\n        return _hour;\n    }\n\n    public int getMinute() {\n        return _minute;\n    }\n\n    public void setHour(int hour) {\n        if (hour >= 0 && hour <= MAX_HOUR) {\n            _hour = hour;\n        }\n    }\n\n    public void setMinute(int minute) {\n        if (minute >= 0 && minute <= MAX_MINUTE) {\n            _minute = minute;\n        }\n    }\n\n    public boolean equals(DayClock other) {\n        return _hour == other._hour && _minute == other._minute;\n    }\n\n    public String toString() {\n        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;\n    }\n}",
+        "public class Studio {\n    private String _name;\n    private DayClock _open;\n    private DayClock _close;\n\n    public Studio(String name, int openH, int closeH) {\n        _name = name;\n        _open = new DayClock(openH, 0);\n        _close = new DayClock(closeH, 0);\n    }\n\n    public DayClock getOpen() {\n        return _open;\n    }\n\n    public DayClock getClose() {\n        return new DayClock(_close);\n    }\n}",
+        "public class StudioUser {\n    public static void main(String [] args) {\n        Studio s = new Studio(\"Blue\", 9, 17);\n        DayClock a = s.getOpen();\n        DayClock b = s.getClose();\n        DayClock c = a;\n        DayClock d = s.getClose();\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a = 30410, b = 51200, c = 30410, d = 64320"
+        },
+        {
+          "type": "code",
+          "text": "a = 30410, b = 37650, c = 30410, d = 37650"
+        },
+        {
+          "type": "code",
+          "text": "a = 30410, b = 51200, c = 30410, d = 51200"
+        },
+        {
+          "type": "code",
+          "text": "a = 30410, b = 51200, c = 64320, d = 70960"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُرجع ‏getOpen عنوان ‏‎_open‎. كل استدعاء لـ‏getClose ينشئ نسخة جديدة في عنوان جديد. التعويض ‏c = a لا ينشئ كائنًا."
+        },
+        {
+          "type": "code",
+          "text": "a = s.getOpen();     // 30410: _open itself\nb = s.getClose();    // 51200: a new copy\nc = a;               // 30410: no new object\nd = s.getClose();    // 64320: another copy"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "برنامج فحص: ‏== مقابل ‏equals",
+      "text": "يتحقق البرنامج من أن ‏getStart تُرجع نسخة. أكملوه بحيث يُترجم ويطبع المخرجات:",
+      "output": "same object: false\nsame time: true\noriginal: 9:15",
+      "codeLines": [
+        {
+          "before": "public class DayClock {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_HOUR = 23;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_MINUTE = 59;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayClock(int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = DEF_HOUR;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= MAX_HOUR) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = DEF_MINUTE;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayClock(DayClock other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _hour = other._hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _minute = other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHour() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getMinute() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setHour(int hour) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (hour >= 0 && hour <= MAX_HOUR) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _hour = hour;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setMinute(int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (minute >= 0 && minute <= MAX_MINUTE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _minute = minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(DayClock other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour == other._hour && _minute == other._minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _hour + \":\" + (_minute < 10 ? \"0\" : \"\") + _minute;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Seminar {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _topic;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private DayClock _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Seminar(String topic, int hour, int minute) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _topic = topic;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new DayClock(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public DayClock getStart() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return new DayClock(_start);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _topic + \" at \" + _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class SeminarUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Seminar s = new Seminar(\"Java\", 9, 15);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        DayClock t1 = s.getStart();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        DayClock t2 = ",
+          "blank": {
+            "options": [
+              "s.getStart();",
+              "t1;",
+              "s;",
+              "s._start;"
+            ],
+            "answer": "s.getStart();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"same object: \" + ",
+          "blank": {
+            "options": [
+              "(t1 == t2));",
+              "t1.equals(t2));",
+              "(t2 == t2));",
+              "t1 == t2);"
+            ],
+            "answer": "(t1 == t2));"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"same time: \" + ",
+          "blank": {
+            "options": [
+              "t1.equals(t2));",
+              "(t1 == t2));",
+              "t2.equals(s));",
+              "t1.equals(t2.getHour()));"
+            ],
+            "answer": "t1.equals(t2));"
+          },
+          "after": ""
+        },
+        {
+          "before": "        t1.setMinute(0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"original: \" + ",
+          "blank": {
+            "options": [
+              "s.getStart());",
+              "t1);",
+              "s);",
+              "t1.getHour());"
+            ],
+            "answer": "s.getStart());"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "استدعاءان لـ‏getStart ينشئان نسختين: لهما عناوين مختلفة ومحتوى متساوٍ. بعد تغيير ‏t1‎، تُظهر نسخة جديدة أن الأصل بقي 9:15."
+        },
+        {
+          "type": "code",
+          "text": "t1 == t2          // false: two copies\nt1.equals(t2)     // true: both 9:15\nt1.setMinute(0);  // s.getStart() is still 9:15"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "ما الذي تتيحه عملية getter التي تعيد الصفة",
+      "text": "تعيد ‎getStart‎ ‏‎_start نفسها. ماذا يمكن أن تفعل فئة أخرى لديها مرجع إلى المعرض ‏e‎?",
+      "code": [
+        "public class Exhibit {\n    private String _name;\n    private DayClock _start;\n\n    public Exhibit(String name, int hour, int minute) {\n        _name = name;\n        _start = new DayClock(hour, minute);\n    }\n\n    public DayClock getStart() {\n        return _start;\n    }\n\n    public String toString() {\n        return _name + \" at \" + _start;\n    }\n}"
+      ],
+      "options": [
+        "تغيير وقت المعرض بواسطة ‏e.getStart()‎",
+        "الوصول مباشرة إلى ‏e._start",
+        "استبدال ‏‎_start‎ بكائن آخر من دون ‏setter",
+        "الحصول على نسخة يمكن تغييرها من دون التأثير في المعرض"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يحصل المستخدم على عنوان ‏‎_start‎، ولذلك فإن عملية setter الخاصة بـ ‏DayClock تغيّر المعرض. تبقى الصفة خاصة، ولا توجد طريقة لوضع كائن آخر فيها."
+        },
+        {
+          "type": "code",
+          "text": "e.getStart().setHour(12);           // changes e\ne._start                            // compile error: private\nDayClock d = e.getStart();\nd = new DayClock(8, 0);             // e does not change"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1231 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "تعليق مناسب للكود",
+      "text": "أمامكم الفئة ‏Bike.\nأيّ من السطور التالية يصف بدقة القيمة التي تُرجعها العملية ‏rentPrice?",
+      "code": "public class Bike {\n    public static final int PRICE_PER_HOUR = 15;\n    public static final int MAX_PRICE = 60;\n    private String _model;\n\n    public Bike(String model) {\n        _model = model;\n    }\n\n    public int rentPrice(int hours) {\n        if (hours <= 0) {\n            return 0;\n        }\n        return Math.min(hours * PRICE_PER_HOUR, MAX_PRICE);\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "@return PRICE_PER_HOUR per hour, at most MAX_PRICE; 0 if hours is 0 or less"
+        },
+        {
+          "type": "code",
+          "text": "@return PRICE_PER_HOUR per hour, at most MAX_PRICE"
+        },
+        {
+          "type": "code",
+          "text": "@return PRICE_PER_HOUR per hour, at least MAX_PRICE; 0 if hours is 0 or less"
+        },
+        {
+          "type": "code",
+          "text": "@return PRICE_PER_HOUR per hour, at most MAX_PRICE; -1 if hours is 0 or less"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُرجع العملية 0 عندما لا يكون عدد الساعات موجبًا، ولا تُرجع أكثر من ‏MAX_PRICE. يصف التوثيق أيضًا الحالة الاستثنائية، ويعتمد على أسماء الثوابت وليس على قيمها."
+        },
+        {
+          "type": "code",
+          "text": "rentPrice(-2)   // 0\nrentPrice(3)    // 45\nrentPrice(6)    // 60"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "فجوة بين التوثيق والتنفيذ",
+      "text": "لا يتصرف تنفيذ الفئة ‏Tent دائمًا كما تعد ملاحظة التوثيق.\nأيّ من الاستدعاءات التالية سيكشف الخطأ?",
+      "code": "/**\n * A tent for 1 to MAX_PEOPLE people.\n */\npublic class Tent {\n    /** The largest number of people */\n    public static final int MAX_PEOPLE = 8;\n    /** Default number of people */\n    public static final int DEF_PEOPLE = 2;\n    private int _people;\n\n    /**\n     * Constructs a tent for the given number of people.\n     * @param people the number of people, between 1 and MAX_PEOPLE.\n     * If the value is out of range, the number is set to DEF_PEOPLE\n     */\n    public Tent(int people) {\n        if (people > 1 && people <= MAX_PEOPLE) {\n            _people = people;\n        } else {\n            _people = DEF_PEOPLE;\n        }\n    }\n\n    /**\n     * Returns the number of people.\n     * @return the number of people\n     */\n    public int getPeople() {\n        return _people;\n    }\n}",
+      "options": [
+        {
+          "type": "code",
+          "text": "new Tent(1)"
+        },
+        {
+          "type": "code",
+          "text": "new Tent(8)"
+        },
+        {
+          "type": "code",
+          "text": "new Tent(0)"
+        },
+        {
+          "type": "code",
+          "text": "new Tent(9)"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "حسب التوثيق، يقع العدد 1 ضمن النطاق، لكن الشرط ‏people > 1 يرفضه ويعيّن 2. في الاستدعاءات الأخرى يتصرف التنفيذ وفقًا للتوثيق."
+        },
+        {
+          "type": "code",
+          "text": "new Tent(1)    // documented: 1, actual: 2\npeople >= 1    // the fix"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "مطابقة المدخلات بالمخرجات",
+      "text": "تُعرض الفئة ‏Alarm من خلال توثيقها فقط.\nأي مدخلات ستجعل البرنامج يطبع المخرجات?",
+      "output": "alarm 07:40",
+      "code": [
+        "// API only - the code is not given\n/**\n * An alarm clock set to a time of day, shown as HH:MM.\n */\npublic class Alarm {\n    /** Default hour */\n    public static final int DEF_HOUR = 7;\n    /** Default minute */\n    public static final int DEF_MINUTE = 0;\n\n    /**\n     * Constructs an alarm set to the given time.\n     * @param hour the hour (0-23). If out of range, it is set to DEF_HOUR\n     * @param minute the minute (0-59). If out of range, it is set to DEF_MINUTE\n     */\n    public Alarm(int hour, int minute) { ... }\n\n    /**\n     * Moves the alarm the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes (0 or more)\n     */\n    public void snooze(int minutes) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "import java.util.Scanner;\n\npublic class AlarmUser {\n    public static void main(String [] args) {\n        Scanner scan = new Scanner(System.in);\n        int hour = scan.nextInt();\n        int minute = scan.nextInt();\n        int minutes = scan.nextInt();\n        Alarm a = new Alarm(hour, minute);\n        a.snooze(minutes);\n        System.out.println(\"alarm \" + a);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "input: 25 30 10"
+        },
+        {
+          "type": "code",
+          "text": "input: 30 25 10"
+        },
+        {
+          "type": "code",
+          "text": "input: 23 30 10"
+        },
+        {
+          "type": "code",
+          "text": "input: 25 90 10"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الساعة 25 خارج النطاق، لذا تُستبدل بـ DEF_HOUR، بينما تبقى الدقيقة 30. يُفحص كل مكون بشكل منفصل، ثم تُضاف 10 دقائق."
+        },
+        {
+          "type": "code",
+          "text": "new Alarm(25, 30)   // 07:30\nsnooze(10)          // 07:40"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تتبّع طويل وفقًا للتوثيق",
+      "text": "تُعرض الفئة ‏Wallet من خلال توثيقها فقط.\nما ستكون مخرجات البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A wallet with a balance in shekels.\n */\npublic class Wallet {\n    /**\n     * Constructs a wallet with the given balance.\n     * @param shekels the balance. If it is negative, the balance is set to 0\n     */\n    public Wallet(int shekels) { ... }\n\n    /**\n     * Adds money to the wallet. A negative amount is ignored.\n     * @param amount the amount to add\n     */\n    public void add(int amount) { ... }\n\n    /**\n     * Pays the given amount from the wallet.\n     * If the amount is more than the balance, nothing is paid.\n     * @param amount the amount to pay\n     * @return true if the amount was paid, false otherwise\n     */\n    public boolean pay(int amount) { ... }\n\n    /**\n     * Returns the balance.\n     * @return the balance in shekels\n     */\n    public int getBalance() { ... }\n}",
+        "public class WalletUser {\n    public static void main(String [] args) {\n        Wallet w = new Wallet(-50);\n        w.add(120);\n        boolean a = w.pay(200);\n        boolean b = w.pay(120);\n        w.add(-30);\n        System.out.println(\"a \" + a + \", b \" + b);\n        System.out.println(\"balance \" + w.getBalance());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a false, b true\nbalance 0"
+        },
+        {
+          "type": "code",
+          "text": "a false, b false\nbalance 120"
+        },
+        {
+          "type": "code",
+          "text": "a false, b true\nbalance -30"
+        },
+        {
+          "type": "code",
+          "text": "a false, b false\nbalance 70"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تفشل ‏pay(200)‎ لأن الرصيد يساوي 120، بينما تنجح ‏pay(120)‎ لأن دفع مبلغ يساوي الرصيد مسموح. يُتجاهل المبلغ السالب في ‏add."
+        },
+        {
+          "type": "code",
+          "text": "new Wallet(-50)   // balance = 0\nadd(120)          // balance = 120\npay(200)          // false\npay(120)          // true, balance = 0\nadd(-30)          // ignored"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "اكتشاف خطأ في برنامج المستخدم",
+      "text": "تُعرض الفئة ‏HourMinute من خلال توثيقها فقط.\nالسطر الموجود في التعليق طبع مخرجات خاطئة. اختاروا السطر الذي سيأتي مكانه لكي يطبع البرنامج المخرجات:",
+      "output": "arrival 10:20",
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A time of day on a 24-hour clock, shown as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class HourMinute {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour (0-23)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute (0-59)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMinute(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns a new time that is the given hours and minutes later.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Negative values move the time backwards.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * The time continues across midnight in both directions.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hours the number of hours to add (may be negative)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minutes the number of minutes to add (may be negative)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return a new time",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public HourMinute getLater(int hours, int minutes) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the time as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the time as HH:MM",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class HourMinuteUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        // departure 09:50, trip 1 h 30 min, time difference -1 hour",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int diff = -1;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        HourMinute dep = new HourMinute(9, 50);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        HourMinute arr = dep.getLater(1, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        // this line printed arrival 11:19:  arr = arr.getLater(0, diff);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "arr = arr.getLater(diff, 0);",
+              "arr = dep.getLater(diff, 0);",
+              "arr = arr.getLater(-diff, 0);",
+              "HourMinute later = arr.getLater(diff, 0);"
+            ],
+            "answer": "arr = arr.getLater(diff, 0);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"arrival \" + arr);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تستقبل ‏getLater الساعات أولًا. الفارق هو عدد من الساعات، ولذلك فهو البرامتر الأول، ويُطبَّق التغيير على وقت الوصول ‏arr."
+        },
+        {
+          "type": "code",
+          "text": "arr.getLater(0, diff)   // -1 minute: 11:19\narr.getLater(diff, 0)   // -1 hour: 10:20"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "تنفيذ وفقًا للتوثيق",
+      "text": "أكملوا الفئة ‏Battery بحيث تتصرف وفقًا لملاحظات التوثيق، ويطبع البرنامج المخرجات:",
+      "output": "low false, charge 20\nlow true, charge 0\ncharge 100",
+      "codeLines": [
+        "/**",
+        " * A battery with a charge from 0 to 100 percent.",
+        " */",
+        "public class Battery {",
+        "    /** Below this level the battery is low */",
+        "    public static final int LOW_LEVEL = 20;",
+        "    private int _charge;",
+        "",
+        "    /**",
+        "     * Constructs a fully charged battery.",
+        "     */",
+        "    public Battery() {",
+        "        _charge = 100;",
+        "    }",
+        "",
+        "    /**",
+        "     * Uses the battery. The charge never goes below 0.",
+        "     * @param percent the percent to use",
+        "     */",
+        "    public void use(int percent) {",
+        "        _charge = [[1]];",
+        "    }",
+        "",
+        "    /**",
+        "     * Charges the battery. The charge never goes above 100.",
+        "     * @param percent the percent to add",
+        "     */",
+        "    public void charge(int percent) {",
+        "        _charge = [[2]];",
+        "    }",
+        "",
+        "    /**",
+        "     * Checks whether the battery is low.",
+        "     * @return true if the charge is less than LOW_LEVEL, false otherwise",
+        "     */",
+        "    public boolean isLow() {",
+        "        return [[3]];",
+        "    }",
+        "",
+        "    /**",
+        "     * Returns the charge.",
+        "     * @return the charge in percent",
+        "     */",
+        "    public int getCharge() {",
+        "        return _charge;",
+        "    }",
+        "}",
+        "---",
+        "public class BatteryUser {",
+        "    public static void main(String [] args) {",
+        "        Battery b = new Battery();",
+        "        b.use(80);",
+        "        System.out.println(\"low \" + b.isLow() + \", charge \" + b.getCharge());",
+        "        b.use(30);",
+        "        System.out.println(\"low \" + b.isLow() + \", charge \" + b.getCharge());",
+        "        b.charge(130);",
+        "        System.out.println(\"charge \" + b.getCharge());",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "Math.max(0, _charge - percent)",
+            "Math.min(0, _charge - percent)",
+            "Math.max(0, percent - _charge)",
+            "_charge - percent"
+          ],
+          "answer": "Math.max(0, _charge - percent)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "Math.min(100, _charge + percent)",
+            "Math.max(100, _charge + percent)",
+            "Math.min(100, _charge) + percent",
+            "_charge + percent"
+          ],
+          "answer": "Math.min(100, _charge + percent)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "_charge < LOW_LEVEL",
+            "_charge <= LOW_LEVEL",
+            "_charge > LOW_LEVEL",
+            "LOW_LEVEL < _charge"
+          ],
+          "answer": "_charge < LOW_LEVEL"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏Math.max(0, ...)‎ تضمن ألّا تنخفض الشحنة عن 0، و‏Math.min(100, ...)‎ تضمن ألّا تتجاوز 100. عند الحد 20 لا تكون البطارية ضعيفة."
+        },
+        {
+          "type": "code",
+          "text": "use(80)       // 20, isLow() is false\nuse(30)       // max(0, -10) = 0, isLow() is true\ncharge(130)   // min(100, 130) = 100"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "العلاقات وعملية تُرجع كائنًا",
+      "text": "تُعرض الفئة ‏Release من خلال توثيقها فقط.\nأكملوا البرنامج بحيث يطبع المخرجات:",
+      "output": "r2 = v3.0\nnewer true\nsame true",
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A software release number, shown as v2.9.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class Release {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a release.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param major the major number (0 or more)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minor the minor number (0-9). If out of range, it is set to 0",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Release(int major, int minor) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the next release: the minor number grows by 1.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * After minor 9 comes the next major number with minor 0.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return a new Release, the next one",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Release next() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this release is newer than the other.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param other the release to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if this release is newer than other, false otherwise",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean isNewerThan(Release other) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this release is the same as the other.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param other the release to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if both have the same numbers, false otherwise",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(Release other) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the release as v2.9.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the release as v2.9",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ReleaseUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Release r1 = new Release(2, 9);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Release r2 = ",
+          "blank": {
+            "options": [
+              "r1.next();",
+              "new Release(2, 10);",
+              "r1;",
+              "r1.next;"
+            ],
+            "answer": "r1.next();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"r2 = \" + r2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"newer \" + ",
+          "blank": {
+            "options": [
+              "r2.isNewerThan(r1));",
+              "r1.isNewerThan(r2));",
+              "r2.isNewerThan(r2));",
+              "r2 > r1);"
+            ],
+            "answer": "r2.isNewerThan(r1));"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"same \" + ",
+          "blank": {
+            "options": [
+              "r2.equals(new Release(3, 0)));",
+              "r2 == new Release(3, 0));",
+              "r2.equals(new Release(0, 3)));",
+              "r2.equals(r1));"
+            ],
+            "answer": "r2.equals(new Release(3, 0)));"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "وفقًا للتوثيق، بعد ‏minor 9 ننتقل إلى ‏v3.0. تتم مقارنة المحتوى بواسطة ‏equals، أما == فيقارن عناوين كائنين منفصلين."
+        },
+        {
+          "type": "code",
+          "text": "r1.next()                      // v3.0\nr2.equals(new Release(3, 0))   // true\nr2 == new Release(3, 0)        // false"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "توقف وسيط",
+      "text": "تُعرض الفئة ‏TimePoint من خلال توثيقها فقط.\nأكملوا البرنامج بحيث يطبع المخرجات:",
+      "output": "leg 1: 08:15 - 10:35\nleg 2: 12:05 - 16:45\nwait 90",
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A time of day on a 24-hour clock, shown as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class TimePoint {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour (0-23)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute (0-59)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public TimePoint(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns a new time that is the given hours and minutes later.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Negative values move the time backwards.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * The time continues across midnight in both directions.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hours the number of hours to add (may be negative)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minutes the number of minutes to add (may be negative)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return a new time",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public TimePoint getLater(int hours, int minutes) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the number of minutes from this time to the other time,",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * going forward (0-1439).",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param other the other time",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the number of minutes from this time to other",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int minutesTo(TimePoint other) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the time as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the time as HH:MM",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class TimePointUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        // leg 1: departure 08:15, trip 3 h 20 min, time difference -1 hour",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        // leg 2: departure 12:05, trip 2 h 40 min, time difference +2 hours",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        TimePoint dep1 = new TimePoint(8, 15);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        TimePoint arr1 = ",
+          "blank": {
+            "options": [
+              "dep1.getLater(3, 20).getLater(-1, 0);",
+              "dep1.getLater(3, 20).getLater(0, -1);",
+              "dep1.getLater(-1, 0);",
+              "dep1.getLater(3, 20);"
+            ],
+            "answer": "dep1.getLater(3, 20).getLater(-1, 0);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        TimePoint dep2 = new TimePoint(12, 5);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        TimePoint arr2 = ",
+          "blank": {
+            "options": [
+              "dep2.getLater(2, 40).getLater(2, 0);",
+              "dep2.getLater(2, 40).getLater(-2, 0);",
+              "arr1.getLater(2, 40).getLater(2, 0);",
+              "dep2.getLater(40, 2).getLater(2, 0);"
+            ],
+            "answer": "dep2.getLater(2, 40).getLater(2, 0);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"leg 1: \" + dep1 + \" - \" + arr1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"leg 2: \" + dep2 + \" - \" + arr2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"wait \" + ",
+          "blank": {
+            "options": [
+              "arr1.minutesTo(dep2));",
+              "dep2.minutesTo(arr1));",
+              "dep1.minutesTo(dep2));",
+              "arr1.minutesTo(arr2));"
+            ],
+            "answer": "arr1.minutesTo(dep2));"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تعيد ‎getLater‎ كائنًا جديدًا، ثم تُستدعى العملية ‎getLater‎ مرة أخرى عليه مع الفارق. يُقاس وقت الانتظار من الوصول الأول حتى الإقلاع الثاني."
+        },
+        {
+          "type": "code",
+          "text": "dep1.getLater(3, 20)   // 11:35\n.getLater(-1, 0)       // 10:35\narr1.minutesTo(dep2)   // 90"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "الانتقال إلى اليوم التالي",
+      "text": "تُعرض الفئة ‏ClockFace من خلال توثيقها فقط.\nتبدأ وردية ليلية في الساعة 22:00 وتستمر 9 ساعات. أكملوا البرنامج بحيث يطبع المخرجات:",
+      "output": "start 22:00\nend 07:00 +1",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time of day on a 24-hour clock, shown as HH:MM.",
+        " */",
+        "public class ClockFace {",
+        "    /**",
+        "     * Constructs a time.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public ClockFace(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Returns a new time that is the given hours and minutes later.",
+        "     * After 23:59 the time continues from 00:00.",
+        "     * @param hours the number of hours to add (0 or more)",
+        "     * @param minutes the number of minutes to add (0 or more)",
+        "     * @return a new time",
+        "     */",
+        "    public ClockFace getLater(int hours, int minutes) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is earlier in the day than the other time.",
+        "     * @param other the time to compare with",
+        "     * @return true if this time is earlier in the day than other, false otherwise",
+        "     */",
+        "    public boolean before(ClockFace other) { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class ClockFaceUser {",
+        "    public static void main(String [] args) {",
+        "        ClockFace start = new ClockFace(22, 0);",
+        "        ClockFace end = start.getLater(9, 0);",
+        "        String day = \"\";",
+        "        if ([[1]]) {",
+        "            day = [[2]];",
+        "        }",
+        "        System.out.println(\"start \" + start);",
+        "        System.out.println(\"end \" + end + day);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "end.before(start)",
+            "start.before(end)",
+            "end.before(end)",
+            "end < start"
+          ],
+          "answer": "end.before(start)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "\" +1\"",
+            "\"+1\"",
+            "\" \" + 1",
+            "day + 1"
+          ],
+          "answer": "\" +1\""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "بعد منتصف الليل، تكون ساعة النهاية أبكر خلال اليوم من ساعة البداية، ولذلك فإن السؤال عمّا إذا كانت النهاية قبل البداية يحدد الانتقال إلى اليوم التالي. المسافة جزء من النص."
+        },
+        {
+          "type": "code",
+          "text": "end = 07:00, start = 22:00\nend.before(start)   // true, day = \" +1\""
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عملية ثابتة تستخدم واجهة API",
+      "text": "تُعرض الفئة Slot من خلال توثيقها فقط.\nأكمل العملية earlier والبرنامج بحيث يطبعان الوقت الأبكر من بين الأوقات الثلاثة:",
+      "output": "first 07:05",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time slot in the day, shown as HH:MM.",
+        " */",
+        "public class Slot {",
+        "    /**",
+        "     * Constructs a time.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public Slot(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is earlier in the day than the other time.",
+        "     * @param other the time to compare with",
+        "     * @return true if this time is earlier in the day than other, false otherwise",
+        "     */",
+        "    public boolean before(Slot other) { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class SlotUser {",
+        "    public static [[1]] earlier(Slot a, Slot b) {",
+        "        if ([[2]]) {",
+        "            return a;",
+        "        }",
+        "        return b;",
+        "    }",
+        "",
+        "    public static void main(String [] args) {",
+        "        Slot s1 = new Slot(9, 30);",
+        "        Slot s2 = new Slot(8, 45);",
+        "        Slot s3 = new Slot(7, 5);",
+        "        System.out.println(\"first \" + [[3]]);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "Slot",
+            "boolean",
+            "void",
+            "SlotUser"
+          ],
+          "answer": "Slot"
+        },
+        {
+          "id": 2,
+          "options": [
+            "a.before(b)",
+            "b.before(a)",
+            "a < b",
+            "a.before(b) == false"
+          ],
+          "answer": "a.before(b)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "earlier(earlier(s1, s2), s3)",
+            "earlier(s1, s2)",
+            "earlier(s1, s2, s3)",
+            "earlier(s2, s1)"
+          ],
+          "answer": "earlier(earlier(s1, s2), s3)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تعيد earlier كائنًا من نوع Slot، ولذلك يمكن تمرير نتيجتها كبرامتر لاستدعاء إضافي والعثور على الوقت الأبكر من بين ثلاثة أوقات."
+        },
+        {
+          "type": "code",
+          "text": "earlier(s1, s2)                 // 08:45\nearlier(earlier(s1, s2), s3)    // 07:05"
+        }
+      ]
+    }
+  ]
+}

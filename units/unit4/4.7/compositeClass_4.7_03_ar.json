@@ -1,0 +1,1578 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "صفتان من نفس الفئة الداخلية",
+      "text": "معطى الـAPI للفئة Moment، وتستخدمها الفئة Shift.\nما هي مخرجات البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A moment of the day, from 00:00 to 23:59.\n */\npublic class Moment {\n    /** The default hour */\n    public static final int DEF_HOUR = 9;\n    /** The default minute */\n    public static final int DEF_MINUTE = 0;\n\n    /**\n     * Constructs a moment of the day.\n     * An hour that is not 0-23 is set to DEF_HOUR,\n     * and a minute that is not 0-59 is set to DEF_MINUTE.\n     * @param hour the hour\n     * @param minute the minute\n     */\n    public Moment(int hour, int minute) { ... }\n\n    /**\n     * Returns the moment in the format hh:mm, for example 09:05.\n     * @return the moment as a string\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    private String _worker;\n    private Moment _start;\n    private Moment _end;\n\n    public Shift(String worker, int startHour, int startMinute, int endHour, int endMinute) {\n        _worker = worker;\n        _start = new Moment(startHour, startMinute);\n        _end = new Moment(endHour, endMinute);\n    }\n\n    public String toString() {\n        return _worker + \" \" + _start + \"-\" + _end;\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        Shift s = new Shift(\"Dana\", 8, 30, 25, 15);\n        System.out.println(s);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Dana 08:30-09:15"
+        },
+        {
+          "type": "code",
+          "text": "Dana 08:30-25:15"
+        },
+        {
+          "type": "code",
+          "text": "Dana 08:30-09:00"
+        },
+        {
+          "type": "code",
+          "text": "Dana 09:00-09:15"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "كل صفة هي كائن Moment منفصل، وكل كائن يفحص قيمه الخاصة. فقط الساعة 25 في ‎_end تُستبدل بـ DEF_HOUR، بينما تبقى الدقيقة 15."
+        },
+        {
+          "type": "code",
+          "text": "_start = new Moment(8, 30)    // 08:30\n_end   = new Moment(25, 15)   // 09:15"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تحديد الخطأ: ‏‎_start بدلًا من ‏‎_end",
+      "text": "يجب أن يطبع البرنامج ‏Noa 08:30-17:00‎، لكنه يطبع ‏Noa 08:30-08:30‎.\nفي أي سطر يوجد الخطأ?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A moment of the day, from 00:00 to 23:59.\n */\npublic class Moment {\n    /** The default hour */\n    public static final int DEF_HOUR = 9;\n    /** The default minute */\n    public static final int DEF_MINUTE = 0;\n\n    /**\n     * Constructs a moment of the day.\n     * An hour that is not 0-23 is set to DEF_HOUR,\n     * and a minute that is not 0-59 is set to DEF_MINUTE.\n     * @param hour the hour\n     * @param minute the minute\n     */\n    public Moment(int hour, int minute) { ... }\n\n    /**\n     * Returns the moment in the format hh:mm, for example 09:05.\n     * @return the moment as a string\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    private String _worker;\n    private Moment _start;\n    private Moment _end;\n\n    public Shift(String worker, int startHour, int startMinute, int endHour, int endMinute) {\n        _worker = worker;\n        _start = new Moment(startHour, startMinute);\n        _end = new Moment(endHour, endMinute);\n    }\n\n    public String toString() {\n        return _worker + \" \" + _start + \"-\" + _start;\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        Shift s = new Shift(\"Noa\", 8, 30, 17, 0);\n        System.out.println(s);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "return _worker + \" \" + _start + \"-\" + _start;"
+        },
+        {
+          "type": "code",
+          "text": "_end = new Moment(endHour, endMinute);"
+        },
+        {
+          "type": "code",
+          "text": "_start = new Moment(startHour, startMinute);"
+        },
+        {
+          "type": "code",
+          "text": "Shift s = new Shift(\"Noa\", 8, 30, 17, 0);"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تنشئ العملية البنائية الصفتين بشكل صحيح، لكن ‏toString يربط ‏‎_start مرتين. يتم إنشاء الصفة ‏‎_end لكنها لا تُعرض."
+        },
+        {
+          "type": "code",
+          "text": "return _worker + \" \" + _start + \"-\" + _end;"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "القيمة الافتراضية بعد الشرط",
+      "text": "ما هي المخرجات من البرنامج التالي?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A moment of the day, from 00:00 to 23:59.\n */\npublic class Moment {\n    /** The default hour */\n    public static final int DEF_HOUR = 9;\n    /** The default minute */\n    public static final int DEF_MINUTE = 0;\n\n    /**\n     * Constructs a moment of the day.\n     * An hour that is not 0-23 is set to DEF_HOUR,\n     * and a minute that is not 0-59 is set to DEF_MINUTE.\n     * @param hour the hour\n     * @param minute the minute\n     */\n    public Moment(int hour, int minute) { ... }\n\n    /**\n     * Returns the moment in the format hh:mm, for example 09:05.\n     * @return the moment as a string\n     */\n    public String toString() { ... }\n}",
+        "public class Workout {\n    public static final int MIN_SETS = 1;\n    public static final int MAX_SETS = 10;\n    public static final int DEF_SETS = 3;\n\n    private String _type;\n    private Moment _start;\n    private int _sets;\n\n    public Workout(String type, int hour, int minute, int sets) {\n        _type = type;\n        _start = new Moment(hour, minute);\n        if (sets >= MIN_SETS && sets <= MAX_SETS) {\n            _sets = sets;\n        }\n        _sets = DEF_SETS;\n    }\n\n    public String toString() {\n        return _type + \" at \" + _start + \", \" + _sets + \" sets\";\n    }\n}",
+        "public class WorkoutUser {\n    public static void main(String [] args) {\n        Workout w1 = new Workout(\"Run\", 6, 15, 5);\n        Workout w2 = new Workout(\"Swim\", 18, 70, 12);\n        System.out.println(w1);\n        System.out.println(w2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Run at 06:15, 3 sets\nSwim at 18:00, 3 sets"
+        },
+        {
+          "type": "code",
+          "text": "Run at 06:15, 5 sets\nSwim at 18:00, 3 sets"
+        },
+        {
+          "type": "code",
+          "text": "Run at 06:15, 5 sets\nSwim at 18:00, 12 sets"
+        },
+        {
+          "type": "code",
+          "text": "Run at 06:15, 3 sets\nSwim at 18:70, 3 sets"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تعويض ‏DEF_SETS مكتوب بعد الشرط، ولذلك يستبدل حتى قيمة صالحة. يجب أن تكون القيمة الافتراضية قبل الشرط."
+        },
+        {
+          "type": "code",
+          "text": "_sets = 5;          // inside the if\n_sets = DEF_SETS;   // 3, always"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "الإكمال وفقًا للمواصفات",
+      "text": "معطى الـAPI الخاص بـMoment وPlace. أكملوا العملية البنائية لـDelivery وفقًا للتوثيق، بحيث يطبع البرنامج المخرجات:",
+      "output": "Delivery at 07:45 to Eilat, floor 2, 20 boxes\nDelivery at 13:05 to Acre, floor 0, 50 boxes",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A moment of the day, from 00:00 to 23:59.",
+        " */",
+        "public class Moment {",
+        "    /** The default hour */",
+        "    public static final int DEF_HOUR = 9;",
+        "    /** The default minute */",
+        "    public static final int DEF_MINUTE = 0;",
+        "",
+        "    /**",
+        "     * Constructs a moment of the day.",
+        "     * An hour that is not 0-23 is set to DEF_HOUR,",
+        "     * and a minute that is not 0-59 is set to DEF_MINUTE.",
+        "     * @param hour the hour",
+        "     * @param minute the minute",
+        "     */",
+        "    public Moment(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Returns the moment in the format hh:mm, for example 09:05.",
+        "     * @return the moment as a string",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "// API only - the code is not given",
+        "/**",
+        " * A place: a city and a floor from 0 to MAX_FLOOR.",
+        " */",
+        "public class Place {",
+        "    /** The highest floor */",
+        "    public static final int MAX_FLOOR = 10;",
+        "    /** The default floor */",
+        "    public static final int DEF_FLOOR = 0;",
+        "",
+        "    /**",
+        "     * Constructs a place.",
+        "     * A floor that is not 0-MAX_FLOOR is set to DEF_FLOOR.",
+        "     * @param city the city",
+        "     * @param floor the floor",
+        "     */",
+        "    public Place(String city, int floor) { ... }",
+        "",
+        "    /**",
+        "     * Returns the place in the format city, floor n, for example Haifa, floor 3.",
+        "     * @return the place as a string",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "/**",
+        " * A delivery: a departure time, a destination and a number of boxes.",
+        " */",
+        "public class Delivery {",
+        "    public static final int MIN_BOXES = 1;",
+        "    public static final int MAX_BOXES = 50;",
+        "    public static final int DEF_BOXES = 20;",
+        "",
+        "    private Moment _depart;",
+        "    private Place _dest;",
+        "    private int _boxes;",
+        "",
+        "    /**",
+        "     * Constructs a delivery.",
+        "     * A number of boxes that is not MIN_BOXES-MAX_BOXES is set to DEF_BOXES.",
+        "     * @param hour the departure hour",
+        "     * @param minute the departure minute",
+        "     * @param city the destination city",
+        "     * @param floor the destination floor",
+        "     * @param boxes the number of boxes",
+        "     */",
+        "    public Delivery([[1]]) {",
+        "        _depart = new Moment(hour, minute);",
+        "        _dest = [[2]];",
+        "        _boxes = DEF_BOXES;",
+        "        if ([[3]]) {",
+        "            _boxes = boxes;",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"Delivery at \" + _depart + \" to \" + _dest + \", \" + _boxes + \" boxes\";",
+        "    }",
+        "}",
+        "---",
+        "public class DeliveryUser {",
+        "    public static void main(String [] args) {",
+        "        Delivery d1 = new Delivery(7, 45, \"Eilat\", 2, 60);",
+        "        Delivery d2 = new Delivery(13, 5, \"Acre\", 0, 50);",
+        "        System.out.println(d1);",
+        "        System.out.println(d2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "int hour, int minute, String city, int floor, int boxes",
+            "int minute, int hour, String city, int floor, int boxes",
+            "int hour, int minute, int floor, String city, int boxes",
+            "hour, minute, city, floor, boxes"
+          ],
+          "answer": "int hour, int minute, String city, int floor, int boxes"
+        },
+        {
+          "id": 2,
+          "options": [
+            "new Place(city, floor)",
+            "new Place(city, boxes)",
+            "new Place(floor, city)",
+            "Place(city, floor)"
+          ],
+          "answer": "new Place(city, floor)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "boxes >= MIN_BOXES && boxes <= MAX_BOXES",
+            "boxes > MIN_BOXES && boxes < MAX_BOXES",
+            "boxes >= MIN_BOXES || boxes <= MAX_BOXES",
+            "_boxes >= MIN_BOXES && _boxes <= MAX_BOXES"
+          ],
+          "answer": "boxes >= MIN_BOXES && boxes <= MAX_BOXES"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يُحدَّد ترتيب البرامترات وفقًا للتوثيق في وسوم param. تتحقق Place من الطابق، وتتحقق Delivery من عدد الصناديق، بما في ذلك الحد MAX_BOXES."
+        },
+        {
+          "type": "code",
+          "text": "60 > MAX_BOXES    // _boxes = DEF_BOXES = 20\n50 <= MAX_BOXES   // _boxes = 50"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "مطابقة الاستدعاء مع المخرجات",
+      "text": "معطى الـAPI الخاص بـMoment. يُكتب كل سطر من الأسطر التالية مكان التعليق.\nأي سطر يؤدي إلى مخرجات مختلفة عن الأسطر الأخرى?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A moment of the day, from 00:00 to 23:59.\n */\npublic class Moment {\n    /** The default hour */\n    public static final int DEF_HOUR = 9;\n    /** The default minute */\n    public static final int DEF_MINUTE = 0;\n\n    /**\n     * Constructs a moment of the day.\n     * An hour that is not 0-23 is set to DEF_HOUR,\n     * and a minute that is not 0-59 is set to DEF_MINUTE.\n     * @param hour the hour\n     * @param minute the minute\n     */\n    public Moment(int hour, int minute) { ... }\n\n    /**\n     * Returns the moment in the format hh:mm, for example 09:05.\n     * @return the moment as a string\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    private String _worker;\n    private Moment _start;\n    private Moment _end;\n\n    public Shift(String worker, int startHour, int startMinute, int endHour, int endMinute) {\n        _worker = worker;\n        _start = new Moment(startHour, startMinute);\n        _end = new Moment(endHour, endMinute);\n    }\n\n    public String toString() {\n        return _worker + \" \" + _start + \"-\" + _end;\n    }\n}",
+        "public class ShiftUser {\n    public static void main(String [] args) {\n        // the line is written here\n        System.out.println(s);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Shift s = new Shift(\"Ron\", 9, 0, 24, 0);"
+        },
+        {
+          "type": "code",
+          "text": "Shift s = new Shift(\"Ron\", 24, 0, 17, 0);"
+        },
+        {
+          "type": "code",
+          "text": "Shift s = new Shift(\"Ron\", 9, 75, 17, 0);"
+        },
+        {
+          "type": "code",
+          "text": "Shift s = new Shift(\"Ron\", -1, -1, 17, 0);"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ترسل الأسطر الثلاثة الأخرى ساعة أو دقيقة غير صالحة إلى ‎_start‎، ولذلك تحصل على ‎09:00‎. في السطر الصحيح، تنتمي الساعة 24 إلى ‎_end‎."
+        },
+        {
+          "type": "code",
+          "text": "Ron 09:00-09:00   // new Shift(\"Ron\", 9, 0, 24, 0)\nRon 09:00-17:00   // the other three"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "عامل ثلاثي في ‎toString",
+      "text": "تم إعطاء واجهة الـAPI الخاصة بـ ‎Moment. أكملوا الفئة ‎Ferry بحيث يطبع البرنامج المخرجات:",
+      "output": "Ferry to Akko at 08:00, 1 stop\nFerry to Haifa at 17:30, 3 stops",
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A moment of the day, from 00:00 to 23:59.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class Moment {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The default hour */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 9;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The default minute */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a moment of the day.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * An hour that is not 0-23 is set to DEF_HOUR,",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * and a minute that is not 0-59 is set to DEF_MINUTE.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Moment(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the moment in the format hh:mm, for example 09:05.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the moment as a string",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Ferry {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _port;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private Moment _depart;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _stops;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Ferry(String port, int hour, int minute, int stops) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _port = port;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _depart = ",
+          "blank": {
+            "options": [
+              "new Moment(hour, minute);",
+              "new Moment(minute, hour);",
+              "new Moment(hour, stops);",
+              "Moment(hour, minute);"
+            ],
+            "answer": "new Moment(hour, minute);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _stops = stops;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        String s = ",
+          "blank": {
+            "options": [
+              "_stops == 1 ? \"1 stop\" : _stops + \" stops\";",
+              "_stops > 1 ? \"1 stop\" : _stops + \" stops\";",
+              "_stops == 1 ? _stops + \" stops\" : \"1 stop\";",
+              "_stops == 1 ? \"1 stop\" : \"stops\";"
+            ],
+            "answer": "_stops == 1 ? \"1 stop\" : _stops + \" stops\";"
+          },
+          "after": ""
+        },
+        {
+          "before": "        return \"Ferry to \" + _port + \" at \" + ",
+          "blank": {
+            "options": [
+              "_depart + \", \" + s;",
+              "\"_depart\" + \", \" + s;",
+              "_depart + \", \" + _stops;",
+              "_depart + \", \" + \"s\";"
+            ],
+            "answer": "_depart + \", \" + s;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class FerryUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Ferry f1 = new Ferry(\"Akko\", 8, 0, 1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Ferry f2 = new Ferry(\"Haifa\", 17, 30, 3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(f1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(f2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يختار العامل الثلاثي بين المفرد والجمع وفقًا لـ ‎_stops‎. تُعرض الساعة بواسطة ‎_depart‎، وتضيف ‎toString‎ الخاصة بـ ‎Moment‎ الأصفار."
+        },
+        {
+          "type": "code",
+          "text": "1 -> \"1 stop\"\n3 -> \"3 stops\""
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "فئتان داخليتان مختلفتان",
+      "text": "أُعطيت واجهة الـAPI لـMoment وPlace. أكملوا العملية البنائية بحيث يطبع البرنامج المخرجات:",
+      "output": "Rubin: 18:00, Tel Aviv, floor 2, 40 works\nGutman: 10:30, Safed, floor 0, 30 works",
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A moment of the day, from 00:00 to 23:59.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class Moment {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The default hour */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 9;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The default minute */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a moment of the day.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * An hour that is not 0-23 is set to DEF_HOUR,",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * and a minute that is not 0-59 is set to DEF_MINUTE.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Moment(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the moment in the format hh:mm, for example 09:05.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the moment as a string",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A place: a city and a floor from 0 to MAX_FLOOR.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class Place {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The highest floor */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_FLOOR = 10;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The default floor */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_FLOOR = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a place.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * A floor that is not 0-MAX_FLOOR is set to DEF_FLOOR.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param city the city",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param floor the floor",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Place(String city, int floor) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the place in the format city, floor n, for example Haifa, floor 3.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the place as a string",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Exhibition {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_WORKS = 5;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_WORKS = 30;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _artist;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private Moment _opening;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private Place _hall;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _works;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Exhibition(String artist, int hour, int minute, String city, int floor, int works) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _artist = artist;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _opening = ",
+          "blank": {
+            "options": [
+              "new Moment(hour, minute);",
+              "new Moment(minute, hour);",
+              "new Place(city, floor);",
+              "new Moment(Moment.DEF_HOUR, minute);"
+            ],
+            "answer": "new Moment(hour, minute);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _hall = ",
+          "blank": {
+            "options": [
+              "new Place(city, floor);",
+              "new Place(city, works);",
+              "new Place(city, Place.DEF_FLOOR);",
+              "new Place(floor, city);"
+            ],
+            "answer": "new Place(city, floor);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        _works = DEF_WORKS;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "works >= MIN_WORKS",
+              "works <= MIN_WORKS",
+              "_works >= MIN_WORKS",
+              "works >= MIN_WORKS || works <= DEF_WORKS"
+            ],
+            "answer": "works >= MIN_WORKS"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _works = works;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _artist + \": \" + _opening + \", \" + _hall + \", \" + _works + \" works\";",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ExhibitionUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Exhibition e1 = new Exhibition(\"Rubin\", 18, 0, \"Tel Aviv\", 2, 40);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Exhibition e2 = new Exhibition(\"Gutman\", 10, 30, \"Safed\", 12, 3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(e1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(e2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُنشأ كل صفة من فئتها الخاصة مع برامتراتها. يُصحَّح الطابق 12 في Place، ويُصحَّح عدد الأعمال 3 في Exhibition."
+        },
+        {
+          "type": "code",
+          "text": "new Place(\"Safed\", 12)   // floor 0\n3 < MIN_WORKS           // _works stays 30"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "ترتيب البرامترات في البرنامج الرئيسي",
+      "text": "أمامكم واجهتا الـAPI لـMoment وPlace. أكملوا استدعاء العملية البنائية بحيث يطبع البرنامج المخرجات:",
+      "output": "Maya visits Haifa, floor 4 at 16:20",
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A moment of the day, from 00:00 to 23:59.",
+        " */",
+        "public class Moment {",
+        "    /** The default hour */",
+        "    public static final int DEF_HOUR = 9;",
+        "    /** The default minute */",
+        "    public static final int DEF_MINUTE = 0;",
+        "",
+        "    /**",
+        "     * Constructs a moment of the day.",
+        "     * An hour that is not 0-23 is set to DEF_HOUR,",
+        "     * and a minute that is not 0-59 is set to DEF_MINUTE.",
+        "     * @param hour the hour",
+        "     * @param minute the minute",
+        "     */",
+        "    public Moment(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Returns the moment in the format hh:mm, for example 09:05.",
+        "     * @return the moment as a string",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "// API only - the code is not given",
+        "/**",
+        " * A place: a city and a floor from 0 to MAX_FLOOR.",
+        " */",
+        "public class Place {",
+        "    /** The highest floor */",
+        "    public static final int MAX_FLOOR = 10;",
+        "    /** The default floor */",
+        "    public static final int DEF_FLOOR = 0;",
+        "",
+        "    /**",
+        "     * Constructs a place.",
+        "     * A floor that is not 0-MAX_FLOOR is set to DEF_FLOOR.",
+        "     * @param city the city",
+        "     * @param floor the floor",
+        "     */",
+        "    public Place(String city, int floor) { ... }",
+        "",
+        "    /**",
+        "     * Returns the place in the format city, floor n, for example Haifa, floor 3.",
+        "     * @return the place as a string",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class Visit {",
+        "    private String _guest;",
+        "    private Place _place;",
+        "    private Moment _arrival;",
+        "",
+        "    public Visit(String guest, String city, int floor, int hour, int minute) {",
+        "        _guest = guest;",
+        "        _place = new Place(city, floor);",
+        "        _arrival = new Moment(hour, minute);",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _guest + \" visits \" + _place + \" at \" + _arrival;",
+        "    }",
+        "}",
+        "---",
+        "public class VisitUser {",
+        "    public static void main(String [] args) {",
+        "        Visit v = new Visit([[1]], [[2]], [[3]]);",
+        "        System.out.println(v);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "\"Maya\", \"Haifa\"",
+            "\"Haifa\", \"Maya\"",
+            "\"Maya\"",
+            "\"Maya Haifa\""
+          ],
+          "answer": "\"Maya\", \"Haifa\""
+        },
+        {
+          "id": 2,
+          "options": [
+            "4",
+            "16",
+            "20",
+            "\"4\""
+          ],
+          "answer": "4"
+        },
+        {
+          "id": 3,
+          "options": [
+            "16, 20",
+            "20, 16",
+            "4, 16, 20",
+            "\"16:20\""
+          ],
+          "answer": "16, 20"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُرسل القيم في الاستدعاء بحسب ترتيب برامترات Visit، وليس بحسب ترتيب المخرجات. الطابق 16 غير صالح، وترتيب الساعة والدقيقة بالعكس يعطي 20:16."
+        },
+        {
+          "type": "code",
+          "text": "new Visit(\"Maya\", \"Haifa\", 4, 16, 20)"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "ثابت من فئة أخرى",
+      "text": "أُعطي الـAPI الخاص بـMoment.\nأيّ من الأسطر التالية سيؤدي إلى خطأ في الترجمة إذا كُتب مكان التعليق ‎new line here‎?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A moment of the day, from 00:00 to 23:59.\n */\npublic class Moment {\n    /** The default hour */\n    public static final int DEF_HOUR = 9;\n    /** The default minute */\n    public static final int DEF_MINUTE = 0;\n\n    /**\n     * Constructs a moment of the day.\n     * An hour that is not 0-23 is set to DEF_HOUR,\n     * and a minute that is not 0-59 is set to DEF_MINUTE.\n     * @param hour the hour\n     * @param minute the minute\n     */\n    public Moment(int hour, int minute) { ... }\n\n    /**\n     * Returns the moment in the format hh:mm, for example 09:05.\n     * @return the moment as a string\n     */\n    public String toString() { ... }\n}",
+        "public class Shift {\n    public static final int MAX_HOURS = 12;\n\n    private String _worker;\n    private Moment _start;\n    private Moment _end;\n\n    public Shift(String worker, int startHour, int startMinute, int endHour, int endMinute) {\n        _worker = worker;\n        _start = new Moment(startHour, startMinute);\n        _end = new Moment(endHour, endMinute);\n        // new line here\n    }\n\n    public String toString() {\n        return _worker + \" \" + _start + \"-\" + _end;\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "int h = DEF_HOUR;"
+        },
+        {
+          "type": "code",
+          "text": "int h = Moment.DEF_HOUR;"
+        },
+        {
+          "type": "code",
+          "text": "int m = MAX_HOURS;"
+        },
+        {
+          "type": "code",
+          "text": "String s = _start.toString();"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "الثابت DEF_HOUR ينتمي إلى الفئة Moment. للوصول إليه من خارجها نستخدم اسم الفئة، أما MAX_HOURS، وهو ثابت للفئة Shift، فيمكن كتابته دون اسم الفئة."
+        },
+        {
+          "type": "code",
+          "text": "cannot find symbol: DEF_HOUR\nint h = Moment.DEF_HOUR;   // 9"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "الصلاحية وفقًا للتوثيق والتعبير الثلاثي",
+      "text": "تُعطى واجهة برمجة التطبيقات لـ Moment. أكملوا الفئة Lab وفقًا للتوثيق، بحيث يطبع البرنامج المخرجات:",
+      "output": "Lab Chemistry at 10:00, full\nLab Physics at 14:30, 12 seats",
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A moment of the day, from 00:00 to 23:59.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class Moment {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The default hour */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_HOUR = 9;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /** The default minute */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_MINUTE = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a moment of the day.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * An hour that is not 0-23 is set to DEF_HOUR,",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * and a minute that is not 0-59 is set to DEF_MINUTE.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Moment(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the moment in the format hh:mm, for example 09:05.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the moment as a string",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Lab {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_SEATS = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_SEATS = 24;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_SEATS = 12;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _subject;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private Moment _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _seats;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a lab with a number of free seats.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * A number of seats that is not MIN_SEATS-MAX_SEATS is set to DEF_SEATS.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param subject the subject",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the start hour",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the start minute",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param seats the number of free seats",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Lab(String subject, int hour, int minute, int seats) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _subject = subject;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new Moment(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _seats = ",
+          "blank": {
+            "options": [
+              "DEF_SEATS;",
+              "MIN_SEATS;",
+              "seats;",
+              "MAX_SEATS;"
+            ],
+            "answer": "DEF_SEATS;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "seats >= MIN_SEATS && seats <= MAX_SEATS",
+              "seats > MIN_SEATS && seats <= MAX_SEATS",
+              "seats >= MIN_SEATS || seats <= MAX_SEATS",
+              "seats < MIN_SEATS || seats > MAX_SEATS"
+            ],
+            "answer": "seats >= MIN_SEATS && seats <= MAX_SEATS"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _seats = seats;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the lab as a string. With no free seats, the lab is full.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the lab as a string",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"Lab \" + _subject + \" at \" + _start + \", \" + ",
+          "blank": {
+            "options": [
+              "(_seats == 0 ? \"full\" : _seats + \" seats\");",
+              "(_seats == 0 ? _seats + \" seats\" : \"full\");",
+              "(seats == 0 ? \"full\" : seats + \" seats\");",
+              "(_seats > 0 ? \"full\" : _seats + \" seats\");"
+            ],
+            "answer": "(_seats == 0 ? \"full\" : _seats + \" seats\");"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class LabUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Lab l1 = new Lab(\"Chemistry\", 10, 0, 0);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Lab l2 = new Lab(\"Physics\", 14, 30, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(l1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(l2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "القيمة 0 تساوي MIN_SEATS، ولذلك فهي صالحة، ويعرضها التعبير الثلاثي على أنها full. القيمة 30 أكبر من MAX_SEATS، ولذلك تبقى القيمة الافتراضية 12."
+        },
+        {
+          "type": "code",
+          "text": "0 >= MIN_SEATS    // _seats = 0   -> \"full\"\n30 > MAX_SEATS    // _seats = DEF_SEATS = 12"
+        }
+      ]
+    }
+  ]
+}

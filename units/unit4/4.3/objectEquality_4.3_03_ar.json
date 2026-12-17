@@ -1,0 +1,1057 @@
+{
+  "questionsAr": [
+    {
+      "type": "gapselect",
+      "topic": "المساواة وفقًا للمواصفات",
+      "text": "يكون جوازا سفر متساويين عندما يكون رقمهما وبلدهما متساويين. يمكن أن يُكتب الاسم بتهجئة مختلفة.\nأكملوا العملية ‏equals بحيث يطبع البرنامج المخرجات:",
+      "output": "p2: true\np3: false\np4: false",
+      "code": null,
+      "codeLines": [
+        "public class Passport {",
+        "    private String _number;",
+        "    private String _country;",
+        "    private String _name;",
+        "",
+        "    public Passport(String number, String country, String name) {",
+        "        _number = number;",
+        "        _country = country;",
+        "        _name = name;",
+        "    }",
+        "",
+        "    public boolean equals(Passport other) {",
+        "        if ([[1]] && [[2]]) {",
+        "            return true;",
+        "        } else {",
+        "            return false;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class PassportUser {",
+        "    public static void main(String [] args) {",
+        "        String digits = \"4417\";",
+        "        Passport p1 = new Passport(\"A4417\", \"Israel\", \"Dana Levi\");",
+        "        Passport p2 = new Passport(\"A\" + digits, \"Israel\", \"Dana Levy\");",
+        "        Passport p3 = new Passport(\"A4417\", \"Greece\", \"Dana Levi\");",
+        "        Passport p4 = new Passport(\"A5521\", \"Israel\", \"Dana Levi\");",
+        "        System.out.println(\"p2: \" + p1.equals(p2));",
+        "        System.out.println(\"p3: \" + p1.equals(p3));",
+        "        System.out.println(\"p4: \" + p1.equals(p4));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_number.equals(other._number)",
+            "_number == other._number",
+            "_name.equals(other._name)",
+            "_number.equals(_number)"
+          ],
+          "answer": "_number.equals(other._number)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_country.equals(other._country)",
+            "_name.equals(other._name)",
+            "_country.equals(_country)",
+            "_country.equals(other._name)"
+          ],
+          "answer": "_country.equals(other._country)"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تحدد الفئة متى يكون كائنان متساويين، وليس بالضرورة أن تشارك جميع الخصائص. لا يتم فحص الاسم، ولذلك فإن ‏p2 يساوي ‏p1 رغم اختلاف التهجئة."
+        },
+        {
+          "type": "code",
+          "text": "\"A4417\".equals(\"A\" + digits)    // true\n\"A4417\" == \"A\" + digits         // false"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "اكتشاف الأخطاء",
+      "text": "يجب أن يطبع البرنامج المخرجات التالية، لكنه يطبع مخرجات أخرى.\nأي سطر يجب أن يستبدل السطر الذي تحت التعليق ‏fix the next line?",
+      "output": "s2: true\ns3: false\ns4: false",
+      "code": [
+        "public class Shoe {\n    private String _model;\n    private int _size;\n\n    public Shoe(String model, int size) {\n        _model = model;\n        _size = size;\n    }\n\n    public boolean equals(Shoe other) {\n        // fix the next line\n        if (_size == other._size) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class ShoeUser {\n    public static void main(String [] args) {\n        String part = \"Run\";\n        Shoe s1 = new Shoe(\"Run Pro\", 42);\n        Shoe s2 = new Shoe(part + \" Pro\", 42);\n        Shoe s3 = new Shoe(\"Trail\", 42);\n        Shoe s4 = new Shoe(\"Run Pro\", 43);\n        System.out.println(\"s2: \" + s1.equals(s2));\n        System.out.println(\"s3: \" + s1.equals(s3));\n        System.out.println(\"s4: \" + s1.equals(s4));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "if (_model.equals(other._model) && _size == other._size) {"
+        },
+        {
+          "type": "code",
+          "text": "if (_model.equals(other._model) || _size == other._size) {"
+        },
+        {
+          "type": "code",
+          "text": "if (_model == other._model && _size == other._size) {"
+        },
+        {
+          "type": "code",
+          "text": "if (_size == other._size && _size == other._size) {"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تتحقق العملية من المقاس فقط، ولذلك تكون ‏s3 متساوية. يجب التحقق أيضًا من الطراز، وتتم مقارنة النصوص باستخدام ‏equals لأن طراز ‏s2 بُني أثناء التشغيل."
+        },
+        {
+          "type": "code",
+          "text": "s1.equals(s3)    // before the fix: 42 == 42, true"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "مقارنة في عملية ثابتة",
+      "text": "أكملوا العملية ‏sameTrip بحيث يطبع البرنامج المخرجات:",
+      "output": "t2: true\nt3: false\nt4: false",
+      "code": null,
+      "codeLines": [
+        "public class Train {",
+        "    private int _line;",
+        "    private String _dest;",
+        "",
+        "    public Train(int line, String dest) {",
+        "        _line = line;",
+        "        _dest = dest;",
+        "    }",
+        "",
+        "    public int getLine() {",
+        "        return _line;",
+        "    }",
+        "",
+        "    public String getDest() {",
+        "        return _dest;",
+        "    }",
+        "}",
+        "---",
+        "public class TrainUser {",
+        "    public static boolean sameTrip(Train a, Train b) {",
+        "        if ([[1]] && [[2]]) {",
+        "            return true;",
+        "        } else {",
+        "            return false;",
+        "        }",
+        "    }",
+        "",
+        "    public static void main(String [] args) {",
+        "        String part = \"Hai\";",
+        "        Train t1 = new Train(5, \"Haifa\");",
+        "        Train t2 = new Train(5, part + \"fa\");",
+        "        Train t3 = new Train(5, \"Akko\");",
+        "        Train t4 = new Train(7, \"Haifa\");",
+        "        System.out.println(\"t2: \" + sameTrip(t1, t2));",
+        "        System.out.println(\"t3: \" + sameTrip(t1, t3));",
+        "        System.out.println(\"t4: \" + sameTrip(t1, t4));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "a.getLine() == b.getLine()",
+            "a._line == b._line",
+            "a == b",
+            "a.getLine() == a.getLine()"
+          ],
+          "answer": "a.getLine() == b.getLine()"
+        },
+        {
+          "id": 2,
+          "options": [
+            "a.getDest().equals(b.getDest())",
+            "a.getDest() == b.getDest()",
+            "a._dest.equals(b._dest)",
+            "a.getDest().equals(a.getDest())"
+          ],
+          "answer": "a.getDest().equals(b.getDest())"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "العملية ‏sameTrip مكتوبة خارج الفئة ‏Train، ولذلك لا تملك وصولاً إلى السمات الخاصة. وهي تقارن المحتوى عبر عمليات ‏getters، وتقارن الوجهة باستخدام ‏equals."
+        },
+        {
+          "type": "code",
+          "text": "a._line    // error: _line has private access in Train"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "الافتراضي والمساواة",
+      "text": "أكملوا الفئة والبرنامج بحيث يتم تجميعهما ويطبعان المخرجات:",
+      "output": "j1 vs j2: true\nj1 == j2: false\nj1 vs j3: false",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Jacket {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MIN_SIZE = 36;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_SIZE = 56;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_SIZE = 40;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _size;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Jacket(int size) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (size >= MIN_SIZE && size <= MAX_SIZE) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _size = size;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            ",
+          "blank": {
+            "options": [
+              "_size = DEF_SIZE;",
+              "_size = size;",
+              "_size = MAX_SIZE;",
+              "_size = MIN_SIZE;"
+            ],
+            "answer": "_size = DEF_SIZE;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(Jacket other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (_size == other._size) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return true;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return false;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class JacketUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Jacket j1 = new Jacket(40);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Jacket j2 = ",
+          "blank": {
+            "options": [
+              "new Jacket(70);",
+              "new Jacket(56);",
+              "new Jacket(36);",
+              "j1;"
+            ],
+            "answer": "new Jacket(70);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        Jacket j3 = new Jacket(56);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"j1 vs j2: \" + j1.equals(j2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"j1 == j2: \" + (j1 == j2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"j1 vs j3: \" + j1.equals(j3));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "المقاس 70 غير صالح، لذلك يحصل ‏j2 على القيمة الافتراضية 40 ويساوي ‏j1. وهو كائن منفصل، لذلك يعيد == القيمة ‏false."
+        },
+        {
+          "type": "code",
+          "text": "new Jacket(70)    // _size = DEF_SIZE = 40"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تبديل المؤشرات",
+      "text": "افترض أن كائن ‏a أُنشئ في العنوان 20480، وأن كائن ‏b أُنشئ في العنوان 37122.\nما المخزّن في كل واحد من المتغيرات في نهاية البرنامج?",
+      "code": [
+        "public class Mug {\n    private int _volume;\n\n    public Mug(int volume) {\n        _volume = volume;\n    }\n\n    public int getVolume() {\n        return _volume;\n    }\n}",
+        "public class MugUser {\n    public static void main(String [] args) {\n        Mug a = new Mug(300);\n        Mug b = new Mug(450);\n        Mug c = a;\n        a = b;\n        b = c;\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a = 37122\nb = 20480\nc = 20480"
+        },
+        {
+          "type": "code",
+          "text": "a = 37122\nb = 37122\nc = 37122"
+        },
+        {
+          "type": "code",
+          "text": "a = 37122\nb = 20480\nc = 37122"
+        },
+        {
+          "type": "code",
+          "text": "a = 20480\nb = 37122\nc = 20480"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "كل تعويض ينسخ عنوانًا عند تنفيذه. يحتفظ ‏c بالعنوان القديم لـ ‏a، ولذلك بعد عمليات التعويض الثلاث تم تبديل ‏a و‏b."
+        },
+        {
+          "type": "code",
+          "text": "c = a;    // c = 20480\na = b;    // a = 37122\nb = c;    // b = 20480"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تتبّع طويل",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Gem {\n    private int _carats;\n\n    public Gem(int carats) {\n        _carats = carats;\n    }\n\n    public int getCarats() {\n        return _carats;\n    }\n\n    public void setCarats(int carats) {\n        _carats = carats;\n    }\n\n    public boolean equals(Gem other) {\n        if (_carats == other._carats) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class GemUser {\n    public static void main(String [] args) {\n        Gem a = new Gem(4);\n        Gem b = new Gem(4);\n        Gem c = a;\n        a = b;\n        b = new Gem(4);\n        c.setCarats(9);\n        System.out.println(\"a == b: \" + (a == b));\n        System.out.println(\"a equals b: \" + a.equals(b));\n        System.out.println(\"a equals c: \" + a.equals(c));\n        System.out.println(\"c carats: \" + c.getCarats());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a == b: false\na equals b: true\na equals c: false\nc carats: 9"
+        },
+        {
+          "type": "code",
+          "text": "a == b: false\na equals b: false\na equals c: true\nc carats: 9"
+        },
+        {
+          "type": "code",
+          "text": "a == b: true\na equals b: true\na equals c: false\nc carats: 9"
+        },
+        {
+          "type": "code",
+          "text": "a == b: false\na equals b: true\na equals c: false\nc carats: 4"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تم إنشاء ثلاثة كائنات. بقي c مع الكائن الأول، وانتقل a إلى الثاني وb إلى الثالث. تم تغيير كائن c فقط إلى 9."
+        },
+        {
+          "type": "code",
+          "text": "c -> first (9)    a -> second (4)    b -> third (4)"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "بناء كود وفقًا للمخرجات",
+      "text": "أكملوا البرنامج بحيث يطبع المخرجات:",
+      "output": "n1 before: 523\nn1: 440\nn2: 440\nn3: 523\nn1 == n2: true\nn2 equals n3: false",
+      "code": null,
+      "codeLines": [
+        "public class Note {",
+        "    private int _pitch;",
+        "",
+        "    public Note(int pitch) {",
+        "        _pitch = pitch;",
+        "    }",
+        "",
+        "    public int getPitch() {",
+        "        return _pitch;",
+        "    }",
+        "",
+        "    public void setPitch(int pitch) {",
+        "        _pitch = pitch;",
+        "    }",
+        "",
+        "    public boolean equals(Note other) {",
+        "        if (_pitch == other._pitch) {",
+        "            return true;",
+        "        } else {",
+        "            return false;",
+        "        }",
+        "    }",
+        "}",
+        "---",
+        "public class NoteUser {",
+        "    public static void main(String [] args) {",
+        "        Note n1 = new Note(440);",
+        "        Note n2 = new Note(440);",
+        "        Note n3 = [[1]];",
+        "        [[2]].setPitch(523);",
+        "        System.out.println(\"n1 before: \" + n1.getPitch());",
+        "        n1 = [[3]];",
+        "        System.out.println(\"n1: \" + n1.getPitch());",
+        "        System.out.println(\"n2: \" + n2.getPitch());",
+        "        System.out.println(\"n3: \" + n3.getPitch());",
+        "        System.out.println(\"n1 == n2: \" + (n1 == n2));",
+        "        System.out.println(\"n2 equals n3: \" + n2.equals(n3));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "n1",
+            "n2",
+            "new Note(440)",
+            "new Note(523)"
+          ],
+          "answer": "n1"
+        },
+        {
+          "id": 2,
+          "options": [
+            "n3",
+            "n2",
+            "new Note(440)",
+            "Note"
+          ],
+          "answer": "n3"
+        },
+        {
+          "id": 3,
+          "options": [
+            "n2",
+            "n3",
+            "new Note(440)",
+            "n1"
+          ],
+          "answer": "n2"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يظهر التغيير الذي تم عبر ‏n3 في ‏n1، لذلك يشير ‏n3 إلى كائن ‏n1. لاحقًا تكون ‏n1 == n2 هي ‏true، لذلك ينتقل ‏n1 إلى كائن ‏n2."
+        },
+        {
+          "type": "code",
+          "text": "Note n3 = n1;    // n3.setPitch: n1 sees 523\nn1 = n2;         // n1 == n2"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "= بدلاً من ==",
+      "text": "ما هي المخرجات في البرنامج التالي?",
+      "code": [
+        "public class Window {\n    private int _floor;\n    private boolean _open;\n\n    public Window(int floor, boolean open) {\n        _floor = floor;\n        _open = open;\n    }\n\n    public boolean getOpen() {\n        return _open;\n    }\n\n    public boolean equals(Window other) {\n        if (_open = other._open && _floor == other._floor) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class WindowUser {\n    public static void main(String [] args) {\n        Window w1 = new Window(3, true);\n        Window w2 = new Window(3, true);\n        Window w3 = new Window(4, false);\n        System.out.println(\"w1 equals w3: \" + w1.equals(w3));\n        System.out.println(\"w1 open: \" + w1.getOpen());\n        System.out.println(\"w1 equals w2: \" + w1.equals(w2));\n        System.out.println(\"w1 open: \" + w1.getOpen());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "w1 equals w3: false\nw1 open: false\nw1 equals w2: true\nw1 open: true"
+        },
+        {
+          "type": "code",
+          "text": "w1 equals w3: false\nw1 open: true\nw1 equals w2: true\nw1 open: true"
+        },
+        {
+          "type": "code",
+          "text": "w1 equals w3: false\nw1 open: false\nw1 equals w2: false\nw1 open: false"
+        },
+        "لا توجد مخرجات — البرنامج لا يتم ترجمته"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "في الشرط كُتب = وليس ==. الصفة من النوع المنطقي، ولذلك يتم ترجمته، لكن التعويض يغيّر قيمة ‎_open للكائن الذي تُستدعى عليه العملية equals في كل استدعاء."
+        },
+        {
+          "type": "code",
+          "text": "_open = (other._open && _floor == other._floor);    // assignment"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "نسخة في جانب المستخدم",
+      "text": "يريد المستخدم أن تكون ‏p2 صورة منفصلة لها المحتوى نفسه مثل ‏p1.\nأكملوا البرنامج بحيث يُترجم ويطبع المخرجات:",
+      "output": "before: true\nafter: false\np1 width: 1920",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Photo {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _height;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Photo(int width, int height) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _width = width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _height = height;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getWidth() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getHeight() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _height;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setWidth(int width) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _width = width;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(Photo other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (_width == other._width && _height == other._height) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return true;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return false;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class PhotoUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Photo p1 = new Photo(1920, 1080);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Photo p2 = ",
+          "blank": {
+            "options": [
+              "new Photo(p1.getWidth(), p1.getHeight());",
+              "p1;",
+              "new Photo(p1.getHeight(), p1.getWidth());",
+              "new Photo(p1);"
+            ],
+            "answer": "new Photo(p1.getWidth(), p1.getHeight());"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"before: \" + p1.equals(p2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "p2.setWidth(1280);",
+              "p1.setWidth(1280);",
+              "p2.setWidth(1920);",
+              "p2.setHeight(1280);"
+            ],
+            "answer": "p2.setWidth(1280);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"after: \" + p1.equals(p2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"p1 width: \" + p1.getWidth());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "كان تعويض ‏p1 سيؤدي إلى التأشير المزدوج. الكائن الجديد الذي يُنشأ باستخدام عمليات get يساوي في المحتوى، وتغييره لا يغيّر ‏p1."
+        },
+        {
+          "type": "code",
+          "text": "Photo p2 = p1;    // alias: p1 would change too"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "فئة ومستخدم",
+      "text": "أكملوا الفئة والبرنامج بحيث يتم تجميعهما ويطبعان المخرجات:",
+      "output": "b1 vs b2: false\nb1 vs b3: true\nb2 nights: 3\nb1 == b3: true",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "public class Booking {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _room;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _nights;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Booking(int room, int nights) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _room = room;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _nights = nights;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getNights() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _nights;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setNights(int nights) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _nights = nights;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean equals(Booking other) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "_room == other._room && _nights == other._nights",
+              "_room == other._room || _nights == other._nights",
+              "_room == other._room",
+              "_nights == other._nights && _room == other._nights"
+            ],
+            "answer": "_room == other._room && _nights == other._nights"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            return true;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            return false;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class BookingUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Booking b1 = new Booking(204, 3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Booking b2 = new Booking(204, 3);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Booking b3 = ",
+          "blank": {
+            "options": [
+              "b1;",
+              "b2;",
+              "new Booking(204, 3);",
+              "new Booking(204, 5);"
+            ],
+            "answer": "b1;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "b3.setNights(5);",
+              "b2.setNights(5);",
+              "b3.setNights(3);",
+              "b3.setNights(\"5\");"
+            ],
+            "answer": "b3.setNights(5);"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b1 vs b2: \" + b1.equals(b2));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b1 vs b3: \" + b1.equals(b3));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b2 nights: \" + b2.getNights());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b1 == b3: \" + (b1 == b3));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏b1 == b3 يقتضي أن يشير ‏b3 إلى كائن ‏b1. التغيير إلى 5 ليالٍ عبر ‏b3 يغيّر ‏b1، ولذلك لم يعد مساويًا لـ‏b2."
+        },
+        {
+          "type": "code",
+          "text": "Booking b3 = b1;    // same object\nb3.setNights(5);    // b1: 204, 5"
+        }
+      ]
+    }
+  ]
+}

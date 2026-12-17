@@ -1,0 +1,809 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "شرط الصلاحية باستخدام ||",
+      "text": "يُفترض أن تستقبل العملية البنائية زيادة بين 10 و300 فقط. ما هي مخرجات البرنامج?",
+      "code": [
+        "public class Telescope {\n    public static final int MIN_ZOOM = 10;\n    public static final int MAX_ZOOM = 300;\n    public static final int DEF_ZOOM = 50;\n    private int _zoom;\n\n    public Telescope(int zoom) {\n        if (zoom >= MIN_ZOOM || zoom <= MAX_ZOOM) {\n            _zoom = zoom;\n        } else {\n            _zoom = DEF_ZOOM;\n        }\n    }\n\n    public String toString() {\n        return \"zoom x\" + _zoom;\n    }\n}",
+        "public class TelescopeUser {\n    public static void main(String [] args) {\n        Telescope t1 = new Telescope(500);\n        Telescope t2 = new Telescope(4);\n        System.out.println(t1);\n        System.out.println(t2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "zoom x500\nzoom x4"
+        },
+        {
+          "type": "code",
+          "text": "zoom x50\nzoom x50"
+        },
+        {
+          "type": "code",
+          "text": "zoom x50\nzoom x4"
+        },
+        {
+          "type": "code",
+          "text": "zoom x500\nzoom x50"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "مع العامل || يكفي أن يتحقق شرط واحد، وكل عدد أكبر من 10 أو أصغر من 300. لذلك يُقبل كل طلب. لفحص نطاق نستخدم &&."
+        },
+        {
+          "type": "code",
+          "text": "500 >= MIN_ZOOM   // true -> accepted\n4 <= MAX_ZOOM     // true -> accepted"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "القيم الحدّية",
+      "text": "يمكن أن يكون في الصف من 1 إلى 40 طاولة، شاملًا. أكملوا العملية البنائية بحيث يطبع البرنامج المخرجات:",
+      "output": "desks 40\ndesks 1\ndesks 30",
+      "codeLines": [
+        {
+          "before": "public class Classroom {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int MAX_DESKS = 40;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_DESKS = 30;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _desks;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Classroom(int desks) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "if (1 <= desks && desks <= MAX_DESKS) {",
+              "if (1 <= desks && desks < MAX_DESKS) {",
+              "if (1 < desks && desks <= MAX_DESKS) {",
+              "if (0 <= desks && desks <= MAX_DESKS) {"
+            ],
+            "answer": "if (1 <= desks && desks <= MAX_DESKS) {"
+          },
+          "after": ""
+        },
+        {
+          "before": "            _desks = desks;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            ",
+          "blank": {
+            "options": [
+              "_desks = DEF_DESKS;",
+              "_desks = MAX_DESKS;",
+              "_desks = desks;",
+              "_desks = 0;"
+            ],
+            "answer": "_desks = DEF_DESKS;"
+          },
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"desks \" + _desks;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ClassroomUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(new Classroom(40));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(new Classroom(1));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(new Classroom(0));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "كلمة «شاملًا» تعني أن الحدّين صالحان، ولذلك نستخدم ‎<=‎ في الجانبين. عند استخدام ‎<‎، سيتم رفض الطلب 40 وستُعطى القيمة الافتراضية."
+        },
+        {
+          "type": "code",
+          "text": "40   // 40 <= MAX_DESKS -> valid\n0    // 1 <= 0 is false -> DEF_DESKS"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عملية مساعدة خاصة",
+      "text": "أيّ من الأسطر التالية سيؤدي إلى خطأ في الترجمة إذا كُتب مكان التعليق ‏new line here?",
+      "code": [
+        "public class Greenhouse {\n    public static final int MIN_HUMIDITY = 20;\n    public static final int MAX_HUMIDITY = 90;\n    public static final int DEF_HUMIDITY = 60;\n    private int _humidity;\n\n    public Greenhouse(int humidity) {\n        if (validHumidity(humidity)) {\n            _humidity = humidity;\n        } else {\n            _humidity = DEF_HUMIDITY;\n        }\n    }\n\n    public int getHumidity() {\n        return _humidity;\n    }\n\n    public void setHumidity(int humidity) {\n        if (validHumidity(humidity)) {\n            _humidity = humidity;\n        }\n    }\n\n    private boolean validHumidity(int humidity) {\n        if (MIN_HUMIDITY <= humidity && humidity <= MAX_HUMIDITY) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n}",
+        "public class GreenhouseUser {\n    public static void main(String [] args) {\n        Greenhouse g = new Greenhouse(70);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "boolean ok = g.validHumidity(50);"
+        },
+        {
+          "type": "code",
+          "text": "g.setHumidity(95);"
+        },
+        {
+          "type": "code",
+          "text": "int h = g.getHumidity();"
+        },
+        {
+          "type": "code",
+          "text": "Greenhouse g2 = new Greenhouse(100);"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏validHumidity معرّفة على أنها ‏private، لذلك لا يمكن استدعاؤها إلا من كود داخل الفئة. تستخدمها العملية البنائية والـsetter، أما المستخدم فلا."
+        },
+        {
+          "type": "code",
+          "text": "g.validHumidity(50)   // error: validHumidity has private access\ng.setHumidity(95)     // compiles; invalid -> ignored"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "صفة عامة",
+      "text": "ما هي المخرجات للبرنامج التالي?",
+      "code": [
+        "public class Ferry {\n    public static final char MIN_DECK = 'A';\n    public static final char MAX_DECK = 'E';\n    public static final char DEF_DECK = 'A';\n    public char _deck;\n\n    public Ferry(char deck) {\n        if (MIN_DECK <= deck && deck <= MAX_DECK) {\n            _deck = deck;\n        } else {\n            _deck = DEF_DECK;\n        }\n    }\n\n    public void setDeck(char deck) {\n        if (MIN_DECK <= deck && deck <= MAX_DECK) {\n            _deck = deck;\n        }\n    }\n\n    public String toString() {\n        return \"deck \" + _deck;\n    }\n}",
+        "public class FerryUser {\n    public static void main(String [] args) {\n        Ferry f = new Ferry('C');\n        f.setDeck('Z');\n        System.out.println(f);\n        f._deck = 'Z';\n        System.out.println(f);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "deck C\ndeck Z"
+        },
+        {
+          "type": "code",
+          "text": "deck C\ndeck C"
+        },
+        {
+          "type": "code",
+          "text": "deck Z\ndeck Z"
+        },
+        "لا توجد مخرجات — لا يتم ترجمة البرنامج"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "ترفض العملية setDeck الطلب Z. لكن الصفة معرّفة بأنها عامة، ويغيّرها المستخدم مباشرةً دون فحص. لذلك نعرّف الصفات على أنها private."
+        },
+        {
+          "type": "code",
+          "text": "f.setDeck('Z');   // invalid -> no change\nf._deck = 'Z';    // public: no check at all"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "صفتان في العملية البنائية",
+      "text": "أكملوا العملية البنائية بحيث يطبع البرنامج المخرجات:",
+      "output": "6 steps, 120 kg\n8 steps, 150 kg",
+      "codeLines": [
+        "public class Ladder {",
+        "    public static final int DEF_STEPS = 6;",
+        "    public static final int DEF_LOAD = 150;",
+        "    private int _steps;",
+        "    private int _maxLoad;",
+        "",
+        "    public Ladder(int steps, int maxLoad) {",
+        "        if (3 <= steps && steps <= 12) {",
+        "            _steps = steps;",
+        "        } else {",
+        "            [[1]]",
+        "        }",
+        "        if (100 <= maxLoad && maxLoad <= 200) {",
+        "            _maxLoad = maxLoad;",
+        "        } else {",
+        "            [[2]]",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return _steps + \" steps, \" + _maxLoad + \" kg\";",
+        "    }",
+        "}",
+        "---",
+        "public class LadderUser {",
+        "    public static void main(String [] args) {",
+        "        Ladder l1 = new Ladder(15, 120);",
+        "        Ladder l2 = new Ladder(8, 90);",
+        "        System.out.println(l1);",
+        "        System.out.println(l2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "_steps = DEF_STEPS;",
+            "_maxLoad = DEF_LOAD;",
+            "_steps = DEF_LOAD;",
+            "_steps = steps;"
+          ],
+          "answer": "_steps = DEF_STEPS;"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_maxLoad = DEF_LOAD;",
+            "_steps = DEF_STEPS;",
+            "_maxLoad = DEF_STEPS;",
+            "_maxLoad = maxLoad;"
+          ],
+          "answer": "_maxLoad = DEF_LOAD;"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يتم فحص كل صفة على حدة. فقط الصفة التي تكون القيمة المطلوبة لها غير صالحة تحصل على قيمة افتراضية، أما الصفة الصالحة فتبقى كما طُلبت."
+        },
+        {
+          "type": "code",
+          "text": "new Ladder(15, 120)   // steps invalid -> DEF_STEPS, load valid\nnew Ladder(8, 90)     // steps valid, load invalid -> DEF_LOAD"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عملية setter مع القيمة الافتراضية",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Fridge {\n    public static final double DEF_TEMP = 4.0;\n    private double _temp;\n\n    public Fridge(double temp) {\n        if (2.0 <= temp && temp <= 8.0) {\n            _temp = temp;\n        } else {\n            _temp = DEF_TEMP;\n        }\n    }\n\n    public double getTemp() {\n        return _temp;\n    }\n\n    public void setTemp(double temp) {\n        if (2.0 <= temp && temp <= 8.0) {\n            _temp = temp;\n        } else {\n            _temp = DEF_TEMP;\n        }\n    }\n}",
+        "public class FridgeUser {\n    public static void main(String [] args) {\n        Fridge f = new Fridge(3.0);\n        f.setTemp(6.5);\n        f.setTemp(20.0);\n        System.out.println(\"temp \" + f.getTemp());\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "temp 4.0"
+        },
+        {
+          "type": "code",
+          "text": "temp 6.5"
+        },
+        {
+          "type": "code",
+          "text": "temp 20.0"
+        },
+        {
+          "type": "code",
+          "text": "temp 3.0"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "توجد عبارة else في عملية setter هذه، لذلك فإن الطلب غير الصالح يعيّن القيمة الافتراضية. أما عملية setter التي تتجاهل الطلب فكانت ستبقي القيمة 6.5."
+        },
+        {
+          "type": "code",
+          "text": "f.setTemp(6.5);    // valid   -> 6.5\nf.setTemp(20.0);   // invalid -> else: DEF_TEMP"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عملية setter تتجاهل الطلب",
+      "text": "رمز القفل هو عدد مكوّن من أربع منازل. أكملوا ‏setCode بحيث يطبع البرنامج المخرجات:",
+      "output": "code 9999\ncode 9999",
+      "codeLines": [
+        "public class Locker {",
+        "    public static final int DEF_CODE = 1234;",
+        "    private int _code;",
+        "",
+        "    public Locker(int code) {",
+        "        if (1000 <= code && code <= 9999) {",
+        "            _code = code;",
+        "        } else {",
+        "            _code = DEF_CODE;",
+        "        }",
+        "    }",
+        "",
+        "    public void setCode(int code) {",
+        "        if ([[1]]) {",
+        "            [[2]]",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"code \" + _code;",
+        "    }",
+        "}",
+        "---",
+        "public class LockerUser {",
+        "    public static void main(String [] args) {",
+        "        Locker l = new Locker(4821);",
+        "        l.setCode(9999);",
+        "        System.out.println(l);",
+        "        l.setCode(12345);",
+        "        System.out.println(l);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "1000 <= code && code <= 9999",
+            "1000 <= code || code <= 9999",
+            "1000 <= _code && _code <= 9999",
+            "1000 < code && code < 9999"
+          ],
+          "answer": "1000 <= code && code <= 9999"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_code = code;",
+            "code = _code;",
+            "_code = DEF_CODE;",
+            "return code;"
+          ],
+          "answer": "_code = code;"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تتحقق عملية setter من الطلب ‏code، وليس من القيمة الحالية ‏‎_code. يُرفض الطلب غير الصالح، ويبقى الكائن كما كان."
+        },
+        {
+          "type": "code",
+          "text": "l.setCode(9999);    // valid   -> _code = 9999\nl.setCode(12345);   // invalid -> no change"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "الثوابت في الشرط وفي القيمة الافتراضية",
+      "text": "أكملوا العملية البنائية بحيث يطبع البرنامج المخرجات:",
+      "output": "speed 20\nspeed 15\nspeed 15",
+      "codeLines": [
+        "public class Scooter {",
+        "    public static final int MIN_SPEED = 5;",
+        "    public static final int MAX_SPEED = 25;",
+        "    public static final int DEF_SPEED = 15;",
+        "    private int _speed;",
+        "",
+        "    public Scooter(int speed) {",
+        "        if ([[1]]) {",
+        "            _speed = speed;",
+        "        } else {",
+        "            _speed = [[2]];",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"speed \" + _speed;",
+        "    }",
+        "}",
+        "---",
+        "public class ScooterUser {",
+        "    public static void main(String [] args) {",
+        "        System.out.println(new Scooter(20));",
+        "        System.out.println(new Scooter(40));",
+        "        System.out.println(new Scooter(-3));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "MIN_SPEED <= speed && speed <= MAX_SPEED",
+            "MIN_SPEED <= speed && speed <= DEF_SPEED",
+            "speed <= MAX_SPEED",
+            "MIN_SPEED <= speed || speed <= MAX_SPEED"
+          ],
+          "answer": "MIN_SPEED <= speed && speed <= MAX_SPEED"
+        },
+        {
+          "id": 2,
+          "options": [
+            "DEF_SPEED",
+            "MAX_SPEED",
+            "MIN_SPEED",
+            "speed"
+          ],
+          "answer": "DEF_SPEED"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "النطاق الصالح هو بين ‏MIN_SPEED و‏MAX_SPEED، والقيمة الافتراضية هي ‏DEF_SPEED. اسم الثابت يوضح وظيفته، لذلك من السهل أن نختار الصحيح."
+        },
+        {
+          "type": "code",
+          "text": "new Scooter(40)   // 40 > MAX_SPEED -> DEF_SPEED\nnew Scooter(-3)   // -3 < MIN_SPEED -> DEF_SPEED"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عملية مساعدة للعملية البنائية وـ setter",
+      "text": "أكملوا الفئة بحيث يطبع البرنامج المخرجات:",
+      "output": "speed 12\nspeed 12\nspeed 8",
+      "codeLines": [
+        "public class Treadmill {",
+        "    public static final int DEF_SPEED = 6;",
+        "    private int _speed;",
+        "",
+        "    public Treadmill(int speed) {",
+        "        if ([[1]]) {",
+        "            _speed = speed;",
+        "        } else {",
+        "            _speed = DEF_SPEED;",
+        "        }",
+        "    }",
+        "",
+        "    public void setSpeed(int speed) {",
+        "        if ([[2]]) {",
+        "            _speed = speed;",
+        "        }",
+        "    }",
+        "",
+        "    private [[3]] validSpeed(int speed) {",
+        "        if (1 <= speed && speed <= 20) {",
+        "            return true;",
+        "        } else {",
+        "            return false;",
+        "        }",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"speed \" + _speed;",
+        "    }",
+        "}",
+        "---",
+        "public class TreadmillUser {",
+        "    public static void main(String [] args) {",
+        "        Treadmill t = new Treadmill(12);",
+        "        System.out.println(t);",
+        "        t.setSpeed(25);",
+        "        System.out.println(t);",
+        "        t.setSpeed(8);",
+        "        System.out.println(t);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "validSpeed(speed)",
+            "validSpeed(_speed)",
+            "validSpeed",
+            "validSpeed(int speed)"
+          ],
+          "answer": "validSpeed(speed)"
+        },
+        {
+          "id": 2,
+          "options": [
+            "validSpeed(speed)",
+            "validSpeed(_speed)",
+            "validSpeed",
+            "validSpeed(int speed)"
+          ],
+          "answer": "validSpeed(speed)"
+        },
+        {
+          "id": 3,
+          "options": [
+            "boolean",
+            "int",
+            "void",
+            "String"
+          ],
+          "answer": "boolean"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تجيب العملية المساعدة عن السؤال: «هل الطلب صالح?»، ولذلك تُرجع boolean. ترسل إليها العملية البنائية وـ setter الطلب، أي البرامتر."
+        },
+        {
+          "type": "code",
+          "text": "validSpeed(_speed)   // checks the current value, not the request\nt.setSpeed(25);      // validSpeed(25) -> false -> no change"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "الصلاحية التي تعتمد على صفة أخرى",
+      "text": "لا يمكن بيع بطاقات أكثر من عدد المقاعد في الملعب. أكملوا الفئة بحيث يطبع البرنامج المخرجات:",
+      "output": "sold 650\nsold 800",
+      "codeLines": [
+        {
+          "before": "public class Stadium {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static final int DEF_CAPACITY = 500;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _capacity;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _sold;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Stadium(int capacity) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (capacity > 0) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _capacity = capacity;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            _capacity = DEF_CAPACITY;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int getSold() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "_sold;",
+              "_capacity;",
+              "sold;",
+              "_capacity - _sold;"
+            ],
+            "answer": "_sold;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void setSold(int sold) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (0 <= sold && ",
+          "blank": {
+            "options": [
+              "sold <= _capacity",
+              "sold < _capacity",
+              "_sold <= _capacity",
+              "sold <= capacity"
+            ],
+            "answer": "sold <= _capacity"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            _sold = sold;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class StadiumUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Stadium s = new Stadium(800);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        s.setSold(650);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"sold \" + s.getSold());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        s.setSold(800);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        s.setSold(900);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"sold \" + s.getSold());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يتم فحص الطلب sold مقابل الصفة _capacity للكائن. بيع جميع المقاعد صالح، ولذلك نستخدم <=، أما 900 فيُرفض."
+        },
+        {
+          "type": "code",
+          "text": "s.setSold(800);   // 800 <= 800 -> valid\ns.setSold(900);   // 900 > 800  -> no change"
+        }
+      ]
+    }
+  ]
+}

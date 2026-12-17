@@ -1,0 +1,1569 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "حدث داخل حدث",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class TimeDot {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public TimeDot(int hour, int minute) { ... }\n\n    /**\n     * Returns a new TimeDot that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new TimeDot, minutes later\n     */\n    public TimeDot getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(TimeDot t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(TimeDot t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Barbecue {\n    private String _title;\n    private TimeDot _start;\n    private int _length;    // minutes\n\n    public Barbecue(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimeDot(hour, minute);\n        _length = length;\n    }\n\n    public TimeDot getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Barbecue b) {\n        return _start.after(b._start) && _start.before(b.getEndTime()) ||\n               b._start.after(_start) && b._start.before(getEndTime());\n    }\n}",
+        "public class BarbecueUser {\n    public static void main(String [] args) {\n        Barbecue a = new Barbecue(\"family\", 12, 0, 180);\n        Barbecue b = new Barbecue(\"kids\", 13, 0, 30);\n        System.out.println(\"a overlap b: \" + a.overlap(b));\n        System.out.println(\"b overlap a: \" + b.overlap(a));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a overlap b: true\nb overlap a: true"
+        },
+        {
+          "type": "code",
+          "text": "a overlap b: false\nb overlap a: true"
+        },
+        {
+          "type": "code",
+          "text": "a overlap b: true\nb overlap a: false"
+        },
+        {
+          "type": "code",
+          "text": "a overlap b: false\nb overlap a: false"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يبدأ الحدث b بعد بداية a وقبل نهايته. عند الاستدعاء من a يتحقق الشرط الثاني، وعند الاستدعاء من b يتحقق الشرط الأول — يوجد تداخل في الاتجاهين."
+        },
+        {
+          "type": "code",
+          "text": "a: 12:00 - 15:00\nb: 13:00 - 13:30    // inside a"
+        },
+        {
+          "type": "code",
+          "text": "a overlap b: false    // wrong: b starts after a starts and before a ends"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "أحداث تتداخل مع بعضها",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class TimeTag {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public TimeTag(int hour, int minute) { ... }\n\n    /**\n     * Returns a new TimeTag that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new TimeTag, minutes later\n     */\n    public TimeTag getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(TimeTag t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(TimeTag t) { ... }\n\n    /**\n     * Returns the number of minutes between this time and the given time.\n     * @param t the other time\n     * @return the number of minutes between the two times (0 or more)\n     */\n    public int difference(TimeTag t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Gala {\n    private String _title;\n    private TimeTag _start;\n    private int _length;    // minutes\n\n    public Gala(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimeTag(hour, minute);\n        _length = length;\n    }\n\n    public TimeTag getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Gala g) {\n        return _start.after(g._start) && _start.before(g.getEndTime()) ||\n               g._start.after(_start) && g._start.before(getEndTime());\n    }\n\n    public boolean before(Gala g) {\n        return _start.before(g._start);\n    }\n\n    public int difference(Gala g) {\n        int diff;\n        if (overlap(g)) {\n            diff = 0;\n        } else if (before(g)) {\n            // this one is first\n            diff = getEndTime().difference(g._start);\n        } else {\n            // the parameter is first\n            diff = g.getEndTime().difference(_start);\n        }\n        return diff;\n    }\n}",
+        "public class GalaUser {\n    public static void main(String [] args) {\n        Gala a = new Gala(\"dinner\", 18, 0, 90);\n        Gala b = new Gala(\"dance\", 19, 30, 60);\n        System.out.println(\"overlap \" + a.overlap(b));\n        System.out.println(\"gap \" + a.difference(b));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "overlap false\ngap 0"
+        },
+        {
+          "type": "code",
+          "text": "overlap true\ngap 0"
+        },
+        {
+          "type": "code",
+          "text": "overlap false\ngap 90"
+        },
+        {
+          "type": "code",
+          "text": "overlap true\ngap 60"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "يبدأ الرقص تمامًا عندما تنتهي وجبة العشاء. تفحص before معنى «قبل» بشكل صارم، لذلك لا يوجد تداخل، والفاصل من نهاية العشاء حتى بداية الرقص يساوي صفرًا."
+        },
+        {
+          "type": "code",
+          "text": "a: 18:00 - 19:30\nb: 19:30 - 20:30\ngap: 19:30 to 19:30 = 0"
+        },
+        {
+          "type": "code",
+          "text": "overlap true    // wrong: before is strict, 19:30 is not before 19:30"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "تجاوز منتصف الليل",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class TimeSign {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public TimeSign(int hour, int minute) { ... }\n\n    /**\n     * Returns a new TimeSign that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new TimeSign, minutes later\n     */\n    public TimeSign getNext(int minutes) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Nap {\n    private String _title;\n    private TimeSign _start;\n    private int _length;    // minutes\n\n    public Nap(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new TimeSign(hour, minute);\n        _length = length;\n    }\n\n    public TimeSign getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public String toString() {\n        return _title + \" \" + _start + \" - \" + getEndTime();\n    }\n}",
+        "public class NapUser {\n    public static void main(String [] args) {\n        Nap n = new Nap(\"nap\", 23, 10, 90);\n        System.out.println(n);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "nap 23:10 - 00:40"
+        },
+        {
+          "type": "code",
+          "text": "nap 23:10 - 24:40"
+        },
+        {
+          "type": "code",
+          "text": "nap 23:10 - 01:40"
+        },
+        {
+          "type": "code",
+          "text": "nap 23:10 - 00:30"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "وفقًا للتوثيق، تستمر العملية getNext من 00:00 بعد 23:59. لذلك، بعد 90 دقيقة من 23:10 يصبح الوقت 00:40، وليس 24:40."
+        },
+        {
+          "type": "code",
+          "text": "23:10 + 50 min = 00:00\n00:00 + 40 min = 00:40"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "getEndTime التي تغيّر الصفة",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class DayMark {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public DayMark(int hour, int minute) { ... }\n\n    /**\n     * Moves this time the given number of minutes forward.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     */\n    public void moveForward(int minutes) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Stroll {\n    private String _title;\n    private DayMark _start;\n    private int _length;    // minutes\n\n    public Stroll(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new DayMark(hour, minute);\n        _length = length;\n    }\n\n    public DayMark getEndTime() {\n        _start.moveForward(_length);\n        return _start;\n    }\n\n    public String toString() {\n        return _title + \" at \" + _start;\n    }\n}",
+        "public class StrollUser {\n    public static void main(String [] args) {\n        Stroll s = new Stroll(\"walk\", 9, 0, 40);\n        System.out.println(s);\n        System.out.println(\"end \" + s.getEndTime());\n        System.out.println(s);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "walk at 09:00\nend 09:40\nwalk at 09:40"
+        },
+        {
+          "type": "code",
+          "text": "walk at 09:00\nend 09:40\nwalk at 09:00"
+        },
+        {
+          "type": "code",
+          "text": "walk at 09:00\nend 09:00\nwalk at 09:40"
+        },
+        {
+          "type": "code",
+          "text": "walk at 09:40\nend 09:40\nwalk at 09:40"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تغيّر moveForward الوقت الذي تم تشغيلها عليه، ولذلك فإن getEndTime تغيّر وقت البداية نفسه. من الأفضل إعادة كائن جديد باستخدام getNext."
+        },
+        {
+          "type": "code",
+          "text": "s.getEndTime()    // _start moves to 09:40\nSystem.out.println(s);    // walk at 09:40"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "البدء في الوقت نفسه",
+      "text": "ما هي مخرجات البرنامج?",
+      "code": [
+        "// API only - the code is not given\n/**\n * A time of day on a 24-hour clock, shown as HH:MM.\n */\npublic class HourTag {\n\n    /**\n     * Constructs a time with the given hour and minute.\n     * @param hour the hour (0-23)\n     * @param minute the minute (0-59)\n     */\n    public HourTag(int hour, int minute) { ... }\n\n    /**\n     * Returns a new HourTag that is the given number of minutes later.\n     * After 23:59 the time continues from 00:00.\n     * @param minutes the number of minutes to add (0 or more)\n     * @return a new HourTag, minutes later\n     */\n    public HourTag getNext(int minutes) { ... }\n\n    /**\n     * Checks whether this time is before the given time.\n     * @param t the time to compare with\n     * @return true if this time is before t\n     */\n    public boolean before(HourTag t) { ... }\n\n    /**\n     * Checks whether this time is after the given time.\n     * @param t the time to compare with\n     * @return true if this time is after t\n     */\n    public boolean after(HourTag t) { ... }\n\n    /**\n     * Returns the time as HH:MM.\n     * @return the time as HH:MM\n     */\n    public String toString() { ... }\n}",
+        "public class Debate {\n    private String _title;\n    private HourTag _start;\n    private int _length;    // minutes\n\n    public Debate(String title, int hour, int minute, int length) {\n        _title = title;\n        _start = new HourTag(hour, minute);\n        _length = length;\n    }\n\n    public HourTag getEndTime() {\n        return _start.getNext(_length);\n    }\n\n    public boolean overlap(Debate d) {\n        return _start.after(d._start) && _start.before(d.getEndTime()) ||\n               d._start.after(_start) && d._start.before(getEndTime());\n    }\n}",
+        "public class DebateUser {\n    public static void main(String [] args) {\n        Debate a = new Debate(\"round 1\", 10, 0, 60);\n        Debate b = new Debate(\"round 2\", 10, 0, 30);\n        System.out.println(\"a and b: \" + a.overlap(b));\n        System.out.println(\"b and a: \" + b.overlap(a));\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "a and b: false\nb and a: false"
+        },
+        {
+          "type": "code",
+          "text": "a and b: true\nb and a: true"
+        },
+        {
+          "type": "code",
+          "text": "a and b: false\nb and a: true"
+        },
+        {
+          "type": "code",
+          "text": "a and b: true\nb and a: false"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تبدأ الجولتان عند الساعة 10:00، وتُرجع العملية after القيمة false عندما يكون الوقتان متساويين. لذلك يفشل الشرطان، رغم أن الحدثين متداخلان فعليًا."
+        },
+        {
+          "type": "code",
+          "text": "_start.after(d._start)    // 10:00 after 10:00 -> false\nd._start.after(_start)    // false"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "إكمال ‏overlap",
+      "text": "تُعرض الفئة ‏ClockTag من خلال توثيقها فقط.\nأكملوا ‏overlap بحيث يطبع البرنامج المخرجات:",
+      "output": "a b: true\nb a: true\nc a: false\na c: false\nd a: true",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A time of day on a 24-hour clock, shown as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class ClockTag {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a time with the given hour and minute.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour (0-23)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute (0-59)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public ClockTag(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns a new ClockTag that is the given number of minutes later.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * After 23:59 the time continues from 00:00.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minutes the number of minutes to add (0 or more)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return a new ClockTag, minutes later",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public ClockTag getNext(int minutes) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this time is before the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param t the time to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if this time is before t",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean before(ClockTag t) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this time is after the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param t the time to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if this time is after t",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean after(ClockTag t) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the time as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the time as HH:MM",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class Recording {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private ClockTag _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _length;    // minutes",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Recording(String title, int hour, int minute, int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _title = title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new ClockTag(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _length = length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public ClockTag getEndTime() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _start.getNext(_length);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean overlap(Recording r) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        boolean first = _start.after(r._start) && _start.before(",
+          "blank": {
+            "options": [
+              "r.getEndTime()",
+              "getEndTime()",
+              "r._start",
+              "_start"
+            ],
+            "answer": "r.getEndTime()"
+          },
+          "after": ");"
+        },
+        {
+          "before": "        boolean second = ",
+          "blank": {
+            "options": [
+              "r._start",
+              "_start",
+              "getEndTime()",
+              "r"
+            ],
+            "answer": "r._start"
+          },
+          "after": ".after(_start) && r._start.before([[3]]);"
+        },
+        {
+          "before": "        return first || second;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class RecordingUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Recording a = new Recording(\"song A\", 10, 0, 60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Recording b = new Recording(\"song B\", 10, 30, 60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Recording c = new Recording(\"song C\", 12, 0, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Recording d = new Recording(\"song D\", 10, 15, 15);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a b: \" + a.overlap(b));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"b a: \" + b.overlap(a));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c a: \" + c.overlap(a));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a c: \" + a.overlap(c));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"d a: \" + d.overlap(a));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "في الشرط الأول، يكون وقت بداية التسجيل الحالي ضمن التسجيل ‏r، حتى وقت نهايته. وفي الشرط الثاني، يكون وقت بداية ‏r ضمن التسجيل الحالي."
+        },
+        {
+          "type": "code",
+          "text": "first:  _start.before(r.getEndTime())    // this starts before r ends\nsecond: r._start.after(_start)           // r starts after this starts\n        r._start.before(getEndTime())    // and before this ends"
+        },
+        {
+          "type": "code",
+          "text": "_start.before(getEndTime())    // always true: compares this with itself\n// output: a b: true\n// output: b a: true\n// output: c a: true\n// output: a c: false\n// output: d a: true"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عملية جديدة — ينتهي قبل",
+      "text": "تُعرض الفئة ‏HourSign من خلال توثيقها فقط.\nتتحقق العملية ‏endsBefore مما إذا كان الحدث المعني ينتهي قبل أن يبدأ الحدث ‏c.\nأكملوا العملية بحيث يطبع البرنامج المخرجات:",
+      "output": "a b: true\na c: false\na d: false\nb a: false",
+      "code": null,
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time of day on a 24-hour clock, shown as HH:MM.",
+        " */",
+        "public class HourSign {",
+        "",
+        "    /**",
+        "     * Constructs a time with the given hour and minute.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public HourSign(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Returns a new HourSign that is the given number of minutes later.",
+        "     * After 23:59 the time continues from 00:00.",
+        "     * @param minutes the number of minutes to add (0 or more)",
+        "     * @return a new HourSign, minutes later",
+        "     */",
+        "    public HourSign getNext(int minutes) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is before the given time.",
+        "     * @param t the time to compare with",
+        "     * @return true if this time is before t",
+        "     */",
+        "    public boolean before(HourSign t) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is after the given time.",
+        "     * @param t the time to compare with",
+        "     * @return true if this time is after t",
+        "     */",
+        "    public boolean after(HourSign t) { ... }",
+        "",
+        "    /**",
+        "     * Returns the number of minutes between this time and the given time.",
+        "     * @param t the other time",
+        "     * @return the number of minutes between the two times (0 or more)",
+        "     */",
+        "    public int difference(HourSign t) { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class Checkup {",
+        "    private String _title;",
+        "    private HourSign _start;",
+        "    private int _length;    // minutes",
+        "",
+        "    public Checkup(String title, int hour, int minute, int length) {",
+        "        _title = title;",
+        "        _start = new HourSign(hour, minute);",
+        "        _length = length;",
+        "    }",
+        "",
+        "    public HourSign getEndTime() {",
+        "        return _start.getNext(_length);",
+        "    }",
+        "",
+        "    public boolean endsBefore(Checkup c) {",
+        "        return [[1]].[[2]]([[3]]);",
+        "    }",
+        "}",
+        "---",
+        "public class CheckupUser {",
+        "    public static void main(String [] args) {",
+        "        Checkup a = new Checkup(\"eyes\", 8, 0, 30);",
+        "        Checkup b = new Checkup(\"teeth\", 9, 0, 20);",
+        "        Checkup c = new Checkup(\"blood\", 8, 20, 60);",
+        "        Checkup d = new Checkup(\"ears\", 8, 30, 10);",
+        "        System.out.println(\"a b: \" + a.endsBefore(b));",
+        "        System.out.println(\"a c: \" + a.endsBefore(c));",
+        "        System.out.println(\"a d: \" + a.endsBefore(d));",
+        "        System.out.println(\"b a: \" + b.endsBefore(a));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "getEndTime()",
+            "_start",
+            "c.getEndTime()",
+            "getEndTime"
+          ],
+          "answer": "getEndTime()"
+        },
+        {
+          "id": 2,
+          "options": [
+            "before",
+            "after",
+            "difference",
+            "getNext"
+          ],
+          "answer": "before"
+        },
+        {
+          "id": 3,
+          "options": [
+            "c._start",
+            "c.getEndTime()",
+            "_start",
+            "getEndTime()"
+          ],
+          "answer": "c._start"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "نقارن وقت انتهاء الحدث المعني، الذي تُرجعه ‏getEndTime، بوقت بداية ‏c. عندما يكون الوقتان متساويين، كما في ‏d، تكون الإجابة ‏false."
+        },
+        {
+          "type": "code",
+          "text": "getEndTime().before(c._start)\na d: 08:30 before 08:30 -> false"
+        },
+        {
+          "type": "code",
+          "text": "_start.before(c._start)    // starts before c, not ends before c\n// output: a b: true\n// output: a c: true\n// output: a d: true\n// output: b a: false"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عملية جديدة — دقائق منذ منتصف الليل",
+      "text": "تُعرض الفئة ‏ClockDot من خلال توثيقها فقط.\nالعملية ‏endMinutes تُرجع عدد الدقائق منذ منتصف الليل وحتى نهاية التدريب.\nأكملوا العملية والبرنامج بحيث يطبع المخرجات:",
+      "output": "end 00:30\nminutes 30",
+      "code": null,
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time of day on a 24-hour clock, shown as HH:MM.",
+        " */",
+        "public class ClockDot {",
+        "",
+        "    /**",
+        "     * Constructs a time with the given hour and minute.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public ClockDot(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Returns the hour.",
+        "     * @return the hour (0-23)",
+        "     */",
+        "    public int getHour() { ... }",
+        "",
+        "    /**",
+        "     * Returns a new ClockDot that is the given number of minutes later.",
+        "     * After 23:59 the time continues from 00:00.",
+        "     * @param minutes the number of minutes to add (0 or more)",
+        "     * @return a new ClockDot, minutes later",
+        "     */",
+        "    public ClockDot getNext(int minutes) { ... }",
+        "",
+        "    /**",
+        "     * Returns the number of minutes since midnight.",
+        "     * @return the number of minutes since midnight",
+        "     */",
+        "    public int minFromMid() { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class Training {",
+        "    private String _title;",
+        "    private ClockDot _start;",
+        "    private int _length;    // minutes",
+        "",
+        "    public Training(String title, int hour, int minute, int length) {",
+        "        _title = title;",
+        "        _start = new ClockDot(hour, minute);",
+        "        _length = length;",
+        "    }",
+        "",
+        "    public ClockDot getEndTime() {",
+        "        return _start.getNext(_length);",
+        "    }",
+        "",
+        "    public int endMinutes() {",
+        "        return [[1]].[[2]]();",
+        "    }",
+        "}",
+        "---",
+        "public class TrainingUser {",
+        "    public static void main(String [] args) {",
+        "        Training t = new Training(\"night run\", 23, 30, [[3]]);",
+        "        System.out.println(\"end \" + t.getEndTime());",
+        "        System.out.println(\"minutes \" + t.endMinutes());",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "getEndTime()",
+            "_start",
+            "getEndTime",
+            "_length"
+          ],
+          "answer": "getEndTime()"
+        },
+        {
+          "id": 2,
+          "options": [
+            "minFromMid",
+            "getHour",
+            "toString",
+            "getNext"
+          ],
+          "answer": "minFromMid"
+        },
+        {
+          "id": 3,
+          "options": [
+            "60",
+            "30",
+            "90",
+            "120"
+          ],
+          "answer": "60"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "نطلب وقت النهاية، ونُشغّل عليه ‏minFromMid الخاص بالصفة. مدة التدريب 60 دقيقة، وهو يتجاوز منتصف الليل وينتهي عند 00:30، ولذلك تكون النتيجة 30."
+        },
+        {
+          "type": "code",
+          "text": "getEndTime().minFromMid()    // 00:30 -> 30\n_start.minFromMid()          // 23:30 -> 1410"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "إكمال ‏difference",
+      "text": "تُعرض الفئة ‏TimeKey من خلال توثيقها فقط.\nأكملوا ‏difference بحيث يطبع البرنامج المخرجات:",
+      "output": "a b: 20\nb a: 20\na c: 0",
+      "code": null,
+      "codeLines": [
+        "// API only - the code is not given",
+        "/**",
+        " * A time of day on a 24-hour clock, shown as HH:MM.",
+        " */",
+        "public class TimeKey {",
+        "",
+        "    /**",
+        "     * Constructs a time with the given hour and minute.",
+        "     * @param hour the hour (0-23)",
+        "     * @param minute the minute (0-59)",
+        "     */",
+        "    public TimeKey(int hour, int minute) { ... }",
+        "",
+        "    /**",
+        "     * Returns a new TimeKey that is the given number of minutes later.",
+        "     * After 23:59 the time continues from 00:00.",
+        "     * @param minutes the number of minutes to add (0 or more)",
+        "     * @return a new TimeKey, minutes later",
+        "     */",
+        "    public TimeKey getNext(int minutes) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is before the given time.",
+        "     * @param t the time to compare with",
+        "     * @return true if this time is before t",
+        "     */",
+        "    public boolean before(TimeKey t) { ... }",
+        "",
+        "    /**",
+        "     * Checks whether this time is after the given time.",
+        "     * @param t the time to compare with",
+        "     * @return true if this time is after t",
+        "     */",
+        "    public boolean after(TimeKey t) { ... }",
+        "",
+        "    /**",
+        "     * Returns the number of minutes between this time and the given time.",
+        "     * @param t the other time",
+        "     * @return the number of minutes between the two times (0 or more)",
+        "     */",
+        "    public int difference(TimeKey t) { ... }",
+        "",
+        "    /**",
+        "     * Returns the time as HH:MM.",
+        "     * @return the time as HH:MM",
+        "     */",
+        "    public String toString() { ... }",
+        "}",
+        "---",
+        "public class StreetFair {",
+        "    private String _title;",
+        "    private TimeKey _start;",
+        "    private int _length;    // minutes",
+        "",
+        "    public StreetFair(String title, int hour, int minute, int length) {",
+        "        _title = title;",
+        "        _start = new TimeKey(hour, minute);",
+        "        _length = length;",
+        "    }",
+        "",
+        "    public TimeKey getEndTime() {",
+        "        return _start.getNext(_length);",
+        "    }",
+        "",
+        "    public boolean overlap(StreetFair f) {",
+        "        return _start.after(f._start) && _start.before(f.getEndTime()) ||",
+        "               f._start.after(_start) && f._start.before(getEndTime());",
+        "    }",
+        "",
+        "    public boolean before(StreetFair f) {",
+        "        return _start.before(f._start);",
+        "    }",
+        "",
+        "    public int difference(StreetFair f) {",
+        "        int diff;",
+        "        if (overlap(f)) {",
+        "            diff = 0;",
+        "        } else if (before(f)) {",
+        "            // this one is first",
+        "            diff = [[1]].difference([[2]]);",
+        "        } else {",
+        "            // the parameter is first",
+        "            diff = [[3]].difference(_start);",
+        "        }",
+        "        return diff;",
+        "    }",
+        "}",
+        "---",
+        "public class StreetFairUser {",
+        "    public static void main(String [] args) {",
+        "        StreetFair a = new StreetFair(\"music\", 9, 0, 40);",
+        "        StreetFair b = new StreetFair(\"food\", 10, 0, 45);",
+        "        StreetFair c = new StreetFair(\"games\", 9, 15, 30);",
+        "        System.out.println(\"a b: \" + a.difference(b));",
+        "        System.out.println(\"b a: \" + b.difference(a));",
+        "        System.out.println(\"a c: \" + a.difference(c));",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "getEndTime()",
+            "_start",
+            "f.getEndTime()",
+            "getNext(_length)"
+          ],
+          "answer": "getEndTime()"
+        },
+        {
+          "id": 2,
+          "options": [
+            "f._start",
+            "f.getEndTime()",
+            "_start",
+            "getEndTime()"
+          ],
+          "answer": "f._start"
+        },
+        {
+          "id": 3,
+          "options": [
+            "f.getEndTime()",
+            "getEndTime()",
+            "f._start",
+            "_start"
+          ],
+          "answer": "f.getEndTime()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُقاس الفترة من نهاية الحدث الأول حتى بداية الحدث الثاني. عندما يكون الكائن المستدعي أولًا — تُقاس من نهايته، وعندما يكون البرامتر أولًا — تُقاس من نهاية البرامتر حتى بداية الكائن المستدعي."
+        },
+        {
+          "type": "code",
+          "text": "a b: a.end 09:40 to b.start 10:00 = 20\nb a: a.end 09:40 to b.start 10:00 = 20"
+        },
+        {
+          "type": "code",
+          "text": "diff = _start.difference(f._start);    // from start to start\n// output: a b: 60\n// output: b a: 20\n// output: a c: 0"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "الشروط في ‏difference",
+      "text": "تُعرض الفئة ‏MinuteTag من خلال توثيقها فقط.\nأكملوا ‏difference بحيث يطبع البرنامج المخرجات:",
+      "output": "a b: 0\na c: 60\nc a: 60\na d: 0",
+      "code": null,
+      "codeLines": [
+        {
+          "before": "// API only - the code is not given",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "/**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " * A time of day on a 24-hour clock, shown as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": " */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "public class MinuteTag {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Constructs a time with the given hour and minute.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param hour the hour (0-23)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minute the minute (0-59)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public MinuteTag(int hour, int minute) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns a new MinuteTag that is the given number of minutes later.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * After 23:59 the time continues from 00:00.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param minutes the number of minutes to add (0 or more)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return a new MinuteTag, minutes later",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public MinuteTag getNext(int minutes) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this time is before the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param t the time to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if this time is before t",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean before(MinuteTag t) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Checks whether this time is after the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param t the time to compare with",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return true if this time is after t",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean after(MinuteTag t) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the number of minutes between this time and the given time.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @param t the other time",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the number of minutes between the two times (0 or more)",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int difference(MinuteTag t) { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    /**",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * Returns the time as HH:MM.",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     * @return the time as HH:MM",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "     */",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() { ... }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class WeddingDinner {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private String _title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private MinuteTag _start;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _length;    // minutes",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public WeddingDinner(String title, int hour, int minute, int length) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _title = title;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _start = new MinuteTag(hour, minute);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _length = length;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public MinuteTag getEndTime() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _start.getNext(_length);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean overlap(WeddingDinner w) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _start.after(w._start) && _start.before(w.getEndTime()) ||",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "               w._start.after(_start) && w._start.before(getEndTime());",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public boolean before(WeddingDinner w) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return _start.before(w._start);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public int difference(WeddingDinner w) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        int diff;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        if (",
+          "blank": {
+            "options": [
+              "overlap(w)",
+              "before(w)",
+              "!overlap(w)",
+              "overlap(this)"
+            ],
+            "answer": "overlap(w)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            diff = 0;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        } else if (",
+          "blank": {
+            "options": [
+              "before(w)",
+              "w.before(this)",
+              "getEndTime().before(w._start)",
+              "overlap(w)"
+            ],
+            "answer": "before(w)"
+          },
+          "after": ") {"
+        },
+        {
+          "before": "            // this one is first",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            diff = getEndTime().difference(",
+          "blank": {
+            "options": [
+              "w._start",
+              "w.getEndTime()",
+              "_start",
+              "getEndTime()"
+            ],
+            "answer": "w._start"
+          },
+          "after": ");"
+        },
+        {
+          "before": "        } else {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            // the parameter is first",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "            diff = w.getEndTime().difference(_start);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return diff;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class WeddingDinnerUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        WeddingDinner a = new WeddingDinner(\"toast\", 12, 0, 60);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        WeddingDinner b = new WeddingDinner(\"cake\", 13, 0, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        WeddingDinner c = new WeddingDinner(\"dance\", 14, 0, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        WeddingDinner d = new WeddingDinner(\"photos\", 12, 30, 30);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a b: \" + a.difference(b));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a c: \" + a.difference(c));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c a: \" + c.difference(a));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"a d: \" + a.difference(d));",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "نفحص التداخل أولًا، ثم نحدد أي حدث يبدأ أولًا. الفحص بحسب وقت الانتهاء يفشل عندما يبدأ أحد الحدثين بالضبط عند انتهاء الآخر."
+        },
+        {
+          "type": "code",
+          "text": "a b: overlap false, before true -> 13:00 to 13:00 = 0\ngetEndTime().before(w._start)    // false for a b"
+        },
+        {
+          "type": "code",
+          "text": "getEndTime().before(w._start)    // false when they touch\n// output: a b: 90\n// output: a c: 60\n// output: c a: 60\n// output: a d: 0"
+        }
+      ]
+    }
+  ]
+}

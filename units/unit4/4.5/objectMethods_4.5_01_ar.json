@@ -1,0 +1,631 @@
+{
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "استدعاء عملية الكائن",
+      "text": "أيّ من الأسطر التالية، إذا كُتب مكان التعليق ‏new line here، سيطبع وزن ‏w1 بالجرامات?",
+      "code": [
+        "public class Weight {\n    private int _kg;\n    private int _g;\n\n    public Weight(int kg, int g) {\n        _kg = kg;\n        _g = g;\n    }\n\n    public int toGrams() {\n        return _kg * 1000 + _g;\n    }\n}",
+        "public class WeightUser {\n    public static void main(String [] args) {\n        Weight w1 = new Weight(2, 350);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "System.out.println(w1.toGrams());"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(toGrams(w1));"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(w1.toGrams);"
+        },
+        {
+          "type": "code",
+          "text": "System.out.println(Weight.toGrams());"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "نطلب العملية من الكائن: اسم الكائن، نقطة، اسم العملية وقوسان. الأسطر الثلاثة الأخرى لا تُترجم برمجيًا."
+        },
+        {
+          "type": "code",
+          "text": "w1.toGrams()    // 2 * 1000 + 350 = 2350"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عملية تُرجع قيمة",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Money {\n    private int _shekels;\n    private int _agorot;\n\n    public Money(int shekels, int agorot) {\n        _shekels = shekels;\n        _agorot = agorot;\n    }\n\n    public int toAgorot() {\n        return _shekels * 100 + _agorot;\n    }\n}",
+        "public class MoneyUser {\n    public static void main(String [] args) {\n        Money m = new Money(12, 5);\n        System.out.println(\"agorot \" + m.toAgorot());\n    }\n}"
+      ],
+      "options": [
+        "agorot 1205",
+        "agorot 125",
+        "agorot 1250",
+        "agorot 12.05"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تحسب العملية عددًا صحيحًا من خصائص الكائن وتُرجعه. يتم الحساب داخل العملية، وتُدمج النتيجة فقط مع الطباعة."
+        },
+        {
+          "type": "code",
+          "text": "_shekels * 100 + _agorot    // 12 * 100 + 5 = 1205"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "عملية تغيّر الكائن",
+      "text": "أكملوا الفئة والبرنامج بحيث يتم تجميعهما ويطبعان المخرجات:",
+      "output": "level 9",
+      "codeLines": [
+        {
+          "before": "public class Speaker {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _level;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Speaker(int level) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _level = level;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public void louder() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "_level++;",
+              "int level = _level + 1;",
+              "_level = 8;",
+              "return _level + 1;"
+            ],
+            "answer": "_level++;"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"level \" + _level;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class SpeakerUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Speaker s = new Speaker(7);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        ",
+          "blank": {
+            "options": [
+              "s.louder();",
+              "s = s.louder();",
+              "louder(s);",
+              "s.louder;"
+            ],
+            "answer": "s.louder();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        s.louder();",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(s);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "عملية من نوع void لا تعيد قيمة، بل تغيّر الصفة الخاصة بالكائن نفسه. كل استدعاء يزيد المستوى بمقدار 1."
+        },
+        {
+          "type": "code",
+          "text": "s.louder();    // level 8\ns.louder();    // level 9"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عملية تُرجع كائنًا جديدًا",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class Page {\n    private int _number;\n\n    public Page(int number) {\n        _number = number;\n    }\n\n    public Page getNext() {\n        Page p = new Page(_number + 1);\n        return p;\n    }\n\n    public String toString() {\n        return \"page \" + _number;\n    }\n}",
+        "public class PageUser {\n    public static void main(String [] args) {\n        Page p1 = new Page(41);\n        Page p2 = p1.getNext();\n        System.out.println(\"p1 = \" + p1);\n        System.out.println(\"p2 = \" + p2);\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "p1 = page 41\np2 = page 42"
+        },
+        {
+          "type": "code",
+          "text": "p1 = page 42\np2 = page 42"
+        },
+        {
+          "type": "code",
+          "text": "p1 = page 41\np2 = page 41"
+        },
+        {
+          "type": "code",
+          "text": "p1 = page 42\np2 = page 41"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُنشئ العملية getNext كائنًا جديدًا يحمل العدد التالي وتُرجعه. لا تتغير الصفة الخاصة بـ p1، ولذلك يوجد كائنان مختلفان."
+        },
+        {
+          "type": "code",
+          "text": "Page p2 = p1.getNext();    // p1: page 41 (unchanged), p2: page 42 (new)"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "عملية void مقابل عملية تُرجع قيمة",
+      "text": "أيّ من الأسطر التالية سيؤدي إلى خطأ في الترجمة إذا كُتب مكان التعليق ‏new line here?",
+      "code": [
+        "public class Radiator {\n    private int _degrees;\n\n    public Radiator(int degrees) {\n        _degrees = degrees;\n    }\n\n    public void raise() {\n        _degrees++;\n    }\n\n    public Radiator getRaised() {\n        return new Radiator(_degrees + 1);\n    }\n}",
+        "public class RadiatorUser {\n    public static void main(String [] args) {\n        Radiator t = new Radiator(21);\n        // new line here\n    }\n}"
+      ],
+      "options": [
+        {
+          "type": "code",
+          "text": "Radiator t2 = t.raise();"
+        },
+        {
+          "type": "code",
+          "text": "t.raise();"
+        },
+        {
+          "type": "code",
+          "text": "t = t.getRaised();"
+        },
+        {
+          "type": "code",
+          "text": "Radiator t2 = t.getRaised();"
+        }
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "‏raise هي عملية void: تغيّر الكائن ولا تُرجع شيئًا، لذلك لا توجد قيمة يمكن وضعها في ‏t2."
+        },
+        {
+          "type": "code",
+          "text": "public void raise()              // returns nothing\npublic Radiator getRaised()    // returns a new object"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "إكمال عملية تُرجع قيمة",
+      "text": "أكملوا العملية بحيث تُرجع المسافة بالأمتار، ويطبع البرنامج المخرجات:",
+      "output": "meters 3250",
+      "codeLines": [
+        "public class Distance {",
+        "    private int _km;",
+        "    private int _m;",
+        "",
+        "    public Distance(int km, int m) {",
+        "        _km = km;",
+        "        _m = m;",
+        "    }",
+        "",
+        "    public [[1]] toMeters() {",
+        "        return [[2]];",
+        "    }",
+        "}",
+        "---",
+        "public class DistanceUser {",
+        "    public static void main(String [] args) {",
+        "        Distance d = new Distance(3, 250);",
+        "        System.out.println(\"meters \" + d.toMeters());",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "int",
+            "double",
+            "void",
+            "Distance"
+          ],
+          "answer": "int"
+        },
+        {
+          "id": 2,
+          "options": [
+            "_km * 1000 + _m",
+            "_m * 1000 + _km",
+            "_km * 100 + _m",
+            "_km + _m",
+            "(_km + _m) * 1000"
+          ],
+          "answer": "_km * 1000 + _m"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "في الكيلومتر 1000 متر: نضرب الكيلومترات ونضيف الأمتار. النتيجة عدد صحيح، واستخدام النوع double سيضيف فاصلة عشرية."
+        },
+        {
+          "type": "code",
+          "text": "_km * 1000 + _m    // 3 * 1000 + 250 = 3250"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "التحميل الزائد حسب عدد البرامترات",
+      "text": "ما هي مخرجات البرنامج التالي?",
+      "code": [
+        "public class GameScore {\n    private int _points;\n\n    public GameScore(int points) {\n        _points = points;\n    }\n\n    public void add() {\n        _points = _points + 1;\n    }\n\n    public void add(int points) {\n        _points = _points + points;\n    }\n\n    public void add(int points, int times) {\n        _points = _points + points * times;\n    }\n\n    public String toString() {\n        return \"score \" + _points;\n    }\n}",
+        "public class GameScoreUser {\n    public static void main(String [] args) {\n        GameScore g = new GameScore(0);\n        g.add();\n        g.add(3);\n        g.add(2, 4);\n        System.out.println(g);\n    }\n}"
+      ],
+      "options": [
+        "score 12",
+        "score 6",
+        "score 10",
+        "لا توجد مخرجات — لا يمكن أن توجد ثلاث عمليات بالاسم نفسه"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تختلف العمليات الثلاث في عدد البرامترات، ولذلك يُسمح بوجودها معًا. في كل استدعاء تُفعَّل النسخة الملائمة لعدد البرامترات."
+        },
+        {
+          "type": "code",
+          "text": "g.add();       // score 1\ng.add(3);      // 1 + 3 = 4, score 4\ng.add(2, 4);   // 4 + 2 * 4 = 12, score 12"
+        }
+      ]
+    },
+    {
+      "type": "multichoice",
+      "topic": "توقيع عملية",
+      "text": "في الفئة ‏Shop توجد أربع تصريحات للعملية ‏price.\nأي تصريحين منها لا يمكن أن يظهرا معًا في الفئة نفسها?",
+      "code": "public class Shop {\n    public double price(int amount) {                    // 1\n        return amount * 9.9;\n    }\n\n    public double price(double amount) {                 // 2\n        return amount * 9.9;\n    }\n\n    public double price(int count) {                     // 3\n        return count * 9.9;\n    }\n\n    public double price(int amount, double discount) {   // 4\n        return amount * 9.9 - discount;\n    }\n}",
+      "options": [
+        "التصريحان 1 و3",
+        "التصريحان 1 و2",
+        "التصريحان 2 و4",
+        "التصريحان 1 و4"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "التوقيع هو اسم العملية وأنواع البرامترات وعددها وترتيبها. اسم البرامتر ليس جزءًا منه، لذلك فإن للتصريحين 1 و3 التوقيع نفسه."
+        },
+        {
+          "type": "code",
+          "text": "price(int)            // 1 and 3\nprice(double)         // 2\nprice(int, double)    // 4"
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "إكمال عملية تُرجع كائنًا",
+      "text": "أكملوا الفئة والبرنامج بحيث يتم تجميعهما ويطبعان المخرجات:",
+      "output": "c1 = channel 12\nc2 = channel 13",
+      "codeLines": [
+        {
+          "before": "public class Channel {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    private int _number;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public Channel(int number) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        _number = number;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public ",
+          "blank": {
+            "options": [
+              "Channel",
+              "void",
+              "int",
+              "String"
+            ],
+            "answer": "Channel"
+          },
+          "after": " getNext() {"
+        },
+        {
+          "before": "        return ",
+          "blank": {
+            "options": [
+              "new Channel(_number + 1);",
+              "_number + 1;",
+              "new Channel(_number);",
+              "this;"
+            ],
+            "answer": "new Channel(_number + 1);"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public String toString() {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        return \"channel \" + _number;",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class ChannelUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Channel c1 = new Channel(12);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Channel c2 = ",
+          "blank": {
+            "options": [
+              "c1.getNext();",
+              "getNext(c1);",
+              "new Channel(c1);",
+              "c1.getNext;"
+            ],
+            "answer": "c1.getNext();"
+          },
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c1 = \" + c1);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        System.out.println(\"c2 = \" + c2);",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تنشئ العملية كائنًا جديدًا بالعدد التالي وتُرجعه، لذلك النوع المُرجع هو ‏Channel. أما ‏this فكان سيُرجع ‏c1 نفسه."
+        },
+        {
+          "type": "code",
+          "text": "return new Channel(_number + 1);    // c1: channel 12, c2: channel 13"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "عملية تعدّل مقابل عملية تُرجع قيمة",
+      "text": "أكملوا البرنامج بحيث يطبع المخرجات:",
+      "output": "d1 = day 6\nd2 = day 1",
+      "codeLines": [
+        "public class Day {",
+        "    private int _day;",
+        "",
+        "    public Day(int day) {",
+        "        _day = day;",
+        "    }",
+        "",
+        "    public void moveToNext() {",
+        "        _day = _day % 7 + 1;",
+        "    }",
+        "",
+        "    public Day getNext() {",
+        "        return new Day(_day % 7 + 1);",
+        "    }",
+        "",
+        "    public String toString() {",
+        "        return \"day \" + _day;",
+        "    }",
+        "}",
+        "---",
+        "public class DayUser {",
+        "    public static void main(String [] args) {",
+        "        Day d1 = new Day(6);",
+        "        Day d2 = [[1]];",
+        "        [[2]];",
+        "        System.out.println(\"d1 = \" + d1);",
+        "        System.out.println(\"d2 = \" + d2);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "d1.getNext()",
+            "d1",
+            "new Day(6)",
+            "d1.moveToNext()"
+          ],
+          "answer": "d1.getNext()"
+        },
+        {
+          "id": 2,
+          "options": [
+            "d2.moveToNext()",
+            "d1.moveToNext()",
+            "d2.getNext()",
+            "d1.getNext()"
+          ],
+          "answer": "d2.moveToNext()"
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "تُنشئ getNext كائناً جديداً، لذلك تبقى قيمة d1 هي 6. أما moveToNext فتعدّل d2 نفسه، وبعد اليوم 7 يأتي اليوم 1."
+        },
+        {
+          "type": "code",
+          "text": "Day d2 = d1.getNext();    // d1: day 6, d2: day 7\nd2.moveToNext();          // 7 % 7 + 1 = 1, d2: day 1"
+        }
+      ]
+    }
+  ]
+}
