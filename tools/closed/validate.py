@@ -19,7 +19,7 @@ What it checks, per question:
 - one RLM (U+200F) at the start of every Latin run in Hebrew text (topic, text, text2,
   options); a run is Latin words joined by spaces/ASCII punctuation, e.g. "‏line A".
   A run may open with brackets or quotes, the RLM before them: "‏(end.before(start))".
-  A run that opens with "@" (JavaDoc tags) needs RLM+LRM: "‏‎@param"
+  A run that opens with "@" (JavaDoc tags) or "_" (fields) needs RLM+LRM: "‏‎@param", "‏‎_start"
 - LRM (U+200E) after a call like Math.abs(x) in Hebrew text
 - Hebrew explanation blocks: 15-25 words (outside 12-30: error; 12-14 or 26-30: warning)
 
@@ -94,11 +94,15 @@ def hebrew_field_checks(text, field, err, q):
     # brackets or quotes: the mark goes before them ("‏(end.before(start))").
     # A run that opens with "@" needs RLM+LRM ("‏‎@param"): checked in Chromium, with
     # RLM alone the "@" is shown on the wrong side ("param@"); with LRM after it, right.
+    # The same for a run that opens with "_" ("‏‎_start"; measured in chapter 4.8).
     for m in re.finditer(r"[A-Za-z][A-Za-z0-9_.]*", text):
         s = m.start()
-        if s > 0 and (text[s - 1].isalnum() or text[s - 1] in "_."):
-            continue            # inside a longer token
-        p = s
+        u = s
+        while u > 0 and text[u - 1] == "_":
+            u -= 1              # leading underscores: _start, __x
+        if u > 0 and (text[u - 1].isalnum() or text[u - 1] == "."):
+            continue            # inside a longer token: MAX_VALUE, obj._x
+        p = u
         while p > 0 and text[p - 1] in RUN_OPENERS:
             p -= 1              # brackets, quotes, @ that open the run
         if p < s and p > 0 and (text[p - 1].isalnum() or text[p - 1] in "_."):
@@ -109,9 +113,10 @@ def hebrew_field_checks(text, field, err, q):
         if j >= 0 and j < p - 1 and text[j].isascii() and not text[j].isspace():
             continue            # continues a Latin run after a space
         word = text[p:m.end()]
-        if "@" in text[p:s]:
+        lead = "@" if "@" in text[p:s] else "_" if "_" in text[p:s] else ""
+        if lead:
             if text[max(0, p - 2):p] != RLM + LRM:
-                err(f"{q}: {field}: {word!r} needs RLM+LRM before it (RLM alone shows the @ on the wrong side)")
+                err(f"{q}: {field}: {word!r} needs RLM+LRM before it (RLM alone shows the {lead} on the wrong side)")
         elif not (p > 0 and text[p - 1] == RLM) and text[max(0, p - 2):p] != RLM + LRM:
             err(f"{q}: {field}: Latin word without RLM before it: {word!r}")
     for m in CALL.finditer(text):

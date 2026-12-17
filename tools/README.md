@@ -91,6 +91,9 @@ python3 tools/closed/build_quiz.py units/unit4
     בכל מקרה.
   - צירוף שנפתח ב-`@` (תגי JavaDoc) צריך RLM ואחריו LRM: `‏‎@param`. בבדיקה ב-Chromium, עם RLM
     בלבד ה-`@` מוצג בצד הלא נכון (`param@`).
+  - צירוף שנפתח ב-`_` (שם תכונה) צריך גם הוא RLM ואחריו LRM: `‏‎_start`. עם RLM בלבד הקו מוצג
+    מימין לשם (`start_`), לפי מדידה של פרק 4.8 ב-Chromium. קו תחתון באמצע מילה, כמו `MAX_VALUE`,
+    לא נבדק.
 - אורך ההסבר: 15–25 מילים. מחוץ לטווח 12–30 זו שגיאה, ובטווח 12–14 או 26–30 זו אזהרה.
 
 **כמה מחלקות בשאלה — כל מחלקה במסגרת משלה** (סעיף 3.7 ב-`closed_questions.md`):
@@ -245,6 +248,7 @@ venv/bin/python tools/tests/test_translate.py
 |---|---|
 | `test_writing.sh` | בונה מחדש את פרק 3.3 מ-`tests/writing_3_3/` ומשווה ל-XML ששמור ב-`units/unit3/3.3/examples`, בייט אחר בייט |
 | `test_translate.py` | בודקת את הפונקציות ש-core מספק, את המונחים שנשלחים לכל שאלה ב-`units/`, ואת הבקשות ל-API מול `translate_golden.json`. במקום ה-API היא משתמשת בלקוח מדומה (`fake_openai.py`). `--update` מעדכן את קובץ ההשוואה, אחרי שבודקים שהשינוי רצוי |
+| `test_validate.py` | מקרי בדיקה של כלל סימני הכיוון ב-`validate.py` (RLM, LRM, `@`, `_`, סוגריים). רצה בלי דפדפן: `python3 tools/tests/test_validate.py` |
 | `test_html.py` | פותחת כל כלי HTML ב-Chromium, טוענת אליו את הדוגמאות, ובודקת שהתוצר נוצר ושאין שגיאת JavaScript. היא בודקת גם את המסגרות (`fixtures/frames_he.json`, `frames_ar.json`), ובונה עם `build_quiz.py` דף מהמסגרות ובודקת אותו בשתי השפות. היא גם משווה את הדף של `build_quiz.py` לדף שהבונה יוצר. כשאין גישה ל-CDN, הכלי מסומן SKIP. `--root <checkout>` בודק את הכלים של עותק אחר. `--quiz <folder>` בודק כל דף חידון בנוי בתיקייה: שאין שגיאת JavaScript, שהשאלות בדף זהות לקובצי ה-JSON, שכל שאלה מוצגת בעברית ובערבית, ושיש מסגרות |
 
 ---
