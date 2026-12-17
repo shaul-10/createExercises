@@ -3,6 +3,11 @@ Smoke test of the HTML tools in Chromium (Playwright). No API calls.
 
     /home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/tests/test_html.py
     ... test_html.py --root <worktree>     # test the tools of another checkout
+    ... test_html.py --quiz units/unit4     # also check every quiz page built by build_quiz.py
+
+--quiz <folder>: every X.html below the folder that has X.json and X_ar.json is opened;
+it must raise no JavaScript error, hold the questions of both files unchanged, show every
+question in Hebrew and in Arabic, and show a question of several classes in frames.
 
 Chromium cannot start inside the sandbox, so this exact command (main checkout path)
 is listed in sandbox.excludedCommands in .claude/settings.json. --root lets that copy
@@ -14,6 +19,7 @@ Two tools load a library from a CDN (xlsx: cdn.jsdelivr.net, jszip: cdnjs.cloudf
 without network access to it that tool is reported as SKIPPED, not failed.
 """
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -23,6 +29,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 if "--root" in sys.argv:
     ROOT = Path(sys.argv[sys.argv.index("--root") + 1]).resolve()
+QUIZ_DIR = Path(sys.argv[sys.argv.index("--quiz") + 1]).resolve() if "--quiz" in sys.argv else None
 print(f"tools: {ROOT / 'tools'}")
 TOOLS = ROOT / "tools"
 EX = ROOT / "units/unit3/3.3/examples"
@@ -159,6 +166,98 @@ def quiz_builder_frames(page):
     return "built quiz shows 2 frames in all 3 question types"
 
 
+# ── built quiz pages (build_quiz.py) ──
+sys.path.insert(0, str(TOOLS / "closed"))
+import build_quiz  # noqa: E402
+
+FRAMES_AR = ROOT / "tools/tests/fixtures/frames_ar.json"
+
+
+def frames_of(q):
+    """Number of code frames a question should show (1 when no code)."""
+    if isinstance(q.get("code"), list):
+        return len(q["code"])
+    if isinstance(q.get("codeLines"), list):
+        return q["codeLines"].count("---") + 1
+    return 1
+
+
+def walk_quiz(page, lang, questions):
+    """Go over every question of one language; returns the file names shown per question."""
+    page.click(f"button.lang-btn >> nth={0 if lang == 'he' else 1}")
+    shown = []
+    for k in range(len(questions)):
+        page.wait_for_selector(f"#exp-{lang}", state="attached", timeout=5000)
+        shown.append([f.inner_text() for f in page.query_selector_all(f"#app-{lang} .code-file")])
+        opt = page.query_selector(f"#app-{lang} .opt")
+        if opt:
+            opt.click()
+        else:
+            for sel in page.query_selector_all(f"#app-{lang} select"):
+                sel.select_option(index=1)
+            page.click(f"#app-{lang} .gap-check-btn")
+        if k < len(questions) - 1:
+            page.click(f"#nxt-{lang}")
+    return shown
+
+
+def built_quiz(he_path, ar_path):
+    """A check of one built page: data intact, all questions in both languages, frames."""
+    he = build_quiz.questions_of(json.loads(Path(he_path).read_text("utf-8")), "questionsHe")
+    ar = build_quiz.questions_of(json.loads(Path(ar_path).read_text("utf-8")), "questionsAr")
+
+    def run(page):
+        for lang, qs in (("He", he), ("Ar", ar)):
+            data = page.evaluate(f"questions{lang}")
+            assert data == build_quiz.normalize(qs), f"questions{lang} in the page differ from the JSON"
+        for lang, qs in (("he", he), ("ar", ar)):
+            page.reload()
+            page.wait_for_load_state("load")
+            shown = walk_quiz(page, lang, qs)
+            for k, (q, files) in enumerate(zip(qs, shown), 1):
+                want = frames_of(q)
+                assert len(files) == (want if want > 1 else 0), \
+                    f"{lang} question {k}: {len(files)} file names, {want} frames expected"
+        multi = sum(frames_of(q) > 1 for q in he)
+        return f"{len(he)} + {len(ar)} questions" + (f", {multi} with frames in both languages" if multi else "")
+    return run
+
+
+def build_fixture():
+    """Build the frames fixture pair with build_quiz.py in a temporary chapter folder."""
+    d = Path(tempfile.mkdtemp()) / "9.1"
+    d.mkdir()
+    (d / "frames_9.1_02.json").write_text(FRAMES.read_text("utf-8"), "utf-8")
+    (d / "frames_9.1_02_ar.json").write_text(FRAMES_AR.read_text("utf-8"), "utf-8")
+    r = subprocess.run([sys.executable, str(TOOLS / "closed/build_quiz.py"), str(d)],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    return d / "frames_9.1_02.html", d / "frames_9.1_02.json", d / "frames_9.1_02_ar.json"
+
+
+def builder_equals_build_quiz(page):
+    """quiz_builder_tool.html and build_quiz.render() give the same page for the same values."""
+    template = (TOOLS / "closed/java_quiz_template.html").read_text("utf-8")
+    page.set_input_files("#fi-html", str(TOOLS / "closed/java_quiz_template.html"))
+    page.set_input_files("#fi-he", str(FRAMES))
+    page.set_input_files("#fi-ar", str(FRAMES_AR))
+    vals = {"title-he": "Practice unit 9.1", "title-ar": "", "sub-he": "3 שאלות עם הסברים מפורטים",
+            "sub-ar": "٣ أسئلة مع شرح مفصّل", "icon": "💻"}
+    for k, v in vals.items():
+        page.fill(f"#{k}", v)
+    page.click("#lo2")
+    page.wait_for_selector("#gen-btn:not([disabled])", timeout=5000)
+    got = download(page, lambda: page.click("#gen-btn")).read_text("utf-8")
+    he = build_quiz.normalize(json.loads(FRAMES.read_text("utf-8"))["questionsHe"])
+    ar = build_quiz.normalize(json.loads(FRAMES_AR.read_text("utf-8"))["questionsAr"])
+    want = build_quiz.render(template, he, ar, "02", vals["title-he"], vals["title-ar"], vals["title-ar"],
+                             vals["sub-he"], vals["sub-ar"], vals["icon"])
+    if got != want:
+        i = next((i for i, (a, b) in enumerate(zip(got, want)) if a != b), min(len(got), len(want)))
+        raise AssertionError(f"pages differ at char {i}: builder {got[i-40:i+40]!r} / build_quiz {want[i-40:i+40]!r}")
+    return f"identical pages ({len(got):,} chars), including $& and </script> in a question"
+
+
 def quiz_builder(page):
     page.set_input_files("#fi-html", str(TOOLS / "closed/java_quiz_template.html"))
     page.set_input_files("#fi-he", str(JSON_HE))
@@ -210,6 +309,20 @@ with sync_playwright() as p:
     check(browser, "json_updater_from_excel", "translate/json_updater_from_excel.html", json_updater)
     check(browser, "frames: quiz_json_preview_tool", "closed/quiz_json_preview_tool.html", json_preview_frames)
     check(browser, "frames: quiz_builder_tool + template", "closed/quiz_builder_tool.html", quiz_builder_frames)
+    check(browser, "build_quiz.py = quiz_builder_tool", "closed/quiz_builder_tool.html", builder_equals_build_quiz)
+    try:
+        html, he, ar = build_fixture()
+        check(browser, "build_quiz.py: frames page (he + ar)", str(html), built_quiz(he, ar))
+    except AssertionError as e:
+        report("build_quiz.py: frames page (he + ar)", False, f"build failed: {e}")
+    if QUIZ_DIR:
+        pages = [h for h in sorted(QUIZ_DIR.rglob("*.html"))
+                 if h.with_suffix(".json").is_file() and h.with_name(h.stem + "_ar.json").is_file()]
+        if not pages:
+            report(f"--quiz {QUIZ_DIR}", False, "no built quiz pages (X.html with X.json and X_ar.json)")
+        for h in pages:
+            check(browser, f"quiz page {h.relative_to(QUIZ_DIR)}", str(h),
+                  built_quiz(h.with_suffix(".json"), h.with_name(h.stem + "_ar.json")))
     browser.close()
 
 failed = sum(ok is False for _, ok in results)

@@ -527,22 +527,26 @@
     h = h.replace(/LEVEL_COLOR_LIGHT/g, c.light);
     h = h.replace(/LEVEL_COLOR_DARK/g, c.dark);
     h = h.replace(/LEVEL_COLOR_BORDER/g, c.border);
-    const heJS = S.he ? JSON.stringify(S.he, null, 2) : '[]';
-    const arJS = S.ar ? JSON.stringify(S.ar, null, 2) : '[]';
-    h = h.replace(/const questionsHe = \[\s*\/\/ הכנס שאלות כאן\s*\];/, `const questionsHe = ${heJS};`);
-    h = h.replace(/const questionsAr = \[\s*\/\/ הכנס שאלות כאן\s*\];/, `const questionsAr = ${arJS};`);
+    // JSON.stringify(x, null, 2); "</" -> "<\/" so that "</script>" in a question cannot end
+    // the script. Replacements by function: "$&", "$'" in the JSON are not special.
+    const js = x => JSON.stringify(x, null, 2).replace(/<\//g, '<\\/');
+    const heJS = S.he ? js(S.he) : '[]';
+    const arJS = S.ar ? js(S.ar) : '[]';
     const tHe = document.getElementById('title-he').value;
     const tAr = document.getElementById('title-ar').value;
     const sHe = document.getElementById('sub-he').value;
     const sAr = document.getElementById('sub-ar').value;
     const ic = document.getElementById('icon').value;
-    h = h.replace(/<div class="home-icon">.*?<\/div>/, `<div class="home-icon">${ic}</div>`);
-    h = h.replace(/<div class="home-title-he">.*?<\/div>/s, `<div class="home-title-he">${tHe}</div>`);
-    h = h.replace(/<div class="home-title-ar">.*?<\/div>/s, `<div class="home-title-ar">${tAr}</div>`);
-    h = h.replace(/<span class="he">.*?<\/span>/s, `<span class="he">${sHe}</span>`);
-    h = h.replace(/QUIZ_TITLE_HE/g, tHe);
-    h = h.replace(/QUIZ_TITLE_AR/g, tAr);
-    h = h.replace(/<span class="ar">.*?<\/span>/s, `<span class="ar">${sAr}</span>`);
+    h = h.replace(/<div class="home-icon">.*?<\/div>/, () => `<div class="home-icon">${ic}</div>`);
+    h = h.replace(/<div class="home-title-he">.*?<\/div>/s, () => `<div class="home-title-he">${tHe}</div>`);
+    h = h.replace(/<div class="home-title-ar">.*?<\/div>/s, () => `<div class="home-title-ar">${tAr}</div>`);
+    h = h.replace(/<span class="he">.*?<\/span>/s, () => `<span class="he">${sHe}</span>`);
+    h = h.split('QUIZ_TITLE_HE').join(tHe);
+    h = h.split('QUIZ_TITLE_AR').join(tAr);
+    h = h.replace(/<span class="ar">.*?<\/span>/s, () => `<span class="ar">${sAr}</span>`);
+    // the questions last, so that no replacement above can touch their text
+    h = h.replace(/const questionsHe = \[\s*\/\/ הכנס שאלות כאן\s*\];/, () => `const questionsHe = ${heJS};`);
+    h = h.replace(/const questionsAr = \[\s*\/\/ הכנס שאלות כאן\s*\];/, () => `const questionsAr = ${arJS};`);
     const blob = new Blob([h], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

@@ -1,0 +1,143 @@
+{
+  "level": "01",
+  "topic": "frames test",
+  "questionsAr": [
+    {
+      "type": "multichoice",
+      "topic": "إطارات",
+      "text": "ماذا يطبع البرنامج ‏DogUser?",
+      "code": [
+        "public class Dog {\n    private String _name;\n\n    public Dog(String name) {\n        _name = name;\n    }\n\n    public String getName() {\n        return _name;\n    }\n}",
+        "public class DogUser {\n    public static void main(String [] args) {\n        Dog d = new Dog(\"Rex\");\n        System.out.println(d.getName());\n    }\n}"
+      ],
+      "options": [
+        "Rex",
+        "Dog",
+        "null",
+        "d"
+      ],
+      "answer": 0,
+      "explanation": [
+        {
+          "type": "he",
+          "text": "فحص العرض فقط. $& $' $$ </script>"
+        }
+      ]
+    },
+    {
+      "type": "gapselect",
+      "topic": "إطارات",
+      "text": "أكمل.",
+      "output": "Rex",
+      "codeLines": [
+        "public class Dog {",
+        "    private String _name;",
+        "    public [[1]](String name) {",
+        "        _name = name;",
+        "    }",
+        "}",
+        "---",
+        "public class DogUser {",
+        "    public static void main(String [] args) {",
+        "        Dog d = new Dog([[2]]);",
+        "    }",
+        "}"
+      ],
+      "gaps": [
+        {
+          "id": 1,
+          "options": [
+            "Dog",
+            "void",
+            "dog"
+          ],
+          "answer": "Dog"
+        },
+        {
+          "id": 2,
+          "options": [
+            "\"Rex\"",
+            "Rex",
+            "'Rex'"
+          ],
+          "answer": "\"Rex\""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "فحص العرض فقط."
+        }
+      ]
+    },
+    {
+      "type": "cloze",
+      "topic": "إطارات",
+      "text": "أكمل.",
+      "output": "Rex",
+      "codeLines": [
+        {
+          "before": "public class Dog {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public ",
+          "blank": {
+            "options": [
+              "Dog",
+              "void",
+              "dog"
+            ],
+            "answer": "Dog"
+          },
+          "after": "(String name) { }"
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        },
+        "---",
+        {
+          "before": "public class DogUser {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "    public static void main(String [] args) {",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "        Dog d = new ",
+          "blank": {
+            "options": [
+              "Dog(\"Rex\");",
+              "Dog();",
+              "dog(\"Rex\");"
+            ],
+            "answer": "Dog(\"Rex\");"
+          },
+          "after": ""
+        },
+        {
+          "before": "    }",
+          "blank": null,
+          "after": ""
+        },
+        {
+          "before": "}",
+          "blank": null,
+          "after": ""
+        }
+      ],
+      "explanation": [
+        {
+          "type": "he",
+          "text": "فحص العرض فقط."
+        }
+      ]
+    }
+  ]
+}
