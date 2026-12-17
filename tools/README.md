@@ -23,7 +23,7 @@
     ב-`sandbox.excludedCommands` ב-`.claude/settings.json`, **בדיוק בצורה הזו**:
     ```
     /home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/writing/render.py <chapter>
-    /home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/tests/test_html.py [--root <checkout>]
+    /home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/tests/test_html.py [--root <checkout>] [--quiz <folder>]
     ```
   - ההחרגה תופסת רק קריאה שמתחילה בטקסט הזה. קריאה בשרשור (`cd ... &&`, `;`) או בנתיב אחר
     תרוץ בתוך ארגז החול ותיכשל.
@@ -44,6 +44,7 @@
 | כלי | מה עושה | קלט → פלט |
 |---|---|---|
 | `validate.py` | בדיקה מבנית לפי סעיף 5.4 | קובצי JSON → דוח. קוד יציאה 0 כשאין שגיאות |
+| `build_quiz.py` | בונה את דפי החידון לכל פרק בלי דפדפן: אותו דבר שהבונה עושה, לתיקייה שלמה | `X.json` + `X_ar.json` → `X.html` באותה תיקייה |
 | `quiz_json_preview_tool.html` | תצוגה מקדימה של כל השאלות, עם התשובות וההסברים | JSON → מסך. **בדיקה של המשתמש** |
 | `quiz_builder_tool.html` | בונה חידון: תבנית + JSON בעברית ו/או בערבית | `java_quiz_template.html` + JSON → `quiz_levelNN.html` |
 | `java_quiz_template.html` | התבנית של דף החידון לתלמיד | לא נפתחת לבד, משמשת את הבונה |
@@ -51,6 +52,33 @@
 ```bash
 python3 tools/closed/validate.py units/unit4/4.1/classObject_4.1_01.json
 ```
+
+### build_quiz.py — דפי החידון
+
+```bash
+python3 tools/closed/build_quiz.py units/unit4
+```
+
+- **מה הוא עובר:** הכלי עובר על התיקייה ועל כל תתי-התיקיות שלה. לכל `X.json` שיש לידו `X_ar.json`
+  הוא כותב `X.html`, למשל `classObject_4.1_01.json` + `classObject_4.1_01_ar.json` →
+  `classObject_4.1_01.html`.
+- **הערכים נלקחים משם הקובץ** (`<topic>_<N.X>_<NN>.json`):
+  - רמה `NN`, והצבע לפיה: 1 סגול, 2 כתום, 3 אדום, 4 ירוק.
+  - כותרת `Practice unit N.X` באנגלית. היא מופיעה בכותרת הבית בעברית ובשני מסכי החידון. כותרת
+    הבית בערבית נשארת ריקה, כדי שהכותרת לא תופיע פעמיים.
+  - תיאור "n שאלות עם הסברים מפורטים" / "n أسئلة مع شرح مفصّل", כש-n הוא מספר השאלות בקובץ. בערבית
+    המספר כתוב בספרות הודיות-ערביות.
+  - אייקון 💻.
+- **דילוגים:** קובץ בלי `_ar.json`, וקובץ שאינו קובץ שאלות (כמו `htmls.json`). שניהם מדווחים.
+- **שגיאה:** מספר שאלות שונה בעברית ובערבית. במקרה כזה הדף לא נכתב, וקוד היציאה הוא 1.
+- **הרצה חוזרת** בונה מחדש ודורסת את הדפים. הכלי לא שולח כלום ל-API ולא כותב ל-`publish/`.
+- **השאלות נכתבות לדף כמו ב-`JSON.stringify(x, null, 2)`**, כש-`</` נכתב `<\/`, כדי ש-`</script>`
+  בתוך שאלה לא יסגור את הסקריפט. גם `quiz_builder_tool.html` עושה עכשיו אותו דבר, והחלפות הטקסט
+  בו נעשות בפונקציה. לפני התיקון, `$&` או `$'` בתוך שאלה היו משתנים.
+- **בדיקה:** `test_html.py` בודק ששני הכלים בונים דף זהה לאותם ערכים. הוא גם בודק דף בנוי
+  (`--quiz`, ראו בדיקות רגרסיה).
+
+### validate.py
 
 `validate.py` בודק מבנה בלבד: ערכים, פלטים ופתרון יחיד בשאלת השלמה מאומתים בהרצת Java.
 הבדיקות שלו:
@@ -217,7 +245,7 @@ venv/bin/python tools/tests/test_translate.py
 |---|---|
 | `test_writing.sh` | בונה מחדש את פרק 3.3 מ-`tests/writing_3_3/` ומשווה ל-XML ששמור ב-`units/unit3/3.3/examples`, בייט אחר בייט |
 | `test_translate.py` | בודקת את הפונקציות ש-core מספק, את המונחים שנשלחים לכל שאלה ב-`units/`, ואת הבקשות ל-API מול `translate_golden.json`. במקום ה-API היא משתמשת בלקוח מדומה (`fake_openai.py`). `--update` מעדכן את קובץ ההשוואה, אחרי שבודקים שהשינוי רצוי |
-| `test_html.py` | פותחת כל כלי HTML ב-Chromium, טוענת אליו את הדוגמאות, ובודקת שהתוצר נוצר ושאין שגיאת JavaScript. היא בודקת גם את המסגרות (`fixtures/frames_he.json`). כשאין גישה ל-CDN, הכלי מסומן SKIP. `--root <checkout>` בודק את הכלים של עותק אחר |
+| `test_html.py` | פותחת כל כלי HTML ב-Chromium, טוענת אליו את הדוגמאות, ובודקת שהתוצר נוצר ושאין שגיאת JavaScript. היא בודקת גם את המסגרות (`fixtures/frames_he.json`, `frames_ar.json`), ובונה עם `build_quiz.py` דף מהמסגרות ובודקת אותו בשתי השפות. היא גם משווה את הדף של `build_quiz.py` לדף שהבונה יוצר. כשאין גישה ל-CDN, הכלי מסומן SKIP. `--root <checkout>` בודק את הכלים של עותק אחר. `--quiz <folder>` בודק כל דף חידון בנוי בתיקייה: שאין שגיאת JavaScript, שהשאלות בדף זהות לקובצי ה-JSON, שכל שאלה מוצגת בעברית ובערבית, ושיש מסגרות |
 
 ---
 
