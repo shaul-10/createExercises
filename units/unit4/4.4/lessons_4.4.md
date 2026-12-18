@@ -77,3 +77,25 @@
 ### מצב הפרק (13.12.2026)
 - שלושת מקבצי השאלות הסגורות נכתבו. **הפרק נעצר אחרי מקבץ 03** (`unit4_shared.md` סעיף 4.9).
 - כשחוזרים לפרק — להתחיל מטבלת שאלות הכתיבה (10–15, `<Class>User`, שמות מחלקה ייחודיים).
+
+## שאלות כתיבה
+
+### שלב א' — השאלות העצמאיות (18.12.2026)
+- **הטבלה אושרה:** 14 שאלות — 7 עצמאיות שנבנו בשלב א', ו-7 שאלות המשך לשלב ב'. רמה 1: 5 (`Seat`, `Money`,
+  `Pumpkin`, `Puppy`, `QuizResult` — 2 סיפורים ו-3 עצמאיות), רמה 2: 5 (`Point`, `Version`, `CalDate`,
+  `SeriesEpisode`, `JumpResult`), רמה 3: 4 (`Square`, `Card`, `Mattress`, `LeagueTeam`).
+- **שמות שנוצלו (עצמאיות):** `Pumpkin` (`heavier`, `atLeastAsHeavy` = `!other.heavier(this)`), `Puppy`
+  (`older`, `younger` דרך `other.older(this)`, `sameAge` = `!older && !younger`), `QuizResult` (חוקיות 0–100,
+  `beats`, `tied`), `SeriesEpisode` (שתי תכונות, `airsBefore`/`airsAfter`, `sameSeason`), `JumpResult`
+  (`equals`, `better`, `worse` = `!better && !equals`), `Mattress` (`largerArea`, `fitsOn` עם סיבוב),
+  `LeagueTeam` (`equals` עם שם, `ahead`, `behind`).
+- **תיאום שמות:** `Tile` היה תפוס ל-4.5, ו-`Rug` ל-4.3. שיחת הבקרה הציעה ואישרה את `Mattress`. `names.py`
+  לא רואה התנגשות עם פרקים מקבילים שעוד לא מסרו — הבדיקה עוברת דרך שיחת הבקרה.
+- **מיון שלושה לא נכנס:** הוא דורש שיטה סטטית ב-`<Class>User` (מ-4.5) או `main` שהתלמיד כותב (צורה ב׳,
+  הכלי עוד לא תומך).
+- **`forbidden`:** `static void`, ו-`forbidden_re`: `\bvoid\b` ושיטה ציבורית שמחזירה את סוג המחלקה (4.5).
+  אין setters בתרגילים, ולכן `void` חסום כולו.
+- **אימות:** `build.py` — `ALL OK` בריצה הראשונה. בדיקת מוטציות (פתרון שגוי טיפוסי בכל מחלקה: `>=` במקום
+  `>`, חסר תנאי שוויון בתכונה הראשונה, גבול טווח, `!before` במקום `other.before(this)`, `fitsOn` בלי סיבוב,
+  `equals` בלי שם): 19 מתוך 20 נכשלו בבדיקות. הלא-נתפסת — `goals > MIN_SCORE` ב-`LeagueTeam` — שקולה לפתרון,
+  כי `DEF_SCORE` הוא 0. הדף ב-Chromium: בלי שגיאות JavaScript, 14 קישורי הורדה, כל `<code dir="ltr">` משמאל לימין.
