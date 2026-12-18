@@ -42,6 +42,7 @@ CDN = ("cdn.jsdelivr.net", "cdnjs.cloudflare.com")
 
 TOPIC_HE = json.loads(JSON_HE.read_text("utf-8"))["questionsHe"][0]["topic"]
 results = []
+LOAD_SKIP = {"page_template.html"}   # tools/writing4: a template with placeholders, not a page
 
 
 def report(name, ok, note=""):
@@ -338,6 +339,12 @@ def json_updater(page):
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    # every HTML tool opens without a JavaScript error (a broken script is caught at once)
+    for h in sorted(TOOLS.rglob("*.html")):
+        rel = h.relative_to(TOOLS)
+        if rel.name in LOAD_SKIP or "tests" in rel.parts:
+            continue
+        check(browser, f"loads: {rel}", str(rel), lambda page: "no JavaScript error")
     check(browser, "xml_preview_tool", "writing/xml_preview_tool.html", xml_preview)
     check(browser, "xml_java_extractor_tool", "writing/xml_java_extractor_tool.html", xml_extractor)
     check(browser, "xml_to_html_tool", "html/xml_to_html_tool.html", xml_to_html)

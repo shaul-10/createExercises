@@ -33,10 +33,12 @@ Several classes (unit 4 on): every class in a frame of its own.
 Exit code 0 when no errors (warnings allowed), 1 otherwise.
 """
 import json
+import os
 import re
 import sys
 
 HEB = re.compile("[א-ת]")
+ARB = re.compile("[\u0600-\u06ff]")
 LAT = re.compile("[A-Za-z]")
 RLM, LRM = "‏", "‎"
 FRAME_MARK = "---"
@@ -86,8 +88,8 @@ def split_lines(code_lines, err, q):
     return frames
 
 
-def hebrew_field_checks(text, field, err, q):
-    if not text or not HEB.search(text):
+def hebrew_field_checks(text, field, err, q, rtl=HEB):
+    if not text or not rtl.search(text):
         return
     # One RLM at the start of every Latin run ("‏line A" is one run: words joined by
     # spaces or ASCII punctuation, with no Hebrew between them). The run may open with
@@ -127,19 +129,65 @@ def hebrew_field_checks(text, field, err, q):
             err(f"{q}: {field}: call without LRM after it: {m.group()!r}")
 
 
+def strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, list):
+        for y in x:
+            yield from strings(y)
+    elif isinstance(x, dict):
+        for y in x.values():
+            yield from strings(y)
+
+
+CODE_KEYS = ("type", "code", "codeLines", "gaps", "output", "answer")
+
+
+def pair_checks(path, ar_qs, err):
+    """X_ar.json against X.json, when it is there: same questions, same code and answers
+    (translate_questions copies the code back from the Hebrew)."""
+    he_path = re.sub(r"_ar\.json$", ".json", path)
+    if he_path == path or not os.path.isfile(he_path):
+        return
+    with open(he_path, encoding="utf-8") as f:
+        he_qs = json.load(f).get("questionsHe", [])
+    if len(he_qs) != len(ar_qs):
+        err(f"{len(ar_qs)} Arabic questions, {len(he_qs)} in {os.path.basename(he_path)}")
+        return
+    for i, (h, a) in enumerate(zip(he_qs, ar_qs), 1):
+        for k in CODE_KEYS:
+            if h.get(k) != a.get(k):
+                err(f"q{i}: {k} differs from {os.path.basename(he_path)}")
+        ho, ao = h.get("options", []), a.get("options", [])
+        if len(ho) != len(ao) or any(isinstance(x, dict) and x != y for x, y in zip(ho, ao)):
+            err(f"q{i}: options (number or code options) differ from {os.path.basename(he_path)}")
+        he_code = [b for b in h.get("explanation", []) if b.get("type") == "code"]
+        ar_code = [b for b in a.get("explanation", []) if b.get("type") == "code"]
+        if he_code != ar_code:
+            err(f"q{i}: explanation code blocks differ from {os.path.basename(he_path)}")
+
+
 def validate(path):
     errors, warnings = [], []
     err, warn = errors.append, warnings.append
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
-    qs = data.get("questionsHe") if isinstance(data, dict) else None
+    lang = "ar" if isinstance(data, dict) and "questionsAr" in data else "he"
+    qs = data.get("questions" + lang.capitalize()) if isinstance(data, dict) else None
     if not isinstance(qs, list):
-        return ["no questionsHe array"], []
+        return ["no questionsHe / questionsAr array"], []
     if len(qs) != 10:
         err(f"{len(qs)} questions, not 10")
+    rtl = ARB if lang == "ar" else HEB
+    if lang == "ar":
+        pair_checks(path, qs, err)
 
     for i, q in enumerate(qs, 1):
         Q = f"q{i}"
+        if lang == "ar":
+            left = sorted({m for s in strings(q) for m in HEB.findall(s)})
+            if left:
+                err(f"{Q}: Hebrew letters left in the Arabic question ({''.join(left)})")
         t = q.get("type", "multichoice")
         if t not in ("multichoice", "gapselect", "cloze"):
             err(f"{Q}: bad type {t!r}")
@@ -171,14 +219,16 @@ def validate(path):
                     err(f"{Q}: explanation code line without a Latin letter: {ln!r}")
             else:
                 w = len(b["text"].split())
-                if not 12 <= w <= 30:
+                if lang == "ar":
+                    pass                        # the word range is for the Hebrew text
+                elif not 12 <= w <= 30:
                     err(f"{Q}: explanation of {w} words (15-25)")
                 elif not 15 <= w <= 25:
                     warn(f"{Q}: explanation of {w} words (15-25)")
-                hebrew_field_checks(b["text"], "explanation", err, Q)
+                hebrew_field_checks(b["text"], "explanation", err, Q, rtl)
 
         for fld in ("topic", "text", "text2"):
-            hebrew_field_checks(q.get(fld), fld, err, Q)
+            hebrew_field_checks(q.get(fld), fld, err, Q, rtl)
 
         if t == "multichoice":
             if q.get("answer") != 0:
@@ -193,8 +243,8 @@ def validate(path):
                 if isinstance(o, str):
                     if "\n" in o:
                         err(f"{Q}: multi-line string option (use a code option)")
-                    if HEB.search(o):
-                        hebrew_field_checks(o, "option", err, Q)
+                    if rtl.search(o):            # a text option ("אין פלט", "لا توجد مخرجات")
+                        hebrew_field_checks(o, "option", err, Q, rtl)
                     elif not (re.match(r"^[A-Za-z]", o) or re.fullmatch(r"-?\d+(\.\d+)?", o)):
                         err(f"{Q}: code option must be an object: {o!r}")
                 else:
