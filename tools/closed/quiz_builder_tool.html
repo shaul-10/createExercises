@@ -527,7 +527,7 @@
     h = h.replace(/LEVEL_COLOR_LIGHT/g, c.light);
     h = h.replace(/LEVEL_COLOR_DARK/g, c.dark);
     h = h.replace(/LEVEL_COLOR_BORDER/g, c.border);
-    // JSON.stringify(x, null, 2); "</" -> "<\/" so that "</script>" in a question cannot end
+    // JSON.stringify(x, null, 2); "</" -> "<\/" so that a script-closing tag in a question cannot end
     // the script. Replacements by function: "$&", "$'" in the JSON are not special.
     const js = x => JSON.stringify(x, null, 2).replace(/<\//g, '<\\/');
     const heJS = S.he ? js(S.he) : '[]';
