@@ -29,7 +29,9 @@ STRINGS = {
         "to_top": "↑ חזרה לתוכן העניינים",
         "story": "סיפור",
         "download": "הורידו את הקבצים {files} לסביבת העבודה, השלימו את המחלקה {cls} והריצו את {user}.",
-        "continuation": "זו מחלקת המשך: המחלקה {cls} כוללת את הפתרון של הפרק הקודם. הקובץ החדש מחליף את הקובץ הקודם.",
+        "first_stage": "זו המחלקה הראשונה בסיפור המשך: בפרקים הבאים נוסיף לה עוד שיטות.",
+        "continuation": "זו מחלקת המשך: הקובץ {cls_file} כבר כולל את הפתרון מהפרק הקודם, ואליו מוסיפים את "
+                        "השיטות החדשות. הקבצים של הפרק הזה מחליפים את הקבצים {cls_file} ו-{user_file} מהפרק הקודם.",
     },
 }
 LEVEL_COLORS = {1: "#27ae60", 2: "#e67e22", 3: "#c0392b"}
@@ -87,7 +89,10 @@ def card(q, n, lang, file_index):
     story = f'<span class="story-tag">{S["story"]}: {html.escape(q["story"])}</span>' if q.get("story") else ""
     body = [q["text"].strip()]
     if q.get("continuation"):
-        body.append(f'<p class="story-note">{S["continuation"].format(cls=html.escape(q["cls"]))}</p>')
+        body.insert(0, '<p class="story-note">' + S["continuation"].format(
+            cls_file=f'<code dir="ltr">{q["cls"]}.java</code>', user_file=f'<code dir="ltr">{q["user"]}.java</code>') + "</p>")
+    elif q.get("first_stage"):
+        body.insert(0, f'<p class="story-note">{S["first_stage"]}</p>')
     if q["iface"]:
         body += [f'<p><strong>{S["interface"]}</strong></p>', pre("\n".join(q["iface"]))]
     if q["examples"]:

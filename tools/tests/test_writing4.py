@@ -111,5 +111,55 @@ broken("chapter-forbidden word", lambda d: edit(src(d, "Seat"), "    public Stri
                                                 "    public int getRow() {\n        return _row;\n    }\n\n"
                                                 "    public String toString() {"), r"beyond the chapter")
 
+expect("4.1 page: the first-stage sentence of a story", "זו המחלקה הראשונה בסיפור המשך" in html)
+
+
+# 3. a continuation question (4.2 sample: prev/Seat.java + new methods)
+SAMPLE42 = ROOT / "tools/tests/writing4_sample_4.2"
+
+
+def copy42():
+    d = Path(tempfile.mkdtemp()) / "4.2"
+    shutil.copytree(SAMPLE42, d)
+    return d
+
+
+d = copy42()
+code, out = run(d)
+expect("4.2 continuation builds", code == 0 and "(continuation of prev)" in out, out)
+prev = (d / "writing/prev/Seat.java").read_text("utf-8")
+skel = (d / "writing/build/skeletons/Seat.java").read_text("utf-8") if code == 0 else ""
+prev_lines = prev.rstrip().split("\n")[:-1]          # without the closing brace
+it = iter(skel.split("\n"))
+expect("4.2 skeleton: prev kept line by line, in order", all(any(l == x for x in it) for l in prev_lines), skel)
+expect("4.2 skeleton: new methods with empty bodies",
+       "public int getRow() {\n        // TODO" in skel and "_row = row;\n        }" not in skel.split("setRow")[-1], skel)
+story = (d / "stories/Seat.java").read_text("utf-8") if code == 0 else ""
+expect("4.2 story handed over in the layout of the skeleton",
+       story.split("public int getRow")[0] == skel.split("public int getRow")[0], story)
+page42 = next((d / "writing/build").glob("*_heb.html"), None)
+expect("4.2 page: the continuation sentence", page42 is not None and "זו מחלקת המשך" in page42.read_text("utf-8"))
+
+
+def broken42(name, change, must_say):
+    d = copy42()
+    change(d)
+    code, out = run(d)
+    expect(f"broken 4.2: {name}", code != 0 and re.search(must_say, out) is not None, out)
+
+
+src42 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
+broken42("the solution changes the given part",
+         lambda d: edit(src42(d), 'return "row " + _row', 'return "Row " + _row'), r"differs from prev")
+broken42("prev missing", lambda d: (d / "writing/prev/Seat.java").unlink(), r"needs prev/Seat.java")
+broken42("no check of a new method",
+         lambda d: edit(d / "writing/exercises.py", '("s1.getRow()", "5"),', '("s1.toString()", \'"row 5 seat 12"\'),')
+         or edit(d / "writing/exercises.py", '("s1.getRow()", "7"),\n               "s1.setRow(40)",\n               ("s1.getRow()", "7"),',
+                 '"s1.setRow(40)",'),
+         r"no check uses a new method")
+broken42("forbidden_re", lambda d: edit(src42(d), "    public int getRow() {",
+                                        "    public boolean before(Seat s) {\n        return true;\n    }\n\n"
+                                        "    public int getRow() {"), r"forbidden_re")
+
 print(f"\n{'ALL WRITING4 CHECKS PASSED' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)

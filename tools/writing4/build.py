@@ -7,6 +7,7 @@ the Hebrew page, the reference solutions and the story files. No browser, no API
 The folder holds:
     exercises.py              CHAPTER and EX (format below)
     src/<Class>/<Class>.java  the full solution of every exercise (one folder per exercise)
+    prev/<Story>.java         a story class handed over by the previous chapter (from 4.2)
 Written:
     build/skeletons/          the files the student gets: <Class>.java and <Class>User.java
     build/solutions/          the solution and the same run file
@@ -15,10 +16,14 @@ Written:
     ../stories/<Story>.java   the verified solution of every story class, for the next chapter
 
 CHAPTER = dict(keyword="classObject", chapter="4.1", topic_he="...", topic_en="...",
-               forbidden=["get", ...])        # strings not allowed in a solution (chapter limits)
+               forbidden=["equals", ...],    # words not allowed in a solution (chapter limits)
+               forbidden_re=[r"\bget[A-Z]"])  # patterns (regular expressions) not allowed
 EX = [dict(
     cls="Seat",               # the class the student writes; the run file is SeatUser
-    story="Seat",             # the story (continuation chain) or None
+    story="Seat",             # the story (continuation chain) or None. In 4.1 and 4.7 the story
+                              # starts; in any other chapter it continues prev/<Story>.java:
+                              # the file stays exactly as it is and the new methods are added
+                              # with an empty body (level 3: not declared)
     level=1,                  # 1 basic: fields and declarations given · 2 intermediate:
                               # declarations given · 3 advanced: only 'public class Seat {}'
     title_he="...", title_en="...",
@@ -60,6 +65,7 @@ import tester  # noqa: E402
 
 FORBIDDEN_NAMES = {"Time", "Movie", "Backpack", "Event", "Flight", "User", "Tester", "EventUser",
                    "FlightUser", "TimeTester", "Plan", "Client", "Customer", "Account"}
+FIRST_STAGE_CHAPTERS = {"4.1", "4.7"}   # a story starts here (4.7: the composite class)
 REQUIRED_CHAPTER = ("keyword", "chapter", "topic_he", "topic_en")
 REQUIRED_EX = ("cls", "level", "title_he", "title_en", "text_he", "jd", "steps")
 HEB = re.compile("[\u0590-\u05ff]")
@@ -110,8 +116,15 @@ def run_java(files, main_cls):
         return True, (r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")).rstrip("\n")
 
 
-def check_run(out, steps, want_pass):
-    """Compare a run with the steps. want_pass: True (solution) / None (skeleton)."""
+def touches(expr, names, cls):
+    """Does a step use one of the new methods (or a new constructor)?"""
+    return any(re.search(rf"\.{n}\s*\(" if n != cls else rf"\bnew\s+{n}\s*\(", expr) for n in names)
+
+
+def check_run(out, steps, want_pass, new_names=None, cls=None):
+    """Compare a run with the steps. want_pass: True (solution) / None (skeleton).
+    new_names (a continuation): only a check of a new method must fail in the skeleton;
+    the given part of the class already works."""
     errs = []
     lines = out.split("\n") if out else []
     if len(lines) != len(steps):
@@ -130,7 +143,8 @@ def check_run(out, steps, want_pass):
         if want_pass and not passed:
             errs.append(f"the solution fails: {line}")
         if want_pass is None and passed and step[1] not in javaparse.DEFAULT_LITERALS:
-            errs.append(f"the skeleton passes a check that should fail: {line}")
+            if new_names is None or touches(step[0], new_names, cls):
+                errs.append(f"the skeleton passes a check that should fail: {line}")
     return errs
 
 
@@ -232,6 +246,13 @@ def build(folder):
             errors.append(f"{tag}: given classes ({', '.join(extra)}) are not supported yet (stage 4.7)")
             continue
         sol = open(sol_path, encoding="utf-8").read()
+        story = e.get("story")
+        prev_path = os.path.join(folder, "prev", f"{story}.java") if story else None
+        continuation = bool(story) and ch["chapter"] not in FIRST_STAGE_CHAPTERS
+        if continuation and not os.path.isfile(prev_path):
+            errors.append(f"{tag}: a continuation question needs {os.path.relpath(prev_path, folder)} "
+                          f"(git show <branch of the previous chapter>:units/unit4/<N.X>/stories/{story}.java)")
+            continue
         steps = e["steps"]
         examples = e.get("examples", [])
         if any(not isinstance(x, int) or not 0 <= x < len(steps) for x in examples):
@@ -242,8 +263,23 @@ def build(folder):
         for s in steps:
             if "._" in (s[0] if tester.is_check(s) else s):
                 errors.append(f"{tag}: a step uses a field ({tester.label(s)}): only the public interface")
+        new_names = None
         try:
-            skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False))
+            if continuation:
+                prev = open(prev_path, encoding="utf-8").read()
+                skel, new_names, perr = javaparse.continuation(prev, sol, e["level"], e.get("constants", True),
+                                                               e.get("helpers", False))
+                errors += [f"{tag}: {x}" for x in perr]
+                if perr:
+                    continue
+                # the solution in the layout of the skeleton: this is what is run and handed over
+                sol = javaparse.continuation(prev, sol, 1, fill=True)[0]
+                if not new_names:
+                    errors.append(f"{tag}: the solution adds no public method to prev")
+                elif not any(tester.is_check(st) and touches(st[0], new_names, cls) for st in steps):
+                    errors.append(f"{tag}: no check uses a new method ({', '.join(sorted(new_names))})")
+            else:
+                skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False))
             iface = javaparse.interface(sol)
             stub = javaparse.interface_stub(sol)
         except javaparse.JavaError as x:
@@ -258,6 +294,10 @@ def build(folder):
         for word in ch.get("forbidden", []):
             if re.search(rf"\b{re.escape(word)}\b", code_only(sol)):
                 errors.append(f"{tag}: '{word}' is beyond the chapter (CHAPTER forbidden)")
+        for pat in ch.get("forbidden_re", []):
+            m = re.search(pat, code_only(sol))
+            if m:
+                errors.append(f"{tag}: '{m.group()}' is beyond the chapter (CHAPTER forbidden_re {pat!r})")
         errors += text_checks(f"{tag} text_he", e["text_he"])
 
         # Java runs
@@ -272,15 +312,16 @@ def build(folder):
             if not ok:
                 errors.append(f"{tag}: the skeleton does not compile with the run file:\n{out}")
             else:
-                errors += [f"{tag}: {x}" for x in check_run(out, steps, None)]
+                errors += [f"{tag}: {x}" for x in check_run(out, steps, None, new_names, cls)]
         else:
             ok, out = run_java({cls + ".java": stub, user + ".java": user_src}, user)
             if not ok:
                 errors.append(f"{tag}: the run file does not compile against the interface:\n{out}")
-        report.append(f"{tag}: level {e['level']}, {tester.n_checks(steps)} checks, solution V PASS, "
+        kind = " (continuation of prev)" if continuation else " (story, first stage)" if story else ""
+        report.append(f"{tag}{kind}: level {e['level']}, {tester.n_checks(steps)} checks, solution V PASS, "
                       + ("skeleton X FAIL" if e["level"] < 3 else "run file compiles against the interface"))
         built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src,
-                          iface=iface, out=sol_out))
+                          iface=iface, out=sol_out, continuation=continuation))
     if errors:
         raise BuildError("\n".join(errors))
 
@@ -304,7 +345,7 @@ def build(folder):
             text=e["text_he"], iface=b["iface"] if e.get("interface", True) else [],
             examples=[tester.label(e["steps"][i]) for i in e.get("examples", [])],
             files=[(b["cls"] + ".java", b["skel"]), (b["user"] + ".java", b["user_src"])],
-            continuation=False))
+            continuation=b["continuation"], first_stage=bool(e.get("story")) and not b["continuation"]))
     base = f"{ch['keyword']}_{ch['chapter']}_codeQ"
     html_path = os.path.join(out_dir, base + "_heb.html")
     with open(html_path, "w", encoding="utf-8") as f:

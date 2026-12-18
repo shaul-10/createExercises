@@ -240,3 +240,84 @@ def interface(src):
         elif m.kind == "method" and m.public:
             out.append(m.signature())
     return out
+
+
+# ── continuation: the class handed over by the previous chapter, plus new members ──
+
+def _key(m):
+    """Identity of a member across chapters: a method by its declaration, a field by name."""
+    return ("m", m.signature()) if m.is_block else ("f", m.name)
+
+
+def _norm(text):
+    return "\n".join(line.rstrip() for line in text.strip("\n").split("\n"))
+
+
+def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=False):
+    """
+    The skeleton of a continuation question: the previous chapter's file exactly as it is,
+    with the solution's new members added (methods with an empty body; at level 3 the new
+    methods are not declared). Returns (skeleton, new_names, errors):
+    fill=True: every new member with its code (the full solution in the layout of the
+    skeleton: this is the file handed over to the next chapter).
+    new_names = names of the new public methods / constructors (to check that the tests
+    exercise them); errors = members of prev that the solution changed or dropped.
+    """
+    cls, p_header, p_ms, p_tail, p_footer = members(prev_src)
+    cls2, s_header, s_ms, s_tail, s_footer = members(sol_src)
+    errors = []
+    if cls != cls2:
+        return None, set(), [f"prev is class {cls}, the solution is class {cls2}"]
+    if _norm(p_header) != _norm(s_header):
+        errors.append("the class header differs from prev")
+    s_by_key = {_key(m): m for m in s_ms}
+    for m in p_ms:
+        s = s_by_key.get(_key(m))
+        if s is None:
+            errors.append(f"'{m.signature()}' of prev is missing in the solution")
+        elif _norm(s.comment) != _norm(m.comment) or _norm(s.code) != _norm(m.code):
+            errors.append(f"'{m.signature()}' differs from prev (the given part must stay as it is)")
+    p_keys = {_key(m) for m in p_ms}
+    new = [m for m in s_ms if _key(m) not in p_keys]
+    new_fields, new_methods, names = [], [], set()
+    for m in new:
+        if fill:
+            (new_fields if not m.is_block else new_methods).append(
+                m if not m.is_block else ("", m.code, m.comment))
+            if m.is_block and (m.public or m.is_constructor(cls)):
+                names.add(m.name)
+        elif m.kind == "constant":
+            if constants:
+                new_fields.append(m)
+        elif m.kind == "field":
+            if level == 1:
+                new_fields.append(m)
+        elif m.public or m.is_constructor(cls):
+            names.add(m.name)
+            if level < 3:
+                new_methods.append(("", empty_body(m, cls), m.comment))
+        elif helpers and level < 3:
+            new_methods.append(("", m.code, m.comment))                    # a private helper, given
+
+    def text(comment, code):
+        return "\n" + ((comment.strip("\n") + "\n") if comment.strip() else "") + code.strip("\n") + "\n"
+
+    out = prev_src
+    if new_fields:
+        last = [m for m in p_ms if not m.is_block]
+        if last:
+            at = out.index(last[-1].code) + len(last[-1].code)
+            at = out.index("\n", at) + 1 if "\n" in out[at:] else len(out)
+            block = "".join(("\n" if m.blank_before else "") + text(m.comment, m.code)[1:] for m in new_fields)
+        else:
+            at = len(p_header)
+            block = "".join(text(m.comment, m.code) for m in new_fields)
+            block = block[1:] if out[at:at + 1] == "\n" else block
+        out = out[:at] + block + out[at:]
+    if new_methods:
+        end = out.rstrip().rfind("}")
+        body = out[:end].rstrip("\n") + "\n"
+        for _, code, comment in new_methods:
+            body += text(comment, code)
+        out = body + out[end:]
+    return out, names, errors

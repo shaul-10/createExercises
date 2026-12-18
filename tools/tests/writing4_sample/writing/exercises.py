@@ -4,7 +4,8 @@ CHAPTER = dict(
     chapter="4.1",
     topic_he="מחלקות ואובייקטים",
     topic_en="Classes and Objects",
-    forbidden=["getRow", "setRow"],
+    forbidden=["equals"],
+    forbidden_re=[r"\bget[A-Z]", r"\bset[A-Z]"],   # no getters or setters yet
 )
 
 EX = [
