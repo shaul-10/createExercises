@@ -28,3 +28,7 @@ outputs.json
 
 # Translation review files (not used: the Arabic JSON is the source for the HTML)
 *_review.xlsx
+
+# Writing-tool output (unit 4 on): page, skeletons, runners, solutions.md - all rebuilt from
+# writing/exercises.py and writing/src/ (plan approved by the user, 18.12.2026)
+units/**/writing/build/
