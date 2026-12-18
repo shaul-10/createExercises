@@ -7,7 +7,8 @@
 | תיקייה | מה יש בה |
 |---|---|
 | `closed/` | שאלות סגורות: תצוגה מקדימה, בונה חידונים, תבנית החידון, `validate.py` |
-| `writing/` | שאלות כתיבה: הרצה, בנייה, אימות, רינדור, פתרונות |
+| `writing/` | שאלות כתיבה עד יחידה 3 (XML של Moodle): הרצה, בנייה, אימות, רינדור, פתרונות |
+| `writing4/` | שאלות כתיבה מיחידה 4: דף HTML ישירות, כמה קבצים בכל תרגיל |
 | `translate/` | תרגום מעברית לערבית ובדיקת התרגום |
 | `html/` | XML של Moodle → דף HTML לתרגול |
 | `tests/` | בדיקות רגרסיה של כל הכלים |
@@ -23,7 +24,7 @@
     ב-`sandbox.excludedCommands` ב-`.claude/settings.json`, **בדיוק בצורה הזו**:
     ```
     /home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/writing/render.py <chapter>
-    /home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/tests/test_html.py [--root <checkout>] [--quiz <folder>]
+    /home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/tests/test_html.py [--root <checkout>] [--quiz <folder>] [--writing <folder>]
     ```
   - ההחרגה תופסת רק קריאה שמתחילה בטקסט הזה. קריאה בשרשור (`cd ... &&`, `;`) או בנתיב אחר
     תרוץ בתוך ארגז החול ותיכשל.
@@ -107,7 +108,7 @@ python3 tools/closed/build_quiz.py units/unit4
 
 ---
 
-## writing/ — שאלות כתיבה (XML של Moodle + קובצי Java)
+## writing/ — שאלות כתיבה עד יחידה 3 (XML של Moodle + קובצי Java)
 
 כל כלי מקבל ארגומנט אחד: **תיקיית הפרק**, ובה הקובץ `exercises.py`. כל התוצרים נכתבים לתיקייה הזו.
 
@@ -115,19 +116,19 @@ python3 tools/closed/build_quiz.py units/unit4
 unset JAVA_TOOL_OPTIONS
 ```
 ```bash
-python3 tools/writing/run_all.py units/unit4/4.1
+python3 tools/writing/run_all.py units/unit3/3.3
 ```
 ```bash
-python3 tools/writing/build.py units/unit4/4.1
+python3 tools/writing/build.py units/unit3/3.3
 ```
 ```bash
-python3 tools/writing/verify.py units/unit4/4.1
+python3 tools/writing/verify.py units/unit3/3.3
 ```
 ```bash
-python3 tools/writing/solutions_md.py units/unit4/4.1
+python3 tools/writing/solutions_md.py units/unit3/3.3
 ```
 ```bash
-/home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/writing/render.py /home/shaul/createExercises/units/unit4/4.1
+/home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/writing/render.py /home/shaul/createExercises/units/unit3/3.3
 ```
 
 | כלי | מה עושה | פלט בתיקיית הפרק |
@@ -163,6 +164,71 @@ python3 tools/writing/solutions_md.py units/unit4/4.1
 
 ---
 
+## writing4/ — שאלות כתיבה מיחידה 4 (דף HTML, כמה קבצים)
+
+הדרישה: `units/unit4/writing_tools_request.md`. **שלב ראשון: מה שפרק 4.1 צריך.**
+
+```bash
+unset JAVA_TOOL_OPTIONS
+```
+```bash
+python3 tools/writing4/build.py units/unit4/4.1/writing
+```
+```bash
+python3 tools/writing4/names.py units/unit4
+```
+
+**התיקיות בכל פרק:**
+
+| נתיב | מה |
+|---|---|
+| `writing/exercises.py` | ההגדרות: `CHAPTER` ו-`EX`. הפורמט המלא מתועד בראש `build.py` |
+| `writing/src/<Class>/<Class>.java` | הפתרון המלא של כל תרגיל, תיקייה לכל תרגיל |
+| `writing/prev/<Story>.java` | הקובץ שהתקבל מהפרק הקודם (`git show`). ייתמך מ-4.2 |
+| `writing/build/` | השלדים, קובצי ההרצה, הדף וקובץ הפתרונות. מוחרג מגיט |
+| `stories/<Story>.java` | הפתרון המאומת של כל סיפור, שהפרק מוסר לפרק הבא |
+
+**`build.py`** עושה הכול בפקודה אחת. אם יש שגיאה, הוא מדפיס את כל השגיאות ולא כותב כלום.
+- **השלד נגזר מהפתרון לפי הרמה:**
+  - 1: התכונות וההצהרות נתונות, והגופים ריקים.
+  - 2: ההצהרות נתונות, בלי התכונות.
+  - 3: רק `public class X {}`.
+  - `constants` ו-`helpers` קובעים אם הקבועים ושיטות העזר הפרטיות נתונים.
+  - גוף ריק: `// TODO` ו-`return` של ברירת מחדל.
+- **קובץ ההרצה `<Class>User.java`** נוצר מ-`steps`:
+  - בראשו התיאור באנגלית (`jd`), הממשק והדוגמאות.
+  - שורת יצירה מודפסת כפי שהיא, ובדיקה מודפסת כ-`expr ==> expected    Actual: ...    V PASS`.
+  - מחרוזת נבדקת ב-`equals`, ערך אחר ב-`==`, ו-`"approx"` ב-`Math.abs(...) < 0.001`.
+- **אימות ב-Java 17:**
+  - הפתרון עובר כל בדיקה.
+  - השלד מתקמפל ונכשל בכל בדיקה שהערך הצפוי בה שונה מברירת המחדל.
+  - ברמה 3, קובץ ההרצה מתקמפל מול הממשק בלבד.
+- **בדיקות תוכן:**
+  - בלי עברית ב-Java. `main(String [] args)`. סוגריים מסולסלים אחרי `if`/`else`.
+  - `public`/`private` על כל רכיב. תכונה `private` עם `_`, קבוע `public static final` באותיות גדולות, פרמטר בלי `_`.
+  - אסורים: לולאות, מערכים, `null`, `Random`, `Math.round`, ירושה, חריגות, ו-`forbidden` של הפרק.
+  - הבדיקות משתמשות רק בממשק הציבורי.
+  - שם המחלקה לא ברשימה האסורה.
+  - בטקסט השאלה: בלי סימני כיוון, אותיות לטיניות רק בתוך `<code>`/`<pre>`, ובלי "-5".
+- **הדף:** `build/<keyword>_<N.X>_codeQ_heb.html`, במבנה של דף 3.3.
+  - השאלות מסודרות לפי רמה, ולשאלה של סיפור יש תווית.
+  - לכל קובץ יש קישור הורדה (מוטמע בדף) ושלד מוסתר.
+  - צביעת תחביר נכונה גם במחרוזת עם `\"`.
+- **פתרונות עזר:** `build/<keyword>_<N.X>_codeQ_solutions.md`, עם הפלט האמיתי. **לא עולה לפרסום.**
+
+**`names.py`:** שמות המחלקות ייחודיים בכל היחידה, חוץ ממחלקות הסיפורים. מריצים אחרי מיזוג פרקים.
+
+**עוד לא נתמך** (לפי סדר הפרקים):
+- 4.2: שאלת המשך מ-`prev/`.
+- 4.6: javadoc.
+- 4.7: מחלקה נתונה ומסגרת API.
+- 4.8: גרסאות עם באג ו-aliasing.
+- 4.12: תוכנית בדיקות של התלמיד.
+- התרגום והדף הערבי.
+- צורה ב.
+
+---
+
 ## translate/ — תרגום לערבית
 
 שני סקריפטי התרגום בנויים על הבסיס המשותף `core.py` ועל מילון המונחים `glossary.csv`, שנמצאים
@@ -179,13 +245,13 @@ python3 tools/writing/solutions_md.py units/unit4/4.1
 ### שאלות כתיבה (XML)
 
 ```bash
-venv/bin/python tools/translate/translate_xml.py --input units/unit4/4.1/<name>_heb.xml --dry-run
+venv/bin/python tools/translate/translate_xml.py --input units/unit3/3.3/<name>_heb.xml --dry-run
 ```
 ```bash
-venv/bin/python tools/translate/translate_xml.py --input units/unit4/4.1/<name>_heb.xml
+venv/bin/python tools/translate/translate_xml.py --input units/unit3/3.3/<name>_heb.xml
 ```
 ```bash
-python3 tools/translate/verify_translate_xml_results.py units/unit4/4.1/<name>_heb.xml units/unit4/4.1/<name>_ar.xml
+python3 tools/translate/verify_translate_xml_results.py units/unit3/3.3/<name>_heb.xml units/unit3/3.3/<name>_ar.xml
 ```
 
 - `translate_xml.py` מתרגם רק טקסט עברי ב-CDATA. תגי HTML, בלוקי `<pre>`, שורות עם `->` וקובצי
@@ -205,7 +271,7 @@ venv/bin/python tools/translate/translate_questions.py units/unit4/4.1/classObje
 venv/bin/python tools/translate/translate_questions.py units/unit4/4.1/classObject_4.1_01.json
 ```
 ```bash
-venv/bin/python tools/translate/translate_all.py units/unit4/4.1
+venv/bin/python tools/translate/translate_all.py units/unit4 -r
 ```
 
 - `translate_questions.py` שולח קריאה אחת לכל שאלה. הפלט הוא `<name>_ar.json` וקובץ Excel לבדיקה.
@@ -249,7 +315,8 @@ venv/bin/python tools/tests/test_translate.py
 | `test_writing.sh` | בונה מחדש את פרק 3.3 מ-`tests/writing_3_3/` ומשווה ל-XML ששמור ב-`units/unit3/3.3/examples`, בייט אחר בייט |
 | `test_translate.py` | בודקת את הפונקציות ש-core מספק, את המונחים שנשלחים לכל שאלה ב-`units/`, ואת הבקשות ל-API מול `translate_golden.json`. במקום ה-API היא משתמשת בלקוח מדומה (`fake_openai.py`). `--update` מעדכן את קובץ ההשוואה, אחרי שבודקים שהשינוי רצוי |
 | `test_validate.py` | מקרי בדיקה של כלל סימני הכיוון ב-`validate.py` (RLM, LRM, `@`, `_`, סוגריים). רצה בלי דפדפן: `python3 tools/tests/test_validate.py` |
-| `test_html.py` | פותחת כל כלי HTML ב-Chromium, טוענת אליו את הדוגמאות, ובודקת שהתוצר נוצר ושאין שגיאת JavaScript. היא בודקת גם את המסגרות (`fixtures/frames_he.json`, `frames_ar.json`), ובונה עם `build_quiz.py` דף מהמסגרות ובודקת אותו בשתי השפות. היא גם משווה את הדף של `build_quiz.py` לדף שהבונה יוצר. כשאין גישה ל-CDN, הכלי מסומן SKIP. `--root <checkout>` בודק את הכלים של עותק אחר. `--quiz <folder>` בודק כל דף חידון בנוי בתיקייה: שאין שגיאת JavaScript, שהשאלות בדף זהות לקובצי ה-JSON, שכל שאלה מוצגת בעברית ובערבית, ושיש מסגרות |
+| `test_writing4.py` | בונה את פרק הדוגמה `tests/writing4_sample` (שלוש רמות, סיפור) ובודק את התוצרים. בנוסף, עשרה מקרים שבורים חייבים להיכשל בלי לכתוב כלום: פתרון שגוי, שלד שעובר, לולאה, תכונה בלי `_`, עברית ב-Java, אותיות לטיניות מחוץ ל-`<code>`, שם אסור, בדיקה שקוראת תכונה, דוגמה מחוץ לטווח, מילה אסורה. `python3 tools/tests/test_writing4.py` |
+| `test_html.py` | פותחת כל כלי HTML ב-Chromium, טוענת אליו את הדוגמאות, ובודקת שהתוצר נוצר ושאין שגיאת JavaScript. היא בודקת גם את המסגרות (`fixtures/frames_he.json`, `frames_ar.json`), ובונה עם `build_quiz.py` דף מהמסגרות ובודקת אותו בשתי השפות. היא גם משווה את הדף של `build_quiz.py` לדף שהבונה יוצר. כשאין גישה ל-CDN, הכלי מסומן SKIP. `--root <checkout>` בודק את הכלים של עותק אחר. בונה גם את דף הכתיבה של `writing4_sample` ובודקת שכל קישור מוריד קובץ זהה לשלד. `--writing <folder>` עושה את זה לכל דף כתיבה בנוי. `--quiz <folder>` בודק כל דף חידון בנוי בתיקייה: שאין שגיאת JavaScript, שהשאלות בדף זהות לקובצי ה-JSON, שכל שאלה מוצגת בעברית ובערבית, ושיש מסגרות |
 
 ---
 

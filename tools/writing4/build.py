@@ -1,0 +1,352 @@
+"""
+build.py — the writing exercises of a unit 4 chapter: skeletons, run files, Java checks,
+the Hebrew page, the reference solutions and the story files. No browser, no API.
+
+    python3 tools/writing4/build.py units/unit4/4.1/writing
+
+The folder holds:
+    exercises.py              CHAPTER and EX (format below)
+    src/<Class>/<Class>.java  the full solution of every exercise (one folder per exercise)
+Written:
+    build/skeletons/          the files the student gets: <Class>.java and <Class>User.java
+    build/solutions/          the solution and the same run file
+    build/<keyword>_<N.X>_codeQ_heb.html      the page (not kept in git)
+    build/<keyword>_<N.X>_codeQ_solutions.md  reference solutions with the real output
+    ../stories/<Story>.java   the verified solution of every story class, for the next chapter
+
+CHAPTER = dict(keyword="classObject", chapter="4.1", topic_he="...", topic_en="...",
+               forbidden=["get", ...])        # strings not allowed in a solution (chapter limits)
+EX = [dict(
+    cls="Seat",               # the class the student writes; the run file is SeatUser
+    story="Seat",             # the story (continuation chain) or None
+    level=1,                  # 1 basic: fields and declarations given · 2 intermediate:
+                              # declarations given · 3 advanced: only 'public class Seat {}'
+    title_he="...", title_en="...",
+    text_he="<p>...</p>",     # the question (HTML); code inside a sentence in <code dir="ltr">
+    jd="...",                 # the task in English, for the comment at the top of the run file
+    steps=[...],              # see tester.py: statements and (expression, expected) checks
+    examples=[0, 1],          # steps shown in the question and in the run file comment
+    constants=True,           # constants given in the skeleton (levels 1-2)
+    helpers=False,            # private helper methods given in the skeleton (levels 1-2)
+    interface=True,           # show the interface in the question
+)]
+
+Checks (the build stops with a list of errors, nothing is written):
+- Java 17 runs: the solution passes every check (V PASS); the skeleton compiles and fails
+  every check whose expected value is not the default; at level 3 the run file compiles
+  against the interface only.
+- content: no Hebrew in Java; main(String [] args); braces after if/else; public or
+  private on every member; fields private with _; constants public static final in
+  capitals; parameters without _; no loops, arrays, null, Random, Math.round, extends,
+  exceptions, static fields that are not constants; the chapter's forbidden strings;
+  checks use only the public interface.
+- names: not a forbidden name (unit4_shared.md 4.1), unique in the chapter.
+- question text: no invisible direction marks, Latin only inside <code>/<pre>, no "-5".
+Exit code 0 when everything passes.
+"""
+import importlib.util
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import javaparse  # noqa: E402
+import page  # noqa: E402
+import tester  # noqa: E402
+
+FORBIDDEN_NAMES = {"Time", "Movie", "Backpack", "Event", "Flight", "User", "Tester", "EventUser",
+                   "FlightUser", "TimeTester", "Plan", "Client", "Customer", "Account"}
+REQUIRED_CHAPTER = ("keyword", "chapter", "topic_he", "topic_en")
+REQUIRED_EX = ("cls", "level", "title_he", "title_en", "text_he", "jd", "steps")
+HEB = re.compile("[\u0590-\u05ff]")
+INVISIBLE = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+JAVA_ENV = {k: v for k, v in os.environ.items() if k != "JAVA_TOOL_OPTIONS"}
+
+
+class BuildError(Exception):
+    pass
+
+
+# ── loading ──
+
+def load(folder):
+    path = os.path.join(folder, "exercises.py")
+    if not os.path.isfile(path):
+        raise BuildError(f"not found: {path}")
+    spec = importlib.util.spec_from_file_location("exercises", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    ch, ex = getattr(mod, "CHAPTER", None), getattr(mod, "EX", None)
+    if not isinstance(ch, dict) or not isinstance(ex, list):
+        raise BuildError("exercises.py must define CHAPTER (dict) and EX (list)")
+    errs = [f"CHAPTER: missing {k}" for k in REQUIRED_CHAPTER if k not in ch]
+    for i, e in enumerate(ex, 1):
+        errs += [f"EX {i}: missing {k}" for k in REQUIRED_EX if k not in e]
+        if e.get("level") not in (1, 2, 3):
+            errs.append(f"EX {i}: level must be 1, 2 or 3")
+    if errs:
+        raise BuildError("\n".join(errs))
+    return ch, ex
+
+
+# ── Java ──
+
+def run_java(files, main_cls):
+    """files: {name: content}. Returns (compiled, output or compiler errors)."""
+    with tempfile.TemporaryDirectory() as d:
+        for name, content in files.items():
+            with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+                f.write(content)
+        c = subprocess.run(["javac", "-encoding", "UTF-8"] + sorted(files), cwd=d,
+                           capture_output=True, text=True, env=JAVA_ENV)
+        if c.returncode:
+            return False, c.stderr.strip()
+        r = subprocess.run(["java", "-cp", d, main_cls], cwd=d, capture_output=True, text=True,
+                           env=JAVA_ENV, timeout=30)
+        return True, (r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")).rstrip("\n")
+
+
+def check_run(out, steps, want_pass):
+    """Compare a run with the steps. want_pass: True (solution) / None (skeleton)."""
+    errs = []
+    lines = out.split("\n") if out else []
+    if len(lines) != len(steps):
+        return [f"{len(lines)} output lines, {len(steps)} steps expected:\n{out}"]
+    for line, step in zip(lines, steps):
+        lab = tester.label(step)
+        if not tester.is_check(step):
+            if line != lab:
+                errs.append(f"printed {line!r}, expected {lab!r}")
+            continue
+        if not line.startswith(lab + "    Actual: "):
+            errs.append(f"line {line!r} does not start with {lab!r}")
+        passed = line.endswith("    V PASS")
+        if not passed and not line.endswith("    X FAIL"):
+            errs.append(f"no PASS/FAIL at the end of {line!r}")
+        if want_pass and not passed:
+            errs.append(f"the solution fails: {line}")
+        if want_pass is None and passed and step[1] not in javaparse.DEFAULT_LITERALS:
+            errs.append(f"the skeleton passes a check that should fail: {line}")
+    return errs
+
+
+# ── content checks ──
+
+def code_only(src):
+    """Java without comments and string/char literals (for searching constructs)."""
+    return re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])+\'', " ", src, flags=re.S)
+
+
+def java_checks(name, src):
+    errs = []
+    if HEB.search(src):
+        errs.append(f"{name}: Hebrew in a Java file")
+    code = code_only(src)
+    for ln in code.split("\n"):
+        s = ln.strip()
+        if re.match(r"(\}\s*)?(if|else)\b", s) and not s.endswith("{"):
+            errs.append(f"{name}: if/else without braces: {s!r}")
+    for pat, what in [(r"\bfor\s*\(|\bwhile\s*\(|\bdo\s*\{", "a loop"), (r"\bnull\b", "null"),
+                      (r"\bRandom\b", "Random"), (r"Math\s*\.\s*round", "Math.round"),
+                      (r"\bextends\b|\bimplements\b", "inheritance"),
+                      (r"\bthrow\b|\btry\b|\bcatch\b|\bthrows\b", "exceptions")]:
+        if re.search(pat, code):
+            errs.append(f"{name}: {what} is not allowed in unit 4")
+    if re.search(r"\[", code.replace("String [] args", "")):
+        errs.append(f"{name}: arrays are not allowed in unit 4")
+    if "main(" in code and "public static void main(String [] args)" not in src:
+        errs.append(f"{name}: main must be 'public static void main(String [] args)'")
+    return errs
+
+
+def class_checks(name, src, cls):
+    errs = []
+    try:
+        c, header, ms, tail, footer = javaparse.members(src)
+    except javaparse.JavaError as e:
+        return [f"{name}: {e}"]
+    if c != cls:
+        errs.append(f"{name}: the class is {c}, expected {cls}")
+    for m in ms:
+        what = m.signature()
+        if not ({"public", "private"} & set(m.mods)):
+            errs.append(f"{name}: '{what}' must be public or private")
+        if m.kind == "constant":
+            if not (m.public and re.fullmatch(r"[A-Z][A-Z0-9_]*", m.name)):
+                errs.append(f"{name}: constant '{what}' must be public static final, in capitals")
+        elif m.kind == "field":
+            fname = m.name
+            if "static" in m.mods:
+                errs.append(f"{name}: static field '{what}' (only constants may be static)")
+            if "private" not in m.mods or not fname.startswith("_"):
+                errs.append(f"{name}: field '{what}' must be private and start with _")
+        else:
+            params = m.head[m.head.find("(") + 1:m.head.rfind(")")]
+            for p in filter(None, (x.strip() for x in params.split(","))):
+                if p.split()[-1].startswith("_"):
+                    errs.append(f"{name}: parameter '{p}' starts with _")
+    return errs
+
+
+def text_checks(label, text):
+    errs = []
+    if INVISIBLE.search(text):
+        errs.append(f"{label}: invisible direction marks in the question text (use <code dir=\"ltr\">)")
+    plain = re.sub(r"<(code|pre)\b[^>]*>.*?</\1>", " ", text, flags=re.S)
+    plain = re.sub(r"<[^>]+>", " ", plain)
+    for w in re.findall(r"[A-Za-z][A-Za-z0-9_.()]*", plain):
+        errs.append(f"{label}: Latin text outside <code>: {w!r}")
+    if re.search(r"(^|[\s(])-\d", plain):
+        errs.append(f"{label}: a negative number in the text: write 'מינוס 5'")
+    return errs
+
+
+# ── build ──
+
+def build(folder):
+    folder = os.path.abspath(folder)
+    ch, exs = load(folder)
+    chapter_dir = os.path.dirname(folder)
+    errors, report, built = [], [], []
+    seen = {}
+    for i, e in enumerate(exs, 1):
+        cls = e["cls"]
+        tag = f"{cls}"
+        user = cls + "User"
+        if cls in FORBIDDEN_NAMES:
+            errors.append(f"{tag}: the name {cls} is not allowed (unit4_shared.md 4.1)")
+        if cls in seen:
+            errors.append(f"{tag}: the class appears twice in the chapter")
+        seen[cls] = True
+        src_dir = os.path.join(folder, "src", cls)
+        sol_path = os.path.join(src_dir, cls + ".java")
+        if not os.path.isfile(sol_path):
+            errors.append(f"{tag}: missing {os.path.relpath(sol_path, folder)}")
+            continue
+        extra = sorted(f for f in os.listdir(src_dir) if f.endswith(".java") and f != cls + ".java")
+        if extra:
+            errors.append(f"{tag}: given classes ({', '.join(extra)}) are not supported yet (stage 4.7)")
+            continue
+        sol = open(sol_path, encoding="utf-8").read()
+        steps = e["steps"]
+        examples = e.get("examples", [])
+        if any(not isinstance(x, int) or not 0 <= x < len(steps) for x in examples):
+            errors.append(f"{tag}: examples must be step indexes")
+            continue
+        if tester.n_checks(steps) == 0:
+            errors.append(f"{tag}: no checks in steps")
+        for s in steps:
+            if "._" in (s[0] if tester.is_check(s) else s):
+                errors.append(f"{tag}: a step uses a field ({tester.label(s)}): only the public interface")
+        try:
+            skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False))
+            iface = javaparse.interface(sol)
+            stub = javaparse.interface_stub(sol)
+        except javaparse.JavaError as x:
+            errors.append(f"{tag}: {x}")
+            continue
+        title_en = f"{ch['topic_en']} – {e['title_en']}"
+        user_src = tester.user_file(user, title_en, e["jd"], iface, steps, examples)
+        if HEB.search(e["jd"]):
+            errors.append(f"{tag}: Hebrew in jd (the run file is in English)")
+        errors += java_checks(cls + ".java", sol) + java_checks(user + ".java", user_src)
+        errors += class_checks(cls + ".java", sol, cls)
+        for word in ch.get("forbidden", []):
+            if re.search(rf"\b{re.escape(word)}\b", code_only(sol)):
+                errors.append(f"{tag}: '{word}' is beyond the chapter (CHAPTER forbidden)")
+        errors += text_checks(f"{tag} text_he", e["text_he"])
+
+        # Java runs
+        ok, out = run_java({cls + ".java": sol, user + ".java": user_src}, user)
+        if not ok:
+            errors.append(f"{tag}: the solution does not compile with the run file:\n{out}")
+            continue
+        errors += [f"{tag}: {x}" for x in check_run(out, steps, True)]
+        sol_out = out
+        if e["level"] in (1, 2):
+            ok, out = run_java({cls + ".java": skel, user + ".java": user_src}, user)
+            if not ok:
+                errors.append(f"{tag}: the skeleton does not compile with the run file:\n{out}")
+            else:
+                errors += [f"{tag}: {x}" for x in check_run(out, steps, None)]
+        else:
+            ok, out = run_java({cls + ".java": stub, user + ".java": user_src}, user)
+            if not ok:
+                errors.append(f"{tag}: the run file does not compile against the interface:\n{out}")
+        report.append(f"{tag}: level {e['level']}, {tester.n_checks(steps)} checks, solution V PASS, "
+                      + ("skeleton X FAIL" if e["level"] < 3 else "run file compiles against the interface"))
+        built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src,
+                          iface=iface, out=sol_out))
+    if errors:
+        raise BuildError("\n".join(errors))
+
+    # write
+    out_dir = os.path.join(folder, "build")
+    for sub in ("skeletons", "solutions"):
+        shutil.rmtree(os.path.join(out_dir, sub), ignore_errors=True)
+        os.makedirs(os.path.join(out_dir, sub))
+    built.sort(key=lambda b: b["ex"]["level"])           # page order: by level (stable)
+    questions = []
+    for b in built:
+        e = b["ex"]
+        for sub, files in (("skeletons", {b["cls"]: b["skel"], b["user"]: b["user_src"]}),
+                           ("solutions", {b["cls"]: b["sol"], b["user"]: b["user_src"]})):
+            for name, content in files.items():
+                with open(os.path.join(out_dir, sub, name + ".java"), "w", encoding="utf-8") as f:
+                    f.write(content)
+        questions.append(dict(
+            cls=b["cls"], user=b["user"], level=e["level"], story=e.get("story"),
+            topic=ch["topic_he"], topic_en=ch["topic_en"], title=e["title_he"], title_en=e["title_en"],
+            text=e["text_he"], iface=b["iface"] if e.get("interface", True) else [],
+            examples=[tester.label(e["steps"][i]) for i in e.get("examples", [])],
+            files=[(b["cls"] + ".java", b["skel"]), (b["user"] + ".java", b["user_src"])],
+            continuation=False))
+    base = f"{ch['keyword']}_{ch['chapter']}_codeQ"
+    html_path = os.path.join(out_dir, base + "_heb.html")
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(page.page(ch["chapter"], questions, "he"))
+    md = [f"# פרק {ch['chapter']} ({ch['keyword']}) — פתרונות עזר לשאלות הכתיבה", "",
+          "**לא עולה למאגר הפרסום.**", ""]
+    for n, b in enumerate(built, 1):
+        md += [f"## שאלה {n} – {b['ex']['title_he']} (`{b['cls']}`, רמה {b['ex']['level']})", "",
+               "```java", b["sol"].rstrip(), "```", "", "פלט אמיתי של `" + b["user"] + "`:", "",
+               "```", b["out"], "```", ""]
+    md_path = os.path.join(out_dir, base + "_solutions.md")
+    with open(md_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(md))
+    stories = []
+    for b in built:
+        story = b["ex"].get("story")
+        if story:
+            if story != b["cls"]:
+                raise BuildError(f"{b['cls']}: story {story} — the story class must have the story's name")
+            d = os.path.join(chapter_dir, "stories")
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, story + ".java"), "w", encoding="utf-8") as f:
+                f.write(b["sol"])
+            stories.append(story)
+    return report, html_path, md_path, stories
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        sys.exit(0 if len(sys.argv) == 2 else 2)
+    try:
+        report, html_path, md_path, stories = build(sys.argv[1])
+    except BuildError as e:
+        print("ERRORS — nothing written:\n" + "\n".join("  " + l for l in str(e).split("\n")))
+        sys.exit(1)
+    print("\n".join(report))
+    print(f"\npage:      {html_path}\nsolutions: {md_path}")
+    if stories:
+        print("stories:   " + ", ".join(f"../stories/{s}.java" for s in stories))
+    print("ALL OK")
+
+
+if __name__ == "__main__":
+    main()

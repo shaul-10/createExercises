@@ -1,0 +1,156 @@
+"""
+The page of a chapter's writing exercises: the structure of the 3.3 page
+(units/unit3/3.3/examples/useObject_3.3_codeQ_heb.html), with several files per exercise.
+The fixed strings are in STRINGS (Hebrew now; Arabic is added with the translation).
+"""
+import base64
+import html
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TEMPLATE = os.path.join(HERE, "page_template.html")
+
+STRINGS = {
+    "he": {
+        "lang": "he",
+        "title": "תרגילי כתיבה ליחידה {chapter}",
+        "subtitle": "Java א – מבוא למדעי המחשב  |  {n} שאלות ברמת קושי עולה",
+        "width": "רוחב", "narrow": "צר", "medium": "בינוני", "wide": "רחב", "full": "מלא",
+        "code": "קוד", "dark": "כהה", "light": "בהיר",
+        "toc": "תוכן עניינים",
+        "footer": "הקבצים מוטמעים בדף — ההורדה פועלת גם ללא חיבור לאינטרנט",
+        "levels": {1: "רמה 1 – בסיסי", 2: "רמה 2 – ביניים", 3: "רמה 3 – מתקדם"},
+        "question": "שאלה",
+        "interface": "הממשק:",
+        "examples": "דוגמאות ריצה:",
+        "show": "הצגת שלד הקוד",
+        "to_top": "↑ חזרה לתוכן העניינים",
+        "story": "סיפור",
+        "download": "הורידו את הקבצים {files} לסביבת העבודה, השלימו את המחלקה {cls} והריצו את {user}.",
+        "continuation": "זו מחלקת המשך: המחלקה {cls} כוללת את הפתרון של הפרק הקודם. הקובץ החדש מחליף את הקובץ הקודם.",
+    },
+}
+LEVEL_COLORS = {1: "#27ae60", 2: "#e67e22", 3: "#c0392b"}
+
+# ── Java syntax colouring (the classes of the 3.3 page: j-kw j-type j-str j-num j-cm) ──
+KEYWORDS = set("""abstract boolean break byte case catch char class continue default do double else
+enum extends final finally float for if implements import instanceof int interface long new package
+private protected public return short static super switch this throw throws try void while true false
+null""".split())
+TOKEN = re.compile(r"""
+    (?P<doc>/\*\*.*?\*/)            # JavaDoc: shown plain, as in the 3.3 page
+  | (?P<cm>//[^\n]*|/\*.*?\*/)
+  | (?P<str>"(?:\\.|[^"\\\n])*")   # a string, escapes included (\" does not end it)
+  | (?P<chr>'(?:\\.|[^'\\\n])+')
+  | (?P<num>\b\d+(?:\.\d+)?\b)
+  | (?P<id>[A-Za-z_]\w*)
+""", re.S | re.X)
+
+
+def highlight(src):
+    out, pos = [], 0
+    for m in TOKEN.finditer(src):
+        out.append(html.escape(src[pos:m.start()]))
+        t, kind = m.group(), m.lastgroup
+        e = html.escape(t)
+        if kind == "doc":
+            out.append(e)
+        elif kind == "cm":
+            out.append(f'<span class="j-cm">{e}</span>')
+        elif kind in ("str", "chr"):
+            out.append(f'<span class="j-str">{e}</span>')
+        elif kind == "num":
+            out.append(f'<span class="j-num">{e}</span>')
+        elif t in KEYWORDS:
+            out.append(f'<span class="j-kw">{e}</span>')
+        elif t[0].isupper():
+            out.append(f'<span class="j-type">{e}</span>')
+        else:
+            out.append(e)
+        pos = m.end()
+    out.append(html.escape(src[pos:]))
+    return "".join(out)
+
+
+def pre(text):
+    return f'<pre>{html.escape(text)}</pre>'
+
+
+def card(q, n, lang, file_index):
+    """q: dict with cls, user, level, story, title, title_en, text, iface, examples, files
+    [(name, content)], continuation. file_index: name -> index in the embedded list."""
+    S = STRINGS[lang]
+    title = f"{S['question']} {n} – {q['topic']} – {q['title']}"
+    en = f"Q{n} – {q['topic_en']} – {q['title_en']}"
+    story = f'<span class="story-tag">{S["story"]}: {html.escape(q["story"])}</span>' if q.get("story") else ""
+    body = [q["text"].strip()]
+    if q.get("continuation"):
+        body.append(f'<p class="story-note">{S["continuation"].format(cls=html.escape(q["cls"]))}</p>')
+    if q["iface"]:
+        body += [f'<p><strong>{S["interface"]}</strong></p>', pre("\n".join(q["iface"]))]
+    if q["examples"]:
+        body += [f'<p><strong>{S["examples"]}</strong></p>', pre("\n".join(q["examples"]))]
+    links = ", ".join(
+        f'<strong><a href="#dl-{file_index[name]}" download="{name}" style="text-decoration: underline;">{name}</a></strong>'
+        for name, _ in q["files"])
+    body.append('<p class="download-p">' + S["download"].format(
+        files=links, cls=f'<code dir="ltr">{q["cls"]}</code>', user=f'<code dir="ltr">{q["user"]}</code>') + "</p>")
+    details = "\n".join(
+        f'      <details class="code-details">\n        <summary>{S["show"]} – <span dir="ltr">{name}</span></summary>\n'
+        f'        <pre class="java-src">{highlight(content)}</pre>\n      </details>'
+        for name, content in q["files"])
+    return f"""
+<div class="question-card" id="q{n}">
+  <div class="card-header">
+    <div class="q-badge">{n}</div>
+    <div class="card-titles">
+      <h3>{html.escape(title)}{story}</h3>
+      <span class="q-en">{html.escape(en)}</span>
+    </div>
+  </div>
+  <div class="card-body">
+{chr(10).join(body)}
+    <div class="card-foot">
+{details}
+      <a class="to-top" href="#top">{S['to_top']}</a>
+    </div>
+  </div>
+</div>
+"""
+
+
+def page(chapter, questions, lang="he"):
+    """questions: in page order (by level). Returns the HTML."""
+    S = STRINGS[lang]
+    files, index = [], {}
+    for q in questions:
+        for name, content in q["files"]:
+            if name in index:
+                raise ValueError(f"file {name} appears in two questions")
+            index[name] = len(files)
+            files.append({"n": name, "b": base64.b64encode(content.encode("utf-8")).decode()})
+    toc, cards, level = [], [], None
+    for n, q in enumerate(questions, 1):
+        toc.append(f'<a href="#q{n}">{S["question"]} {n} – {html.escape(q["topic"])} – {html.escape(q["title"])}</a>')
+        if q["level"] != level:
+            level = q["level"]
+            cards.append(f'\n<div class="level-divider" style="background:{LEVEL_COLORS[level]};">{S["levels"][level]}</div>')
+        cards.append(card(q, n, lang, index))
+    title = S["title"].format(chapter=chapter)
+    out = open(TEMPLATE, encoding="utf-8").read()
+    values = {
+        "LANG": S["lang"], "TITLE": html.escape(title),
+        "SUBTITLE": html.escape(S["subtitle"].format(n=len(questions))),
+        "S_WIDTH": S["width"], "S_NARROW": S["narrow"], "S_MEDIUM": S["medium"], "S_WIDE": S["wide"],
+        "S_FULL": S["full"], "S_CODE": S["code"], "S_DARK": S["dark"], "S_LIGHT": S["light"],
+        "S_TOC": S["toc"], "S_FOOTER": S["footer"],
+        "TOC": "\n".join(toc), "CARDS": "".join(cards),
+        "FILES": json.dumps(files, ensure_ascii=False).replace("</", "<\\/"),
+    }
+    for k, v in values.items():
+        out = out.replace("{{" + k + "}}", v)
+    if "{{" in out:
+        raise ValueError("unfilled placeholder in the page template")
+    return out

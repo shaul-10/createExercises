@@ -4,6 +4,7 @@ Smoke test of the HTML tools in Chromium (Playwright). No API calls.
     /home/shaul/createExercises/venv/bin/python /home/shaul/createExercises/tools/tests/test_html.py
     ... test_html.py --root <worktree>     # test the tools of another checkout
     ... test_html.py --quiz units/unit4     # also check every quiz page built by build_quiz.py
+    ... test_html.py --writing units/unit4  # also check every writing page (tools/writing4)
 
 --quiz <folder>: every X.html below the folder that has X.json and X_ar.json is opened;
 it must raise no JavaScript error, hold the questions of both files unchanged, show every
@@ -30,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if "--root" in sys.argv:
     ROOT = Path(sys.argv[sys.argv.index("--root") + 1]).resolve()
 QUIZ_DIR = Path(sys.argv[sys.argv.index("--quiz") + 1]).resolve() if "--quiz" in sys.argv else None
+WRITING_DIR = Path(sys.argv[sys.argv.index("--writing") + 1]).resolve() if "--writing" in sys.argv else None
 print(f"tools: {ROOT / 'tools'}")
 TOOLS = ROOT / "tools"
 EX = ROOT / "units/unit3/3.3/examples"
@@ -258,6 +260,42 @@ def builder_equals_build_quiz(page):
     return f"identical pages ({len(got):,} chars), including $& and </script> in a question"
 
 
+# ── writing pages of unit 4 (tools/writing4/build.py) ──
+
+def writing_page(html_path):
+    """A page built by tools/writing4/build.py: no JS error, one card per question, every
+    download link gives exactly the skeleton file next to it (build/skeletons/)."""
+    skel_dir = Path(html_path).parent / "skeletons"
+
+    def run(page):
+        cards = page.query_selector_all(".question-card")
+        links = page.query_selector_all(".download-p a[download]")
+        want = sorted(p.name for p in skel_dir.glob("*.java"))
+        assert len(cards) * 2 <= len(links), f"{len(cards)} cards, {len(links)} links"
+        got = []
+        for a in links:
+            name = a.get_attribute("download")
+            path = download(page, lambda: a.click())
+            assert path.read_bytes() == (skel_dir / name).read_bytes(), f"{name}: download differs from the skeleton"
+            got.append(name)
+        assert sorted(got) == want, f"links {sorted(got)} / skeletons {want}"
+        shown = page.query_selector_all("details.code-details")
+        assert len(shown) == len(links), f"{len(shown)} code sections, {len(links)} files"
+        return f"{len(cards)} cards, {len(links)} files downloaded = skeletons"
+    return run
+
+
+def build_writing_sample():
+    d = Path(tempfile.mkdtemp()) / "4.1"
+    import shutil
+    shutil.copytree(ROOT / "tools/tests/writing4_sample", d)
+    env = {k: v for k, v in __import__("os").environ.items() if k != "JAVA_TOOL_OPTIONS"}
+    r = subprocess.run([sys.executable, str(TOOLS / "writing4/build.py"), str(d / "writing")],
+                       capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    return next((d / "writing/build").glob("*_heb.html"))
+
+
 def quiz_builder(page):
     page.set_input_files("#fi-html", str(TOOLS / "closed/java_quiz_template.html"))
     page.set_input_files("#fi-he", str(JSON_HE))
@@ -315,6 +353,17 @@ with sync_playwright() as p:
         check(browser, "build_quiz.py: frames page (he + ar)", str(html), built_quiz(he, ar))
     except AssertionError as e:
         report("build_quiz.py: frames page (he + ar)", False, f"build failed: {e}")
+    try:
+        wp = build_writing_sample()
+        check(browser, "writing4: sample page", str(wp), writing_page(wp))
+    except AssertionError as e:
+        report("writing4: sample page", False, f"build failed: {e}")
+    if WRITING_DIR:
+        wpages = sorted(WRITING_DIR.rglob("writing/build/*_codeQ_*.html"))
+        if not wpages:
+            report(f"--writing {WRITING_DIR}", False, "no built writing pages (writing/build/*_codeQ_*.html)")
+        for h in wpages:
+            check(browser, f"writing page {h.relative_to(WRITING_DIR)}", str(h), writing_page(h))
     if QUIZ_DIR:
         pages = [h for h in sorted(QUIZ_DIR.rglob("*.html"))
                  if h.with_suffix(".json").is_file() and h.with_name(h.stem + "_ar.json").is_file()]
