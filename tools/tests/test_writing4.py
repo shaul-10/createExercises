@@ -136,7 +136,7 @@ expect("4.2 skeleton: new methods with empty bodies",
        "public int getRow() {\n        // TODO" in skel and "_row = row;\n        }" not in skel.split("setRow")[-1], skel)
 story = (d / "stories/Seat.java").read_text("utf-8") if code == 0 else ""
 expect("4.2 story handed over in the layout of the skeleton",
-       story.split("public int getRow")[0] == skel.split("public int getRow")[0], story)
+       story.split("public Seat(")[0] == skel.split("public Seat(")[0], story)
 page42 = next((d / "writing/build").glob("*_heb.html"), None)
 expect("4.2 page: the continuation sentence", page42 is not None and "זו מחלקת המשך" in page42.read_text("utf-8"))
 
@@ -155,8 +155,25 @@ broken42("prev missing", lambda d: (d / "writing/prev/Seat.java").unlink(), r"ne
 broken42("no check of a new method",
          lambda d: edit(d / "writing/exercises.py", '("s1.getRow()", "5"),', '("s1.toString()", \'"row 5 seat 12"\'),')
          or edit(d / "writing/exercises.py", '("s1.getRow()", "7"),\n               "s1.setRow(40)",\n               ("s1.getRow()", "7"),',
-                 '"s1.setRow(40)",'),
+                 '"s1.setRow(40)",')
+         or edit(d / "writing/exercises.py", '("s2.getRow()", "1")', '("s2.toString()", \'"row 1 seat 3"\')'),
          r"no check uses a new method")
+expect("4.2 skeleton: changed constructor = old body + TODO",
+       "public Seat(int row, int number) {\n        // TODO: add the validity check\n        _row = row;" in skel, skel)
+expect("4.2 story: the changed constructor with its new code", "_row = DEF_ROW;" in story, story)
+ex42 = lambda d: d / "writing/exercises.py"    # noqa: E731
+CH = 'changed={"Seat(int, int)": "add the validity check"},'
+broken42("changed member not in prev",
+         lambda d: edit(ex42(d), '"Seat(int, int)": "add', '"Seat(int)": "add'), r"not a member of prev")
+broken42("changed member not changed",
+         lambda d: edit(ex42(d), CH, 'changed={"Seat(int, int)": "x", "toString()": "y"},'),
+         r"'toString\(\)' is the same")
+broken42("changed without changed=", lambda d: edit(ex42(d), CH, ""),
+         r"'public Seat\(int row, int number\)' differs from prev")
+broken42("no check fails with the old code",
+         lambda d: edit(ex42(d), '"Seat s2 = new Seat(40, 3)",\n               ("s2.getRow()", "1")',
+                        '"Seat s2 = new Seat(4, 3)",\n               ("s2.getRow()", "4")'),
+         r"no check fails with its old code")
 broken42("forbidden_re", lambda d: edit(src42(d), "    public int getRow() {",
                                         "    public boolean before(Seat s) {\n        return true;\n    }\n\n"
                                         "    public int getRow() {"), r"forbidden_re")

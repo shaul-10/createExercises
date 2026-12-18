@@ -24,6 +24,10 @@ EX = [dict(
                               # starts; in any other chapter it continues prev/<Story>.java:
                               # the file stays exactly as it is and the new methods are added
                               # with an empty body (level 3: not declared)
+    changed=["Seat(int, int)"],  # a continuation: members of prev that this chapter changes
+                              # (or {"Seat(int, int)": "add the validity check"}, the TODO note).
+                              # The skeleton shows the old code with a TODO line; a check must
+                              # fail when only this member has its old code
     level=1,                  # 1 basic: fields and declarations given · 2 intermediate:
                               # declarations given · 3 advanced: only 'public class Seat {}'
     title_he="...", title_en="...",
@@ -263,19 +267,27 @@ def build(folder):
         for s in steps:
             if "._" in (s[0] if tester.is_check(s) else s):
                 errors.append(f"{tag}: a step uses a field ({tester.label(s)}): only the public interface")
-        new_names = None
+        new_names, old_variants = None, []
         try:
             if continuation:
                 prev = open(prev_path, encoding="utf-8").read()
+                changed = e.get("changed", ())
                 skel, new_names, perr = javaparse.continuation(prev, sol, e["level"], e.get("constants", True),
-                                                               e.get("helpers", False))
+                                                               e.get("helpers", False), changed=changed)
                 errors += [f"{tag}: {x}" for x in perr]
                 if perr:
                     continue
                 # the solution in the layout of the skeleton: this is what is run and handed over
-                sol = javaparse.continuation(prev, sol, 1, fill=True)[0]
-                if not new_names:
-                    errors.append(f"{tag}: the solution adds no public method to prev")
+                sol = javaparse.continuation(prev, sol, 1, fill=True, changed=changed)[0]
+                # for each changed member: the solution with that member's old code from prev
+                old_variants = []
+                for sig in changed:
+                    old_m, new_m = javaparse.find_member(prev, sig), javaparse.find_member(sol, sig)
+                    old_variants.append((sig, sol.replace(new_m.code, old_m.code, 1)))
+                if not new_names and not changed:
+                    errors.append(f"{tag}: the solution adds no public method to prev and changes nothing")
+                elif not new_names:
+                    pass
                 elif not any(tester.is_check(st) and touches(st[0], new_names, cls) for st in steps):
                     errors.append(f"{tag}: no check uses a new method ({', '.join(sorted(new_names))})")
             else:
@@ -313,6 +325,13 @@ def build(folder):
                 errors.append(f"{tag}: the skeleton does not compile with the run file:\n{out}")
             else:
                 errors += [f"{tag}: {x}" for x in check_run(out, steps, None, new_names, cls)]
+        for sig, variant in (old_variants if continuation else []):
+            ok, out = run_java({cls + ".java": variant, user + ".java": user_src}, user)
+            if not ok:
+                errors.append(f"{tag}: the solution with the old '{sig}' of prev does not compile:\n{out}")
+            elif "X FAIL" not in out:
+                errors.append(f"{tag}: changed '{sig}': no check fails with its old code from prev "
+                              "(add a check of the new behaviour)")
         else:
             ok, out = run_java({cls + ".java": stub, user + ".java": user_src}, user)
             if not ok:

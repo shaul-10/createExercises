@@ -1,10 +1,16 @@
 public class Seat {
+    public static final int MIN_ROW = 1;
     public static final int MAX_ROW = 30;
+    public static final int DEF_ROW = 1;
     private int _row;
     private int _number;
 
     public Seat(int row, int number) {
-        _row = row;
+        if (row >= MIN_ROW && row <= MAX_ROW) {
+            _row = row;
+        } else {
+            _row = DEF_ROW;
+        }
         _number = number;
     }
 
@@ -17,7 +23,7 @@ public class Seat {
     }
 
     public void setRow(int row) {
-        if (row >= 1 && row <= MAX_ROW) {
+        if (row >= MIN_ROW && row <= MAX_ROW) {
             _row = row;
         }
     }
