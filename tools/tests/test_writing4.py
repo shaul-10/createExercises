@@ -94,6 +94,14 @@ ex = lambda d: d / "writing/exercises.py"              # noqa: E731
 broken("wrong solution", lambda d: edit(src(d, "Seat"), '" seat "', '" place "'), r"the solution fails")
 broken("skeleton passes", lambda d: edit(ex(d), "\"row 1 seat 3\"')", "\"row 1 seat 3\"'), ('\"ab\".length()', '2')"),
        r"skeleton passes a check that should fail")
+expect("skeleton: a method returning its own class returns this",
+       "public Kiln hotter(int degrees) {\n        // TODO: write your code here\n        return this;\n    }" in kiln, kiln)
+broken("returns another class", lambda d: edit(src(d, "Kiln"), "    public Kiln hotter(int degrees) {",
+                                               "    public String[] parts() {\n        return null;\n    }\n\n"
+                                               "    public Kiln hotter(int degrees) {"),
+       r"returns String\[\], not the class Kiln itself.*not supported yet")
+broken("this in a solution (forbidden)", lambda d: edit(src(d, "Kiln"), "_model = model;", "this._model = model;"),
+       r"'this' is beyond the chapter")
 broken("loop", lambda d: edit(src(d, "Seat"), "_row = row;", "_row = row;\n        while (false) { }"), r"a loop")
 broken("field without _", lambda d: edit(src(d, "Quill"), "private char _nib;", "private char nib;"),
        r"must be private and start with _")

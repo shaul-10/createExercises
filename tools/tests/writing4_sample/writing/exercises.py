@@ -4,7 +4,7 @@ CHAPTER = dict(
     chapter="4.1",
     topic_he="מחלקות ואובייקטים",
     topic_en="Classes and Objects",
-    forbidden=["equals"],
+    forbidden=["equals", "this"],   # this: the skeleton may use it, the solution not
     forbidden_re=[r"\bget[A-Z]", r"\bset[A-Z]"],   # no getters or setters yet
 )
 
@@ -28,15 +28,23 @@ Complete the constructor and the method toString.""",
         title_he="תנור קרמיקה", title_en="Kiln",
         text_he="""<p>לתנור קרמיקה יש דגם וטמפרטורה. כשהטמפרטורה היא המקסימלית, התיאור מסתיים
 ב-<code dir="ltr">(max)</code>.</p>
-<p>הגדירו את התכונות והשלימו את הבנאי ואת <code dir="ltr">toString</code>.</p>""",
+<p>הגדירו את התכונות והשלימו את הבנאי ואת <code dir="ltr">toString</code>.
+השיטה <code dir="ltr">hotter</code> מחזירה תנור חדש מאותו דגם, חם יותר במספר המעלות שהתקבל, אבל לא יותר
+מהטמפרטורה המקסימלית. התנור המקורי לא משתנה.</p>""",
         jd="""A kiln has a model and a temperature. At the maximal temperature the description
 ends with (max).
 
-Define the fields and complete the constructor and toString.""",
+Define the fields and complete the constructor and toString.
+hotter returns a new kiln of the same model, hotter by the given degrees but not above
+the maximal temperature. The original kiln does not change.""",
         steps=['Kiln k1 = new Kiln("K10", 900)',
                ("k1.toString()", '"K10 900C"'),
                'Kiln k2 = new Kiln("Pro", Kiln.MAX_TEMP)',
-               ("k2.toString()", '"Pro 1300C (max)"')],
+               ("k2.toString()", '"Pro 1300C (max)"'),
+               "Kiln k3 = k1.hotter(100)",
+               ("k3.toString()", '"K10 1000C"'),
+               ("k1.toString()", '"K10 900C"'),
+               ("k1.hotter(500).toString()", '"K10 1300C (max)"')],
         examples=[0, 1, 2, 3],
         helpers=False,
     ),

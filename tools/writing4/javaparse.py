@@ -177,15 +177,25 @@ def _indent(member_code):
 
 
 def empty_body(member, cls):
-    """The member with an empty body: // TODO and a default return."""
+    """The member with an empty body: // TODO and a default return
+    (a primitive or String: its default value; the class itself: this)."""
     ind = _indent(member.code)
     head = member.code.split("{", 1)[0].rstrip()
     rt = member.return_type(cls)
     lines = [f"{head} {{", f"{ind}    // TODO: write your code here"]
     if rt and rt != "void":
-        if rt not in PRIMITIVE_DEFAULT:
-            raise JavaError(f"{member.signature()}: no default value for return type {rt} (not supported yet)")
-        lines.append(f"{ind}    return {PRIMITIVE_DEFAULT[rt]};")
+        if rt in PRIMITIVE_DEFAULT:
+            lines.append(f"{ind}    return {PRIMITIVE_DEFAULT[rt]};")
+        elif rt == cls and "static" not in member.mods:
+            lines.append(f"{ind}    return this;")      # an object of the class itself: compiles,
+                                                        # no null (not in the unit, NPE in the run file)
+        elif rt == cls:
+            raise JavaError(f"{member.signature()}: a static method that returns {cls}: "
+                            "no default value for the skeleton (not supported yet)")
+        else:
+            raise JavaError(f"{member.signature()}: returns {rt}, not the class {cls} itself: "
+                            "no default value for the skeleton (not supported yet; planned with "
+                            "given classes, 4.7)")
     lines.append(f"{ind}}}")
     return "\n".join(lines)
 
