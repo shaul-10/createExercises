@@ -99,6 +99,14 @@ class Member:
         """The declaration line, without body: 'public String toString()'."""
         return self.head.strip()
 
+    def short_sig(self):
+        """Name and parameter types: 'Seat(int, int)', 'toString()'. A field: its name."""
+        if not self.is_block:
+            return self.name
+        params = self.head.split("(", 1)[1].rsplit(")", 1)[0].strip()
+        types = [" ".join(p.split()[:-1]) for p in params.split(",")] if params else []
+        return f"{self.name}({', '.join(types)})"
+
 
 def members(src):
     """Split the class body into Member objects (in order)."""
@@ -169,15 +177,25 @@ def _indent(member_code):
 
 
 def empty_body(member, cls):
-    """The member with an empty body: // TODO and a default return."""
+    """The member with an empty body: // TODO and a default return
+    (a primitive or String: its default value; the class itself: this)."""
     ind = _indent(member.code)
     head = member.code.split("{", 1)[0].rstrip()
     rt = member.return_type(cls)
     lines = [f"{head} {{", f"{ind}    // TODO: write your code here"]
     if rt and rt != "void":
-        if rt not in PRIMITIVE_DEFAULT:
-            raise JavaError(f"{member.signature()}: no default value for return type {rt} (not supported yet)")
-        lines.append(f"{ind}    return {PRIMITIVE_DEFAULT[rt]};")
+        if rt in PRIMITIVE_DEFAULT:
+            lines.append(f"{ind}    return {PRIMITIVE_DEFAULT[rt]};")
+        elif rt == cls and "static" not in member.mods:
+            lines.append(f"{ind}    return this;")      # an object of the class itself: compiles,
+                                                        # no null (not in the unit, NPE in the run file)
+        elif rt == cls:
+            raise JavaError(f"{member.signature()}: a static method that returns {cls}: "
+                            "no default value for the skeleton (not supported yet)")
+        else:
+            raise JavaError(f"{member.signature()}: returns {rt}, not the class {cls} itself: "
+                            "no default value for the skeleton (not supported yet; planned with "
+                            "given classes, 4.7)")
     lines.append(f"{ind}}}")
     return "\n".join(lines)
 
@@ -253,7 +271,20 @@ def _norm(text):
     return "\n".join(line.rstrip() for line in text.strip("\n").split("\n"))
 
 
-def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=False):
+def find_member(src, sig):
+    """The member of a class by short_sig ('Seat(int, int)'), or None."""
+    return next((m for m in members(src)[2] if m.short_sig() == " ".join(sig.split())), None)
+
+
+def _with_todo(code, note):
+    """A method or constructor with its body as it is and a TODO line at the top of the body."""
+    first, rest = code.split("\n", 1)
+    body_line = next((l for l in rest.split("\n") if l.strip()), "")
+    indent = body_line[:len(body_line) - len(body_line.lstrip())] or "        "
+    return f"{first}\n{indent}// TODO: {note}\n{rest}"
+
+
+def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=False, changed=()):
     """
     The skeleton of a continuation question: the previous chapter's file exactly as it is,
     with the solution's new members added (methods with an empty body; at level 3 the new
@@ -262,7 +293,13 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
     skeleton: this is the file handed over to the next chapter).
     new_names = names of the new public methods / constructors (to check that the tests
     exercise them); errors = members of prev that the solution changed or dropped.
+    changed: members of prev that this chapter changes, by short_sig ('Seat(int, int)'),
+    as a list or as a dict {sig: TODO note}. In the skeleton such a member keeps its old
+    code from prev with a TODO line at the top of the body; with fill=True it gets the
+    solution's code. Every other member of prev must stay exactly as it is.
     """
+    notes = dict(changed) if isinstance(changed, dict) else {c: None for c in changed}
+    notes = {" ".join(k.split()): v or "update this for the new requirements" for k, v in notes.items()}
     cls, p_header, p_ms, p_tail, p_footer = members(prev_src)
     cls2, s_header, s_ms, s_tail, s_footer = members(sol_src)
     errors = []
@@ -271,9 +308,25 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
     if _norm(p_header) != _norm(s_header):
         errors.append("the class header differs from prev")
     s_by_key = {_key(m): m for m in s_ms}
+    p_sigs = {m.short_sig() for m in p_ms}
+    for sig in notes:
+        if sig not in p_sigs:
+            errors.append(f"changed '{sig}' is not a member of prev (members: {', '.join(sorted(p_sigs))})")
+    replace = []                        # (old text in prev, new text)
     for m in p_ms:
         s = s_by_key.get(_key(m))
-        if s is None:
+        if m.short_sig() in notes:
+            if s is None:
+                errors.append(f"changed '{m.short_sig()}' is missing in the solution")
+            elif not m.is_block:
+                errors.append(f"changed '{m.short_sig()}': only a method or a constructor can be changed")
+            elif _norm(s.code) == _norm(m.code):
+                errors.append(f"changed '{m.short_sig()}' is the same in the solution as in prev")
+            elif fill:
+                replace.append((m, s.comment if s.comment.strip() else m.comment, s.code))
+            else:
+                replace.append((m, m.comment, _with_todo(m.code, notes[m.short_sig()])))
+        elif s is None:
             errors.append(f"'{m.signature()}' of prev is missing in the solution")
         elif _norm(s.comment) != _norm(m.comment) or _norm(s.code) != _norm(m.code):
             errors.append(f"'{m.signature()}' differs from prev (the given part must stay as it is)")
@@ -303,6 +356,12 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
         return "\n" + ((comment.strip("\n") + "\n") if comment.strip() else "") + code.strip("\n") + "\n"
 
     out = prev_src
+    for m, comment, code in replace:
+        old = (m.comment.rstrip("\n") + "\n" if m.comment.strip() else "") + m.code
+        new = (comment.rstrip("\n") + "\n" if comment.strip() else "") + code
+        if out.count(old) != 1:
+            old, new = m.code, code
+        out = out.replace(old, new, 1)
     if new_fields:
         last = [m for m in p_ms if not m.is_block]
         if last:

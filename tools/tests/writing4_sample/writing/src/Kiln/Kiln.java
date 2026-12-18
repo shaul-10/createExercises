@@ -13,6 +13,10 @@ public class Kiln {
         return _model + " " + _temp + "C" + mark();
     }
 
+    public Kiln hotter(int degrees) {
+        return new Kiln(_model, Math.min(_temp + degrees, MAX_TEMP));
+    }
+
     // a helper method
     private String mark() {
         if (_temp == MAX_TEMP) {
