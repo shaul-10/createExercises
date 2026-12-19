@@ -193,5 +193,55 @@ broken42("forbidden_re", lambda d: edit(src42(d), "    public int getRow() {",
                                         "    public boolean before(Seat s) {\n        return true;\n    }\n\n"
                                         "    public int getRow() {"), r"forbidden_re")
 
+
+
+# 4. JavaDoc (4.6 sample: a continuation that adds JavaDoc, and an independent exercise)
+SAMPLE46 = ROOT / "tools/tests/writing4_sample_4.6"
+
+
+def copy46():
+    d = Path(tempfile.mkdtemp()) / "4.6"
+    shutil.copytree(SAMPLE46, d)
+    return d
+
+
+d = copy46()
+code, out = run(d)
+expect("4.6 JavaDoc chapter builds", code == 0 and "javadoc -Xdoclint clean" in out, out)
+sk = (d / "writing/build/skeletons/Seat.java").read_text("utf-8") if code == 0 else ""
+TODO = "// TODO: write a JavaDoc comment"
+expect("4.6 skeleton: TODO above the class, the constants, the constructor, getRow, setRow",
+       sk.count(TODO) == 7 and sk.startswith(TODO + "\npublic class Seat {"), sk)
+expect("4.6 skeleton: the JavaDoc that came with prev stays", "* @return the row and the seat number" in sk, sk)
+expect("4.6 skeleton: no JavaDoc of the solution leaks", "@param" not in sk and "@author" not in sk, sk)
+lamp = (d / "writing/build/skeletons/Lamp.java").read_text("utf-8") if code == 0 else ""
+expect("4.6 independent: TODO lines, no JavaDoc", lamp.count(TODO) == 4 and "/**" not in lamp, lamp)
+st = (d / "stories/Seat.java").read_text("utf-8") if code == 0 else ""
+expect("4.6 story: the solution with its JavaDoc",
+       st == (SAMPLE46 / "writing/src/Seat/Seat.java").read_text("utf-8"), st)
+
+
+def broken46(name, change, must_say):
+    d = copy46()
+    change(d)
+    code, out = run(d)
+    expect(f"broken 4.6: {name}", code != 0 and re.search(must_say, out) is not None, out)
+
+
+seat46 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
+lamp46 = lambda d: d / "writing/src/Lamp/Lamp.java"    # noqa: E731
+broken46("a method without JavaDoc",
+         lambda d: edit(seat46(d), "    /**\n     * Returns the row.\n     * @return the row\n     */\n", ""),
+         r"'public int getRow\(\)': no JavaDoc comment")
+broken46("no @param", lambda d: edit(lamp46(d), "     * @param level the brightness level\n", ""),
+         r"no @param level")
+broken46("@param with a wrong name (javadoc -Xdoclint)",
+         lambda d: edit(lamp46(d), "@param level the", "@param lvl the"), r"no @param level[\s\S]*Xdoclint")
+broken46("no @author", lambda d: edit(lamp46(d), " * @author Java course\n", ""), r"no @author")
+broken46("the code of prev changed", lambda d: edit(seat46(d), "return _row;", "return _row + 0;"),
+         r"differs from prev")
+broken46("a JavaDoc of prev changed",
+         lambda d: edit(seat46(d), "such as: row 5 seat 12", "for example row 5 seat 12"), r"differs from prev")
+
 print(f"\n{'ALL WRITING4 CHECKS PASSED' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)

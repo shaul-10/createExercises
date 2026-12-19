@@ -288,7 +288,8 @@ def _with_todo(code, note):
     return f"{first}\n{indent}// TODO: {note}\n{rest}"
 
 
-def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=False, changed=()):
+def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=False, changed=(),
+                 javadoc=False):
     """
     The skeleton of a continuation question: the previous chapter's file exactly as it is,
     with the solution's new members added (methods with an empty body; at level 3 the new
@@ -301,6 +302,8 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
     as a list or as a dict {sig: TODO note}. In the skeleton such a member keeps its old
     code from prev with a TODO line at the top of the body; with fill=True it gets the
     solution's code. Every other member of prev must stay exactly as it is.
+    javadoc=True (4.6): the class and members of prev without a JavaDoc comment may get one
+    in the solution (their code stays as it is); with fill=True they get it.
     """
     notes = dict(changed) if isinstance(changed, dict) else {c: None for c in changed}
     notes = {" ".join(k.split()): v or "update this for the new requirements" for k, v in notes.items()}
@@ -309,7 +312,8 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
     errors = []
     if cls != cls2:
         return None, set(), [f"prev is class {cls}, the solution is class {cls2}"]
-    if _norm(p_header) != _norm(s_header):
+    new_class_doc = javadoc and not class_doc(p_header)
+    if _norm(p_header) != _norm(JAVADOC.sub("", s_header) if new_class_doc else s_header):
         errors.append("the class header differs from prev")
     s_by_key = {_key(m): m for m in s_ms}
     p_sigs = {m.short_sig() for m in p_ms}
@@ -332,6 +336,9 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
                 replace.append((m, m.comment, _with_todo(m.code, notes[m.short_sig()])))
         elif s is None:
             errors.append(f"'{m.signature()}' of prev is missing in the solution")
+        elif javadoc and not has_javadoc(m.comment) and _norm(s.code) == _norm(m.code):
+            if fill and _norm(s.comment) != _norm(m.comment):
+                replace.append((m, s.comment, m.code))      # the JavaDoc added in this chapter
         elif _norm(s.comment) != _norm(m.comment) or _norm(s.code) != _norm(m.code):
             errors.append(f"'{m.signature()}' differs from prev (the given part must stay as it is)")
     p_keys = {_key(m) for m in p_ms}
@@ -385,4 +392,82 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
         for _, code, comment in new_methods:
             body += text(comment, code)
         out = body + out[end:]
+    if fill and new_class_doc:
+        out = s_header + out[len(p_header):]
     return out, names, errors
+
+
+# ── JavaDoc (4.6): TODO lines in the skeleton, completeness of the solution ──
+
+JAVADOC = re.compile(r"[ \t]*/\*\*.*?\*/[ \t]*\n?", re.S)
+JAVADOC_TODO = "// TODO: write a JavaDoc comment"
+
+
+def has_javadoc(comment):
+    return "/**" in comment
+
+
+def documented(m, cls):
+    """The members that need JavaDoc: constructors, public methods, public constants."""
+    return (m.is_block and (m.public or m.is_constructor(cls))) or (not m.is_block and m.public)
+
+
+def class_doc(header):
+    """The JavaDoc of the class in the header, or ''."""
+    decl = re.search(r"^public\s+class\b", header, re.M)
+    m = list(JAVADOC.finditer(header[:decl.start()]))
+    return m[-1].group() if m and not header[m[-1].end():decl.start()].strip() else ""
+
+
+def javadoc_todo(src, keep=()):
+    """
+    The skeleton of a JavaDoc exercise: the class and every documented member get a TODO
+    line in place of their JavaDoc (or above them, when they have none). keep: members
+    (by short_sig, and "class") whose JavaDoc is given (it came with prev) - left as they are.
+    """
+    cls, header, ms, tail, footer = members(src)
+    out = src
+    doc = class_doc(header)
+    if "class" not in keep:
+        decl = re.search(r"^public\s+class\b", header, re.M).start()
+        new_header = (header[:decl - len(doc)] if doc else header[:decl]) + JAVADOC_TODO + "\n" + header[decl:]
+        out = new_header + out[len(header):]
+    for m in ms:
+        if not documented(m, cls) or m.short_sig() in keep:
+            continue
+        ind = m.code[:len(m.code) - len(m.code.lstrip())] or _indent(m.code)
+        rest = JAVADOC.sub("", m.comment).strip("\n") if m.comment.strip() else ""
+        new = ind + JAVADOC_TODO + "\n" + (rest + "\n" if rest.strip() else "") + m.code
+        old = (m.comment.rstrip("\n") + "\n" if m.comment.strip() else "") + m.code
+        if out.count(old) != 1:
+            raise JavaError(f"{m.signature()}: cannot place the JavaDoc TODO line")
+        out = out.replace(old, new, 1)
+    return out
+
+
+def javadoc_missing(src):
+    """Missing JavaDoc in a solution: the class (@author, @version) and every documented
+    member (@param for every parameter, @return for a non-void method)."""
+    cls, header, ms, tail, footer = members(src)
+    errs = []
+    doc = class_doc(header)
+    if not doc:
+        errs.append(f"class {cls}: no JavaDoc comment")
+    else:
+        errs += [f"class {cls}: no {t} in its JavaDoc" for t in ("@author", "@version") if t not in doc]
+    for m in ms:
+        if not documented(m, cls):
+            continue
+        if not has_javadoc(m.comment):
+            errs.append(f"'{m.signature()}': no JavaDoc comment")
+            continue
+        if m.is_block:
+            params = m.head.split("(", 1)[1].rsplit(")", 1)[0].strip()
+            for p in (params.split(",") if params else []):
+                name = p.split()[-1]
+                if not re.search(rf"@param\s+{re.escape(name)}\b", m.comment):
+                    errs.append(f"'{m.signature()}': no @param {name}")
+            rt = m.return_type(cls)
+            if rt and rt != "void" and "@return" not in m.comment:
+                errs.append(f"'{m.signature()}': no @return")
+    return errs

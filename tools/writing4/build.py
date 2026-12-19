@@ -36,6 +36,10 @@ EX = [dict(
     steps=[...],              # see tester.py: statements and (expression, expected) checks
     examples=[0, 1],          # steps shown in the question and in the run file comment
     constants=True,           # constants given in the skeleton (levels 1-2)
+    javadoc=False,            # 4.6: JavaDoc is part of the exercise - the skeleton has a TODO line
+                              # in place of each JavaDoc (the class, constructors, public methods
+                              # and constants; what came with prev stays); the solution must have
+                              # it all (@author, @version, @param, @return) and pass javadoc -Xdoclint
     helpers=False,            # private helper methods in the skeleton (levels 1-2): False - not
                               # given; True - given with their code; "declare" - declared with
                               # an empty body and TODO (the helper is part of the exercise)
@@ -120,6 +124,21 @@ def run_java(files, main_cls):
         r = subprocess.run(["java", "-cp", d, main_cls], cwd=d, capture_output=True, text=True,
                            env=JAVA_ENV, timeout=30)
         return True, (r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")).rstrip("\n")
+
+
+def javadoc_check(cls, src):
+    """javadoc -Xdoclint on the solution (closed_questions.md 5.1): no warnings, no errors."""
+    with tempfile.TemporaryDirectory() as d:
+        with open(os.path.join(d, cls + ".java"), "w", encoding="utf-8") as f:
+            f.write(src)
+        r = subprocess.run(["javadoc", "-quiet", "-Xdoclint:all,-missing", "-author", "-version",
+                            "-encoding", "UTF-8", "-d", os.path.join(d, "doc"), cls + ".java"],
+                           cwd=d, capture_output=True, text=True, env=JAVA_ENV)
+        out = (r.stdout + r.stderr).strip()
+        if r.returncode or out:
+            return [f"javadoc -Xdoclint: {line}" for line in out.split("\n") if line.strip()] or \
+                   [f"javadoc failed (exit {r.returncode})"]
+    return []
 
 
 def touches(expr, names, cls):
@@ -270,6 +289,7 @@ def build(folder):
             if "._" in (s[0] if tester.is_check(s) else s):
                 errors.append(f"{tag}: a step uses a field ({tester.label(s)}): only the public interface")
         new_names, old_variants = None, []
+        jdoc = e.get("javadoc", False)
         if e.get("helpers", False) not in (False, True, "declare"):
             errors.append(f"{tag}: helpers must be False, True or \"declare\"")
             continue
@@ -278,18 +298,19 @@ def build(folder):
                 prev = open(prev_path, encoding="utf-8").read()
                 changed = e.get("changed", ())
                 skel, new_names, perr = javaparse.continuation(prev, sol, e["level"], e.get("constants", True),
-                                                               e.get("helpers", False), changed=changed)
+                                                               e.get("helpers", False), changed=changed,
+                                                               javadoc=jdoc)
                 errors += [f"{tag}: {x}" for x in perr]
                 if perr:
                     continue
                 # the solution in the layout of the skeleton: this is what is run and handed over
-                sol = javaparse.continuation(prev, sol, 1, fill=True, changed=changed)[0]
+                sol = javaparse.continuation(prev, sol, 1, fill=True, changed=changed, javadoc=jdoc)[0]
                 # for each changed member: the solution with that member's old code from prev
                 old_variants = []
                 for sig in changed:
                     old_m, new_m = javaparse.find_member(prev, sig), javaparse.find_member(sol, sig)
                     old_variants.append((sig, sol.replace(new_m.code, old_m.code, 1)))
-                if not new_names and not changed:
+                if not new_names and not changed and not jdoc:
                     errors.append(f"{tag}: the solution adds no public method to prev and changes nothing")
                 elif not new_names:
                     pass
@@ -297,6 +318,14 @@ def build(folder):
                     errors.append(f"{tag}: no check uses a new method ({', '.join(sorted(new_names))})")
             else:
                 skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False))
+            if jdoc:
+                # JavaDoc is the exercise: TODO lines in its place (what came with prev stays)
+                keep = set()
+                if continuation:
+                    _, p_header, p_ms, _, _ = javaparse.members(prev)
+                    keep = {m.short_sig() for m in p_ms if javaparse.has_javadoc(m.comment)}
+                    keep |= {"class"} if javaparse.class_doc(p_header) else set()
+                skel = javaparse.javadoc_todo(skel, keep)
             iface = javaparse.interface(sol)
             stub = javaparse.interface_stub(sol)
         except javaparse.JavaError as x:
@@ -316,6 +345,9 @@ def build(folder):
             if m:
                 errors.append(f"{tag}: '{m.group()}' is beyond the chapter (CHAPTER forbidden_re {pat!r})")
         errors += text_checks(f"{tag} text_he", e["text_he"])
+        if jdoc:
+            errors += [f"{tag}: {x}" for x in javaparse.javadoc_missing(sol)]
+            errors += [f"{tag}: {x}" for x in javadoc_check(cls, sol)]
 
         # Java runs
         ok, out = run_java({cls + ".java": sol, user + ".java": user_src}, user)
@@ -343,7 +375,10 @@ def build(folder):
                 errors.append(f"{tag}: the run file does not compile against the interface:\n{out}")
         kind = " (continuation of prev)" if continuation else " (story, first stage)" if story else ""
         report.append(f"{tag}{kind}: level {e['level']}, {tester.n_checks(steps)} checks, solution V PASS, "
-                      + ("skeleton X FAIL" if e["level"] < 3 else "run file compiles against the interface"))
+                      + ("skeleton = prev with JavaDoc TODO lines" if continuation and jdoc and not new_names
+                         and not old_variants else "skeleton X FAIL" if e["level"] < 3
+                         else "run file compiles against the interface")
+                      + (", JavaDoc complete, javadoc -Xdoclint clean" if jdoc else ""))
         built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src,
                           iface=iface, out=sol_out, continuation=continuation))
     if errors:
