@@ -1,6 +1,6 @@
 # Chapter 4.2 — Object Validity: the writing exercises (tools/writing4/build.py).
-# Stage A: the independent exercises only. The 7 story continuations come in stage B
-# (continuation_draft.md). Checks: getter after creation, an invalid constructor value gives
+# The 7 story continuations (prev/ from 4.1, the constructor changes) and 7 independent
+# exercises. Checks: getter after creation, an invalid constructor value gives
 # the DEF_ constant, a valid setter, an ignored invalid setter, both bounds of every range.
 CHAPTER = dict(
     keyword="objectValidity",
@@ -12,6 +12,92 @@ CHAPTER = dict(
 
 EX = [
     # ── level 1: constants, fields and declarations given ──
+    dict(
+        cls="Seat", story="Seat", level=1,
+        changed={"Seat(int, int)": "add the validity check"},
+        title_he="מושב באולם – חוקיות", title_en="Seat – validity",
+        text_he="""<p>שורה חוקית היא בין <code dir="ltr">MIN_ROW</code> ל-<code dir="ltr">MAX_ROW</code> (1 עד 30),
+ומספר מושב חוקי הוא בין <code dir="ltr">MIN_NUMBER</code> ל-<code dir="ltr">MAX_NUMBER</code> (1 עד 40).
+הקבועים כבר נמצאים במחלקה.</p>
+<ul>
+<li>עדכנו את הבנאי: ערך לא חוקי מוחלף ב-<code dir="ltr">DEF_ROW</code> או ב-<code dir="ltr">DEF_NUMBER</code>.</li>
+<li>השלימו את שיטות האחזור והעדכון. שיטת עדכון מתעלמת מערך לא חוקי.</li>
+<li>הוסיפו שתי שיטות עזר: <code dir="ltr">private boolean validRow(int row)</code>
+ו-<code dir="ltr">private boolean validNumber(int number)</code>, והשתמשו בהן בבנאי ובשיטות העדכון.</li>
+</ul>""",
+        jd="""A valid row is between MIN_ROW and MAX_ROW (1 to 30), and a valid seat number is between
+MIN_NUMBER and MAX_NUMBER (1 to 40). The constants are already in the class.
+
+Update the constructor: an invalid value is replaced with DEF_ROW or DEF_NUMBER.
+Complete the get and set methods. A set method ignores an invalid value.
+Add two helper methods: private boolean validRow(int row) and
+private boolean validNumber(int number), and use them in the constructor and in the
+set methods.""",
+        steps=["Seat s1 = new Seat(5, 12)",
+               ("s1.getRow()", "5"),
+               ("s1.getNumber()", "12"),
+               "Seat s2 = new Seat(31, 0)",
+               ("s2.toString()", '"row 1 seat 1"'),
+               "Seat s3 = new Seat(0, 41)",
+               ("s3.toString()", '"row 1 seat 1"'),
+               "s1.setRow(30)",
+               ("s1.getRow()", "30"),
+               "s1.setRow(31)",
+               ("s1.getRow()", "30"),
+               "s1.setRow(1)",
+               ("s1.getRow()", "1"),
+               "s1.setRow(0)",
+               ("s1.getRow()", "1"),
+               "s1.setNumber(40)",
+               ("s1.getNumber()", "40"),
+               "s1.setNumber(41)",
+               ("s1.getNumber()", "40"),
+               ("s1.toString()", '"row 1 seat 40"')],
+        examples=[0, 1, 2, 3, 4, 7, 8, 9, 10],
+    ),
+    dict(
+        cls="Money", story="Money", level=1,
+        changed={"Money(int, int)": "add the validity check"},
+        title_he="סכום כסף – חוקיות", title_en="Money – validity",
+        text_he="""<p>מספר שקלים חוקי הוא לפחות <code dir="ltr">MIN_SHEKELS</code> (0), ומספר אגורות חוקי הוא בין
+<code dir="ltr">MIN_AGOROT</code> ל-<code dir="ltr">MAX_AGOROT</code> (0 עד 99). הקבועים כבר נמצאים במחלקה.</p>
+<ul>
+<li>עדכנו את הבנאי: ערך לא חוקי מוחלף ב-<code dir="ltr">DEF_SHEKELS</code> או ב-<code dir="ltr">DEF_AGOROT</code>.</li>
+<li>השלימו את שיטות האחזור והעדכון. שיטת עדכון מתעלמת מערך לא חוקי.</li>
+<li>הוסיפו שתי שיטות עזר: <code dir="ltr">private boolean validShekels(int shekels)</code>
+ו-<code dir="ltr">private boolean validAgorot(int agorot)</code>, והשתמשו בהן בבנאי ובשיטות העדכון.</li>
+</ul>""",
+        jd="""A valid number of shekels is at least MIN_SHEKELS (0), and a valid number of agorot is
+between MIN_AGOROT and MAX_AGOROT (0 to 99). The constants are already in the class.
+
+Update the constructor: an invalid value is replaced with DEF_SHEKELS or DEF_AGOROT.
+Complete the get and set methods. A set method ignores an invalid value.
+Add two helper methods: private boolean validShekels(int shekels) and
+private boolean validAgorot(int agorot), and use them in the constructor and in the set
+methods.""",
+        steps=["Money m1 = new Money(12, 5)",
+               ("m1.getShekels()", "12"),
+               ("m1.getAgorot()", "5"),
+               "Money m2 = new Money(-3, 100)",
+               ("m2.toString()", '"0.00"'),
+               "Money m3 = new Money(7, -1)",
+               ("m3.toString()", '"7.00"'),
+               "m1.setAgorot(99)",
+               ("m1.getAgorot()", "99"),
+               "m1.setAgorot(100)",
+               ("m1.getAgorot()", "99"),
+               "m1.setAgorot(0)",
+               ("m1.getAgorot()", "0"),
+               "m1.setAgorot(-1)",
+               ("m1.getAgorot()", "0"),
+               "m1.setShekels(0)",
+               ("m1.getShekels()", "0"),
+               "m1.setShekels(-1)",
+               ("m1.getShekels()", "0"),
+               "m1.setShekels(250)",
+               ("m1.toString()", '"250.00"')],
+        examples=[0, 1, 2, 3, 4, 7, 8, 9, 10],
+    ),
     dict(
         cls="Shipment", level=1,
         title_he="משלוח", title_en="Shipment",
@@ -133,6 +219,121 @@ private boolean validWing(char wing).""",
 
     # ── level 2: constants and declarations given, the student defines the fields ──
     dict(
+        cls="Point", story="Point", level=2,
+        changed={"Point(int, int)": "add the validity check"},
+        title_he="נקודה – חוקיות", title_en="Point – validity",
+        text_he="""<p>כל אחת משתי הקואורדינטות חוקית כשהיא בין <code dir="ltr">MIN_COORD</code>
+ל-<code dir="ltr">MAX_COORD</code> (0 עד 100). הקבועים כבר נמצאים במחלקה.</p>
+<ul>
+<li>עדכנו את הבנאי: ערך לא חוקי מוחלף ב-<code dir="ltr">DEF_COORD</code>.</li>
+<li>השלימו את שיטות האחזור והעדכון. שיטת עדכון מתעלמת מערך לא חוקי.</li>
+<li>לשתי הקואורדינטות יש אותו טווח: כתבו שיטת עזר פרטית אחת שבודקת ערך, והשתמשו בה בכל המקומות.</li>
+</ul>""",
+        jd="""Each of the two coordinates is valid when it is between MIN_COORD and MAX_COORD
+(0 to 100). The constants are already in the class.
+
+Update the constructor: an invalid value is replaced with DEF_COORD. Complete the get and
+set methods. A set method ignores an invalid value.
+Both coordinates have the same range: write one private helper method that checks a value,
+and use it everywhere.""",
+        steps=["Point p1 = new Point(3, 7)",
+               ("p1.getX()", "3"),
+               ("p1.getY()", "7"),
+               "Point p2 = new Point(101, -1)",
+               ("p2.toString()", '"(0, 0)"'),
+               "p1.setX(100)",
+               ("p1.getX()", "100"),
+               "p1.setX(101)",
+               ("p1.getX()", "100"),
+               "p1.setY(0)",
+               ("p1.getY()", "0"),
+               "p1.setY(-1)",
+               ("p1.getY()", "0"),
+               ("p1.toString()", '"(100, 0)"')],
+        examples=[0, 1, 2, 3, 4, 5, 6, 7, 8],
+    ),
+    dict(
+        cls="Version", story="Version", level=2,
+        changed={"Version(int, int, int)": "add the validity check"},
+        title_he="גרסת תוכנה – חוקיות", title_en="Version – validity",
+        text_he="""<p>כל אחד משלושת חלקי הגרסה חוקי כשהוא בין <code dir="ltr">MIN_PART</code>
+ל-<code dir="ltr">MAX_PART</code> (0 עד 99). הקבועים כבר נמצאים במחלקה.</p>
+<ul>
+<li>עדכנו את הבנאי: חלק לא חוקי מוחלף ב-<code dir="ltr">DEF_PART</code>.</li>
+<li>השלימו את שיטות האחזור והעדכון. שיטת עדכון מתעלמת מערך לא חוקי.</li>
+<li>כתבו שיטת עזר פרטית אחת שבודקת חלק, והשתמשו בה בכל המקומות.</li>
+</ul>""",
+        jd="""Each of the three parts of the version is valid when it is between MIN_PART and
+MAX_PART (0 to 99). The constants are already in the class.
+
+Update the constructor: an invalid part is replaced with DEF_PART. Complete the get and set
+methods. A set method ignores an invalid value.
+Write one private helper method that checks a part, and use it everywhere.""",
+        steps=["Version v1 = new Version(2, 10, 3)",
+               ("v1.getMajor()", "2"),
+               ("v1.getMinor()", "10"),
+               ("v1.getPatch()", "3"),
+               "Version v2 = new Version(100, 5, -1)",
+               ("v2.toString()", '"0.5.0"'),
+               "v1.setMajor(99)",
+               ("v1.getMajor()", "99"),
+               "v1.setMajor(100)",
+               ("v1.getMajor()", "99"),
+               "v1.setMinor(0)",
+               ("v1.getMinor()", "0"),
+               "v1.setMinor(-1)",
+               ("v1.getMinor()", "0"),
+               "v1.setPatch(99)",
+               "v1.setPatch(100)",
+               ("v1.toString()", '"99.0.99"')],
+        examples=[0, 1, 4, 5, 6, 7, 8, 9],
+    ),
+    dict(
+        cls="CalDate", story="CalDate", level=2,
+        changed={"CalDate(int, int, int)": "add the validity check"},
+        title_he="תאריך – חוקיות", title_en="Date – validity",
+        text_he="""<p>בתרגילים שלנו בכל חודש יש 30 ימים, ואין שנים מעוברות. יום חוקי הוא בין
+<code dir="ltr">MIN_DAY</code> ל-<code dir="ltr">MAX_DAY</code> (1 עד 30), חודש חוקי הוא בין
+<code dir="ltr">MIN_MONTH</code> ל-<code dir="ltr">MAX_MONTH</code> (1 עד 12), ושנה חוקית היא לפחות
+<code dir="ltr">MIN_YEAR</code> (2000). הקבועים כבר נמצאים במחלקה.</p>
+<ul>
+<li>עדכנו את הבנאי: ערך לא חוקי מוחלף בקבוע ברירת המחדל שלו
+(<code dir="ltr">DEF_DAY</code>, <code dir="ltr">DEF_MONTH</code>, <code dir="ltr">DEF_YEAR</code>).</li>
+<li>השלימו את שיטות האחזור והעדכון. שיטת עדכון מתעלמת מערך לא חוקי.</li>
+<li>כתבו שיטת עזר פרטית לבדיקת כל אחד משלושת הערכים.</li>
+</ul>""",
+        jd="""In our exercises every month has 30 days, and there are no leap years. A valid day is
+between MIN_DAY and MAX_DAY (1 to 30), a valid month is between MIN_MONTH and MAX_MONTH
+(1 to 12), and a valid year is at least MIN_YEAR (2000). The constants are already in the
+class.
+
+Update the constructor: an invalid value is replaced with its default constant (DEF_DAY,
+DEF_MONTH, DEF_YEAR). Complete the get and set methods. A set method ignores an invalid
+value. Write a private helper method that checks each of the three values.""",
+        steps=["CalDate d1 = new CalDate(5, 3, 2027)",
+               ("d1.getDay()", "5"),
+               ("d1.getMonth()", "3"),
+               ("d1.getYear()", "2027"),
+               "CalDate d2 = new CalDate(31, 13, 1999)",
+               ("d2.toString()", '"01/01/2000"'),
+               "CalDate d3 = new CalDate(0, 0, 2000)",
+               ("d3.toString()", '"01/01/2000"'),
+               "d1.setDay(30)",
+               ("d1.getDay()", "30"),
+               "d1.setDay(31)",
+               ("d1.getDay()", "30"),
+               "d1.setMonth(12)",
+               ("d1.getMonth()", "12"),
+               "d1.setMonth(13)",
+               ("d1.getMonth()", "12"),
+               "d1.setYear(2000)",
+               ("d1.getYear()", "2000"),
+               "d1.setYear(1999)",
+               ("d1.getYear()", "2000"),
+               ("d1.toString()", '"30/12/2000"')],
+        examples=[0, 1, 2, 3, 4, 5, 8, 9, 10, 11],
+    ),
+    dict(
         cls="RecipeCard", level=2,
         title_he="כרטיס מתכון", title_en="Recipe Card",
         text_he="""<p>לכרטיס מתכון יש שם, מספר מנות וזמן הכנה בדקות. מספר מנות חוקי הוא בין
@@ -228,6 +429,88 @@ Write a private helper method that checks the name and one that checks the passw
     ),
 
     # ── level 3: only the class name is given ──
+    dict(
+        cls="Square", story="Square", level=3, constants=False,
+        changed={"Square(char, int)": "add the validity check"},
+        title_he="משבצת בלוח שחמט – חוקיות", title_en="Square – validity",
+        text_he="""<p>עמודה חוקית היא אות קטנה בין <code dir="ltr">MIN_COLUMN</code> ל-<code dir="ltr">MAX_COLUMN</code>
+(<code dir="ltr">'a'</code> עד <code dir="ltr">'h'</code>), ושורה חוקית היא בין <code dir="ltr">MIN_ROW</code>
+ל-<code dir="ltr">MAX_ROW</code> (1 עד 8). ברירת המחדל היא המשבצת <code dir="ltr">a1</code>
+(<code dir="ltr">DEF_COLUMN</code>, <code dir="ltr">DEF_ROW</code>).</p>
+<p>הוסיפו למחלקה <code dir="ltr">Square</code> את הקבועים, עדכנו את הבנאי כך שערך לא חוקי יוחלף בברירת
+המחדל, והוסיפו את השיטות שבממשק. שיטת עדכון מתעלמת מערך לא חוקי. את הבדיקות כתבו בשיטות עזר פרטיות.</p>""",
+        jd="""A valid column is a small letter between MIN_COLUMN and MAX_COLUMN ('a' to 'h'), and a
+valid row is between MIN_ROW and MAX_ROW (1 to 8). The default is the square a1
+(DEF_COLUMN, DEF_ROW).
+
+Add the constants to the class Square, update the constructor so that an invalid value is
+replaced with the default, and add the methods of the interface. A set method ignores an
+invalid value. Write the checks in private helper methods.""",
+        steps=["Square q1 = new Square('e', 4)",
+               ("q1.getColumn()", "'e'"),
+               ("q1.getRow()", "4"),
+               "Square q2 = new Square('i', 9)",
+               ("q2.toString()", '"a1"'),
+               "Square q3 = new Square('E', 0)",
+               ("q3.toString()", '"a1"'),
+               "q1.setColumn('h')",
+               ("q1.getColumn()", "'h'"),
+               "q1.setColumn('E')",
+               ("q1.getColumn()", "'h'"),
+               "q1.setColumn('a')",
+               ("q1.getColumn()", "'a'"),
+               "q1.setRow(1)",
+               ("q1.getRow()", "1"),
+               "q1.setRow(0)",
+               ("q1.getRow()", "1"),
+               "q1.setRow(8)",
+               "q1.setRow(9)",
+               ("q1.toString()", '"a8"')],
+        examples=[0, 1, 2, 3, 4, 5, 6, 9, 10],
+    ),
+    dict(
+        cls="Card", story="Card", level=3, constants=False,
+        changed={"Card(int, char)": "add the validity check"},
+        title_he="קלף – חוקיות", title_en="Card – validity",
+        text_he="""<p>ערך חוקי הוא בין <code dir="ltr">MIN_VALUE</code> ל-<code dir="ltr">MAX_VALUE</code> (1 עד 13).
+צורה חוקית היא אחת מארבע אותיות גדולות, וכל אחת מהן קבוע:
+<code dir="ltr">CLUBS</code>, <code dir="ltr">DIAMONDS</code>, <code dir="ltr">HEARTS</code>,
+<code dir="ltr">SPADES</code> (<code dir="ltr">'C'</code>, <code dir="ltr">'D'</code>, <code dir="ltr">'H'</code>,
+<code dir="ltr">'S'</code>). ברירות המחדל: <code dir="ltr">DEF_VALUE</code> (1)
+ו-<code dir="ltr">DEF_SUIT</code> (<code dir="ltr">HEARTS</code>).</p>
+<p>הוסיפו למחלקה <code dir="ltr">Card</code> את הקבועים, עדכנו את הבנאי כך שערך לא חוקי יוחלף בברירת
+המחדל, והוסיפו את השיטות שבממשק. שיטת עדכון מתעלמת מערך לא חוקי. את הבדיקות כתבו בשיטות עזר פרטיות.</p>""",
+        jd="""A valid value is between MIN_VALUE and MAX_VALUE (1 to 13). A valid suit is one of four
+capital letters, each one a constant: CLUBS, DIAMONDS, HEARTS, SPADES ('C', 'D', 'H', 'S').
+The defaults: DEF_VALUE (1) and DEF_SUIT (HEARTS).
+
+Add the constants to the class Card, update the constructor so that an invalid value is
+replaced with the default, and add the methods of the interface. A set method ignores an
+invalid value. Write the checks in private helper methods.""",
+        steps=["Card c1 = new Card(12, 'S')",
+               ("c1.getValue()", "12"),
+               ("c1.getSuit()", "'S'"),
+               ("c1.toString()", '"Q of S"'),
+               "Card c2 = new Card(14, 'X')",
+               ("c2.toString()", '"1 of H"'),
+               "Card c3 = new Card(0, 'D')",
+               ("c3.toString()", '"1 of D"'),
+               "c1.setValue(13)",
+               ("c1.getValue()", "13"),
+               "c1.setValue(14)",
+               ("c1.getValue()", "13"),
+               "c1.setValue(1)",
+               ("c1.getValue()", "1"),
+               "c1.setValue(0)",
+               ("c1.getValue()", "1"),
+               "c1.setSuit('C')",
+               ("c1.getSuit()", "'C'"),
+               "c1.setSuit('s')",
+               ("c1.getSuit()", "'C'"),
+               "c1.setSuit('H')",
+               ("c1.toString()", '"1 of H"')],
+        examples=[0, 3, 4, 5, 6, 7, 16, 17, 18, 19],
+    ),
     dict(
         cls="PriceTag", level=3,
         title_he="תווית מחיר", title_en="Price Tag",
