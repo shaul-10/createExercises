@@ -6,7 +6,7 @@ public class Seat {
     private int _number;
 
     public Seat(int row, int number) {
-        if (row >= MIN_ROW && row <= MAX_ROW) {
+        if (validRow(row)) {
             _row = row;
         } else {
             _row = DEF_ROW;
@@ -23,8 +23,13 @@ public class Seat {
     }
 
     public void setRow(int row) {
-        if (row >= MIN_ROW && row <= MAX_ROW) {
+        if (validRow(row)) {
             _row = row;
         }
+    }
+
+    // a helper method: is the row in range
+    private boolean validRow(int row) {
+        return row >= MIN_ROW && row <= MAX_ROW;
     }
 }

@@ -32,11 +32,35 @@ def label(step):
     return step.rstrip().rstrip(";")
 
 
+def operand(expr):
+    """expr in parentheses when it has an operator outside parentheses and strings
+    ('s1 == s2', 'a + b', '!x.equals(y)'), so that it stays one value inside
+    "Actual: " + ... and the comparison. A plain call chain stays as it is."""
+    depth, quote, i = 0, None, 0
+    while i < len(expr):
+        c = expr[i]
+        if quote:
+            if c == "\\":
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c in "\"'":
+            quote = c
+        elif c in "([":
+            depth += 1
+        elif c in ")]":
+            depth -= 1
+        elif depth == 0 and c in " +-*/%<>=!&|?:^~":
+            return f"({expr})"
+        i += 1
+    return expr
+
+
 def step_code(step, ind="        "):
     if not is_check(step):
         stmt = label(step)
         return [f'{ind}System.out.println("{java_str(stmt)}");', f"{ind}{stmt};"]
-    expr, expected = step[0], step[1]
+    expr, expected = operand(step[0]), step[1]
     mode = step[2] if len(step) > 2 else ""
     if mode == "approx":
         cond = f"Math.abs({expr} - {expected}) < 0.001"

@@ -13,6 +13,7 @@ EX = [
     dict(
         cls="Seat", story="Seat", level=1,
         changed={"Seat(int, int)": "add the validity check"},
+        helpers="declare",
         title_he="מושב באולם – שורה", title_en="Seat – row",
         text_he="""<p>הוסיפו למחלקה <code dir="ltr">Seat</code> קבועים לטווח השורות (1 עד 30) ולשורת ברירת המחדל (1).
 עדכנו את הבנאי: שורה מחוץ לטווח נשמרת כשורת ברירת המחדל. הוסיפו שיטה שמחזירה את השורה, ושיטה שמשנה

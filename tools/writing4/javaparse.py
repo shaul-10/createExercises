@@ -214,7 +214,9 @@ def skeleton(src, level, constants=True, helpers=False):
     level 1: constants, fields and declarations given, bodies empty.
     level 2: declarations given, no fields (constants as chosen).
     level 3: only 'public class X {}'.
-    constants / helpers: are the constants / private helper methods given (with their code).
+    constants: are the constants given.
+    helpers: the private helper methods - False: not given; True: given with their code;
+    "declare": declared with an empty body (TODO), like a public method.
     """
     cls, header, ms, tail, footer = members(src)
     if level == 3:
@@ -228,6 +230,8 @@ def skeleton(src, level, constants=True, helpers=False):
             if level == 1:
                 parts.append((m.comment, m.code, m.blank_before))
         elif m.public or m.is_constructor(cls):
+            parts.append((m.comment, empty_body(m, cls), m.blank_before))
+        elif helpers == "declare":
             parts.append((m.comment, empty_body(m, cls), m.blank_before))
         elif helpers:
             parts.append((m.comment, m.code, m.blank_before))
@@ -349,6 +353,8 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
             names.add(m.name)
             if level < 3:
                 new_methods.append(("", empty_body(m, cls), m.comment))
+        elif helpers == "declare" and level < 3:
+            new_methods.append(("", empty_body(m, cls), m.comment))        # a private helper, declared
         elif helpers and level < 3:
             new_methods.append(("", m.code, m.comment))                    # a private helper, given
 

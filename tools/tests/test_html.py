@@ -275,14 +275,21 @@ def writing_page(html_path):
         assert len(cards) * 2 <= len(links), f"{len(cards)} cards, {len(links)} links"
         got = []
         for a in links:
+            # the content of every link through fetch (Chromium throttles many downloads in a
+            # row: a click download of each of 14+ links timed out at random links)
+            name = a.get_attribute("download")
+            data = bytes(page.evaluate("async h => Array.from(new Uint8Array("
+                                       "await (await fetch(h)).arrayBuffer()))", a.get_attribute("href")))
+            assert data == (skel_dir / name).read_bytes(), f"{name}: link content differs from the skeleton"
+            got.append(name)
+        assert sorted(got) == want, f"links {sorted(got)} / skeletons {want}"
+        for a in {links[0], links[-1]}:     # a real click download: the first and the last link
             name = a.get_attribute("download")
             path = download(page, lambda: a.click())
             assert path.read_bytes() == (skel_dir / name).read_bytes(), f"{name}: download differs from the skeleton"
-            got.append(name)
-        assert sorted(got) == want, f"links {sorted(got)} / skeletons {want}"
         shown = page.query_selector_all("details.code-details")
         assert len(shown) == len(links), f"{len(shown)} code sections, {len(links)} files"
-        return f"{len(cards)} cards, {len(links)} files downloaded = skeletons"
+        return f"{len(cards)} cards, {len(links)} files = skeletons (fetch), 2 click downloads"
     return run
 
 

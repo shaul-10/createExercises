@@ -36,7 +36,9 @@ EX = [dict(
     steps=[...],              # see tester.py: statements and (expression, expected) checks
     examples=[0, 1],          # steps shown in the question and in the run file comment
     constants=True,           # constants given in the skeleton (levels 1-2)
-    helpers=False,            # private helper methods given in the skeleton (levels 1-2)
+    helpers=False,            # private helper methods in the skeleton (levels 1-2): False - not
+                              # given; True - given with their code; "declare" - declared with
+                              # an empty body and TODO (the helper is part of the exercise)
     interface=True,           # show the interface in the question
 )]
 
@@ -268,6 +270,9 @@ def build(folder):
             if "._" in (s[0] if tester.is_check(s) else s):
                 errors.append(f"{tag}: a step uses a field ({tester.label(s)}): only the public interface")
         new_names, old_variants = None, []
+        if e.get("helpers", False) not in (False, True, "declare"):
+            errors.append(f"{tag}: helpers must be False, True or \"declare\"")
+            continue
         try:
             if continuation:
                 prev = open(prev_path, encoding="utf-8").read()

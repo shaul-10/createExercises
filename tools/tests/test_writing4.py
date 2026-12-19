@@ -119,6 +119,10 @@ broken("chapter-forbidden word", lambda d: edit(src(d, "Seat"), "    public Stri
                                                 "    public int getRow() {\n        return _row;\n    }\n\n"
                                                 "    public String toString() {"), r"beyond the chapter")
 
+seat_user = (b / "skeletons/SeatUser.java").read_text("utf-8") if (b / "skeletons/SeatUser.java").exists() else ""
+expect("run file: an operator expression in parentheses (s1 == s2)",
+       '"s1 == s2 ==> false    Actual: " + (s1 == s2)' in seat_user and "((s1 == s2) == false" in seat_user, seat_user)
+expect("page: the expression as written", "s1 == s2 ==&gt; false" in html or "s1 == s2 ==> false" in html)
 expect("4.1 page: the first-stage sentence of a story", "זו המחלקה הראשונה בסיפור המשך" in html)
 
 
@@ -166,6 +170,9 @@ broken42("no check of a new method",
                  '"s1.setRow(40)",')
          or edit(d / "writing/exercises.py", '("s2.getRow()", "1")', '("s2.toString()", \'"row 1 seat 3"\')'),
          r"no check uses a new method")
+expect("4.2 skeleton: helpers=\"declare\" - the helper declared with TODO",
+       "private boolean validRow(int row) {\n        // TODO: write your code here\n        return false;\n    }" in skel, skel)
+expect("4.2 story: the helper with its code", "return row >= MIN_ROW && row <= MAX_ROW;" in story, story)
 expect("4.2 skeleton: changed constructor = old body + TODO",
        "public Seat(int row, int number) {\n        // TODO: add the validity check\n        _row = row;" in skel, skel)
 expect("4.2 story: the changed constructor with its new code", "_row = DEF_ROW;" in story, story)
