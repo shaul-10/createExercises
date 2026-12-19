@@ -8,14 +8,13 @@ CHAPTER = dict(
     forbidden=["equals", "this", "final", "static", "void"],
 )
 
-STORY_HE = "<p>זו המחלקה הראשונה בסיפור המשך: בפרקים הבאים נוסיף לה עוד שיטות.</p>\n"
 
 EX = [
     # ── level 1: fields and declarations given ──
     dict(
         cls="Seat", story="Seat", level=1,
         title_he="מושב באולם", title_en="Seat",
-        text_he=STORY_HE + """<p>מושב באולם מזוהה לפי מספר השורה ומספר המושב בשורה.</p>
+        text_he="""<p>מושב באולם מזוהה לפי מספר השורה ומספר המושב בשורה.</p>
 <p>השלימו את הבנאי ואת השיטה <code dir="ltr">toString</code> במחלקה <code dir="ltr">Seat</code>.
 השיטה מחזירה מחרוזת כמו <code dir="ltr">row 5 seat 12</code>.</p>""",
         jd="""A seat in a hall is identified by its row number and its seat number in the row.
@@ -31,7 +30,7 @@ toString returns a string such as: row 5 seat 12""",
     dict(
         cls="Money", story="Money", level=1,
         title_he="סכום כסף", title_en="Money",
-        text_he=STORY_HE + """<p>סכום כסף נשמר כמספר שקלים ומספר אגורות (בין 0 ל-99).</p>
+        text_he="""<p>סכום כסף נשמר כמספר שקלים ומספר אגורות (בין 0 ל-99).</p>
 <p>השלימו את הבנאי ואת <code dir="ltr">toString</code>. השיטה מחזירה את הסכום עם נקודה בין
 השקלים לאגורות, ותמיד שתי ספרות אחרי הנקודה: 12 שקלים ו-5 אגורות הם <code dir="ltr">12.05</code>.</p>""",
         jd="""An amount of money is kept as shekels and agorot (0 to 99).
@@ -101,7 +100,7 @@ parentheses: Nike (size 42)""",
     dict(
         cls="Point", story="Point", level=2,
         title_he="נקודה בלוח", title_en="Point",
-        text_he=STORY_HE + """<p>נקודה בלוח משבצות מוגדרת לפי שתי קואורדינטות שלמות,
+        text_he="""<p>נקודה בלוח משבצות מוגדרת לפי שתי קואורדינטות שלמות,
 <code dir="ltr">x</code> ו-<code dir="ltr">y</code>.</p>
 <p>הגדירו את התכונות, והשלימו את הבנאי ואת <code dir="ltr">toString</code>, שמחזירה את הנקודה
 בסוגריים: <code dir="ltr">(3, 7)</code>.</p>""",
@@ -118,7 +117,7 @@ in parentheses: (3, 7)""",
     dict(
         cls="Version", story="Version", level=2,
         title_he="גרסת תוכנה", title_en="Version",
-        text_he=STORY_HE + """<p>גרסת תוכנה מורכבת משלושה מספרים שלמים: ראשי, משני ותיקון.</p>
+        text_he="""<p>גרסת תוכנה מורכבת משלושה מספרים שלמים: ראשי, משני ותיקון.</p>
 <p>הגדירו את התכונות, והשלימו את הבנאי ואת <code dir="ltr">toString</code>, שמחזירה את שלושת
 המספרים עם נקודה ביניהם: <code dir="ltr">2.10.3</code>.</p>""",
         jd="""A software version has three whole numbers: major, minor and patch.
@@ -134,7 +133,7 @@ numbers with a point between them: 2.10.3""",
     dict(
         cls="CalDate", story="CalDate", level=2,
         title_he="תאריך", title_en="Calendar Date",
-        text_he=STORY_HE + """<p>תאריך מורכב מיום, חודש ושנה.</p>
+        text_he="""<p>תאריך מורכב מיום, חודש ושנה.</p>
 <p>הגדירו את התכונות, והשלימו את הבנאי ואת <code dir="ltr">toString</code>. השיטה מחזירה את
 התאריך עם קו נטוי בין החלקים, והיום והחודש תמיד בשתי ספרות:
 <code dir="ltr">05/03/2027</code>.</p>""",
@@ -192,7 +191,7 @@ as LED 9W (on) for a bulb that is on, and halogen 40W (off) for a bulb that is o
     dict(
         cls="Square", story="Square", level=3,
         title_he="משבצת בלוח שחמט", title_en="Chess Square",
-        text_he=STORY_HE + """<p>משבצת בלוח שחמט מזוהה לפי עמודה, אות בין <code dir="ltr">'a'</code>
+        text_he="""<p>משבצת בלוח שחמט מזוהה לפי עמודה, אות בין <code dir="ltr">'a'</code>
 ל-<code dir="ltr">'h'</code> (מסוג <code dir="ltr">char</code>), ושורה, מספר בין 1 ל-8.</p>
 <p>כתבו את המחלקה <code dir="ltr">Square</code>: התכונות, הבנאי ו-<code dir="ltr">toString</code>,
 שמחזירה את האות ואחריה המספר: <code dir="ltr">e4</code>.</p>""",
@@ -210,7 +209,7 @@ letter and then the number: e4""",
     dict(
         cls="Card", story="Card", level=3,
         title_he="קלף", title_en="Playing Card",
-        text_he=STORY_HE + """<p>לקלף יש ערך, מספר בין 1 ל-13, וצורה, אחד התווים
+        text_he="""<p>לקלף יש ערך, מספר בין 1 ל-13, וצורה, אחד התווים
 <code dir="ltr">'H'</code>, <code dir="ltr">'D'</code>, <code dir="ltr">'C'</code> או
 <code dir="ltr">'S'</code>.</p>
 <p>כתבו את המחלקה <code dir="ltr">Card</code>: התכונות, הבנאי ו-<code dir="ltr">toString</code>.
