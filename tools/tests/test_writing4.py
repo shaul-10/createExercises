@@ -123,7 +123,7 @@ seat_user = (b / "skeletons/SeatUser.java").read_text("utf-8") if (b / "skeleton
 expect("run file: an operator expression in parentheses (s1 == s2)",
        '"s1 == s2 ==> false    Actual: " + (s1 == s2)' in seat_user and "((s1 == s2) == false" in seat_user, seat_user)
 expect("page: the expression as written", "s1 == s2 ==&gt; false" in html or "s1 == s2 ==> false" in html)
-expect("4.1 page: the first-stage sentence of a story", "זו המחלקה הראשונה בסיפור המשך" in html)
+expect("4.1 page: the first-stage sentence of a story", "מחלקה זו תמשיך איתנו גם בפרקים הבאים" in html)
 
 
 # 3. a continuation question (4.2 sample: prev/Seat.java + new methods)
