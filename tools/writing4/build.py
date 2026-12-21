@@ -31,8 +31,15 @@ EX = [dict(
     level=1,                  # 1 basic: fields and declarations given · 2 intermediate:
                               # declarations given · 3 advanced: only 'public class Seat {}'
     title_he="...", title_en="...",
-    text_he="<p>...</p>",     # the question (HTML); code inside a sentence in <code dir="ltr">
-    jd="...",                 # the task in English, for the comment at the top of the run file
+    # the question (unit4_shared.md 4.10), composed by the tool: [story sentence] "The class
+    # Seat represents ...", the description, "Complete (Write) the class according to the
+    # following requirements:" and a numbered list. Hebrew for the page (HTML, code inside a
+    # sentence in <code dir="ltr">), English for the comment at the top of the run file.
+    represents_he="מושב באולם תיאטרון",  represents_en="a seat in a theatre hall",
+                              # without the class name and without a final point
+    desc_he="<p>...</p>",     desc_en="...",     # the description ("" when there is none)
+    reqs_he=["...", ...],     reqs_en=["...", ...],   # the requirements, one item each,
+                              # the same number in both; in a continuation also the changes
     steps=[...],              # see tester.py: statements and (expression, expected) checks
     examples=[0, 1],          # steps shown in the question and in the run file comment
     constants=True,           # constants given in the skeleton (levels 1-2)
@@ -77,7 +84,13 @@ FORBIDDEN_NAMES = {"Time", "Movie", "Backpack", "Event", "Flight", "User", "Test
                    "FlightUser", "TimeTester", "Plan", "Client", "Customer", "Account"}
 FIRST_STAGE_CHAPTERS = {"4.1", "4.7"}   # a story starts here (4.7: the composite class)
 REQUIRED_CHAPTER = ("keyword", "chapter", "topic_he", "topic_en")
-REQUIRED_EX = ("cls", "level", "title_he", "title_en", "text_he", "jd", "steps")
+REQUIRED_EX = ("cls", "level", "title_he", "title_en", "represents_he", "represents_en",
+               "desc_he", "desc_en", "reqs_he", "reqs_en", "steps")
+OLD_TEXT_FIELDS = ("text_he", "jd")
+HEADING = {"he": {"complete": "השלימו את המחלקה לפי הדרישות הבאות:",
+                  "write": "כתבו את המחלקה לפי הדרישות הבאות:"},
+           "en": {"complete": "Complete the class according to the following requirements:",
+                  "write": "Write the class according to the following requirements:"}}
 HEB = re.compile("[\u0590-\u05ff]")
 INVISIBLE = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 JAVA_ENV = {k: v for k, v in os.environ.items() if k != "JAVA_TOOL_OPTIONS"}
@@ -101,6 +114,12 @@ def load(folder):
         raise BuildError("exercises.py must define CHAPTER (dict) and EX (list)")
     errs = [f"CHAPTER: missing {k}" for k in REQUIRED_CHAPTER if k not in ch]
     for i, e in enumerate(ex, 1):
+        old = [k for k in OLD_TEXT_FIELDS if k in e]
+        if old:
+            errs.append(f"EX {i} ({e.get('cls', '?')}): {' and '.join(old)} are no longer supported - the question "
+                        "is composed from represents_he/en, desc_he/en and reqs_he/en "
+                        "(unit4_shared.md 4.10; tools/README.md, writing4)")
+            continue
         errs += [f"EX {i}: missing {k}" for k in REQUIRED_EX if k not in e]
         if e.get("level") not in (1, 2, 3):
             errs.append(f"EX {i}: level must be 1, 2 or 3")
@@ -231,6 +250,54 @@ def class_checks(name, src, cls):
     return errs
 
 
+def compose(e, cls, write, lang):
+    """The question text of an exercise: 'The class X represents ...', the description, the
+    heading and the numbered requirements. he: HTML for the page; en: the run file comment."""
+    heading = HEADING[lang]["write" if write else "complete"]
+    if lang == "he":
+        desc = e["desc_he"].strip()
+        if desc and not desc.startswith("<"):
+            desc = f"<p>{desc}</p>"
+        return "\n".join([f'<p>המחלקה <code dir="ltr">{cls}</code> מייצגת {e["represents_he"].strip()}.</p>']
+                         + ([desc] if desc else []) + [f"<p>{heading}</p>", "<ol>"]
+                         + [f"<li>{r.strip()}</li>" for r in e["reqs_he"]] + ["</ol>"])
+    parts = [f"The class {cls} represents {e['represents_en'].strip()}."]
+    if e["desc_en"].strip():
+        parts.append(e["desc_en"].strip())
+    parts.append(heading)
+    parts.append("\n".join(f"{k}. {' '.join(r.split())}" for k, r in enumerate(e["reqs_en"], 1)))
+    return "\n\n".join(parts)
+
+
+def wording_checks(tag, e, cls):
+    """The fields of the question (unit4_shared.md 4.10)."""
+    errs = []
+    for k in ("reqs_he", "reqs_en"):
+        if not isinstance(e[k], (list, tuple)) or not e[k] or not all(isinstance(r, str) and r.strip() for r in e[k]):
+            errs.append(f"{tag}: {k} must be a list of at least one requirement")
+    if not errs and len(e["reqs_he"]) != len(e["reqs_en"]):
+        errs.append(f"{tag}: reqs_he has {len(e['reqs_he'])} requirements, reqs_en {len(e['reqs_en'])}")
+    for k in ("represents_he", "represents_en"):
+        v = e[k].strip()
+        if not v:
+            errs.append(f"{tag}: {k} is empty")
+        elif v.endswith("."):
+            errs.append(f"{tag}: {k} ends with a point (the tool adds it)")
+        if re.search(rf"\b{re.escape(cls)}\b", v):
+            errs.append(f"{tag}: {k} contains the class name (the tool writes 'The class {cls} represents')")
+    for k in ("represents_en", "desc_en"):
+        if HEB.search(e[k]):
+            errs.append(f"{tag}: Hebrew in {k}")
+    for n, r in enumerate(e["reqs_en"] if isinstance(e["reqs_en"], (list, tuple)) else [], 1):
+        if HEB.search(r):
+            errs.append(f"{tag}: Hebrew in reqs_en {n}")
+    errs += text_checks(f"{tag} represents_he", e["represents_he"])
+    errs += text_checks(f"{tag} desc_he", e["desc_he"])
+    for n, r in enumerate(e["reqs_he"] if isinstance(e["reqs_he"], (list, tuple)) else [], 1):
+        errs += text_checks(f"{tag} reqs_he {n}", r)
+    return errs
+
+
 def text_checks(label, text):
     errs = []
     if INVISIBLE.search(text):
@@ -332,9 +399,13 @@ def build(folder):
             errors.append(f"{tag}: {x}")
             continue
         title_en = f"{ch['topic_en']} – {e['title_en']}"
-        user_src = tester.user_file(user, title_en, e["jd"], iface, steps, examples)
-        if HEB.search(e["jd"]):
-            errors.append(f"{tag}: Hebrew in jd (the run file is in English)")
+        werr = wording_checks(tag, e, cls)
+        errors += werr
+        if werr:
+            continue
+        write = e["level"] == 3 and not continuation
+        text_he = compose(e, cls, write, "he")
+        user_src = tester.user_file(user, title_en, compose(e, cls, write, "en"), iface, steps, examples)
         errors += java_checks(cls + ".java", sol) + java_checks(user + ".java", user_src)
         errors += class_checks(cls + ".java", sol, cls)
         for word in ch.get("forbidden", []):
@@ -344,7 +415,6 @@ def build(folder):
             m = re.search(pat, code_only(sol))
             if m:
                 errors.append(f"{tag}: '{m.group()}' is beyond the chapter (CHAPTER forbidden_re {pat!r})")
-        errors += text_checks(f"{tag} text_he", e["text_he"])
         if jdoc:
             errors += [f"{tag}: {x}" for x in javaparse.javadoc_missing(sol)]
             errors += [f"{tag}: {x}" for x in javadoc_check(cls, sol)]
@@ -379,7 +449,7 @@ def build(folder):
                          and not old_variants else "skeleton X FAIL" if e["level"] < 3
                          else "run file compiles against the interface")
                       + (", JavaDoc complete, javadoc -Xdoclint clean" if jdoc else ""))
-        built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src,
+        built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src, text_he=text_he,
                           iface=iface, out=sol_out, continuation=continuation))
     if errors:
         raise BuildError("\n".join(errors))
@@ -401,7 +471,7 @@ def build(folder):
         questions.append(dict(
             cls=b["cls"], user=b["user"], level=e["level"], story=e.get("story"),
             topic=ch["topic_he"], topic_en=ch["topic_en"], title=e["title_he"], title_en=e["title_en"],
-            text=e["text_he"], iface=b["iface"] if e.get("interface", True) else [],
+            text=b["text_he"], iface=b["iface"] if e.get("interface", True) else [],
             examples=[tester.label(e["steps"][i]) for i in e.get("examples", [])],
             files=[(b["cls"] + ".java", b["skel"]), (b["user"] + ".java", b["user_src"])],
             continuation=b["continuation"], first_stage=bool(e.get("story")) and not b["continuation"]))

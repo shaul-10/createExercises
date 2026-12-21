@@ -12,10 +12,14 @@ EX = [
     dict(
         cls="Seat", story="Seat", level=1, javadoc=True,
         title_he="מושב באולם – תיעוד", title_en="Seat – documentation",
-        text_he="""<p>כתבו הערות תיעוד למחלקה <code dir="ltr">Seat</code>: למחלקה עצמה, לקבועים, לבנאי
-ולכל שיטה ציבורית שאין לה עדיין הערת תיעוד.</p>""",
-        jd="""Write JavaDoc comments for the class Seat: the class itself, the constants, the
-constructor and every public method that has no JavaDoc comment yet.""",
+        represents_he="מושב באולם תיאטרון", represents_en="a seat in a theatre hall",
+        desc_he="", desc_en="",
+        reqs_he=["הערת תיעוד למחלקה עצמה.",
+                 "הערות תיעוד לקבועים ולבנאי.",
+                 "הערת תיעוד לכל שיטה ציבורית שאין לה עדיין הערת תיעוד."],
+        reqs_en=["A JavaDoc comment for the class itself.",
+                 "JavaDoc comments for the constants and the constructor.",
+                 "A JavaDoc comment for every public method that has none yet."],
         steps=["Seat s1 = new Seat(5, 12)",
                ("s1.getRow()", "5")],
         examples=[0, 1],
@@ -23,13 +27,13 @@ constructor and every public method that has no JavaDoc comment yet.""",
     dict(
         cls="Lamp", level=1, javadoc=True,
         title_he="מנורה", title_en="Lamp",
-        text_he="""<p>למנורה יש רמת עוצמה, בין 0 לרמה המקסימלית (10). רמה מחוץ לטווח נשמרת כ-0.</p>
-<p>השלימו את הבנאי ואת השיטה שמחזירה את הרמה, וכתבו הערות תיעוד למחלקה, לקבוע, לבנאי ולשיטה.</p>""",
-        jd="""A lamp has a brightness level, from 0 to the maximal level (10). A level out of
-range is kept as 0.
-
-Complete the constructor and the method that returns the level, and write JavaDoc
-comments for the class, the constant, the constructor and the method.""",
+        represents_he="מנורה", represents_en="a lamp",
+        desc_he="למנורה יש רמת עוצמה, בין 0 לרמה המקסימלית (10). רמה מחוץ לטווח נשמרת כ-0.",
+        desc_en="A lamp has a brightness level, from 0 to the maximal level (10). A level out of range is kept as 0.",
+        reqs_he=["בנאי שמקבל את הרמה.", "שיטה שמחזירה את הרמה.",
+                 "הערות תיעוד למחלקה, לקבוע, לבנאי ולשיטה."],
+        reqs_en=["A constructor that gets the level.", "A method that returns the level.",
+                 "JavaDoc comments for the class, the constant, the constructor and the method."],
         steps=["Lamp a = new Lamp(7)",
                ("a.getLevel()", "7"),
                "Lamp b = new Lamp(12)",

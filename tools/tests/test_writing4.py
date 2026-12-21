@@ -106,8 +106,22 @@ broken("loop", lambda d: edit(src(d, "Seat"), "_row = row;", "_row = row;\n     
 broken("field without _", lambda d: edit(src(d, "Quill"), "private char _nib;", "private char nib;"),
        r"must be private and start with _")
 broken("Hebrew in Java", lambda d: edit(src(d, "Seat"), '"row "', '"שורה "'), r"Hebrew in a Java file")
-broken("Latin outside <code>", lambda d: edit(ex(d), "מושב באולם מזוהה", "Seat באולם מזוהה"),
-       r"Latin text outside <code>")
+broken("Latin outside <code> (a requirement)", lambda d: edit(ex(d), "בנאי שמקבל את מספר השורה", "Seat שמקבל את מספר השורה"),
+       r"reqs_he 1: Latin text outside <code>")
+broken("old text_he/jd", lambda d: edit(ex(d), 'represents_he="מושב באולם תיאטרון", represents_en="a seat in a theatre hall",',
+                                        'text_he="<p>x</p>", jd="x",'),
+       r"text_he and jd are no longer supported")
+broken("represents_he with a final point", lambda d: edit(ex(d), 'represents_he="נוצת כתיבה"', 'represents_he="נוצת כתיבה."'),
+       r"represents_he ends with a point")
+broken("represents with the class name", lambda d: edit(ex(d), 'represents_en="a writing quill"', 'represents_en="a Quill"'),
+       r"represents_en contains the class name")
+broken("Hebrew in reqs_en", lambda d: edit(ex(d), '"The method toString, as in the example."', '"השיטה toString."'),
+       r"Hebrew in reqs_en 2")
+broken("requirement counts differ", lambda d: edit(ex(d), '"The method toString, as in the example."]', ']'),
+       r"reqs_he has 2 requirements, reqs_en 1")
+broken("no requirements", lambda d: edit(ex(d), 'reqs_he=["בנאי שמקבל צבע דיו וסוג חוד.",',
+                                         'reqs_he=[], unused=["בנאי שמקבל צבע דיו וסוג חוד.",'),
+       r"reqs_he must be a list of at least one requirement")
 broken("forbidden class name", lambda d: (src(d, "Seat").parent.rename(d / "writing/src/Event"),
                                           edit(ex(d), 'cls="Seat", story="Seat"', 'cls="Event", story=None')),
        r"not allowed")
@@ -119,6 +133,18 @@ broken("chapter-forbidden word", lambda d: edit(src(d, "Seat"), "    public Stri
                                                 "    public int getRow() {\n        return _row;\n    }\n\n"
                                                 "    public String toString() {"), r"beyond the chapter")
 
+kiln_user = (b / "skeletons/KilnUser.java").read_text("utf-8") if (b / "skeletons/KilnUser.java").exists() else ""
+expect("run file: the composed English text, the list right under the heading",
+       " * The class Kiln represents a ceramics kiln.\n" in kiln_user
+       and " * Complete the class according to the following requirements:\n * 1. Define the fields.\n" in kiln_user
+       and " * 4. The method hotter, which returns a new kiln of the same model, hotter by the given\n *    degrees" in kiln_user,
+       kiln_user)
+quill_user = (b / "skeletons/QuillUser.java").read_text("utf-8") if (b / "skeletons/QuillUser.java").exists() else ""
+expect("run file level 3: Write the class", "Write the class according to the following requirements:" in quill_user, quill_user)
+expect("page: the composed Hebrew text, in order",
+       re.search(r'<p>המחלקה <code dir="ltr">Quill</code> מייצגת נוצת כתיבה\.</p>\s*<p>לנוצה יש[^<]*</p>\s*'
+                 r'<p>כתבו את המחלקה לפי הדרישות הבאות:</p>\s*<ol>\s*<li>בנאי שמקבל', html) is not None
+       and "<p>השלימו את המחלקה לפי הדרישות הבאות:</p>" in html)
 seat_user = (b / "skeletons/SeatUser.java").read_text("utf-8") if (b / "skeletons/SeatUser.java").exists() else ""
 expect("run file: an operator expression in parentheses (s1 == s2)",
        '"s1 == s2 ==> false    Actual: " + (s1 == s2)' in seat_user and "((s1 == s2) == false" in seat_user, seat_user)
