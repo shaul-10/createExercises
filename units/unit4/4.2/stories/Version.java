@@ -1,10 +1,11 @@
 public class Version {
-    private int _major;
-    private int _minor;
-    private int _patch;
     public static final int MIN_PART = 0;
     public static final int MAX_PART = 99;
     public static final int DEF_PART = 0;
+
+    private int _major;
+    private int _minor;
+    private int _patch;
 
     public Version(int major, int minor, int patch) {
         if (validPart(major)) {

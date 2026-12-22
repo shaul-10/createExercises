@@ -1,11 +1,12 @@
 public class Money {
-    private int _shekels;
-    private int _agorot;
     public static final int MIN_SHEKELS = 0;
     public static final int DEF_SHEKELS = 0;
     public static final int MIN_AGOROT = 0;
     public static final int MAX_AGOROT = 99;
     public static final int DEF_AGOROT = 0;
+
+    private int _shekels;
+    private int _agorot;
 
     public Money(int shekels, int agorot) {
         if (validShekels(shekels)) {

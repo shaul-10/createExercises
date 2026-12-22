@@ -1,12 +1,13 @@
 public class Seat {
-    private int _row;
-    private int _number;
     public static final int MIN_ROW = 1;
     public static final int MAX_ROW = 30;
     public static final int DEF_ROW = 1;
     public static final int MIN_NUMBER = 1;
     public static final int MAX_NUMBER = 40;
     public static final int DEF_NUMBER = 1;
+
+    private int _row;
+    private int _number;
 
     public Seat(int row, int number) {
         if (validRow(row)) {

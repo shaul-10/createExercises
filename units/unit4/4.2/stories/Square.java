@@ -1,12 +1,13 @@
 public class Square {
-    private char _column;
-    private int _row;
     public static final char MIN_COLUMN = 'a';
     public static final char MAX_COLUMN = 'h';
     public static final char DEF_COLUMN = 'a';
     public static final int MIN_ROW = 1;
     public static final int MAX_ROW = 8;
     public static final int DEF_ROW = 1;
+
+    private char _column;
+    private int _row;
 
     public Square(char column, int row) {
         if (validColumn(column)) {

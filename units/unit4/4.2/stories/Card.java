@@ -1,6 +1,4 @@
 public class Card {
-    private int _value;
-    private char _suit;
     public static final int MIN_VALUE = 1;
     public static final int MAX_VALUE = 13;
     public static final int DEF_VALUE = 1;
@@ -9,6 +7,9 @@ public class Card {
     public static final char HEARTS = 'H';
     public static final char SPADES = 'S';
     public static final char DEF_SUIT = HEARTS;
+
+    private int _value;
+    private char _suit;
 
     public Card(int value, char suit) {
         if (validValue(value)) {

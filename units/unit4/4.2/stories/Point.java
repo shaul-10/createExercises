@@ -1,9 +1,10 @@
 public class Point {
-    private int _x;
-    private int _y;
     public static final int MIN_COORD = 0;
     public static final int MAX_COORD = 100;
     public static final int DEF_COORD = 0;
+
+    private int _x;
+    private int _y;
 
     public Point(int x, int y) {
         if (validCoord(x)) {

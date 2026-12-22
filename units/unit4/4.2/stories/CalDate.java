@@ -1,7 +1,4 @@
 public class CalDate {
-    private int _day;
-    private int _month;
-    private int _year;
     public static final int MIN_DAY = 1;
     public static final int MAX_DAY = 30;
     public static final int DEF_DAY = 1;
@@ -10,6 +7,10 @@ public class CalDate {
     public static final int DEF_MONTH = 1;
     public static final int MIN_YEAR = 2000;
     public static final int DEF_YEAR = MIN_YEAR;
+
+    private int _day;
+    private int _month;
+    private int _year;
 
     public CalDate(int day, int month, int year) {
         if (validDay(day)) {
