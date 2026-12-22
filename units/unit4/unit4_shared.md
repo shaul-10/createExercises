@@ -261,12 +261,9 @@
 - התבנית `Keyword01_Name` מ-`writing_exercises.md` לא חלה ביחידה הזו. `keyword` משמש רק לשמות הקבצים.
 - קובץ הלקחים של כל פרק רושם את שמות המחלקות שנוצלו, ושיחת הבקרה מעבירה אותם לסעיף 5.
 - **שמות שמורים — פרקים שעובדים במקביל** (שיחת הבקרה מאשרת לפי סדר ההגעה; אחרי המסירה עוברים לסעיף 5):
-  - 4.2 (18.12.2026): `Shipment`, `RadioStation`, `HotelRoom`, `RecipeCard`, `WifiNetwork`, `PriceTag`,
-    `TrafficLight`.
-  - 4.5 (18.12.2026): `Odometer`, `Floor`, `BasketScore`, `Tile`, `Cabin`, `CookieBatch`, `Garage`.
-  - 4.3 (18.12.2026): `Stamp`, `Dice`, `Bouquet`, `Coupon`, `RgbColor`, `Trophy`, `Rug`.
-  - 4.4 (18.12.2026): `Pumpkin`, `Puppy`, `QuizResult`, `SeriesEpisode`, `JumpResult`, `LeagueTeam`,
-    `Mattress` (או שם אחר שהשיחה תציע, ממתין).
+  - 4.6 (22.12.2026): `ParkingMeter`, `Suitcase`, `WaterTank`, `Bookmark`, `Candle`, `BusCard`, `Hike`.
+  - המחלקות המורכבות של הסיפורים, מ-4.7: `Ticket`, `Rental`, `Frame`, `Product`, `App`, `Move`, `Hand`.
+  - השמות של 4.1–4.5 נמסרו ונמצאים בסעיף 5.
 - **שאלות סגורות — מותר לחזור על שם מפרק אחר** (החלטת המשתמש, 15.12.2026). כל שאלה מציגה את הקוד
   שלה במלואו, ושני פרקים יכולים להשתמש באותו שם גם בתפקוד שונה, כמו בחיים. אין תיאום שמות בין
   פרקים שעובדים במקביל ואין החלפות בגלל התנגשות (הכלל הקודם, "הנמוך שומר", בוטל).
