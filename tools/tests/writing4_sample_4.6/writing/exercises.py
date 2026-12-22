@@ -21,6 +21,8 @@ EX = [
                  "JavaDoc comments for the constants and the constructor.",
                  "A JavaDoc comment for every public method that has none yet."],
         steps=["Seat s1 = new Seat(5, 12)",
+               ("s1.getRow()", "5"),
+               "Seat s2 = new Seat(9, 1)",
                ("s1.getRow()", "5")],
         examples=[0, 1],
     ),
@@ -37,7 +39,8 @@ EX = [
         steps=["Lamp a = new Lamp(7)",
                ("a.getLevel()", "7"),
                "Lamp b = new Lamp(12)",
-               ("b.getLevel()", "0")],
+               ("b.getLevel()", "0"),
+               ("a.getLevel()", "7")],
         examples=[0, 1, 2, 3],
     ),
 ]
