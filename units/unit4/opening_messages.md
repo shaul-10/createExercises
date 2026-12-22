@@ -1078,8 +1078,7 @@ git merge --no-edit main (כולל את הכלי החדש ואת הרווח הח
 
 ## ב. הטסטים
 1. build.py עד ALL OK (unset JAVA_TOOL_OPTIONS).
-2. git show claude/unit4-control-chat-3-6accfe:units/unit4/wrong_solutions.py > $TMPDIR/wrong_solutions.py
-   python3 $TMPDIR/wrong_solutions.py units/unit4/4.X/writing     (כ-20–60 שניות)
+2. python3 tools/writing4/wrong_solutions.py units/unit4/4.X/writing     (כ-20–60 שניות)
    הסקריפט מכניס טעות אחת בכל פעם לפתרון, ומדפיס SURVIVED על כל טעות שכל הבדיקות עברו למרות שהיא שם.
 3. על כל SURVIVED: להוסיף צעדים ל-steps, או לקבוע שזו לא טעות (אותה תוצאה לכל קלט). לא מוסיפים בדיקה רק כדי
    לאפס את הרשימה. בנוסף, טעויות סבירות של הפרק עצמו, שהסקריפט לא מכיר — לפי שיקולך.
@@ -1136,7 +1135,7 @@ git merge --no-edit main (כולל את הכלי החדש ואת הרווח הח
 4. לכל סיפור: src/<Story>/<Story>.java (הקובץ מ-prev ועוד השיטות החדשות), ותרגיל עם story="<Story>" בשדות
    החדשים (represents, desc, reqs). הדוגמה: units/unit4/4.2/writing/exercises.py. המשפט "זו מחלקת המשך" —
    הכלי מוסיף.
-5. דיוק הטסטים (unit4_shared.md 4.10): build.py עד ALL OK, ואז wrong_solutions.py, כמו בעצמאיות.
+5. דיוק הטסטים (unit4_shared.md 4.10): build.py עד ALL OK, ואז tools/writing4/wrong_solutions.py, כמו בעצמאיות.
 6. מסירה לבדיקת המשתמש. אחרי אישור: קומיט של exercises.py, src/, prev/, stories/, continuation_draft.md
    ו-lessons_4.X.md, בשמם, ודיווח אליי: קומיט, ענף, ומה נוסף לכל סיפור. זו המסירה לפרק הבא.
 ```
