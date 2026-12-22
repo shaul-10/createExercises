@@ -387,6 +387,39 @@ for where in (pk, pk / "out"):
     o = subprocess.run(["java", "-cp", str(pk / "out"), "shop.Main"], cwd=where, capture_output=True, text=True, env=envp).stdout
     expect(f"DocCheck: a class in a package, run from {where.relative_to(pk) if where != pk else 'the project'}",
            o.count("V PASS") == 8, o)
+o = doccheck(BOX.replace("    public int area() {", "    // TODO: write a JavaDoc comment\n\n    public int area() {"), ALL)
+expect("DocCheck: the TODO line left between the comment and the declaration", "X FAIL" not in o and o.count("V PASS") == 8, o)
+o = doccheck(BOX.replace("/** The widest box. */", "/**/"), ALL)
+expect("DocCheck: /**/ - X FAIL, no exception", "MAX_W : has a comment    X FAIL" in o and "Exception" not in o, o)
+o = doccheck(BOX.replace("     * @return the area\n", "     * @return\n     *     the area\n"), ALL)
+expect("DocCheck: the text of a tag on the next line", "area() : @return    V PASS" in o, o)
+o = doccheck(BOX.replace("    /** The widest box. */\n    public static", "    /** The widest box. */ public static"), ALL)
+expect("DocCheck: the comment on the line of the declaration", "MAX_W : has a comment    V PASS" in o, o)
+o = doccheck(BOX.replace("     * @return the area\n", "     * @return\n     * @see Box\n"), ALL)
+expect("DocCheck: a tag followed by another tag has no text", "area() : @return    X FAIL" in o, o)
+# two chapters open in one folder (VS Code), the classes outside it: no guessing
+ws = Path(tempfile.mkdtemp())
+for ch, w in (("ch5", BOX.replace("@param w the width", "@param x the width")), ("ch6", BOX)):
+    (ws / ch).mkdir()
+    (ws / ch / "Box.java").write_text(w, "utf-8")
+cl = Path(tempfile.mkdtemp())
+shutil.copy(ROOT / "tools/writing4/DocCheck.java", ws / "ch6")
+(ws / "ch6/Main.java").write_text('public class Main { public static void main(String[] a) { DocCheck.check("Box", "class"); } }')
+envw = dict(os.environ)
+envw.pop("JAVA_TOOL_OPTIONS", None)
+subprocess.run(["javac", "-d", str(cl), "ch6/Box.java", "ch6/DocCheck.java", "ch6/Main.java"], cwd=ws, check=True, env=envw)
+o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ws, capture_output=True, text=True, env=envw).stdout
+expect("DocCheck: two files with the name - a clear message, nothing checked",
+       "more than one Box.java" in o and "ch5" in o and "ch6" in o and "PASS" not in o and "FAIL" not in o, o)
+(ws / "ch5/Box.java").unlink()
+o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ws, capture_output=True, text=True, env=envw).stdout
+expect("DocCheck: a file in a subfolder - checked, with its path", "(the file checked: " in o and "ch6" in o
+       and "class Box : has a comment    V PASS" in o, o)
+import time  # noqa: E402
+t0 = time.time()
+o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ROOT, capture_output=True, text=True, env=envw).stdout
+expect(f"DocCheck: not found from a big folder - short ({time.time() - t0:.1f}s)",
+       time.time() - t0 < 10 and "Box.java was not found" in o, o)
 expect("DocCheck: no source file - a clear message, no exception",
        r.returncode == 0 and "Nothing.java was not found" in r.stdout and not r.stderr.strip(), r.stdout + r.stderr)
 
