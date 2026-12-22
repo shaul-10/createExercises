@@ -91,7 +91,7 @@
 
 ## ה. גרסת תוכנה — `Version` ← `App`
 - **בסיס:** `Version` — major, minor, patch (0–`MAX_PART` = 99). `toString`: `2.10.3`.
-- **4.4:** `isNewerThan` עם שלוש תכונות. כאן קל לטעות בסדר הבדיקות, וזה טוב לשאלות של איתור תקלה.
+- **4.4:** `isNewerThan` עם שלוש תכונות · `isOlderThan` דרך `other.isNewerThan(this)` (נוספה ב-4.4). כאן קל לטעות בסדר הבדיקות, וזה טוב לשאלות של איתור תקלה.
 - **4.5:** `nextPatch()`, `nextMinor()` (מאפסת את patch), `nextMajor()` — כולן מחזירות גרסה חדשה ·
   העמסה `next(int level)`.
 - **החלטה ל-4.5 (18.12.2026; אושרה על ידי המשתמש):** הגבול העליון (`MAX_PART`) לא נבדק. בשאלה כתוב שאפשר להניח שהחלק שגדל
@@ -166,6 +166,20 @@
 
 בכל סיפור נוספה רק `public boolean equals(<Story> other)`, שמשווה את כל התכונות, ב-`if`/`else`. היא בסוף הקובץ. שאר
 הקובץ זהה למסירה של 4.2.
+
+### אחרי 4.4 (22.12.2026, ענף `claude/practical-khayyam-145c93`, קומיט `26a56b8`)
+
+נוספו רק שיטות היחס, בסוף הקובץ, כל אחת בשורת `return` אחת. שאר הקובץ זהה למסירה של 4.3.
+
+| סיפור | שיטות שנוספו |
+|---|---|
+| `Seat` | `before`, `sameRow` |
+| `Money` | `cheaper`, `moreExpensive` (דרך `other.cheaper(this)`) |
+| `Point` | `isLeftOf`, `isAbove` (y גדול יותר), `closerToOrigin` (לפי `x + y`) |
+| `Version` | `isNewerThan`, `isOlderThan` (דרך `other.isNewerThan(this)`) |
+| `CalDate` | `before` (שלוש תכונות), `after` (דרך `other.before(this)`) |
+| `Square` | `isLeftOf`, `sameRow`, `sameColumn` |
+| `Card` | `higher` (ערך, ובערך שווה צורה: `C < D < H < S`) |
 
 ---
 
