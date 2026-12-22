@@ -375,16 +375,41 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
         if out.count(old) != 1:
             old, new = m.code, code
         out = out.replace(old, new, 1)
-    if new_fields:
-        last = [m for m in p_ms if not m.is_block]
-        if last:
-            at = out.index(last[-1].code) + len(last[-1].code)
-            at = out.index("\n", at) + 1 if "\n" in out[at:] else len(out)
-            block = "".join(("\n" if m.blank_before else "") + text(m.comment, m.code)[1:] for m in new_fields)
+    # new constants and fields: constants first, as in the independent exercises
+    new_consts = [m for m in new_fields if m.kind == "constant"]
+    new_vars = [m for m in new_fields if m.kind != "constant"]
+    p_consts = [m for m in p_ms if m.kind == "constant"]
+    p_vars = [m for m in p_ms if m.kind == "field"]
+
+    def after(m):
+        """The index just after the line of a member of prev in out."""
+        at = out.index(m.code) + len(m.code)
+        return out.index("\n", at) + 1 if "\n" in out[at:] else len(out)
+
+    def top():
+        """The index of the first line of the class body."""
+        at = len(p_header)
+        return at + 1 if out[at:at + 1] == "\n" else at
+
+    def lines(ms, first_blank):
+        return "".join(("\n" if (k or first_blank) and m.blank_before else "")
+                       + text(m.comment, m.code)[1:] for k, m in enumerate(ms))
+
+    if new_vars:
+        if p_vars:
+            at, block = after(p_vars[-1]), lines(new_vars, True)
+        elif p_consts:
+            at, block = after(p_consts[-1]), "\n" + lines(new_vars, False)
         else:
-            at = len(p_header)
-            block = "".join(text(m.comment, m.code) for m in new_fields)
-            block = block[1:] if out[at:at + 1] == "\n" else block
+            at = top()
+            block = lines(new_vars, False) + ("\n" if out[at:at + 1] not in ("\n", "}") else "")
+        out = out[:at] + block + out[at:]
+    if new_consts:
+        if p_consts:
+            at, block = after(p_consts[-1]), lines(new_consts, True)
+        else:
+            at = top()
+            block = lines(new_consts, False) + ("\n" if out[at:at + 1] not in ("\n", "}") else "")
         out = out[:at] + block + out[at:]
     if new_methods:
         end = out.rstrip().rfind("}")

@@ -73,6 +73,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -143,6 +144,15 @@ def run_java(files, main_cls):
         r = subprocess.run(["java", "-cp", d, main_cls], cwd=d, capture_output=True, text=True,
                            env=JAVA_ENV, timeout=30)
         return True, (r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")).rstrip("\n")
+
+
+STATIC_FIELD = re.compile(r"^(\s*)private (?!static\b|final\b)(?=[\w<>\[\], ]+ _\w+\s*[;=])", re.M)
+
+
+def static_fields(src):
+    """The solution with every private field static, or None when it has no field."""
+    out, n = STATIC_FIELD.subn(r"\1private static ", src)
+    return out if n else None
 
 
 def javadoc_check(cls, src):
@@ -317,7 +327,7 @@ def build(folder):
     folder = os.path.abspath(folder)
     ch, exs = load(folder)
     chapter_dir = os.path.dirname(folder)
-    errors, report, built = [], [], []
+    errors, report, built, static_jobs = [], [], [], []
     seen = {}
     for i, e in enumerate(exs, 1):
         cls = e["cls"]
@@ -426,6 +436,9 @@ def build(folder):
             continue
         errors += [f"{tag}: {x}" for x in check_run(out, steps, True)]
         sol_out = out
+        static_sol = static_fields(sol)
+        if static_sol:
+            static_jobs.append((tag, {cls + ".java": static_sol, user + ".java": user_src}, user))
         if e["level"] in (1, 2):
             ok, out = run_java({cls + ".java": skel, user + ".java": user_src}, user)
             if not ok:
@@ -451,6 +464,13 @@ def build(folder):
                       + (", JavaDoc complete, javadoc -Xdoclint clean" if jdoc else ""))
         built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src, text_he=text_he,
                           iface=iface, out=sol_out, continuation=continuation))
+    # a likely mistake must be caught: the solution with static fields (in parallel, at the end)
+    with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
+        for (tag, files, user), (ok, out) in zip(static_jobs,
+                                                 pool.map(lambda j: run_java(j[1], j[2]), static_jobs)):
+            if ok and "X FAIL" not in out and "V PASS" in out and "[stderr]" not in out:
+                errors.append(f"{tag}: every check passes when the fields are static (a likely mistake) - "
+                              "add a check that reads the first object again at the end of steps")
     if errors:
         raise BuildError("\n".join(errors))
 
