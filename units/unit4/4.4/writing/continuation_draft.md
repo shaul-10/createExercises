@@ -12,20 +12,20 @@
 | סיפור | רמה | מה נוסף ב-4.4 | שיטות קיימות שמשתנות |
 |---|---|---|---|
 | `Seat` | 1 | `before(Seat other)` — שורה קודמת, או אותה שורה ומספר קטן יותר · `sameRow(Seat other)` | — |
-| `Money` | 1 | `cheaper(Money other)` — שקלים, ובשקלים שווים אגורות · `sameAmount(Money other)` — אולי דרך `!cheaper` לשני הכיוונים, או ישירות | — (אם `equals` מ-4.3 כבר משווה סכום, `sameAmount` כפולה — אז `moreExpensive` דרך `other.cheaper(this)` במקומה) |
-| `Point` | 2 | `isLeftOf(Point other)` (x קטן) · `isAbove(Point other)` (y קטן או גדול — להחליט לפי הכיוון בלוח, ולכתוב בשאלה) · `closerToOrigin(Point other)` — `x + y` קטן יותר (מרחק מנהטן, בלי שיטת חישוב ציבורית) | — |
+| `Money` | 1 | `cheaper(Money other)` — שקלים, ובשקלים שווים אגורות · `moreExpensive(Money other)` דרך `other.cheaper(this)` (במקום `sameAmount`: `equals` של 4.3 כבר משווה סכום) | — |
+| `Point` | 2 | `isLeftOf(Point other)` (x קטן) · `isAbove(Point other)` — y גדול יותר (הציר כמו במתמטיקה, y גדל כלפי מעלה; לכתוב בשאלה) · `closerToOrigin(Point other)` — `x + y` קטן יותר (מרחק מנהטן, בלי שיטת חישוב ציבורית) | — |
 | `Version` | 2 | `isNewerThan(Version other)` עם שלוש תכונות: major, ואז minor, ואז patch · אולי `isOlderThan` דרך `other.isNewerThan(this)` | — |
 | `CalDate` | 2 | `before(CalDate other)` עם שלוש תכונות: שנה, חודש, יום · `after` דרך `other.before(this)` | — |
 | `Square` | 3 | `isLeftOf(Square other)` — השוואת `char` של העמודה · `sameRow`, `sameColumn` | — |
-| `Card` | 3 | `higher(Card other)` — לפי ערך, ובערך שווה לפי סדר הצורות (למשל `'C' < 'D' < 'H' < 'S'` — אותו סדר כמו סדר התווים, אז השוואת `char` ישירה) | — |
+| `Card` | 3 | `higher(Card other)` — לפי ערך, ובערך שווה לפי סדר הצורות `C < D < H < S` (סדר הברידג' וגם סדר התווים — השוואת `char` ישירה; לכתוב את הסדר בשאלה) | — |
 
 ## צעדי בדיקה לדוגמה
 
 - **`Seat`:** `new Seat(5, 12)` מול `new Seat(5, 20)` (אותה שורה) · `new Seat(4, 30)` מול `new Seat(5, 1)`
   (הגבול בין התכונות) · שני `Seat(5, 12)`: `before` ← `false` בשני הכיוונים, `sameRow` ← `true`.
-- **`Money`:** `12.05` מול `12.50` · `11.99` מול `12.00` (הגבול) · `7.30` מול `7.30` · סכום לא חוקי
-  (אגורות 150) שהופך לברירת המחדל של 4.2.
-- **`Point`:** `(3, 7)` מול `(5, 2)`: `isLeftOf` ← `true`, `isAbove` לפי הכיוון שנקבע · `(2, 8)` מול
+- **`Money`:** `12.05` מול `12.50` · `11.99` מול `12.00` (הגבול) · `7.30` מול `7.30` (`cheaper` ו-`moreExpensive`
+  ← `false`) · `moreExpensive` מול `cheaper` בשני הכיוונים · סכום לא חוקי (אגורות 150) שהופך לברירת המחדל של 4.2.
+- **`Point`:** `(3, 7)` מול `(5, 2)`: `isLeftOf` ← `true`, `isAbove` ← `true` · `(2, 8)` מול
   `(5, 5)`: אותו סכום ← `closerToOrigin` ← `false` בשני הכיוונים · אותה נקודה.
 - **`Version`:** `2.10.3` מול `2.9.8` (minor גדול, patch קטן) · `3.0.0` מול `2.99.99` · `2.10.3` מול `2.10.4`
   · שתי גרסאות זהות. מלכודת לשאלה: השוואת patch בלי תנאי שוויון על major ו-minor.
@@ -36,9 +36,9 @@
 - **`Card`:** `Q of H` מול `7 of S` · `7 of D` מול `7 of H` (ערך שווה, צורה מכריעה) · אותו קלף ← `false`
   בשני הכיוונים.
 
-## פתוח לשלב ב'
+## הוחלט (שיחת הבקרה, 18.12.2026 — `writing_stories_draft.md`, קומיט `50f6219`)
 
-- **`Point.isAbove`:** הכיוון של y (למעלה = y גדול, או y קטן כמו במסך) — לקבוע בשאלה ולשמור עד 4.11.
-- **`Money.sameAmount` מול `equals` של 4.3:** תלוי במה ש-4.3 ימסור.
-- **`Card`:** סדר הצורות צריך להיות כתוב בשאלה. השוואת `char` ישירה עובדת רק אם הסדר זהה לסדר
-  האלפביתי (`C`, `D`, `H`, `S`).
+- **`Point.isAbove`:** y גדל כלפי מעלה, כמו במתמטיקה. `isAbove` ← y גדול יותר, ו-`moveUp` (4.5) מגדילה את y.
+  ב-`Frame` (4.7) הפינה תהיה השמאלית-התחתונה. הכיוון כתוב בשאלה.
+- **`Money`:** `moreExpensive` דרך `other.cheaper(this)` במקום `sameAmount`.
+- **`Card`:** סדר הצורות `C < D < H < S`, כתוב בשאלה.
