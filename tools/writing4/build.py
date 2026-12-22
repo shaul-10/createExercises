@@ -49,6 +49,10 @@ EX = [dict(
                               # in place of each JavaDoc (the class, constructors, public methods
                               # and constants; what came with prev stays); the solution must have
                               # it all (@author, @version, @param, @return) and pass javadoc -Xdoclint
+    code=None,                # "given" (4.6, from the code to the documentation): the skeleton has all the
+                              # solution's code (constants, fields, bodies, helpers) and a TODO line
+                              # only in place of the JavaDoc; the checks pass, the DocCheck lines
+                              # fail; heading "complete". Only with javadoc, not in a continuation
     docpage=False,            # 4.6: show in the question the documentation page of the solution
                               # (what javadoc shows: the class, constants, constructors, methods
                               # with their parameters and return value); the solution must have
@@ -192,6 +196,27 @@ def javadoc_check(cls, src):
 def touches(expr, names, cls):
     """Does a step use one of the new methods (or a new constructor)?"""
     return any(re.search(rf"\.{n}\s*\(" if n != cls else rf"\bnew\s+{n}\s*\(", expr) for n in names)
+
+
+def mutators(src, cls):
+    """The public methods that return a value and also change a field - directly or through
+    another method of the class. A check that calls one is computed twice in the run file
+    (once printed, once compared), so the field changes twice."""
+    _, _, ms, _, _ = javaparse.members(src)
+    fields = [m.name for m in ms if m.kind in ("field", "constant")]
+    methods = [m for m in ms if m.is_block and not m.is_constructor(cls)]
+    assign = re.compile(r"(?:\+\+|--)\s*(?:\w+\.)?(?:%s)\b|\b(?:%s)\s*(?:[-+*/%%]?=(?!=)|\+\+|--)"
+                        % ("|".join(map(re.escape, fields)), "|".join(map(re.escape, fields)))) if fields else None
+    changes = {m.name for m in methods if assign and assign.search(code_only(m.code.split("{", 1)[1]))}
+    grown = True
+    while grown:                          # through another method of the class
+        grown = False
+        for m in methods:
+            body = code_only(m.code.split("{", 1)[1])
+            if m.name not in changes and any(re.search(rf"\b{re.escape(n)}\s*\(", body) for n in changes):
+                changes.add(m.name)
+                grown = True
+    return {m.name for m in methods if m.public and m.name in changes and m.return_type(cls) not in (None, "void")}
 
 
 def check_run(out, steps, want_pass, new_names=None, cls=None):
@@ -386,6 +411,14 @@ def build(folder):
                 errors.append(f"{tag}: a step uses a field ({tester.label(s)}): only the public interface")
         new_names, old_variants, doc_members = None, [], []
         jdoc = e.get("javadoc", False)
+        given_code = e.get("code") == "given"
+        if e.get("code") not in (None, "given"):
+            errors.append(f'{tag}: code must be "given" (or left out)')
+            continue
+        if given_code and (not jdoc or continuation):
+            errors.append(f'{tag}: code="given" is for a class that is not a continuation, with javadoc '
+                          "(the student writes only the comments)")
+            continue
         if e.get("helpers", False) not in (False, True, "declare"):
             errors.append(f"{tag}: helpers must be False, True or \"declare\"")
             continue
@@ -412,6 +445,8 @@ def build(folder):
                     pass
                 elif not any(tester.is_check(st) and touches(st[0], new_names, cls) for st in steps):
                     errors.append(f"{tag}: no check uses a new method ({', '.join(sorted(new_names))})")
+            elif given_code:
+                skel = sol                        # the code is given: only the JavaDoc is the exercise
             else:
                 skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False))
             if jdoc:
@@ -440,6 +475,16 @@ def build(folder):
                 doc_members = todo
             iface = javaparse.interface(sol)
             stub = javaparse.interface_stub(sol)
+            changing = mutators(sol, cls)
+            for st in steps:
+                if not tester.is_check(st):
+                    continue
+                for n in sorted(changing):
+                    if re.search(rf"\.{re.escape(n)}\s*\(", st[0]):
+                        errors.append(f"{tag}: the check '{tester.label(st)}' calls {n}(), which returns a value "
+                                      "and also changes a field - the run file computes a checked expression "
+                                      "twice. Save the result in a variable in a statement step "
+                                      f"(int r = ....{n}(...);) and check the variable")
         except javaparse.JavaError as x:
             errors.append(f"{tag}: {x}")
             continue
@@ -448,7 +493,7 @@ def build(folder):
         errors += werr
         if werr:
             continue
-        write = e["level"] == 3 and not continuation
+        write = e["level"] == 3 and not continuation and not given_code
         text_he = compose(e, cls, write, "he")
         user_src = tester.user_file(user, title_en, compose(e, cls, write, "en"), iface, steps, examples,
                                     doc_check=(cls, doc_members) if doc_members else None)
@@ -479,13 +524,16 @@ def build(folder):
         static_sol = static_fields(sol)
         if static_sol:
             static_jobs.append((tag, {cls + ".java": static_sol, user + ".java": user_src, **extra}, user))
-        if e["level"] in (1, 2):
+        if e["level"] in (1, 2) or given_code:
             ok, out = run_java({cls + ".java": skel, user + ".java": user_src, **extra}, user)
             if not ok:
                 errors.append(f"{tag}: the skeleton does not compile with the run file:\n{out}")
             else:
                 out, doc_lines = split_doc(out)
-                errors += [f"{tag}: {x}" for x in check_run(out, steps, None, new_names, cls)]
+                if given_code:                    # the code works: every check passes already
+                    errors += [f"{tag}: the skeleton (given code): {x}" for x in check_run(out, steps, True)]
+                else:
+                    errors += [f"{tag}: {x}" for x in check_run(out, steps, None, new_names, cls)]
                 errors += [f"{tag}: the skeleton passes a documentation check: {d.strip()}"
                            for d in doc_lines if not d.endswith("    X FAIL")]
         else:
@@ -501,7 +549,8 @@ def build(folder):
                               "(add a check of the new behaviour)")
         kind = " (continuation of prev)" if continuation else " (story, first stage)" if story else ""
         report.append(f"{tag}{kind}: level {e['level']}, {tester.n_checks(steps)} checks, solution V PASS, "
-                      + ("skeleton = prev with JavaDoc TODO lines" if continuation and jdoc and not new_names
+                      + ("skeleton = the solution's code with JavaDoc TODO lines (checks V PASS)" if given_code
+                         else "skeleton = prev with JavaDoc TODO lines" if continuation and jdoc and not new_names
                          and not old_variants else "skeleton X FAIL" if e["level"] < 3
                          else "run file compiles against the interface")
                       + (", JavaDoc complete, javadoc -Xdoclint clean" if jdoc else "")

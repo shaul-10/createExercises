@@ -481,6 +481,26 @@ broken46("docpage with a solution whose JavaDoc is not complete",
          r"getLevel\(\)': no @return")
 
 
+# code="given": the code is given, the student writes only the JavaDoc
+cg = copy46()
+edit(cg / "writing/exercises.py", 'cls="Lamp", level=1, javadoc=True,', 'cls="Lamp", level=2, javadoc=True, code="given",')
+code, out = run(cg)
+skg = (cg / "writing/build/skeletons/Lamp.java").read_text("utf-8") if code == 0 else ""
+expect('code="given": the skeleton is the solution\'s code with TODO in place of the JavaDoc',
+       code == 0 and skg.count("// TODO: write a JavaDoc comment") == 4 and "_level = level;" in skg
+       and "private int _level;" in skg and "/**" not in skg
+       and "skeleton = the solution's code with JavaDoc TODO lines (checks V PASS)" in out, out + skg)
+pgg = next((cg / "writing/build").glob("*_heb.html")).read_text("utf-8") if code == 0 else ""
+expect('code="given": the heading is "complete"', "השלימו את המחלקה" in pgg)
+broken46('code="given" without javadoc',
+         lambda d: edit(d / "writing/exercises.py", 'cls="Lamp", level=1, javadoc=True,', 'cls="Lamp", level=1, code="given",'),
+         r'code="given" is for a class that is not a continuation, with javadoc')
+broken46("a checked method that returns a value and changes a field",
+         lambda d: edit(d / "writing/src/Lamp/Lamp.java", "        return _level;\n",
+                        "        _level = _level + 0;\n        return _level;\n"),
+         r"calls getLevel\(\), which returns a value and also changes a field")
+
+
 seat46 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
 lamp46 = lambda d: d / "writing/src/Lamp/Lamp.java"    # noqa: E731
 broken46("a method without JavaDoc",
