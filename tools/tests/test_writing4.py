@@ -129,6 +129,10 @@ broken("step reads a field", lambda d: edit(ex(d), '("s1.toString()"', '("s1._ro
 broken("example out of range", lambda d: edit(ex(d), "examples=[0, 1],\n    ),\n    dict(\n        cls=\"Kiln\"",
                                               "examples=[0, 9],\n    ),\n    dict(\n        cls=\"Kiln\""),
        r"step indexes")
+broken("static fields survive (no recheck of the first object)",
+       lambda d: edit(ex(d), '''               ("s1 == s2", "false"),
+               ("s1.toString()", '"row 5 seat 12"')],''', '''               ("s1 == s2", "false")],'''),
+       r"Seat: every check passes when the fields are static")
 broken("chapter-forbidden word", lambda d: edit(src(d, "Seat"), "    public String toString() {",
                                                 "    public int getRow() {\n        return _row;\n    }\n\n"
                                                 "    public String toString() {"), r"beyond the chapter")
@@ -179,6 +183,13 @@ page42 = next((d / "writing/build").glob("*_heb.html"), None)
 expect("4.2 page: the continuation sentence", page42 is not None and "זו מחלקת המשך" in page42.read_text("utf-8"))
 
 
+ws = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(d / "writing")],
+                    capture_output=True, text=True)
+expect("wrong_solutions.py on the 4.2 sample: a report, the known survivors",
+       ws.returncode == 0 and "SURVIVED  Seat  line" in ws.stdout and re.search(r"\d+ wrong solutions: \d+ caught, 2 survived", ws.stdout),
+       ws.stdout + ws.stderr)
+
+
 def broken42(name, change, must_say):
     d = copy42()
     change(d)
@@ -194,7 +205,8 @@ broken42("no check of a new method",
          lambda d: edit(d / "writing/exercises.py", '("s1.getRow()", "5"),', '("s1.toString()", \'"row 5 seat 12"\'),')
          or edit(d / "writing/exercises.py", '("s1.getRow()", "7"),\n               "s1.setRow(40)",\n               ("s1.getRow()", "7"),',
                  '"s1.setRow(40)",')
-         or edit(d / "writing/exercises.py", '("s2.getRow()", "1")', '("s2.toString()", \'"row 1 seat 3"\')'),
+         or edit(d / "writing/exercises.py", '("s2.getRow()", "1"),\n               ("s1.getRow()", "7")',
+                 '("s2.toString()", \'"row 1 seat 3"\'),\n               ("s1.toString()", \'"row 1 seat 12"\')'),
          r"no check uses a new method")
 expect("4.2 skeleton: helpers=\"declare\" - the helper declared with TODO",
        "private boolean validRow(int row) {\n        // TODO: write your code here\n        return false;\n    }" in skel, skel)
