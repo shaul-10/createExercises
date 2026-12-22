@@ -190,6 +190,47 @@ expect("wrong_solutions.py on the 4.2 sample: a report, the known survivors",
        ws.stdout + ws.stderr)
 
 
+expect("4.2 skeleton and story: new constants at the top, a blank line before the fields",
+       skel.startswith("public class Seat {\n    public static final int MIN_ROW = 1;\n")
+       and "    public static final int DEF_ROW = 1;\n\n    private int _row;\n    private int _number;\n\n" in skel
+       and story.startswith("public class Seat {\n    public static final int MIN_ROW = 1;\n"), skel + story)
+sys.path.insert(0, str(ROOT / "tools/writing4"))
+import javaparse  # noqa: E402
+P = """public class Box {
+    public static final int MAX_W = 9;
+
+    private int _w;
+
+    public Box(int w) {
+        _w = w;
+    }
+}
+"""
+S = """public class Box {
+    public static final int MAX_W = 9;
+    public static final int MIN_W = 1;
+
+    private int _w;
+    private int _h;
+
+    public Box(int w) {
+        _w = w;
+    }
+
+    public int area() {
+        return _w * _h;
+    }
+}
+"""
+got = javaparse.continuation(P, S, 1, fill=True)[0]
+expect("continuation: a new constant after the constants of prev, a new field after its fields", got == S, got)
+P2 = "public class Box {\n    private int _w;\n\n    public Box(int w) {\n        _w = w;\n    }\n}\n"
+S2 = ("public class Box {\n    public static final int MAX_W = 9;\n\n    private int _w;\n\n"
+      "    public Box(int w) {\n        _w = w;\n    }\n}\n")
+got2 = javaparse.continuation(P2, S2, 1, fill=True, changed=())[0]
+expect("continuation: the first constant at the top with one blank line", got2 == S2, got2)
+
+
 def broken42(name, change, must_say):
     d = copy42()
     change(d)
