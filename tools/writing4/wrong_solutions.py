@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 SWAP = {"<=": "<", "<": "<=", ">=": ">", ">": ">=", "&&": "||", "||": "&&", "==": "!=",
         "*": "/", "/": "*", "%": "/", "+": "-", "-": "+"}
+EQUALS = re.compile(r"(~+|[\w.]+(?:\([^()\n]*\))?)\.equals\(([^()\n]*(?:\([^()\n]*\))?[^()\n]*)\)")
 OPERATOR = re.compile(r"<=|>=|==|&&|\|\||(?<= )[<>*/%+-](?= )")
 os.environ.pop("JAVA_TOOL_OPTIONS", None)
 
@@ -39,6 +40,12 @@ def variants(source):
             continue                                    # joining strings
         yield (f"line {number + 1}: {m.group()} -> {SWAP[m.group()]}    {lines[number].strip()}",
                source[:m.start()] + SWAP[m.group()] + source[m.end():])
+    # comparing objects (strings) with == in place of equals
+    for m in EQUALS.finditer(masked):
+        number = source[:m.start()].count("\n")
+        left, right = source[m.start(1):m.end(1)], source[m.start(2):m.end(2)]
+        yield (f"line {number + 1}: equals -> ==    {lines[number].strip()}",
+               source[:m.start()] + f"({left} == {right})" + source[m.end():])
 
 
 def run(job):

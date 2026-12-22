@@ -190,6 +190,16 @@ expect("wrong_solutions.py on the 4.2 sample: a report, the known survivors",
        ws.stdout + ws.stderr)
 
 
+sys.path.insert(0, str(ROOT / "tools/writing4"))
+import wrong_solutions  # noqa: E402
+eq_src = ('class A {\n    String _n;\n    boolean same(A o) {\n'
+          '        return _n.equals(o.getName()) && "x".equals(_n); // b.equals(c)\n    }\n}')
+eq = [v.split("\n")[3].strip() for desc, v in wrong_solutions.variants(eq_src) if "equals -> ==" in desc]
+expect("wrong_solutions: equals -> == (a call, a string literal; not in a comment)",
+       eq == ['return (_n == o.getName()) && "x".equals(_n); // b.equals(c)',
+              'return _n.equals(o.getName()) && ("x" == _n); // b.equals(c)'], eq)
+
+
 expect("4.2 skeleton and story: new constants at the top, a blank line before the fields",
        skel.startswith("public class Seat {\n    public static final int MIN_ROW = 1;\n")
        and "    public static final int DEF_ROW = 1;\n\n    private int _row;\n    private int _number;\n\n" in skel
