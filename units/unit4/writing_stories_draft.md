@@ -162,6 +162,11 @@
 | `Square` | עמודה `'a'`–`'h'`, שורה 1–8 | `'a'`, 1 | `validColumn`, `validRow` |
 | `Card` | ערך 1–13, צורה `CLUBS`/`DIAMONDS`/`HEARTS`/`SPADES` | 1, `HEARTS` | `validValue`, `validSuit` |
 
+### אחרי 4.3 (22.12.2026, ענף `claude/keen-burnell-6c6344`, קומיט `812317d`)
+
+בכל סיפור נוספה רק `public boolean equals(<Story> other)`, שמשווה את כל התכונות, ב-`if`/`else`. היא בסוף הקובץ. שאר
+הקובץ זהה למסירה של 4.2.
+
 ---
 
 ## שאלה פתוחה
