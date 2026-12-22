@@ -15,6 +15,7 @@ Printed:
 A string expected value ("...") is compared with equals, anything else with ==, and
 "approx" with Math.abs(... - ...) < 0.001.
 """
+import re
 
 
 def java_str(s):
@@ -32,11 +33,35 @@ def label(step):
     return step.rstrip().rstrip(";")
 
 
+def operand(expr):
+    """expr in parentheses when it has an operator outside parentheses and strings
+    ('s1 == s2', 'a + b', '!x.equals(y)'), so that it stays one value inside
+    "Actual: " + ... and the comparison. A plain call chain stays as it is."""
+    depth, quote, i = 0, None, 0
+    while i < len(expr):
+        c = expr[i]
+        if quote:
+            if c == "\\":
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c in "\"'":
+            quote = c
+        elif c in "([":
+            depth += 1
+        elif c in ")]":
+            depth -= 1
+        elif depth == 0 and c in " +-*/%<>=!&|?:^~":
+            return f"({expr})"
+        i += 1
+    return expr
+
+
 def step_code(step, ind="        "):
     if not is_check(step):
         stmt = label(step)
         return [f'{ind}System.out.println("{java_str(stmt)}");', f"{ind}{stmt};"]
-    expr, expected = step[0], step[1]
+    expr, expected = operand(step[0]), step[1]
     mode = step[2] if len(step) > 2 else ""
     if mode == "approx":
         cond = f"Math.abs({expr} - {expected}) < 0.001"
@@ -72,10 +97,19 @@ def user_file(user_cls, title, jd, iface, steps, examples):
     (paragraphs separated by blank lines); iface: signature lines; examples: step indexes.
     """
     doc = ["/**", f" * Exercise: {title}", " *"]
-    for k, para in enumerate(jd.strip().split("\n\n")):
-        if k:
+    paras = jd.strip().split("\n\n")
+    for k, para in enumerate(paras):
+        lines = para.strip().split("\n")
+        is_list = all(re.match(r"\d+\. ", line) for line in lines)
+        if k and not (is_list and paras[k - 1].rstrip().endswith(":")):   # a list right under its heading
             doc.append(" *")
-        doc += wrap(" ".join(para.split()))
+        if is_list:                                                    # a numbered list: an item per line
+            for line in lines:
+                num, text = line.split(" ", 1)
+                item = wrap(" ".join(text.split()), prefix=" * " + " " * (len(num) + 1))
+                doc += [" * " + num + " " + item[0][len(num) + 4:]] + item[1:]
+        else:
+            doc += wrap(" ".join(para.split()))
     if iface:
         doc += [" *", " * Interface:"] + [f" *   {s}" for s in iface]
     ex = [label(steps[i]) for i in examples]

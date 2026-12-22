@@ -106,8 +106,22 @@ broken("loop", lambda d: edit(src(d, "Seat"), "_row = row;", "_row = row;\n     
 broken("field without _", lambda d: edit(src(d, "Quill"), "private char _nib;", "private char nib;"),
        r"must be private and start with _")
 broken("Hebrew in Java", lambda d: edit(src(d, "Seat"), '"row "', '"שורה "'), r"Hebrew in a Java file")
-broken("Latin outside <code>", lambda d: edit(ex(d), "מושב באולם מזוהה", "Seat באולם מזוהה"),
-       r"Latin text outside <code>")
+broken("Latin outside <code> (a requirement)", lambda d: edit(ex(d), "בנאי שמקבל את מספר השורה", "Seat שמקבל את מספר השורה"),
+       r"reqs_he 1: Latin text outside <code>")
+broken("old text_he/jd", lambda d: edit(ex(d), 'represents_he="מושב באולם תיאטרון", represents_en="a seat in a theatre hall",',
+                                        'text_he="<p>x</p>", jd="x",'),
+       r"text_he and jd are no longer supported")
+broken("represents_he with a final point", lambda d: edit(ex(d), 'represents_he="נוצת כתיבה"', 'represents_he="נוצת כתיבה."'),
+       r"represents_he ends with a point")
+broken("represents with the class name", lambda d: edit(ex(d), 'represents_en="a writing quill"', 'represents_en="a Quill"'),
+       r"represents_en contains the class name")
+broken("Hebrew in reqs_en", lambda d: edit(ex(d), '"The method toString, as in the example."', '"השיטה toString."'),
+       r"Hebrew in reqs_en 2")
+broken("requirement counts differ", lambda d: edit(ex(d), '"The method toString, as in the example."]', ']'),
+       r"reqs_he has 2 requirements, reqs_en 1")
+broken("no requirements", lambda d: edit(ex(d), 'reqs_he=["בנאי שמקבל צבע דיו וסוג חוד.",',
+                                         'reqs_he=[], unused=["בנאי שמקבל צבע דיו וסוג חוד.",'),
+       r"reqs_he must be a list of at least one requirement")
 broken("forbidden class name", lambda d: (src(d, "Seat").parent.rename(d / "writing/src/Event"),
                                           edit(ex(d), 'cls="Seat", story="Seat"', 'cls="Event", story=None')),
        r"not allowed")
@@ -119,7 +133,23 @@ broken("chapter-forbidden word", lambda d: edit(src(d, "Seat"), "    public Stri
                                                 "    public int getRow() {\n        return _row;\n    }\n\n"
                                                 "    public String toString() {"), r"beyond the chapter")
 
-expect("4.1 page: the first-stage sentence of a story", "זו המחלקה הראשונה בסיפור המשך" in html)
+kiln_user = (b / "skeletons/KilnUser.java").read_text("utf-8") if (b / "skeletons/KilnUser.java").exists() else ""
+expect("run file: the composed English text, the list right under the heading",
+       " * The class Kiln represents a ceramics kiln.\n" in kiln_user
+       and " * Complete the class according to the following requirements:\n * 1. Define the fields.\n" in kiln_user
+       and " * 4. The method hotter, which returns a new kiln of the same model, hotter by the given\n *    degrees" in kiln_user,
+       kiln_user)
+quill_user = (b / "skeletons/QuillUser.java").read_text("utf-8") if (b / "skeletons/QuillUser.java").exists() else ""
+expect("run file level 3: Write the class", "Write the class according to the following requirements:" in quill_user, quill_user)
+expect("page: the composed Hebrew text, in order",
+       re.search(r'<p>המחלקה <code dir="ltr">Quill</code> מייצגת נוצת כתיבה\.</p>\s*<p>לנוצה יש[^<]*</p>\s*'
+                 r'<p>כתבו את המחלקה לפי הדרישות הבאות:</p>\s*<ol>\s*<li>בנאי שמקבל', html) is not None
+       and "<p>השלימו את המחלקה לפי הדרישות הבאות:</p>" in html)
+seat_user = (b / "skeletons/SeatUser.java").read_text("utf-8") if (b / "skeletons/SeatUser.java").exists() else ""
+expect("run file: an operator expression in parentheses (s1 == s2)",
+       '"s1 == s2 ==> false    Actual: " + (s1 == s2)' in seat_user and "((s1 == s2) == false" in seat_user, seat_user)
+expect("page: the expression as written", "s1 == s2 ==&gt; false" in html or "s1 == s2 ==> false" in html)
+expect("4.1 page: the first-stage sentence of a story", "מחלקה זו תמשיך איתנו גם בפרקים הבאים" in html)
 
 
 # 3. a continuation question (4.2 sample: prev/Seat.java + new methods)
@@ -166,6 +196,9 @@ broken42("no check of a new method",
                  '"s1.setRow(40)",')
          or edit(d / "writing/exercises.py", '("s2.getRow()", "1")', '("s2.toString()", \'"row 1 seat 3"\')'),
          r"no check uses a new method")
+expect("4.2 skeleton: helpers=\"declare\" - the helper declared with TODO",
+       "private boolean validRow(int row) {\n        // TODO: write your code here\n        return false;\n    }" in skel, skel)
+expect("4.2 story: the helper with its code", "return row >= MIN_ROW && row <= MAX_ROW;" in story, story)
 expect("4.2 skeleton: changed constructor = old body + TODO",
        "public Seat(int row, int number) {\n        // TODO: add the validity check\n        _row = row;" in skel, skel)
 expect("4.2 story: the changed constructor with its new code", "_row = DEF_ROW;" in story, story)
@@ -185,6 +218,56 @@ broken42("no check fails with the old code",
 broken42("forbidden_re", lambda d: edit(src42(d), "    public int getRow() {",
                                         "    public boolean before(Seat s) {\n        return true;\n    }\n\n"
                                         "    public int getRow() {"), r"forbidden_re")
+
+
+
+# 4. JavaDoc (4.6 sample: a continuation that adds JavaDoc, and an independent exercise)
+SAMPLE46 = ROOT / "tools/tests/writing4_sample_4.6"
+
+
+def copy46():
+    d = Path(tempfile.mkdtemp()) / "4.6"
+    shutil.copytree(SAMPLE46, d)
+    return d
+
+
+d = copy46()
+code, out = run(d)
+expect("4.6 JavaDoc chapter builds", code == 0 and "javadoc -Xdoclint clean" in out, out)
+sk = (d / "writing/build/skeletons/Seat.java").read_text("utf-8") if code == 0 else ""
+TODO = "// TODO: write a JavaDoc comment"
+expect("4.6 skeleton: TODO above the class, the constants, the constructor, getRow, setRow",
+       sk.count(TODO) == 7 and sk.startswith(TODO + "\npublic class Seat {"), sk)
+expect("4.6 skeleton: the JavaDoc that came with prev stays", "* @return the row and the seat number" in sk, sk)
+expect("4.6 skeleton: no JavaDoc of the solution leaks", "@param" not in sk and "@author" not in sk, sk)
+lamp = (d / "writing/build/skeletons/Lamp.java").read_text("utf-8") if code == 0 else ""
+expect("4.6 independent: TODO lines, no JavaDoc", lamp.count(TODO) == 4 and "/**" not in lamp, lamp)
+st = (d / "stories/Seat.java").read_text("utf-8") if code == 0 else ""
+expect("4.6 story: the solution with its JavaDoc",
+       st == (SAMPLE46 / "writing/src/Seat/Seat.java").read_text("utf-8"), st)
+
+
+def broken46(name, change, must_say):
+    d = copy46()
+    change(d)
+    code, out = run(d)
+    expect(f"broken 4.6: {name}", code != 0 and re.search(must_say, out) is not None, out)
+
+
+seat46 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
+lamp46 = lambda d: d / "writing/src/Lamp/Lamp.java"    # noqa: E731
+broken46("a method without JavaDoc",
+         lambda d: edit(seat46(d), "    /**\n     * Returns the row.\n     * @return the row\n     */\n", ""),
+         r"'public int getRow\(\)': no JavaDoc comment")
+broken46("no @param", lambda d: edit(lamp46(d), "     * @param level the brightness level\n", ""),
+         r"no @param level")
+broken46("@param with a wrong name (javadoc -Xdoclint)",
+         lambda d: edit(lamp46(d), "@param level the", "@param lvl the"), r"no @param level[\s\S]*Xdoclint")
+broken46("no @author", lambda d: edit(lamp46(d), " * @author Java course\n", ""), r"no @author")
+broken46("the code of prev changed", lambda d: edit(seat46(d), "return _row;", "return _row + 0;"),
+         r"differs from prev")
+broken46("a JavaDoc of prev changed",
+         lambda d: edit(seat46(d), "such as: row 5 seat 12", "for example row 5 seat 12"), r"differs from prev")
 
 print(f"\n{'ALL WRITING4 CHECKS PASSED' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)

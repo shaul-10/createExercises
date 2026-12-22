@@ -97,6 +97,10 @@
   /* ניטרול הכותרות שבתוך גוף השאלה — הן מוצגות בראש הכרטיס */
   .card-body > h3, .card-body > h4 { display: none; }
   .card-body p  { font-size: 0.95rem; line-height: 1.7; margin-bottom: 10px; }
+  /* the requirements list: the font of a paragraph, items a little closer than paragraphs */
+  .card-body ol { margin-bottom: 10px; padding-inline-start: 1.6em; }
+  .card-body li { font-size: 0.95rem; line-height: 1.7; margin-bottom: 6px; padding-inline-start: 0.2em; }
+  .card-body li:last-child { margin-bottom: 0; }
   .card-body strong { color: #1a1a2e; }
 
   .card-body pre {
