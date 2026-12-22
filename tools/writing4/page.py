@@ -24,6 +24,7 @@ STRINGS = {
         "levels": {1: "רמה 1 – בסיסי", 2: "רמה 2 – ביניים", 3: "רמה 3 – מתקדם"},
         "question": "שאלה",
         "interface": "הממשק:",
+        "doc_page": "דף התיעוד של המחלקה:",
         "examples": "דוגמאות ריצה:",
         "show": "הצגת שלד הקוד",
         "to_top": "↑ חזרה לתוכן העניינים",
@@ -83,6 +84,41 @@ def pre(text):
     return f'<pre>{html.escape(text)}</pre>'
 
 
+def doc_text(text):
+    """JavaDoc text as HTML: escaped, {@code x} and <code>x</code> as code."""
+    t = html.escape(text, quote=False)
+    t = re.sub(r"\{@code\s+(.*?)\}", r"<code>\1</code>", t)
+    return re.sub(r"&lt;code&gt;(.*?)&lt;/code&gt;", r"<code>\1</code>", t)
+
+
+def doc_page(m):
+    """The documentation page of a class (javaparse.doc_model), as javadoc shows it: in English,
+    left to right, one block for each member (no table)."""
+    out = ['<div class="doc-page" dir="ltr" lang="en">',
+           f'<div class="doc-title">Class {html.escape(m["cls"])}</div>',
+           f'<div class="doc-desc">{doc_text(m["desc"])}</div>']
+    for name, values in (("Author", m["author"]), ("Version", m["version"])):
+        if values:
+            out.append(f'<div class="doc-tag"><b>{name}:</b> {doc_text(", ".join(values))}</div>')
+    for title, items in (("Fields", m["fields"]), ("Constructors", m["ctors"]), ("Methods", m["methods"])):
+        if not items:
+            continue
+        out.append(f'<div class="doc-section">{title}</div>')
+        for it in items:
+            out.append('<div class="doc-member">')
+            out.append(f'<div class="doc-sig"><code>{html.escape(it["sig"])}</code></div>')
+            out.append(f'<div class="doc-desc">{doc_text(it["desc"])}</div>')
+            if it["params"]:
+                out.append('<div class="doc-tag"><b>Parameters:</b></div>')
+                out += [f'<div class="doc-param"><code>{html.escape(p)}</code> - {doc_text(t)}</div>'
+                        for p, t in it["params"]]
+            if it["ret"] is not None:
+                out.append(f'<div class="doc-tag"><b>Returns:</b></div><div class="doc-param">{doc_text(it["ret"])}</div>')
+            out.append('</div>')
+    out.append('</div>')
+    return "\n".join(out)
+
+
 def card(q, n, lang, file_index):
     """q: dict with cls, user, level, story, title, title_en, text, iface, examples, files
     [(name, content)], continuation. file_index: name -> index in the embedded list."""
@@ -96,6 +132,8 @@ def card(q, n, lang, file_index):
             cls_file=f'<code dir="ltr">{q["cls"]}.java</code>', user_file=f'<code dir="ltr">{q["user"]}.java</code>') + "</p>")
     elif q.get("first_stage"):
         body.insert(0, f'<p class="story-note">{S["first_stage"]}</p>')
+    if q.get("docpage"):
+        body += [f'<p><strong>{S["doc_page"]}</strong></p>', doc_page(q["docpage"])]
     if q["iface"]:
         body += [f'<p><strong>{S["interface"]}</strong></p>', pre("\n".join(q["iface"]))]
     if q["examples"]:

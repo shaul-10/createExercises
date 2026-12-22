@@ -456,6 +456,21 @@ broken46("javadoc=[...] with a member whose JavaDoc came with prev",
                         'level=1, javadoc=["toString()"],\n        title_he="מושב'), r"toString\(\) - its JavaDoc came with prev")
 
 
+# docpage=True: the documentation page of the solution in the question
+dp = copy46()
+edit(dp / "writing/exercises.py", 'cls="Lamp", level=1, javadoc=True,', 'cls="Lamp", level=1, javadoc=True, docpage=True, interface=False,')
+code, out = run(dp)
+pg = next((dp / "writing/build").glob("*_heb.html")).read_text("utf-8") if code == 0 else ""
+expect("docpage: the documentation page in the question (LTR, every member)",
+       code == 0 and pg.count('class="doc-page" dir="ltr"') == 1 and "Class Lamp" in pg
+       and "<code>public static final int MAX_LEVEL</code>" in pg and "<code>level</code> - the brightness level" in pg
+       and "Returns:" in pg and "Version:</b> 4.6" in pg, out)
+broken46("docpage with a solution whose JavaDoc is not complete",
+         lambda d: (edit(d / "writing/exercises.py", 'cls="Lamp", level=1, javadoc=True,', 'cls="Lamp", level=1, docpage=True,'),
+                    edit(d / "writing/src/Lamp/Lamp.java", "     * @return the brightness level\n", "")),
+         r"getLevel\(\)': no @return")
+
+
 seat46 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
 lamp46 = lambda d: d / "writing/src/Lamp/Lamp.java"    # noqa: E731
 broken46("a method without JavaDoc",

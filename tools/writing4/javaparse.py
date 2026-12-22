@@ -534,3 +534,43 @@ def copy_docs(dst, sol, keys):
         if out.count(old) == 1:
             out = out.replace(old, new, 1)
     return out
+
+
+# ── the documentation page (docpage=True): what javadoc shows, from the solution ──
+
+def parse_javadoc(comment):
+    """A /** */ comment -> (description, [(tag, text)]). Leading '*' and spaces removed."""
+    m = re.search(r"/\*\*(.*?)\*/", comment or "", re.S)
+    if not m:
+        return "", []
+    lines = [re.sub(r"^\s*\*?\s?", "", line) for line in m.group(1).split("\n")]
+    desc, tags = [], []
+    for line in lines:
+        t = line.strip()
+        if t.startswith("@"):
+            name, _, text = t.partition(" ")
+            tags.append([name, text.strip()])
+        elif tags:
+            tags[-1][1] = (tags[-1][1] + " " + t).strip()
+        else:
+            desc.append(t)
+    return " ".join(x for x in desc if x).strip(), [tuple(t) for t in tags]
+
+
+def doc_model(src):
+    """The content of the documentation page of a class: its description, author, version,
+    and the public constants, constructors and methods with their description, parameters
+    and return value - in the order of the source."""
+    cls, header, ms, _, _ = members(src)
+    desc, tags = parse_javadoc(class_doc(header))
+    model = dict(cls=cls, desc=desc, author=[t for n, t in tags if n == "@author"],
+                 version=[t for n, t in tags if n == "@version"], fields=[], ctors=[], methods=[])
+    for m in ms:
+        if not documented(m, cls):
+            continue
+        d, t = parse_javadoc(m.comment)
+        item = dict(sig=m.signature() if m.is_block else m.head.split("=")[0].strip().rstrip(";").strip(),
+                    desc=d, params=[tuple(x.split(" ", 1)) if " " in x else (x, "") for n, x in t if n == "@param"],
+                    ret=next((x for n, x in t if n == "@return"), None))
+        model["fields" if not m.is_block else "ctors" if m.is_constructor(cls) else "methods"].append(item)
+    return model

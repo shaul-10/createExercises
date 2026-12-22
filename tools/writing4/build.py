@@ -49,6 +49,10 @@ EX = [dict(
                               # in place of each JavaDoc (the class, constructors, public methods
                               # and constants; what came with prev stays); the solution must have
                               # it all (@author, @version, @param, @return) and pass javadoc -Xdoclint
+    docpage=False,            # 4.6: show in the question the documentation page of the solution
+                              # (what javadoc shows: the class, constants, constructors, methods
+                              # with their parameters and return value); the solution must have
+                              # all the JavaDoc. With it, usually interface=False
     helpers=False,            # private helper methods in the skeleton (levels 1-2): False - not
                               # given; True - given with their code; "declare" - declared with
                               # an empty body and TODO (the helper is part of the exercise)
@@ -457,7 +461,7 @@ def build(folder):
             m = re.search(pat, code_only(sol))
             if m:
                 errors.append(f"{tag}: '{m.group()}' is beyond the chapter (CHAPTER forbidden_re {pat!r})")
-        if jdoc:
+        if jdoc or e.get("docpage"):
             errors += [f"{tag}: {x}" for x in javaparse.javadoc_missing(sol)]
             errors += [f"{tag}: {x}" for x in javadoc_check(cls, sol)]
 
@@ -538,6 +542,7 @@ def build(folder):
             examples=[tester.label(e["steps"][i]) for i in e.get("examples", [])],
             files=[(b["cls"] + ".java", b["skel"]), (b["user"] + ".java", b["user_src"])]
             + ([("DocCheck.java", DOC_CHECK_SRC)] if b["doc"] else []),
+            docpage=javaparse.doc_model(b["sol"]) if e.get("docpage") else None,
             doc_check=b["doc"], continuation=b["continuation"], first_stage=bool(e.get("story")) and not b["continuation"]))
     base = f"{ch['keyword']}_{ch['chapter']}_codeQ"
     html_path = os.path.join(out_dir, base + "_heb.html")
