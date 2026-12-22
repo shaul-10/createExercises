@@ -1,5 +1,5 @@
 # Chapter 4.4 — Object Relations: the writing exercises (tools/writing4/build.py).
-# Phase (a): the standalone exercises only. The seven story continuations come in phase (b).
+# Phase (a): the standalone exercises. Phase (b): the seven story continuations (prev/ from 4.3).
 # Allowed: a relation defined in the class, the current object against a parameter, this,
 # return of a boolean expression without if, after through before (other.before(this)),
 # !a.before(b) && !a.equals(b); and everything from 4.2-4.3 (validity, constants, getters,
@@ -11,31 +11,40 @@ CHAPTER = dict(
     topic_he="יחסים בין אובייקטים",
     topic_en="Object Relations",
     forbidden=["static void"],
-    forbidden_re=[r"public\s+(Pumpkin|Puppy|QuizResult|SeriesEpisode|JumpResult|Mattress|LeagueTeam)\s+\w+\s*\(",
-                  r"\bvoid\b"],
+    # a method that returns an object of the class belongs to 4.5 (void: the setters of the
+    # stories come from 4.2, so it is not forbidden here)
+    forbidden_re=[r"public\s+(Pumpkin|Puppy|QuizResult|SeriesEpisode|JumpResult|Mattress|LeagueTeam|"
+                  r"Seat|Money|Point|Version|CalDate|Square|Card)\s+\w+\s*\("],
 )
+
+FIELDS_HE = "הגדירו את התכונות."
+FIELDS_EN = "Define the fields."
+
+
+def c(x):
+    return f'<code dir="ltr">{x}</code>'
+
+
+T, F = c("true"), c("false")
 
 EX = [
     # ── level 1: fields and declarations given ──
     dict(
         cls="Pumpkin", level=1,
         title_he="דלעת בתחרות", title_en="Pumpkin",
-        text_he="""<p>בתחרות דלעות משווים את הדלעות לפי המשקל שלהן בקילוגרמים.</p>
-<p>השלימו את הבנאי ואת שתי השיטות במחלקה <code dir="ltr">Pumpkin</code>:</p>
-<ul>
-<li><code dir="ltr">heavier</code> מחזירה <code dir="ltr">true</code> אם הדלעת הנוכחית כבדה יותר מהדלעת
-<code dir="ltr">other</code>.</li>
-<li><code dir="ltr">atLeastAsHeavy</code> מחזירה <code dir="ltr">true</code> אם הדלעת הנוכחית כבדה לפחות כמו
-<code dir="ltr">other</code>. כתבו אותה בעזרת <code dir="ltr">heavier</code>, בלי להשוות את התכונות שוב.</li>
-</ul>
-<p>כתבו כל שיטה בשורת <code dir="ltr">return</code> אחת, בלי <code dir="ltr">if</code>.</p>""",
-        jd="""In a pumpkin contest the pumpkins are compared by their weight in kg.
-
-Complete the constructor and the two methods:
-- heavier returns true if the current pumpkin is heavier than other.
-- atLeastAsHeavy returns true if the current pumpkin is at least as heavy as other.
-  Write it with heavier, without comparing the fields again.
-Write each method as one return statement, without if.""",
+        represents_he="דלעת בתחרות דלעות", represents_en="a pumpkin in a pumpkin contest",
+        desc_he="בתחרות משווים את הדלעות לפי המשקל שלהן בקילוגרמים.",
+        desc_en="In the contest the pumpkins are compared by their weight in kg.",
+        reqs_he=["בנאי שמקבל את משקל הדלעת.",
+                 f"השיטה {c('heavier')}, שמחזירה {T} אם הדלעת הנוכחית כבדה יותר מהדלעת {c('other')}. "
+                 f"כתבו אותה בשורת {c('return')} אחת, בלי {c('if')}.",
+                 f"השיטה {c('atLeastAsHeavy')}, שמחזירה {T} אם הדלעת הנוכחית כבדה לפחות כמו {c('other')}. "
+                 f"כתבו אותה בעזרת {c('heavier')}, בלי להשוות את התכונות שוב."],
+        reqs_en=["A constructor that gets the weight of the pumpkin.",
+                 "The method heavier, which returns true if the current pumpkin is heavier than other. "
+                 "Write it as one return statement, without if.",
+                 "The method atLeastAsHeavy, which returns true if the current pumpkin is at least as "
+                 "heavy as other. Write it with heavier, without comparing the fields again."],
         steps=["Pumpkin p1 = new Pumpkin(12)",
                "Pumpkin p2 = new Pumpkin(9)",
                "Pumpkin p3 = new Pumpkin(12)",
@@ -46,29 +55,32 @@ Write each method as one return statement, without if.""",
                ("p1.atLeastAsHeavy(p2)", "true"),
                ("p2.atLeastAsHeavy(p1)", "false"),
                ("p1.atLeastAsHeavy(p3)", "true"),
-               ("p3.atLeastAsHeavy(p1)", "true")],
+               ("p3.atLeastAsHeavy(p1)", "true"),
+               "Pumpkin p4 = new Pumpkin(13)",
+               ("p4.heavier(p1)", "true"),
+               ("p1.atLeastAsHeavy(p4)", "false"),
+               # the first object again: fails when the fields are static
+               ("p1.heavier(p2)", "true")],
         examples=[0, 1, 2, 3, 5, 9],
     ),
     dict(
         cls="Puppy", level=1,
         title_he="גור כלבים", title_en="Puppy",
-        text_he="""<p>לגור כלבים יש שם וגיל בחודשים.</p>
-<p>השלימו את הבנאי ואת שלוש השיטות במחלקה <code dir="ltr">Puppy</code>:</p>
-<ul>
-<li><code dir="ltr">older</code> מחזירה <code dir="ltr">true</code> אם הגור הנוכחי מבוגר מהגור
-<code dir="ltr">other</code>.</li>
-<li><code dir="ltr">younger</code> מחזירה <code dir="ltr">true</code> אם הגור הנוכחי צעיר מ-<code dir="ltr">other</code>.
-כתבו אותה בעזרת <code dir="ltr">older</code>: הגור הנוכחי צעיר כש-<code dir="ltr">other</code> מבוגר ממנו.</li>
-<li><code dir="ltr">sameAge</code> מחזירה <code dir="ltr">true</code> אם לשני הגורים אותו גיל. כתבו אותה בעזרת
-<code dir="ltr">older</code> ו-<code dir="ltr">younger</code>.</li>
-</ul>""",
-        jd="""A puppy has a name and an age in months.
-
-Complete the constructor and the three methods:
-- older returns true if the current puppy is older than other.
-- younger returns true if the current puppy is younger than other. Write it with older:
-  the current puppy is younger when other is older than it.
-- sameAge returns true if the two puppies have the same age. Write it with older and younger.""",
+        represents_he="גור כלבים", represents_en="a puppy",
+        desc_he="לגור יש שם וגיל בחודשים.",
+        desc_en="A puppy has a name and an age in months.",
+        reqs_he=["בנאי שמקבל את שם הגור ואת גילו בחודשים.",
+                 f"השיטה {c('older')}, שמחזירה {T} אם הגור הנוכחי מבוגר מהגור {c('other')}.",
+                 f"השיטה {c('younger')}, שמחזירה {T} אם הגור הנוכחי צעיר מ-{c('other')}. "
+                 f"כתבו אותה בעזרת {c('older')}: הגור הנוכחי צעיר כש-{c('other')} מבוגר ממנו.",
+                 f"השיטה {c('sameAge')}, שמחזירה {T} אם לשני הגורים אותו גיל. "
+                 f"כתבו אותה בעזרת {c('older')} ו-{c('younger')}."],
+        reqs_en=["A constructor that gets the name of the puppy and its age in months.",
+                 "The method older, which returns true if the current puppy is older than other.",
+                 "The method younger, which returns true if the current puppy is younger than other. "
+                 "Write it with older: the current puppy is younger when other is older than it.",
+                 "The method sameAge, which returns true if the two puppies have the same age. "
+                 "Write it with older and younger."],
         steps=['Puppy rex = new Puppy("Rex", 8)',
                'Puppy luna = new Puppy("Luna", 14)',
                'Puppy max = new Puppy("Max", 8)',
@@ -81,31 +93,36 @@ Complete the constructor and the three methods:
                ("rex.younger(max)", "false"),
                ("rex.sameAge(max)", "true"),
                ("rex.sameAge(luna)", "false"),
-               ("luna.sameAge(rex)", "false")],
+               ("luna.sameAge(rex)", "false"),
+               'Puppy bella = new Puppy("Bella", 9)',
+               ("bella.older(rex)", "true"),
+               ("rex.younger(bella)", "true"),
+               ("bella.sameAge(rex)", "false"),
+               # the first object again: fails when the fields are static
+               ("luna.older(rex)", "true")],
         examples=[0, 1, 2, 3, 7, 10],
     ),
     dict(
         cls="QuizResult", level=1,
         title_he="תוצאה בבוחן", title_en="Quiz Result",
-        text_he="""<p>לתוצאה בבוחן יש שם התלמיד ומספר נקודות. מספר נקודות חוקי הוא בין
-<code dir="ltr">MIN_POINTS</code> ל-<code dir="ltr">MAX_POINTS</code>, כולל. למספר לא חוקי הבנאי נותן את
-<code dir="ltr">DEF_POINTS</code>.</p>
-<p>השלימו את הבנאי ואת השיטות במחלקה <code dir="ltr">QuizResult</code>:</p>
-<ul>
-<li><code dir="ltr">getPoints</code> מחזירה את מספר הנקודות.</li>
-<li><code dir="ltr">beats</code> מחזירה <code dir="ltr">true</code> אם בתוצאה הנוכחית יש יותר נקודות מאשר
-ב-<code dir="ltr">other</code>.</li>
-<li><code dir="ltr">tied</code> מחזירה <code dir="ltr">true</code> אם בשתי התוצאות אותו מספר נקודות.</li>
-</ul>
-<p>כתבו את שיטות היחס בשורת <code dir="ltr">return</code> אחת, בלי <code dir="ltr">if</code>.</p>""",
-        jd="""A quiz result has the student's name and a number of points. A valid number of points
-is from MIN_POINTS to MAX_POINTS. For an invalid number the constructor sets DEF_POINTS.
-
-Complete the constructor and the methods:
-- getPoints returns the number of points.
-- beats returns true if the current result has more points than other.
-- tied returns true if the two results have the same number of points.
-Write the relation methods as one return statement, without if.""",
+        represents_he="תוצאה בבוחן", represents_en="a quiz result",
+        desc_he=f"לתוצאה יש שם התלמיד ומספר נקודות. מספר נקודות חוקי הוא בין {c('MIN_POINTS')} "
+                f"ל-{c('MAX_POINTS')}, כולל.",
+        desc_en="A result has the student's name and a number of points. A valid number of points "
+                "is from MIN_POINTS to MAX_POINTS.",
+        reqs_he=[f"בנאי שמקבל את שם התלמיד ואת מספר הנקודות. למספר לא חוקי הבנאי נותן את {c('DEF_POINTS')}.",
+                 f"השיטה {c('getPoints')}, שמחזירה את מספר הנקודות.",
+                 f"השיטה {c('beats')}, שמחזירה {T} אם בתוצאה הנוכחית יש יותר נקודות מאשר ב-{c('other')}. "
+                 f"כתבו אותה בשורת {c('return')} אחת, בלי {c('if')}.",
+                 f"השיטה {c('tied')}, שמחזירה {T} אם בשתי התוצאות אותו מספר נקודות. "
+                 f"כתבו אותה בשורת {c('return')} אחת, בלי {c('if')}."],
+        reqs_en=["A constructor that gets the student's name and the number of points. For an invalid "
+                 "number the constructor sets DEF_POINTS.",
+                 "The method getPoints, which returns the number of points.",
+                 "The method beats, which returns true if the current result has more points than other. "
+                 "Write it as one return statement, without if.",
+                 "The method tied, which returns true if the two results have the same number of points. "
+                 "Write it as one return statement, without if."],
         steps=['QuizResult r1 = new QuizResult("Dana", 85)',
                'QuizResult r2 = new QuizResult("Omer", 70)',
                'QuizResult r3 = new QuizResult("Noa", 70)',
@@ -121,7 +138,16 @@ Write the relation methods as one return statement, without if.""",
                ("r2.tied(r3)", "true"),
                ("r1.tied(r2)", "false"),
                ("r2.beats(r4)", "true"),
-               ("r5.beats(r1)", "true")],
+               ("r5.beats(r1)", "true"),
+               'QuizResult r6 = new QuizResult("Tal", 101)',
+               'QuizResult r7 = new QuizResult("Ben", -1)',
+               'QuizResult r8 = new QuizResult("Rina", 0)',
+               ("r6.getPoints()", "0"),
+               ("r7.getPoints()", "0"),
+               ("r8.getPoints()", "0"),
+               ("r8.tied(r7)", "true"),
+               # the first object again: fails when the fields are static
+               ("r1.getPoints()", "85")],
         examples=[0, 1, 2, 3, 6, 8, 12],
     ),
 
@@ -129,27 +155,28 @@ Write the relation methods as one return statement, without if.""",
     dict(
         cls="SeriesEpisode", level=2,
         title_he="פרק בסדרה", title_en="Series Episode",
-        text_he="""<p>פרק בסדרת טלוויזיה מזוהה לפי מספר העונה ומספר הפרק בעונה. עונה חוקית היא בין
-<code dir="ltr">MIN_NUMBER</code> ל-<code dir="ltr">MAX_SEASON</code>, ופרק חוקי הוא בין
-<code dir="ltr">MIN_NUMBER</code> ל-<code dir="ltr">MAX_EPISODE</code>. לערך לא חוקי הבנאי נותן
-<code dir="ltr">DEF_NUMBER</code>.</p>
-<p>הגדירו את התכונות, והשלימו את הבנאי, את שתי שיטות האחזור ואת שיטות היחס:</p>
-<ul>
-<li><code dir="ltr">airsBefore</code> מחזירה <code dir="ltr">true</code> אם הפרק הנוכחי משודר לפני
-<code dir="ltr">other</code>: העונה שלו מוקדמת יותר, או שזו אותה עונה ומספר הפרק קטן יותר.</li>
-<li><code dir="ltr">airsAfter</code> מחזירה <code dir="ltr">true</code> אם הפרק הנוכחי משודר אחרי
-<code dir="ltr">other</code>. כתבו אותה בעזרת <code dir="ltr">airsBefore</code>.</li>
-<li><code dir="ltr">sameSeason</code> מחזירה <code dir="ltr">true</code> אם שני הפרקים באותה עונה.</li>
-</ul>""",
-        jd="""An episode of a TV series is identified by its season and its episode number in the season.
-A valid season is from MIN_NUMBER to MAX_SEASON, and a valid episode is from MIN_NUMBER to
-MAX_EPISODE. For an invalid value the constructor sets DEF_NUMBER.
-
-Define the fields and complete the constructor, the two getters and the relation methods:
-- airsBefore returns true if the current episode airs before other: its season is earlier,
-  or it is the same season and the episode number is smaller.
-- airsAfter returns true if the current episode airs after other. Write it with airsBefore.
-- sameSeason returns true if the two episodes are in the same season.""",
+        represents_he="פרק בסדרת טלוויזיה", represents_en="an episode of a TV series",
+        desc_he=f"פרק מזוהה לפי מספר העונה ומספר הפרק בעונה. עונה חוקית היא בין {c('MIN_NUMBER')} "
+                f"ל-{c('MAX_SEASON')}, ופרק חוקי הוא בין {c('MIN_NUMBER')} ל-{c('MAX_EPISODE')}.",
+        desc_en="An episode is identified by its season and its episode number in the season. A valid "
+                "season is from MIN_NUMBER to MAX_SEASON, and a valid episode is from MIN_NUMBER to MAX_EPISODE.",
+        reqs_he=[FIELDS_HE,
+                 f"בנאי שמקבל מספר עונה ומספר פרק. לערך לא חוקי הבנאי נותן את {c('DEF_NUMBER')}.",
+                 f"השיטות {c('getSeason')} ו-{c('getEpisode')}.",
+                 f"השיטה {c('airsBefore')}, שמחזירה {T} אם הפרק הנוכחי משודר לפני {c('other')}: "
+                 "העונה שלו מוקדמת יותר, או שזו אותה עונה ומספר הפרק קטן יותר.",
+                 f"השיטה {c('airsAfter')}, שמחזירה {T} אם הפרק הנוכחי משודר אחרי {c('other')}. "
+                 f"כתבו אותה בעזרת {c('airsBefore')}.",
+                 f"השיטה {c('sameSeason')}, שמחזירה {T} אם שני הפרקים באותה עונה."],
+        reqs_en=[FIELDS_EN,
+                 "A constructor that gets a season and an episode number. For an invalid value the "
+                 "constructor sets DEF_NUMBER.",
+                 "The methods getSeason and getEpisode.",
+                 "The method airsBefore, which returns true if the current episode airs before other: "
+                 "its season is earlier, or it is the same season and the episode number is smaller.",
+                 "The method airsAfter, which returns true if the current episode airs after other. "
+                 "Write it with airsBefore.",
+                 "The method sameSeason, which returns true if the two episodes are in the same season."],
         steps=["SeriesEpisode e1 = new SeriesEpisode(2, 3)",
                "SeriesEpisode e2 = new SeriesEpisode(2, 7)",
                "SeriesEpisode e3 = new SeriesEpisode(1, 9)",
@@ -172,38 +199,53 @@ Define the fields and complete the constructor, the two getters and the relation
                ("e3.airsAfter(e1)", "false"),
                ("e1.airsAfter(e4)", "false"),
                ("e1.sameSeason(e2)", "true"),
-               ("e1.sameSeason(e3)", "false")],
+               ("e1.sameSeason(e3)", "false"),
+               "SeriesEpisode e7 = new SeriesEpisode(21, 31)",
+               "SeriesEpisode e8 = new SeriesEpisode(0, 0)",
+               "SeriesEpisode e9 = new SeriesEpisode(4, 31)",
+               "SeriesEpisode e10 = new SeriesEpisode(21, 6)",
+               ("e7.getSeason()", "1"),
+               ("e7.getEpisode()", "1"),
+               ("e8.getSeason()", "1"),
+               ("e8.getEpisode()", "1"),
+               ("e9.getSeason()", "4"),
+               ("e9.getEpisode()", "1"),
+               ("e10.getSeason()", "1"),
+               ("e10.getEpisode()", "6"),
+               # the first object again: fails when the fields are static
+               ("e1.airsBefore(e2)", "true")],
         examples=[0, 1, 2, 4, 6, 10, 12, 17],
     ),
     dict(
         cls="JumpResult", level=2,
         title_he="קפיצה לגובה", title_en="High Jump Result",
-        text_he="""<p>לתוצאה בקפיצה לגובה יש שם הקופץ, הגובה שעבר בסנטימטרים, ומספר הניסיונות שבהם
-עבר אותו. גובה חוקי הוא בין <code dir="ltr">MIN_HEIGHT</code> ל-<code dir="ltr">MAX_HEIGHT</code>, ולגובה
-לא חוקי הבנאי נותן <code dir="ltr">DEF_HEIGHT</code>. מספר ניסיונות חוקי הוא בין
-<code dir="ltr">MIN_ATTEMPTS</code> ל-<code dir="ltr">MAX_ATTEMPTS</code>, ולמספר לא חוקי הבנאי נותן
-<code dir="ltr">DEF_ATTEMPTS</code>.</p>
-<p>הגדירו את התכונות, והשלימו את הבנאי, את שתי שיטות האחזור ואת השיטות האלה:</p>
-<ul>
-<li><code dir="ltr">equals</code> מחזירה <code dir="ltr">true</code> אם לשתי התוצאות אותו גובה ואותו מספר
-ניסיונות. השם לא משנה.</li>
-<li><code dir="ltr">better</code> מחזירה <code dir="ltr">true</code> אם התוצאה הנוכחית טובה יותר מ-<code dir="ltr">other</code>:
-הגובה גבוה יותר, או שהגובה שווה ומספר הניסיונות קטן יותר.</li>
-<li><code dir="ltr">worse</code> מחזירה <code dir="ltr">true</code> אם התוצאה הנוכחית גרועה יותר. כתבו אותה
-בעזרת <code dir="ltr">better</code> ו-<code dir="ltr">equals</code> של התוצאה הנוכחית בלבד.</li>
-</ul>""",
-        jd="""A high jump result has the jumper's name, the height cleared in cm, and the number of
-attempts it took. A valid height is from MIN_HEIGHT to MAX_HEIGHT; for an invalid height the
-constructor sets DEF_HEIGHT. A valid number of attempts is from MIN_ATTEMPTS to MAX_ATTEMPTS;
-for an invalid number the constructor sets DEF_ATTEMPTS.
-
-Define the fields and complete the constructor, the two getters and these methods:
-- equals returns true if the two results have the same height and the same number of
-  attempts. The name does not matter.
-- better returns true if the current result is better than other: the height is greater,
-  or the height is equal and the number of attempts is smaller.
-- worse returns true if the current result is worse. Write it with better and equals
-  of the current result only.""",
+        represents_he="תוצאה בקפיצה לגובה", represents_en="a high jump result",
+        desc_he=f"לתוצאה יש שם הקופץ, הגובה שעבר בסנטימטרים, ומספר הניסיונות שבהם עבר אותו. גובה חוקי "
+                f"הוא בין {c('MIN_HEIGHT')} ל-{c('MAX_HEIGHT')}, ומספר ניסיונות חוקי הוא בין "
+                f"{c('MIN_ATTEMPTS')} ל-{c('MAX_ATTEMPTS')}.",
+        desc_en="A result has the jumper's name, the height cleared in cm, and the number of attempts it "
+                "took. A valid height is from MIN_HEIGHT to MAX_HEIGHT, and a valid number of attempts is "
+                "from MIN_ATTEMPTS to MAX_ATTEMPTS.",
+        reqs_he=[FIELDS_HE,
+                 f"בנאי שמקבל שם, גובה ומספר ניסיונות. לגובה לא חוקי הבנאי נותן את {c('DEF_HEIGHT')}, "
+                 f"ולמספר ניסיונות לא חוקי את {c('DEF_ATTEMPTS')}.",
+                 f"השיטות {c('getHeight')} ו-{c('getAttempts')}.",
+                 f"השיטה {c('equals')}, שמחזירה {T} אם לשתי התוצאות אותו גובה ואותו מספר ניסיונות. "
+                 "השם לא משנה.",
+                 f"השיטה {c('better')}, שמחזירה {T} אם התוצאה הנוכחית טובה יותר מ-{c('other')}: "
+                 "הגובה גבוה יותר, או שהגובה שווה ומספר הניסיונות קטן יותר.",
+                 f"השיטה {c('worse')}, שמחזירה {T} אם התוצאה הנוכחית גרועה יותר. כתבו אותה בעזרת "
+                 f"{c('better')} ו-{c('equals')} של התוצאה הנוכחית בלבד."],
+        reqs_en=[FIELDS_EN,
+                 "A constructor that gets a name, a height and a number of attempts. For an invalid "
+                 "height the constructor sets DEF_HEIGHT, and for an invalid number of attempts DEF_ATTEMPTS.",
+                 "The methods getHeight and getAttempts.",
+                 "The method equals, which returns true if the two results have the same height and the "
+                 "same number of attempts. The name does not matter.",
+                 "The method better, which returns true if the current result is better than other: the "
+                 "height is greater, or the height is equal and the number of attempts is smaller.",
+                 "The method worse, which returns true if the current result is worse. Write it with "
+                 "better and equals of the current result only."],
         steps=['JumpResult j1 = new JumpResult("Maya", 210, 2)',
                'JumpResult j2 = new JumpResult("Yoav", 205, 1)',
                'JumpResult j3 = new JumpResult("Ella", 210, 1)',
@@ -226,7 +268,19 @@ Define the fields and complete the constructor, the two getters and these method
                ("j2.worse(j1)", "true"),
                ("j1.worse(j3)", "true"),
                ("j3.worse(j1)", "false"),
-               ("j1.worse(j4)", "false")],
+               ("j1.worse(j4)", "false"),
+               'JumpResult j8 = new JumpResult("Sam", 100, 1)',
+               'JumpResult j9 = new JumpResult("Gal", 99, 4)',
+               'JumpResult j10 = new JumpResult("Omri", 251, 2)',
+               ("j8.getHeight()", "100"),
+               ("j8.getAttempts()", "1"),
+               ("j9.getHeight()", "150"),
+               ("j9.getAttempts()", "3"),
+               ("j10.getHeight()", "150"),
+               ("j10.getAttempts()", "2"),
+               ("j7.getAttempts()", "3"),
+               # the first object again: fails when the fields are static
+               ("j1.better(j2)", "true")],
         examples=[0, 1, 2, 3, 11, 14, 16, 22],
     ),
 
@@ -234,26 +288,29 @@ Define the fields and complete the constructor, the two getters and these method
     dict(
         cls="Mattress", level=3,
         title_he="מזרן", title_en="Mattress",
-        text_he="""<p>למזרן יש רוחב ואורך בסנטימטרים. מידה חוקית היא בין <code dir="ltr">MIN_SIZE</code>
-ל-<code dir="ltr">MAX_SIZE</code>, כולל (60 ו-220). לרוחב לא חוקי הבנאי נותן <code dir="ltr">DEF_WIDTH</code>
-(90), ולאורך לא חוקי <code dir="ltr">DEF_LENGTH</code> (190).</p>
-<p>כתבו את המחלקה <code dir="ltr">Mattress</code> לפי הממשק:</p>
-<ul>
-<li><code dir="ltr">largerArea</code> מחזירה <code dir="ltr">true</code> אם השטח של המזרן הנוכחי גדול יותר
-מהשטח של <code dir="ltr">other</code>.</li>
-<li><code dir="ltr">fitsOn</code> מחזירה <code dir="ltr">true</code> אם אפשר להניח את המזרן הנוכחי על
-<code dir="ltr">other</code> כך שלא יבלוט ממנו, למשל מזרן דק על מזרן רגיל. מותר לסובב את המזרן הנוכחי, כך
-שהרוחב שלו יונח לאורכו של <code dir="ltr">other</code>. מידות שוות מתאימות.</li>
-</ul>""",
-        jd="""A mattress has a width and a length in cm. A valid size is from MIN_SIZE to MAX_SIZE
-(60 and 220). For an invalid width the constructor sets DEF_WIDTH (90), and for an invalid
-length DEF_LENGTH (190).
-
-Write the class Mattress according to the interface:
-- largerArea returns true if the area of the current mattress is larger than the area of other.
-- fitsOn returns true if the current mattress can be laid on other without sticking out,
-  for example a topper on a mattress. The current mattress may be turned, so that its width
-  lies along the length of other. Equal sizes fit.""",
+        represents_he="מזרן", represents_en="a mattress",
+        desc_he=f"למזרן יש רוחב ואורך בסנטימטרים. מידה חוקית היא בין {c('MIN_SIZE')} ל-{c('MAX_SIZE')}, "
+                "כולל (60 ו-220).",
+        desc_en="A mattress has a width and a length in cm. A valid size is from MIN_SIZE to MAX_SIZE "
+                "(60 and 220).",
+        reqs_he=[FIELDS_HE,
+                 f"בנאי שמקבל רוחב ואורך. לרוחב לא חוקי הבנאי נותן את {c('DEF_WIDTH')} (90), ולאורך לא "
+                 f"חוקי את {c('DEF_LENGTH')} (190).",
+                 f"השיטות {c('getWidth')} ו-{c('getLength')}.",
+                 f"השיטה {c('largerArea')}, שמחזירה {T} אם השטח של המזרן הנוכחי גדול יותר מהשטח של "
+                 f"{c('other')}.",
+                 f"השיטה {c('fitsOn')}, שמחזירה {T} אם אפשר להניח את המזרן הנוכחי על {c('other')} כך "
+                 "שלא יבלוט ממנו, למשל מזרן דק על מזרן רגיל. מותר לסובב את המזרן הנוכחי, כך שהרוחב שלו "
+                 f"יונח לאורכו של {c('other')}. מידות שוות מתאימות."],
+        reqs_en=[FIELDS_EN,
+                 "A constructor that gets a width and a length. For an invalid width the constructor sets "
+                 "DEF_WIDTH (90), and for an invalid length DEF_LENGTH (190).",
+                 "The methods getWidth and getLength.",
+                 "The method largerArea, which returns true if the area of the current mattress is larger "
+                 "than the area of other.",
+                 "The method fitsOn, which returns true if the current mattress can be laid on other "
+                 "without sticking out, for example a topper on a mattress. The current mattress may be "
+                 "turned, so that its width lies along the length of other. Equal sizes fit."],
         steps=["Mattress m1 = new Mattress(80, 190)",
                "Mattress m2 = new Mattress(90, 200)",
                "Mattress m3 = new Mattress(200, 90)",
@@ -276,31 +333,50 @@ Write the class Mattress according to the interface:
                ("m1.largerArea(m4)", "false"),
                ("m1.largerArea(m5)", "false"),
                ("m5.largerArea(m1)", "false"),
-               ("m2.largerArea(m3)", "false")],
+               ("m2.largerArea(m3)", "false"),
+               "Mattress m8 = new Mattress(59, 221)",
+               "Mattress m9 = new Mattress(221, 59)",
+               "Mattress m10 = new Mattress(190, 80)",
+               "Mattress m11 = new Mattress(190, 81)",
+               "Mattress m12 = new Mattress(220, 60)",
+               ("m12.getWidth()", "220"),
+               ("m12.getLength()", "60"),
+               ("m8.getWidth()", "90"),
+               ("m8.getLength()", "190"),
+               ("m9.getWidth()", "90"),
+               ("m9.getLength()", "190"),
+               ("m1.fitsOn(m10)", "true"),
+               ("m10.fitsOn(m1)", "true"),
+               ("m11.fitsOn(m1)", "false"),
+               ("m1.fitsOn(m11)", "true"),
+               # the first object again: fails when the fields are static
+               ("m1.fitsOn(m2)", "true")],
         examples=[0, 1, 2, 5, 7, 11, 13, 18],
     ),
     dict(
         cls="LeagueTeam", level=3,
         title_he="קבוצה בליגה", title_en="League Team",
-        text_he="""<p>לקבוצה בליגה יש שם, מספר נקודות ומספר שערי זכות. מספר הנקודות ומספר השערים אינם
-יכולים להיות שליליים: לערך שלילי הבנאי נותן <code dir="ltr">DEF_SCORE</code> (0).</p>
-<p>כתבו את המחלקה <code dir="ltr">LeagueTeam</code> לפי הממשק:</p>
-<ul>
-<li><code dir="ltr">equals</code> מחזירה <code dir="ltr">true</code> אם לשתי הקבוצות אותו שם, אותו מספר נקודות
-ואותו מספר שערים.</li>
-<li><code dir="ltr">ahead</code> מחזירה <code dir="ltr">true</code> אם הקבוצה הנוכחית מדורגת מעל
-<code dir="ltr">other</code>: יש לה יותר נקודות, או אותו מספר נקודות ויותר שערים.</li>
-<li><code dir="ltr">behind</code> מחזירה <code dir="ltr">true</code> אם הקבוצה הנוכחית מדורגת מתחת
-ל-<code dir="ltr">other</code>. כתבו אותה בעזרת <code dir="ltr">ahead</code>.</li>
-</ul>""",
-        jd="""A league team has a name, a number of points and a number of goals scored. The points and
-the goals cannot be negative: for a negative value the constructor sets DEF_SCORE (0).
-
-Write the class LeagueTeam according to the interface:
-- equals returns true if the two teams have the same name, points and goals.
-- ahead returns true if the current team is ranked above other: it has more points, or the
-  same points and more goals.
-- behind returns true if the current team is ranked below other. Write it with ahead.""",
+        represents_he="קבוצה בליגה", represents_en="a team in a league",
+        desc_he="לקבוצה יש שם, מספר נקודות ומספר שערי זכות. מספר הנקודות ומספר השערים אינם יכולים להיות שליליים.",
+        desc_en="A team has a name, a number of points and a number of goals scored. The points and the "
+                "goals cannot be negative.",
+        reqs_he=[FIELDS_HE,
+                 f"בנאי שמקבל שם, מספר נקודות ומספר שערים. לערך שלילי הבנאי נותן את {c('DEF_SCORE')} (0).",
+                 f"השיטות {c('getPoints')} ו-{c('getGoals')}.",
+                 f"השיטה {c('equals')}, שמחזירה {T} אם לשתי הקבוצות אותו שם, אותו מספר נקודות ואותו מספר שערים.",
+                 f"השיטה {c('ahead')}, שמחזירה {T} אם הקבוצה הנוכחית מדורגת מעל {c('other')}: יש לה יותר "
+                 "נקודות, או אותו מספר נקודות ויותר שערים.",
+                 f"השיטה {c('behind')}, שמחזירה {T} אם הקבוצה הנוכחית מדורגת מתחת ל-{c('other')}. "
+                 f"כתבו אותה בעזרת {c('ahead')}."],
+        reqs_en=[FIELDS_EN,
+                 "A constructor that gets a name, a number of points and a number of goals. For a negative "
+                 "value the constructor sets DEF_SCORE (0).",
+                 "The methods getPoints and getGoals.",
+                 "The method equals, which returns true if the two teams have the same name, points and goals.",
+                 "The method ahead, which returns true if the current team is ranked above other: it has "
+                 "more points, or the same points and more goals.",
+                 "The method behind, which returns true if the current team is ranked below other. Write "
+                 "it with ahead."],
         steps=['LeagueTeam t1 = new LeagueTeam("Lions", 40, 55)',
                'LeagueTeam t2 = new LeagueTeam("Eagles", 38, 70)',
                'LeagueTeam t3 = new LeagueTeam("Bears", 40, 61)',
@@ -325,7 +401,290 @@ Write the class LeagueTeam according to the interface:
                ("t2.behind(t1)", "true"),
                ("t1.behind(t3)", "true"),
                ("t3.behind(t1)", "false"),
-               ("t1.behind(t6)", "false")],
+               ("t1.behind(t6)", "false"),
+               'LeagueTeam t8 = new LeagueTeam("Owls", 0, 0)',
+               'LeagueTeam t9 = new LeagueTeam("Foxes", 12, -1)',
+               'LeagueTeam t10 = new LeagueTeam("Hawks", -1, 9)',
+               ("t8.getPoints()", "0"),
+               ("t8.getGoals()", "0"),
+               ("t9.getPoints()", "12"),
+               ("t9.getGoals()", "0"),
+               ("t10.getPoints()", "0"),
+               ("t10.getGoals()", "9"),
+               ("t10.ahead(t8)", "true"),
+               # a name built while running: fails when the names are compared with ==
+               'String part = "Li"',
+               'LeagueTeam t11 = new LeagueTeam(part + "ons", 40, 55)',
+               ("t1.equals(t11)", "true"),
+               # the first object again: fails when the fields are static
+               ("t1.ahead(t2)", "true")],
         examples=[0, 1, 2, 3, 10, 14, 15, 16, 21],
     ),
+]
+
+
+# ── phase (b): the story continuations (prev/ from 4.3; relations are added, nothing changes) ──
+
+def story(cls, level, title_he, title_en, rep_he, rep_en, desc_he, desc_en, reqs_he, reqs_en, steps,
+          examples):
+    verb_he, verb_en = ("הוסיפו את", "Add") if level == 3 else ("השלימו את", "Complete")
+    return dict(cls=cls, story=cls, level=level, title_he=title_he, title_en=title_en,
+                represents_he=rep_he, represents_en=rep_en, desc_he=desc_he, desc_en=desc_en,
+                reqs_he=[f"{verb_he} {r}" for r in reqs_he], reqs_en=[f"{verb_en} {r}" for r in reqs_en],
+                steps=steps, examples=examples)
+
+
+EX += [
+    # ── level 1 ──
+    story("Seat", 1, "מושב באולם – סדר", "Seat – order",
+          "מושב באולם תיאטרון", "a seat in a theatre hall",
+          "מושב קודם למושב אחר אם השורה שלו קודמת, או שזו אותה שורה ומספר המושב קטן יותר.",
+          "A seat comes before another seat if its row is earlier, or it is the same row and the seat "
+          "number is smaller.",
+          [f"השיטה {c('before')}, שמחזירה {T} אם המושב הנוכחי קודם למושב {c('other')}.",
+           f"השיטה {c('sameRow')}, שמחזירה {T} אם שני המושבים באותה שורה."],
+          ["the method before, which returns true if the current seat comes before other.",
+           "the method sameRow, which returns true if the two seats are in the same row."],
+          ["Seat s1 = new Seat(5, 12)",
+           "Seat s2 = new Seat(5, 20)",
+           "Seat s3 = new Seat(4, 30)",
+           "Seat s4 = new Seat(5, 12)",
+           "Seat s5 = new Seat(6, 1)",
+           "Seat s6 = new Seat(31, 45)",
+           ("s1.before(s2)", "true"),
+           ("s2.before(s1)", "false"),
+           ("s3.before(s1)", "true"),
+           ("s1.before(s3)", "false"),
+           ("s1.before(s4)", "false"),
+           ("s4.before(s1)", "false"),
+           ("s1.before(s5)", "true"),
+           ("s6.before(s3)", "true"),
+           ("s1.sameRow(s2)", "true"),
+           ("s1.sameRow(s3)", "false"),
+           ("s1.sameRow(s4)", "true"),
+           ("s5.sameRow(s1)", "false"),
+           # the first object again: fails when the fields are static
+           ("s1.before(s2)", "true")],
+          [0, 1, 2, 3, 6, 7, 8, 10, 14]),
+    story("Money", 1, "סכום כסף – זול ויקר", "Money – cheaper and more expensive",
+          "סכום כסף", "an amount of money",
+          "סכום זול מסכום אחר אם יש בו פחות שקלים, או אותו מספר שקלים ופחות אגורות.",
+          "An amount is cheaper than another amount if it has fewer shekels, or the same shekels and "
+          "fewer agorot.",
+          [f"השיטה {c('cheaper')}, שמחזירה {T} אם הסכום הנוכחי זול מהסכום {c('other')}.",
+           f"השיטה {c('moreExpensive')}, שמחזירה {T} אם הסכום הנוכחי יקר מ-{c('other')}. "
+           f"כתבו אותה בעזרת {c('cheaper')}: הסכום הנוכחי יקר כש-{c('other')} זול ממנו."],
+          ["the method cheaper, which returns true if the current amount is cheaper than other.",
+           "the method moreExpensive, which returns true if the current amount is more expensive than "
+           "other. Write it with cheaper: the current amount is more expensive when other is cheaper than it."],
+          ["Money m1 = new Money(12, 5)",
+           "Money m2 = new Money(12, 50)",
+           "Money m3 = new Money(11, 99)",
+           "Money m4 = new Money(12, 0)",
+           "Money m5 = new Money(12, 5)",
+           "Money m6 = new Money(3, 150)",
+           "Money m7 = new Money(3, 0)",
+           ("m1.cheaper(m2)", "true"),
+           ("m2.cheaper(m1)", "false"),
+           ("m3.cheaper(m4)", "true"),
+           ("m4.cheaper(m3)", "false"),
+           ("m1.cheaper(m5)", "false"),
+           ("m5.cheaper(m1)", "false"),
+           ("m6.cheaper(m3)", "true"),
+           ("m6.cheaper(m7)", "false"),
+           ("m7.cheaper(m6)", "false"),
+           ("m2.moreExpensive(m1)", "true"),
+           ("m1.moreExpensive(m2)", "false"),
+           ("m4.moreExpensive(m3)", "true"),
+           ("m1.moreExpensive(m5)", "false"),
+           # the first object again: fails when the fields are static
+           ("m1.cheaper(m2)", "true")],
+          [0, 1, 2, 3, 4, 7, 9, 11, 16, 19]),
+
+    # ── level 2 ──
+    story("Point", 2, "נקודה בלוח – מיקום", "Point – position",
+          "נקודה בלוח", "a point on a board",
+          f"הצירים כמו במתמטיקה: {c('x')} גדל ימינה, ו-{c('y')} גדל כלפי מעלה. המרחק של נקודה מראשית "
+          f"הצירים נמדד כאן כסכום השיעורים, {c('x + y')}.",
+          "The axes are as in mathematics: x grows to the right, and y grows upwards. The distance of a "
+          "point from the origin is measured here as the sum x + y.",
+          [f"השיטה {c('isLeftOf')}, שמחזירה {T} אם הנקודה הנוכחית משמאל לנקודה {c('other')}.",
+           f"השיטה {c('isAbove')}, שמחזירה {T} אם הנקודה הנוכחית מעל {c('other')}.",
+           f"השיטה {c('closerToOrigin')}, שמחזירה {T} אם הנקודה הנוכחית קרובה יותר לראשית הצירים "
+           f"מ-{c('other')}."],
+          ["the method isLeftOf, which returns true if the current point is to the left of other.",
+           "the method isAbove, which returns true if the current point is above other.",
+           "the method closerToOrigin, which returns true if the current point is closer to the origin "
+           "than other."],
+          ["Point p1 = new Point(3, 7)",
+           "Point p2 = new Point(5, 2)",
+           "Point p3 = new Point(2, 8)",
+           "Point p4 = new Point(5, 5)",
+           "Point p5 = new Point(3, 7)",
+           "Point p6 = new Point(101, -4)",
+           "Point p7 = new Point(3, 9)",
+           ("p1.isLeftOf(p2)", "true"),
+           ("p2.isLeftOf(p1)", "false"),
+           ("p1.isLeftOf(p5)", "false"),
+           ("p1.isLeftOf(p7)", "false"),
+           ("p1.isAbove(p2)", "true"),
+           ("p2.isAbove(p1)", "false"),
+           ("p1.isAbove(p5)", "false"),
+           ("p7.isAbove(p1)", "true"),
+           ("p2.closerToOrigin(p1)", "true"),
+           ("p1.closerToOrigin(p2)", "false"),
+           ("p3.closerToOrigin(p4)", "false"),
+           ("p4.closerToOrigin(p3)", "false"),
+           ("p1.closerToOrigin(p5)", "false"),
+           ("p6.closerToOrigin(p2)", "true"),
+           # the first object again: fails when the fields are static
+           ("p1.isLeftOf(p2)", "true")],
+          [0, 1, 2, 3, 7, 11, 15, 17]),
+    story("Version", 2, "גרסת תוכנה – חדשה וישנה", "Version – newer and older",
+          "גרסת תוכנה", "a software version",
+          "משווים גרסאות קודם לפי המספר הראשי, אחר כך לפי המשני, ובסוף לפי התיקון. גרסה חדשה יותר "
+          "מגרסה אחרת אם היא גדולה יותר בהשוואה הזו.",
+          "Versions are compared first by major, then by minor, and last by patch. A version is newer "
+          "than another version if it is greater in this comparison.",
+          [f"השיטה {c('isNewerThan')}, שמחזירה {T} אם הגרסה הנוכחית חדשה יותר מהגרסה {c('other')}.",
+           f"השיטה {c('isOlderThan')}, שמחזירה {T} אם הגרסה הנוכחית ישנה יותר מ-{c('other')}. "
+           f"כתבו אותה בעזרת {c('isNewerThan')}."],
+          ["the method isNewerThan, which returns true if the current version is newer than other.",
+           "the method isOlderThan, which returns true if the current version is older than other. "
+           "Write it with isNewerThan."],
+          ["Version v1 = new Version(2, 10, 3)",
+           "Version v2 = new Version(2, 9, 8)",
+           "Version v3 = new Version(3, 0, 0)",
+           "Version v4 = new Version(2, 99, 99)",
+           "Version v5 = new Version(2, 10, 4)",
+           "Version v6 = new Version(2, 10, 3)",
+           "Version v7 = new Version(1, 50, 50)",
+           "Version v8 = new Version(100, -1, 5)",
+           "Version v9 = new Version(1, 10, 5)",
+           ("v1.isNewerThan(v2)", "true"),
+           ("v2.isNewerThan(v1)", "false"),
+           ("v3.isNewerThan(v4)", "true"),
+           ("v4.isNewerThan(v3)", "false"),
+           ("v5.isNewerThan(v1)", "true"),
+           ("v1.isNewerThan(v5)", "false"),
+           ("v1.isNewerThan(v6)", "false"),
+           ("v6.isNewerThan(v1)", "false"),
+           ("v1.isNewerThan(v7)", "true"),
+           ("v7.isNewerThan(v1)", "false"),
+           ("v9.isNewerThan(v1)", "false"),
+           ("v7.isNewerThan(v8)", "true"),
+           ("v8.isNewerThan(v7)", "false"),
+           ("v2.isOlderThan(v1)", "true"),
+           ("v1.isOlderThan(v2)", "false"),
+           ("v1.isOlderThan(v6)", "false"),
+           ("v4.isOlderThan(v3)", "true"),
+           # the first object again: fails when the fields are static
+           ("v1.isNewerThan(v2)", "true")],
+          [0, 1, 2, 3, 9, 11, 13, 15, 22]),
+    story("CalDate", 2, "תאריך – לפני ואחרי", "Calendar Date – before and after",
+          "תאריך", "a calendar date",
+          "משווים תאריכים קודם לפי השנה, אחר כך לפי החודש, ובסוף לפי היום.",
+          "Dates are compared first by year, then by month, and last by day.",
+          [f"השיטה {c('before')}, שמחזירה {T} אם התאריך הנוכחי מוקדם מהתאריך {c('other')}.",
+           f"השיטה {c('after')}, שמחזירה {T} אם התאריך הנוכחי מאוחר מ-{c('other')}. "
+           f"כתבו אותה בעזרת {c('before')}."],
+          ["the method before, which returns true if the current date is earlier than other.",
+           "the method after, which returns true if the current date is later than other. "
+           "Write it with before."],
+          ["CalDate d1 = new CalDate(5, 3, 2027)",
+           "CalDate d2 = new CalDate(20, 1, 2027)",
+           "CalDate d3 = new CalDate(30, 12, 2026)",
+           "CalDate d4 = new CalDate(1, 1, 2027)",
+           "CalDate d5 = new CalDate(5, 3, 2027)",
+           "CalDate d6 = new CalDate(6, 3, 2027)",
+           "CalDate d7 = new CalDate(10, 5, 2026)",
+           "CalDate d8 = new CalDate(4, 7, 2027)",
+           "CalDate d9 = new CalDate(31, 13, 1999)",
+           ("d2.before(d1)", "true"),
+           ("d1.before(d2)", "false"),
+           ("d3.before(d4)", "true"),
+           ("d4.before(d3)", "false"),
+           ("d1.before(d5)", "false"),
+           ("d5.before(d1)", "false"),
+           ("d1.before(d6)", "true"),
+           ("d6.before(d1)", "false"),
+           ("d7.before(d1)", "true"),
+           ("d1.before(d8)", "true"),
+           ("d8.before(d1)", "false"),
+           ("d9.before(d3)", "true"),
+           ("d1.after(d2)", "true"),
+           ("d2.after(d1)", "false"),
+           ("d1.after(d5)", "false"),
+           ("d4.after(d3)", "true"),
+           # the first object again: fails when the fields are static
+           ("d2.before(d1)", "true")],
+          [0, 1, 2, 3, 9, 11, 13, 21]),
+
+    # ── level 3 ──
+    story("Square", 3, "משבצת בלוח שחמט – מיקום", "Chess Square – position",
+          "משבצת בלוח שחמט", "a square on a chess board",
+          "העמודות מסודרות לפי האותיות, מ-" + c("'a'") + " משמאל עד " + c("'h'") + " מימין.",
+          "The columns are ordered by their letters, from 'a' on the left to 'h' on the right.",
+          [f"השיטה {c('isLeftOf')}, שמחזירה {T} אם המשבצת הנוכחית בעמודה שמשמאל לעמודה של {c('other')}.",
+           f"השיטה {c('sameRow')}, שמחזירה {T} אם שתי המשבצות באותה שורה.",
+           f"השיטה {c('sameColumn')}, שמחזירה {T} אם שתי המשבצות באותה עמודה."],
+          ["the method isLeftOf, which returns true if the column of the current square is to the left "
+           "of the column of other.",
+           "the method sameRow, which returns true if the two squares are in the same row.",
+           "the method sameColumn, which returns true if the two squares are in the same column."],
+          ["Square q1 = new Square('c', 4)",
+           "Square q2 = new Square('e', 4)",
+           "Square q3 = new Square('e', 7)",
+           "Square q4 = new Square('h', 1)",
+           "Square q5 = new Square('a', 8)",
+           "Square q6 = new Square('c', 4)",
+           "Square q7 = new Square('z', 9)",
+           ("q1.isLeftOf(q2)", "true"),
+           ("q2.isLeftOf(q1)", "false"),
+           ("q2.isLeftOf(q3)", "false"),
+           ("q5.isLeftOf(q4)", "true"),
+           ("q4.isLeftOf(q5)", "false"),
+           ("q1.isLeftOf(q6)", "false"),
+           ("q7.isLeftOf(q1)", "true"),
+           ("q1.sameRow(q2)", "true"),
+           ("q2.sameRow(q3)", "false"),
+           ("q1.sameRow(q6)", "true"),
+           ("q7.sameRow(q4)", "true"),
+           ("q2.sameColumn(q3)", "true"),
+           ("q1.sameColumn(q2)", "false"),
+           ("q7.sameColumn(q5)", "true"),
+           # the first object again: fails when the fields are static
+           ("q1.isLeftOf(q2)", "true")],
+          [0, 1, 2, 7, 8, 14, 18]),
+    story("Card", 3, "קלף – הקלף הגבוה", "Playing Card – the higher card",
+          "קלף", "a playing card",
+          f"קלף גבוה מקלף אחר אם הערך שלו גדול יותר. בערך שווה מכריעה הצורה, בסדר "
+          f"{c('C')}, {c('D')}, {c('H')}, {c('S')} מהנמוכה לגבוהה.",
+          "A card is higher than another card if its value is greater. For an equal value the suit "
+          "decides, in the order C, D, H, S from the lowest to the highest.",
+          [f"השיטה {c('higher')}, שמחזירה {T} אם הקלף הנוכחי גבוה מהקלף {c('other')}."],
+          ["the method higher, which returns true if the current card is higher than other."],
+          ["Card c1 = new Card(12, 'H')",
+           "Card c2 = new Card(7, 'S')",
+           "Card c3 = new Card(7, 'D')",
+           "Card c4 = new Card(7, 'H')",
+           "Card c5 = new Card(12, 'H')",
+           "Card c6 = new Card(13, 'C')",
+           "Card c7 = new Card(1, 'S')",
+           "Card c8 = new Card(14, 'X')",
+           ("c1.higher(c2)", "true"),
+           ("c2.higher(c1)", "false"),
+           ("c4.higher(c3)", "true"),
+           ("c3.higher(c4)", "false"),
+           ("c2.higher(c4)", "true"),
+           ("c1.higher(c5)", "false"),
+           ("c5.higher(c1)", "false"),
+           ("c6.higher(c1)", "true"),
+           ("c3.higher(c7)", "true"),
+           ("c7.higher(c3)", "false"),
+           ("c7.higher(c8)", "true"),
+           ("c8.higher(c7)", "false"),
+           # the first object again: fails when the fields are static
+           ("c1.higher(c2)", "true")],
+          [0, 1, 2, 3, 8, 10, 12, 13]),
 ]

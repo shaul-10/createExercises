@@ -23,7 +23,8 @@ EX = [
                ("s1.toString()", '"row 5 seat 12"'),
                "Seat s2 = new Seat(1, 3)",
                ("s2.toString()", '"row 1 seat 3"'),
-               ("s1 == s2", "false")],
+               ("s1 == s2", "false"),
+               ("s1.toString()", '"row 5 seat 12"')],
         examples=[0, 1],
     ),
     dict(
@@ -65,6 +66,8 @@ EX = [
         reqs_en=["A constructor that gets an ink colour and a nib.",
                  "The method toString, as in the example."],
         steps=['Quill q1 = new Quill("blue", \'F\')',
+               ("q1.toString()", '"Quill [F] \\"blue\\""'),
+               'Quill q2 = new Quill("red", \'M\')',
                ("q1.toString()", '"Quill [F] \\"blue\\""')],
         examples=[0, 1],
     ),

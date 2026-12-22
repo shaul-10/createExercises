@@ -33,7 +33,8 @@ EX = [
                ("s1.getRow()", "7"),
                ("s1.toString()", '"row 7 seat 12"'),
                "Seat s2 = new Seat(40, 3)",
-               ("s2.getRow()", "1")],
+               ("s2.getRow()", "1"),
+               ("s1.getRow()", "7")],
         examples=[0, 1, 2, 3],
     ),
 ]

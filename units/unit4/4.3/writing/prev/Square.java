@@ -1,0 +1,64 @@
+public class Square {
+    public static final char MIN_COLUMN = 'a';
+    public static final char MAX_COLUMN = 'h';
+    public static final char DEF_COLUMN = 'a';
+    public static final int MIN_ROW = 1;
+    public static final int MAX_ROW = 8;
+    public static final int DEF_ROW = 1;
+
+    private char _column;
+    private int _row;
+
+    public Square(char column, int row) {
+        if (validColumn(column)) {
+            _column = column;
+        } else {
+            _column = DEF_COLUMN;
+        }
+        if (validRow(row)) {
+            _row = row;
+        } else {
+            _row = DEF_ROW;
+        }
+    }
+
+    public String toString() {
+        return "" + _column + _row;
+    }
+
+    public char getColumn() {
+        return _column;
+    }
+
+    public int getRow() {
+        return _row;
+    }
+
+    public void setColumn(char column) {
+        if (validColumn(column)) {
+            _column = column;
+        }
+    }
+
+    public void setRow(int row) {
+        if (validRow(row)) {
+            _row = row;
+        }
+    }
+
+    private boolean validColumn(char column) {
+        if (column >= MIN_COLUMN && column <= MAX_COLUMN) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    private boolean validRow(int row) {
+        if (row >= MIN_ROW && row <= MAX_ROW) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+}
