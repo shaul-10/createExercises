@@ -147,6 +147,21 @@
 - **`Square`:** `_column + _row` בלי `""` בהתחלה נותן מספר (`105`) — `char` ועוד `int`. מלכודת טובה גם
   בפרקים הבאים.
 
+### אחרי 4.2 (22.12.2026, ענף `claude/elastic-fermat-b6905e`, קומיט `e313a68`)
+
+בכל סיפור: בדיקת חוקיות בבנאי (ערך לא חוקי ← `DEF_`), getter ו-setter לכל תכונה (setter מתעלם מבקשה לא חוקית),
+ו-`validX` פרטית. `toString` לא השתנתה.
+
+| סיפור | טווחים | ברירות מחדל | שיטות עזר |
+|---|---|---|---|
+| `Seat` | שורה 1–30, מושב 1–40 | 1, 1 | `validRow`, `validNumber` |
+| `Money` | שקלים 0 ומעלה (בלי `MAX_`), אגורות 0–99 | 0, 0 | `validShekels`, `validAgorot` |
+| `Point` | 0–100 (`MIN_COORD`, `MAX_COORD`) | 0 (`DEF_COORD`) | `validCoord` משותפת |
+| `Version` | 0–99 (`MIN_PART`, `MAX_PART`) | 0 (`DEF_PART`, בלי `DEF_MAJOR`) | `validPart` משותפת |
+| `CalDate` | יום 1–30, חודש 1–12, שנה מ-2000 | 1, 1, `MIN_YEAR` | `validDay`, `validMonth`, `validYear` |
+| `Square` | עמודה `'a'`–`'h'`, שורה 1–8 | `'a'`, 1 | `validColumn`, `validRow` |
+| `Card` | ערך 1–13, צורה `CLUBS`/`DIAMONDS`/`HEARTS`/`SPADES` | 1, `HEARTS` | `validValue`, `validSuit` |
+
 ---
 
 ## שאלה פתוחה
