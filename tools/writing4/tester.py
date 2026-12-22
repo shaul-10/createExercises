@@ -91,10 +91,12 @@ def wrap(text, width=88, prefix=" * "):
     return out
 
 
-def user_file(user_cls, title, jd, iface, steps, examples):
+def user_file(user_cls, title, jd, iface, steps, examples, doc_check=None):
     """
     user_cls: "SeatUser"; title: "Classes and Objects – Seat"; jd: English task text
     (paragraphs separated by blank lines); iface: signature lines; examples: step indexes.
+    doc_check: (class, members) - after the checks, DocCheck checks the documentation of these
+    members ("class", "Seat(int, int)", "MAX_ROW").
     """
     doc = ["/**", f" * Exercise: {title}", " *"]
     paras = jd.strip().split("\n\n")
@@ -119,5 +121,8 @@ def user_file(user_cls, title, jd, iface, steps, examples):
     body = []
     for s in steps:
         body += step_code(s)
+    if doc_check:
+        args = ", ".join(f'"{java_str(x)}"' for x in (doc_check[0],) + tuple(doc_check[1]))
+        body.append(f"        DocCheck.check({args});")
     return "\n".join(doc + [f"public class {user_cls} {{",
                             "    public static void main(String [] args) {"] + body + ["    }", "}", ""])

@@ -300,6 +300,97 @@ expect("4.6 story: the solution with its JavaDoc",
        st == (SAMPLE46 / "writing/src/Seat/Seat.java").read_text("utf-8"), st)
 
 
+seat_user46 = (d / "writing/build/skeletons/SeatUser.java").read_text("utf-8") if code == 0 else ""
+expect("4.6 run file: DocCheck for the members the student documents (not toString, given with prev)",
+       'DocCheck.check("Seat", "class", "MIN_ROW", "MAX_ROW", "DEF_ROW", "Seat(int, int)", "getRow()", "setRow(int)");'
+       in seat_user46, seat_user46)
+expect("4.6: DocCheck.java with the skeletons and on the page",
+       (d / "writing/build/skeletons/DocCheck.java").exists() and "DocCheck: 7 members" in out, out)
+
+
+def doccheck(java, members):
+    """Compile a class with DocCheck.java and run DocCheck on it: the printed lines."""
+    t = Path(tempfile.mkdtemp())
+    shutil.copy(ROOT / "tools/writing4/DocCheck.java", t)
+    (t / "Box.java").write_text(java, "utf-8")
+    args = ", ".join(f'"{m}"' for m in ["Box"] + members)
+    (t / "Main.java").write_text("public class Main { public static void main(String[] a) { DocCheck.check(%s); } }" % args)
+    env = dict(os.environ)
+    env.pop("JAVA_TOOL_OPTIONS", None)
+    subprocess.run(["javac", "DocCheck.java", "Box.java", "Main.java"], cwd=t, check=True, env=env)
+    return subprocess.run(["java", "Main"], cwd=t, capture_output=True, text=True, env=env).stdout
+
+
+BOX = """/**
+ * A box.
+ * @author Java course
+ * @version 1
+ */
+public class Box {
+    /** The widest box. */
+    public static final int MAX_W = 9;
+    private int _w;
+
+    /**
+     * Creates a box.
+     * @param w the width
+     */
+    public Box(int w) {
+        _w = w;
+    }
+
+    /**
+     * Returns the area of a square of this width.
+     * @return the area
+     */
+    public int area() {
+        return _w * _w;
+    }
+}
+"""
+ALL = ["class", "MAX_W", "Box(int)", "area()"]
+o = doccheck(BOX, ALL)
+expect("DocCheck: a documented class - every line V PASS", o.count("V PASS") == 8 and "X FAIL" not in o, o)
+o = doccheck(BOX.replace(" * @version 1\n", ""), ALL)
+expect("DocCheck: a missing tag", "class Box : @version    X FAIL" in o and o.count("X FAIL") == 1, o)
+o = doccheck(BOX.replace("@param w the width", "@param width the width"), ALL)
+expect("DocCheck: a wrong parameter name", "Box(int w) : @param w    X FAIL" in o and o.count("X FAIL") == 1, o)
+o = doccheck(BOX.replace("/** The widest box. */", "/** */"), ALL)
+expect("DocCheck: an empty comment", "MAX_W : has a comment    X FAIL" in o and o.count("X FAIL") == 1, o)
+o = doccheck(BOX.replace("     * @return the area\n", "     * @return\n"), ALL)
+expect("DocCheck: a tag without text", "area() : @return    X FAIL" in o, o)
+o = doccheck(BOX, ["volume()"])
+expect("DocCheck: a member that is not in the file", "volume() : not found in Box.java    X FAIL" in o, o)
+t = Path(tempfile.mkdtemp())
+shutil.copy(ROOT / "tools/writing4/DocCheck.java", t)
+(t / "Main.java").write_text('public class Main { public static void main(String[] a) { DocCheck.check("Nothing", "class"); } }')
+env = dict(os.environ)
+env.pop("JAVA_TOOL_OPTIONS", None)
+subprocess.run(["javac", "DocCheck.java", "Main.java"], cwd=t, check=True, env=env)
+r = subprocess.run(["java", "Main"], cwd=t, capture_output=True, text=True, env=env)
+page46 = next((d / "writing/build").glob("*_heb.html"), None)
+expect("4.6 page: the sentence about checking the comments, with the run file",
+       page46 is not None and 'הריצו את <code dir="ltr">LampUser</code>, שבודקת שיש הערה לכל רכיב'
+       in page46.read_text("utf-8"))
+# a class in a package, run from the project folder and from the classes folder (IntelliJ, Eclipse ...)
+pk = Path(tempfile.mkdtemp())
+(pk / "src/shop").mkdir(parents=True)
+(pk / "src/shop/Box.java").write_text("package shop;\n" + BOX, "utf-8")
+(pk / "src/shop/DocCheck.java").write_text("package shop;\n" + (ROOT / "tools/writing4/DocCheck.java").read_text("utf-8"), "utf-8")
+(pk / "src/shop/Main.java").write_text('package shop;\npublic class Main { public static void main(String[] a) { '
+                                       'DocCheck.check("Box", "class", "MAX_W", "Box(int)", "area()"); } }', "utf-8")
+envp = dict(os.environ)
+envp.pop("JAVA_TOOL_OPTIONS", None)
+subprocess.run(["javac", "-d", "out"] + [f"src/shop/{n}.java" for n in ("Box", "DocCheck", "Main")],
+               cwd=pk, check=True, env=envp)
+for where in (pk, pk / "out"):
+    o = subprocess.run(["java", "-cp", str(pk / "out"), "shop.Main"], cwd=where, capture_output=True, text=True, env=envp).stdout
+    expect(f"DocCheck: a class in a package, run from {where.relative_to(pk) if where != pk else 'the project'}",
+           o.count("V PASS") == 8, o)
+expect("DocCheck: no source file - a clear message, no exception",
+       r.returncode == 0 and "Nothing.java was not found" in r.stdout and not r.stderr.strip(), r.stdout + r.stderr)
+
+
 def broken46(name, change, must_say):
     d = copy46()
     change(d)

@@ -29,6 +29,9 @@ STRINGS = {
         "to_top": "↑ חזרה לתוכן העניינים",
         "story": "סיפור",
         "download": "הורידו את הקבצים {files} לסביבת העבודה, השלימו את המחלקה {cls} והריצו את {user}.",
+        "doc_check": "את ההערות בודקים בשתי דרכים: הריצו את {user}, שבודקת שיש הערה לכל רכיב ושהתגיות מלאות. "
+                     "אחר כך צרו את דף התיעוד (ב-BlueJ: <span dir=\"ltr\">Documentation</span>) וקראו אותו: "
+                     "האם מי שרואה רק את הדף יודע איך להשתמש במחלקה, ומה קורה כשהערך לא חוקי?",
         "first_stage": "מחלקה זו תמשיך איתנו גם בפרקים הבאים, ובהם נוסיף לה שיטות.",
         "continuation": "זו מחלקת המשך: הקובץ {cls_file} כבר כולל את הפתרון מהפרק הקודם, ואליו מוסיפים את "
                         "מה שנדרש בפרק הזה. הקבצים החדשים מחליפים את הקבצים {cls_file} ו-{user_file} מהפרק הקודם.",
@@ -102,6 +105,8 @@ def card(q, n, lang, file_index):
         for name, _ in q["files"])
     body.append('<p class="download-p">' + S["download"].format(
         files=links, cls=f'<code dir="ltr">{q["cls"]}</code>', user=f'<code dir="ltr">{q["user"]}</code>') + "</p>")
+    if q.get("doc_check"):
+        body.append('<p class="story-note">' + S["doc_check"].format(user=f'<code dir="ltr">{q["user"]}</code>') + "</p>")
     details = "\n".join(
         f'      <details class="code-details">\n        <summary>{S["show"]} – <span dir="ltr">{name}</span></summary>\n'
         f'        <pre class="java-src">{highlight(content)}</pre>\n      </details>'
@@ -133,6 +138,8 @@ def page(chapter, questions, lang="he"):
     for q in questions:
         for name, content in q["files"]:
             if name in index:
+                if base64.b64decode(files[index[name]]["b"]).decode("utf-8") == content:
+                    continue                                    # the same file (DocCheck.java): embedded once
                 raise ValueError(f"file {name} appears in two questions")
             index[name] = len(files)
             files.append({"n": name, "b": base64.b64encode(content.encode("utf-8")).decode()})

@@ -146,6 +146,19 @@ def run_java(files, main_cls):
         return True, (r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")).rstrip("\n")
 
 
+DOC_CHECK_SRC = open(os.path.join(HERE, "DocCheck.java"), encoding="utf-8").read()
+DOC_HEADER = "Documentation of "
+
+
+def split_doc(out):
+    """The output of a run: (the lines of the steps, the DocCheck lines)."""
+    lines = out.split("\n")
+    k = next((i for i, line in enumerate(lines) if line.startswith(DOC_HEADER)), None)
+    if k is None:
+        return out, []
+    return "\n".join(lines[:k]), lines[k + 1:]
+
+
 STATIC_FIELD = re.compile(r"^(\s*)private (?!static\b|final\b)(?=[\w<>\[\], ]+ _\w+\s*[;=])", re.M)
 
 
@@ -365,7 +378,7 @@ def build(folder):
         for s in steps:
             if "._" in (s[0] if tester.is_check(s) else s):
                 errors.append(f"{tag}: a step uses a field ({tester.label(s)}): only the public interface")
-        new_names, old_variants = None, []
+        new_names, old_variants, doc_members = None, [], []
         jdoc = e.get("javadoc", False)
         if e.get("helpers", False) not in (False, True, "declare"):
             errors.append(f"{tag}: helpers must be False, True or \"declare\"")
@@ -403,6 +416,9 @@ def build(folder):
                     keep = {m.short_sig() for m in p_ms if javaparse.has_javadoc(m.comment)}
                     keep |= {"class"} if javaparse.class_doc(p_header) else set()
                 skel = javaparse.javadoc_todo(skel, keep)
+                _, s_header, s_ms, _, _ = javaparse.members(sol)
+                doc_members = (["class"] if "class" not in keep else []) + [
+                    m.short_sig() for m in s_ms if javaparse.documented(m, cls) and m.short_sig() not in keep]
             iface = javaparse.interface(sol)
             stub = javaparse.interface_stub(sol)
         except javaparse.JavaError as x:
@@ -415,7 +431,8 @@ def build(folder):
             continue
         write = e["level"] == 3 and not continuation
         text_he = compose(e, cls, write, "he")
-        user_src = tester.user_file(user, title_en, compose(e, cls, write, "en"), iface, steps, examples)
+        user_src = tester.user_file(user, title_en, compose(e, cls, write, "en"), iface, steps, examples,
+                                    doc_check=(cls, doc_members) if doc_members else None)
         errors += java_checks(cls + ".java", sol) + java_checks(user + ".java", user_src)
         errors += class_checks(cls + ".java", sol, cls)
         for word in ch.get("forbidden", []):
@@ -429,45 +446,55 @@ def build(folder):
             errors += [f"{tag}: {x}" for x in javaparse.javadoc_missing(sol)]
             errors += [f"{tag}: {x}" for x in javadoc_check(cls, sol)]
 
-        # Java runs
-        ok, out = run_java({cls + ".java": sol, user + ".java": user_src}, user)
+        # Java runs (with DocCheck.java when the documentation is checked)
+        extra = {"DocCheck.java": DOC_CHECK_SRC} if doc_members else {}
+        ok, out = run_java({cls + ".java": sol, user + ".java": user_src, **extra}, user)
         if not ok:
             errors.append(f"{tag}: the solution does not compile with the run file:\n{out}")
             continue
+        out, doc_lines = split_doc(out)
         errors += [f"{tag}: {x}" for x in check_run(out, steps, True)]
+        errors += [f"{tag}: the solution fails a documentation check: {d.strip()}"
+                   for d in doc_lines if not d.endswith("    V PASS")]
         sol_out = out
         static_sol = static_fields(sol)
         if static_sol:
-            static_jobs.append((tag, {cls + ".java": static_sol, user + ".java": user_src}, user))
+            static_jobs.append((tag, {cls + ".java": static_sol, user + ".java": user_src, **extra}, user))
         if e["level"] in (1, 2):
-            ok, out = run_java({cls + ".java": skel, user + ".java": user_src}, user)
+            ok, out = run_java({cls + ".java": skel, user + ".java": user_src, **extra}, user)
             if not ok:
                 errors.append(f"{tag}: the skeleton does not compile with the run file:\n{out}")
             else:
+                out, doc_lines = split_doc(out)
                 errors += [f"{tag}: {x}" for x in check_run(out, steps, None, new_names, cls)]
-        for sig, variant in (old_variants if continuation else []):
-            ok, out = run_java({cls + ".java": variant, user + ".java": user_src}, user)
-            if not ok:
-                errors.append(f"{tag}: the solution with the old '{sig}' of prev does not compile:\n{out}")
-            elif "X FAIL" not in out:
-                errors.append(f"{tag}: changed '{sig}': no check fails with its old code from prev "
-                              "(add a check of the new behaviour)")
+                errors += [f"{tag}: the skeleton passes a documentation check: {d.strip()}"
+                           for d in doc_lines if not d.endswith("    X FAIL")]
         else:
-            ok, out = run_java({cls + ".java": stub, user + ".java": user_src}, user)
+            ok, out = run_java({cls + ".java": stub, user + ".java": user_src, **extra}, user)
             if not ok:
                 errors.append(f"{tag}: the run file does not compile against the interface:\n{out}")
+        for sig, variant in (old_variants if continuation else []):
+            ok, out = run_java({cls + ".java": variant, user + ".java": user_src, **extra}, user)
+            if not ok:
+                errors.append(f"{tag}: the solution with the old '{sig}' of prev does not compile:\n{out}")
+            elif "X FAIL" not in split_doc(out)[0]:
+                errors.append(f"{tag}: changed '{sig}': no check fails with its old code from prev "
+                              "(add a check of the new behaviour)")
         kind = " (continuation of prev)" if continuation else " (story, first stage)" if story else ""
         report.append(f"{tag}{kind}: level {e['level']}, {tester.n_checks(steps)} checks, solution V PASS, "
                       + ("skeleton = prev with JavaDoc TODO lines" if continuation and jdoc and not new_names
                          and not old_variants else "skeleton X FAIL" if e["level"] < 3
                          else "run file compiles against the interface")
-                      + (", JavaDoc complete, javadoc -Xdoclint clean" if jdoc else ""))
+                      + (", JavaDoc complete, javadoc -Xdoclint clean" if jdoc else "")
+                      + (f", DocCheck: {len(doc_members)} members (solution V PASS, skeleton X FAIL)"
+                         if doc_members else ""))
         built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src, text_he=text_he,
-                          iface=iface, out=sol_out, continuation=continuation))
+                          iface=iface, out=sol_out, continuation=continuation, doc=bool(doc_members)))
     # a likely mistake must be caught: the solution with static fields (in parallel, at the end)
     with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
         for (tag, files, user), (ok, out) in zip(static_jobs,
                                                  pool.map(lambda j: run_java(j[1], j[2]), static_jobs)):
+            out = split_doc(out)[0] if ok else out
             if ok and "X FAIL" not in out and "V PASS" in out and "[stderr]" not in out:
                 errors.append(f"{tag}: every check passes when the fields are static (a likely mistake) - "
                               "add a check that reads the first object again at the end of steps")
@@ -483,8 +510,9 @@ def build(folder):
     questions = []
     for b in built:
         e = b["ex"]
-        for sub, files in (("skeletons", {b["cls"]: b["skel"], b["user"]: b["user_src"]}),
-                           ("solutions", {b["cls"]: b["sol"], b["user"]: b["user_src"]})):
+        doc = {"DocCheck": DOC_CHECK_SRC} if b["doc"] else {}
+        for sub, files in (("skeletons", {b["cls"]: b["skel"], b["user"]: b["user_src"], **doc}),
+                           ("solutions", {b["cls"]: b["sol"], b["user"]: b["user_src"], **doc})):
             for name, content in files.items():
                 with open(os.path.join(out_dir, sub, name + ".java"), "w", encoding="utf-8") as f:
                     f.write(content)
@@ -493,8 +521,9 @@ def build(folder):
             topic=ch["topic_he"], topic_en=ch["topic_en"], title=e["title_he"], title_en=e["title_en"],
             text=b["text_he"], iface=b["iface"] if e.get("interface", True) else [],
             examples=[tester.label(e["steps"][i]) for i in e.get("examples", [])],
-            files=[(b["cls"] + ".java", b["skel"]), (b["user"] + ".java", b["user_src"])],
-            continuation=b["continuation"], first_stage=bool(e.get("story")) and not b["continuation"]))
+            files=[(b["cls"] + ".java", b["skel"]), (b["user"] + ".java", b["user_src"])]
+            + ([("DocCheck.java", DOC_CHECK_SRC)] if b["doc"] else []),
+            doc_check=b["doc"], continuation=b["continuation"], first_stage=bool(e.get("story")) and not b["continuation"]))
     base = f"{ch['keyword']}_{ch['chapter']}_codeQ"
     html_path = os.path.join(out_dir, base + "_heb.html")
     with open(html_path, "w", encoding="utf-8") as f:
