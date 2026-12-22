@@ -43,7 +43,9 @@ EX = [dict(
     steps=[...],              # see tester.py: statements and (expression, expected) checks
     examples=[0, 1],          # steps shown in the question and in the run file comment
     constants=True,           # constants given in the skeleton (levels 1-2)
-    javadoc=False,            # 4.6: JavaDoc is part of the exercise - the skeleton has a TODO line
+    javadoc=False,            # 4.6: JavaDoc is part of the exercise (True: every member; a list such
+                              # as ["class", "Seat(int, int)", "DEF_ROW"]: only these members, the
+                              # others show the solution's JavaDoc) - the skeleton has a TODO line
                               # in place of each JavaDoc (the class, constructors, public methods
                               # and constants; what came with prev stays); the solution must have
                               # it all (@author, @version, @param, @return) and pass javadoc -Xdoclint
@@ -410,15 +412,28 @@ def build(folder):
                 skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False))
             if jdoc:
                 # JavaDoc is the exercise: TODO lines in its place (what came with prev stays)
-                keep = set()
+                given = set()
                 if continuation:
                     _, p_header, p_ms, _, _ = javaparse.members(prev)
-                    keep = {m.short_sig() for m in p_ms if javaparse.has_javadoc(m.comment)}
-                    keep |= {"class"} if javaparse.class_doc(p_header) else set()
-                skel = javaparse.javadoc_todo(skel, keep)
-                _, s_header, s_ms, _, _ = javaparse.members(sol)
-                doc_members = (["class"] if "class" not in keep else []) + [
-                    m.short_sig() for m in s_ms if javaparse.documented(m, cls) and m.short_sig() not in keep]
+                    given = {m.short_sig() for m in p_ms if javaparse.has_javadoc(m.comment)}
+                    given |= {"class"} if javaparse.class_doc(p_header) else set()
+                all_keys = javaparse.doc_keys(sol, cls)
+                if jdoc is True:
+                    todo = [k for k in all_keys if k not in given]
+                else:
+                    # javadoc=[...]: only these with TODO; the others show the solution's JavaDoc
+                    todo = [javaparse.norm_sig(k) for k in jdoc]
+                    bad = [k for k in todo if k not in all_keys]
+                    if bad:
+                        raise javaparse.JavaError(
+                            f"javadoc: {', '.join(bad)} - not a documented member "
+                            f"(members: {', '.join(all_keys)})")
+                    bad = [k for k in todo if k in given]
+                    if bad:
+                        raise javaparse.JavaError(f"javadoc: {', '.join(bad)} - its JavaDoc came with prev")
+                    skel = javaparse.copy_docs(skel, sol, [k for k in all_keys if k not in todo])
+                skel = javaparse.javadoc_todo(skel, [k for k in all_keys if k not in todo])
+                doc_members = todo
             iface = javaparse.interface(sol)
             stub = javaparse.interface_stub(sol)
         except javaparse.JavaError as x:

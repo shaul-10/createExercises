@@ -431,6 +431,31 @@ def broken46(name, change, must_say):
     expect(f"broken 4.6: {name}", code != 0 and re.search(must_say, out) is not None, out)
 
 
+# javadoc=[...]: only these members with TODO, the others with the solution's JavaDoc
+dl = copy46()
+edit(dl / "writing/exercises.py", 'cls="Seat", story="Seat", level=1, javadoc=True,',
+     'cls="Seat", story="Seat", level=1, javadoc=["Seat( int,int )", "DEF_ROW", "getRow()"],')
+code, out = run(dl)
+skl = (dl / "writing/build/skeletons/Seat.java").read_text("utf-8") if code == 0 else ""
+expect("javadoc=[...]: TODO only for the listed members",
+       code == 0 and skl.count("// TODO: write a JavaDoc comment") == 3
+       and "// TODO: write a JavaDoc comment\n    public static final int DEF_ROW" in skl
+       and "/** The last row. */\n    public static final int MAX_ROW" in skl
+       and skl.startswith("/**\n * A seat in a theatre hall") and "@param row the new row" in skl, out + skl)
+usl = (dl / "writing/build/skeletons/SeatUser.java").read_text("utf-8") if code == 0 else ""
+expect("javadoc=[...]: DocCheck only for the listed members",
+       'DocCheck.check("Seat", "Seat(int, int)", "DEF_ROW", "getRow()");' in usl, usl)
+expect("javadoc=[...]: the story with the full JavaDoc",
+       code == 0 and (dl / "stories/Seat.java").read_text("utf-8")
+       == (SAMPLE46 / "writing/src/Seat/Seat.java").read_text("utf-8"))
+broken46("javadoc=[...] with a member that does not exist",
+         lambda d: edit(d / "writing/exercises.py", 'level=1, javadoc=True,\n        title_he="מושב',
+                        'level=1, javadoc=["getSeat()"],\n        title_he="מושב'), r"getSeat\(\) - not a documented member")
+broken46("javadoc=[...] with a member whose JavaDoc came with prev",
+         lambda d: edit(d / "writing/exercises.py", 'level=1, javadoc=True,\n        title_he="מושב',
+                        'level=1, javadoc=["toString()"],\n        title_he="מושב'), r"toString\(\) - its JavaDoc came with prev")
+
+
 seat46 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
 lamp46 = lambda d: d / "writing/src/Lamp/Lamp.java"    # noqa: E731
 broken46("a method without JavaDoc",
