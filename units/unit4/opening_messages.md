@@ -1189,7 +1189,7 @@ git merge --no-edit main. הענף שלך מאחורי main ואין בו קומ
 - תגים: @param, @return, @author, @version בלבד. ההערות באנגלית.
 - הערה מתייחסת לשם הקבוע ולא לערכו (הערת המשתמש על Bike, lessons_4.6.md).
 - מותר: כל 4.2–4.5. אסור: מחלקה מורכבת (4.7). לא Time, לא זמני טיסה ולא פער שעות.
-- לכתוב לתלמיד על דף התיעוד ב-BlueJ (Documentation), כמו בשקפים.
+- דף התיעוד: "צרו את דף התיעוד (ב-BlueJ: Documentation)" — הניסוח מתאים לכל סביבת עבודה.
 - סדר במחלקה: קבועים, שורה ריקה, תכונות, בנאים, שיטות.
 - שמות תפוסים בשאלות הכתיבה: שבעת הסיפורים (Seat, CalDate, Point, Money, Version, Square, Card), השמות האסורים בסעיף
   4.1, ו: BasketScore, Bouquet, Cabin, CityTemp, CookieBatch, Coupon, Dice, Floor, Fraction, Garage, HotelRoom,
