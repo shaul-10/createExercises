@@ -1,0 +1,11 @@
+{
+  "about": "Glossary terms NOT to send when translating the writing exercises: in these texts the word has another meaning. Key: '*' = every question, or a class name.",
+  "skip_terms": {
+    "*": ["מערך", "משתנה", "משתמש", "משלם", "מחשב", "המנה", "דיוק", "טיפוס", "ריצה"],
+    "Point": ["נקודה"],
+    "Version": ["נקודה", "הנחה"],
+    "CalDate": ["הנחה"],
+    "RecipeCard": ["כרטיס"],
+    "BusCard": ["כרטיס"]
+  }
+}
