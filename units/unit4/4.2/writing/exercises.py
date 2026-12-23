@@ -240,7 +240,7 @@ EX = [
                ("h1.getWing()", "'A'"),
                # another object again: fails when the fields are static
                ("h3.getWing()", "'B'")],
-        examples=[0, 1, 2, 3, 4, 5, 17, 18, 19, 20],
+        examples=[0, 1, 2, 3, 4, 5, 9, 10, 11, 12],
     ),
 
     # ── level 2: constants and declarations given, the student defines the fields ──
@@ -368,7 +368,7 @@ EX = [
                ("d1.toString()", '"30/12/2000"'),
                # another object again: fails when the fields are static
                ("d4.toString()", '"10/10/2030"')],
-        examples=[0, 1, 2, 3, 4, 5, 16, 17, 18, 19],
+        examples=[0, 1, 2, 3, 4, 5, 12, 13, 14, 15],
     ),
     dict(
         cls="RecipeCard", level=2,
@@ -421,7 +421,7 @@ EX = [
                ("c1.toString()", '"Lasagna: 12 servings, 1 min"'),
                # another object again: fails when the fields are static
                ("c2.toString()", '"Soup: 4 servings, 30 min"')],
-        examples=[0, 3, 4, 5, 13, 14, 15, 16],
+        examples=[0, 3, 4, 5, 9, 10, 11, 12],
     ),
     dict(
         cls="WifiNetwork", level=2,
@@ -509,7 +509,7 @@ EX = [
                ("q1.toString()", '"a8"'),
                # another object again: fails when the fields are static
                ("q2.toString()", '"a1"')],
-        examples=[0, 1, 2, 3, 4, 5, 6, 9, 10],
+        examples=[0, 1, 2, 3, 4, 7, 8, 9, 10],
     ),
     dict(
         cls="Card", story="Card", level=3, constants=False,
@@ -556,7 +556,7 @@ EX = [
                ("c1.toString()", '"1 of H"'),
                # another object again: fails when the fields are static
                ("c3.toString()", '"1 of D"')],
-        examples=[0, 3, 4, 5, 6, 7, 16, 17, 18, 19],
+        examples=[0, 3, 4, 5, 6, 7, 8, 9, 10, 11],
     ),
     dict(
         cls="PriceTag", level=3,
@@ -564,10 +564,11 @@ EX = [
         represents_he="תווית מחיר של מוצר בחנות", represents_en="the price tag of a product in a shop",
         desc_he=f"לתווית מחיר יש מחיר ומחיר מבצע, שניהם מספרים ממשיים. מחיר חוקי הוא בין {c('MIN_PRICE')} "
                 f"ל-{c('MAX_PRICE')} (1.0 עד 1000.0). מחיר מבצע חוקי הוא לפחות {c('MIN_PRICE')}, ולא יותר "
-                "מהמחיר.",
+                "מהמחיר. בבנאי, מחיר המבצע נבדק מול המחיר שנקבע לתווית.",
         desc_en="A price tag has a price and a sale price, both real numbers. A valid price is between "
                 "MIN_PRICE and MAX_PRICE (1.0 to 1000.0). A valid sale price is at least MIN_PRICE and "
-                "not more than the price.",
+                "not more than the price. In the constructor, the sale price is checked against the "
+                "price that was set for the tag.",
         reqs_he=[FIELDS_HE,
                  f"בנאי: מחיר לא חוקי מוחלף ב-{c('DEF_PRICE')}, ומחיר מבצע לא חוקי מוחלף במחיר עצמו "
                  "(אין הנחה).",
@@ -620,12 +621,12 @@ EX = [
         cls="TrafficLight", level=3,
         title_he="רמזור", title_en="Traffic Light",
         represents_he="רמזור בצומת", represents_en="a traffic light at a junction",
-        desc_he=f"לרמזור יש צבע ומשך בשניות. צבע חוקי הוא אחת משלוש אותיות, וכל אחת מהן קבוע: "
+        desc_he=f"לרמזור יש צבע ומשך בשניות. צבע חוקי הוא אחת משלוש אותיות גדולות, וכל אחת מהן קבוע: "
                 f"{c('RED')}, {c('YELLOW')}, {c('GREEN')} ({c(chr(39) + 'R' + chr(39))}, "
                 f"{c(chr(39) + 'Y' + chr(39))}, {c(chr(39) + 'G' + chr(39))}). משך חוקי הוא בין "
                 f"{c('MIN_SECONDS')} ל-{c('MAX_SECONDS')} (5 עד 120).",
         desc_en="A traffic light has a color and a duration in seconds. A valid color is one of three "
-                "letters, each one a constant: RED, YELLOW, GREEN ('R', 'Y', 'G'). A valid duration is "
+                "capital letters, each one a constant: RED, YELLOW, GREEN ('R', 'Y', 'G'). A valid duration is "
                 "between MIN_SECONDS and MAX_SECONDS (5 to 120).",
         reqs_he=[FIELDS_HE,
                  f"בנאי: ערך לא חוקי מוחלף ב-{c('DEF_COLOR')} או ב-{c('DEF_SECONDS')}.",
@@ -661,6 +662,6 @@ EX = [
                ("l1.getSeconds()", "120"),
                # another object again: fails when the fields are static
                ("l2.toString()", '"R 30s"')],
-        examples=[0, 3, 4, 5, 8, 9, 14, 15, 16, 17],
+        examples=[0, 3, 4, 5, 8, 9, 10, 11],
     ),
 ]
