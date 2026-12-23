@@ -52,12 +52,12 @@ def run(job):
     cls, what, source, folder = job
     tmp = tempfile.mkdtemp(dir=os.environ.get("TMPDIR"))
     try:
-        for f in glob.glob(folder + "/*.java"):
-            if os.path.basename(f) == f"{cls}User.java":
-                shutil.copy(f, tmp)
+        given = [f"{cls}User.java"] + (["DocCheck.java"] if os.path.isfile(f"{folder}/DocCheck.java") else [])
+        for name in given:                         # the run file, and the documentation checker
+            shutil.copy(f"{folder}/{name}", tmp)
         with open(f"{tmp}/{cls}.java", "w", encoding="utf-8") as out:
             out.write(source)
-        c = subprocess.run(["javac", "-J-XX:TieredStopAtLevel=1", f"{cls}.java", f"{cls}User.java"],
+        c = subprocess.run(["javac", "-J-XX:TieredStopAtLevel=1", f"{cls}.java"] + given,
                            cwd=tmp, capture_output=True, text=True)
         if c.returncode:
             return "no compile"
@@ -66,9 +66,10 @@ def run(job):
                                cwd=tmp, capture_output=True, text=True, timeout=20)
         except subprocess.TimeoutExpired:
             return "caught"
-        if "X FAIL" in r.stdout or r.returncode:
+        checks = r.stdout.split("Documentation of ")[0]   # the checks, without the DocCheck lines
+        if "X FAIL" in checks or r.returncode:
             return "caught"
-        return "SURVIVED" if "V PASS" in r.stdout else "no output"
+        return "SURVIVED" if "V PASS" in checks else "no output"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -89,6 +90,11 @@ def main():
     for (cls, what, _, _), result in zip(jobs, results):
         if result not in ("caught", "no compile"):
             print(f"{result}  {cls}  {what}")
+    for cls in sorted({j[0] for j in jobs}):
+        mine = [r for (c, _, _, _), r in zip(jobs, results) if c == cls]
+        if all(r == "no compile" for r in mine):
+            print(f"WARNING  {cls}  none of its {len(mine)} wrong solutions compiles - nothing was checked "
+                  "(a file missing from the run?)")
     real = [r for r in results if r != "no compile"]
     print(f"{len(real)} wrong solutions: {real.count('caught')} caught, {real.count('SURVIVED')} survived"
           f"{', NO OUTPUT: ' + str(real.count('no output')) if 'no output' in real else ''}")
