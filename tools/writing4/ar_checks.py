@@ -1,7 +1,7 @@
 """
 ar_checks.py
 ------------
-What the translation of the writing questions (translate_ar.py) and the Arabic page
+What the translation of the writing questions (translate_codeQ.py) and the Arabic page
 (build.py) share, without the translation core: the Hebrew text sent for a question, its
 fingerprint, code markers, and the checks of a translation.
 

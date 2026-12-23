@@ -352,10 +352,10 @@ def build_writing_sample_ar():
     d = Path(tempfile.mkdtemp()) / "4.1"
     shutil.copytree(ROOT / "tools/tests/writing4_sample", d)
     sys.path[:0] = [str(TOOLS / "writing4"), str(TOOLS / "tests")]
-    import translate_ar
+    import translate_codeQ
     from fake_openai import FakeClient
     with contextlib.redirect_stdout(io.StringIO()):
-        assert translate_ar.main([str(d)], client=FakeClient()) == 0, "fake translation failed"
+        assert translate_codeQ.main([str(d)], client=FakeClient()) == 0, "fake translation failed"
     f = d / "writing/exercises_ar.json"
     data = json.loads(f.read_text("utf-8"))
     data["questions"]["Seat"]["reqs"][1] = AR_REQ

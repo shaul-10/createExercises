@@ -724,7 +724,7 @@ def main():
     if arabic and "path" in arabic:
         print(f"arabic:    {arabic['path']}")
     elif arabic:
-        print("arabic:    NOT WRITTEN (the Hebrew page is) - run tools/writing4/translate_ar.py, or fix "
+        print("arabic:    NOT WRITTEN (the Hebrew page is) - run tools/writing4/translate_codeQ.py, or fix "
               "exercises_ar.json:\n" + "\n".join("             " + x for x in arabic["problems"]))
     print(f"solutions: {md_path}")
     if stories:

@@ -1,14 +1,14 @@
 """
-translate_ar.py
+translate_codeQ.py
 ---------------
 Translates the writing questions of unit 4 (tools/writing4) from Hebrew to Arabic, through
 the shared translation core (tools/translate/core_link.py -> translate-he-ar/core.py and
 glossary.csv, read-only). Writes <chapter>/writing/exercises_ar.json; build.py then writes
 the Arabic page next to the Hebrew one.
 
-    python3 tools/writing4/translate_ar.py units/unit4 --dry-run   # the plan and the cost
-    python3 tools/writing4/translate_ar.py units/unit4             # translate (the API)
-    python3 tools/writing4/translate_ar.py units/unit4 --check     # check the translations
+    python3 tools/writing4/translate_codeQ.py units/unit4 --dry-run   # the plan and the cost
+    python3 tools/writing4/translate_codeQ.py units/unit4             # translate (the API)
+    python3 tools/writing4/translate_codeQ.py units/unit4 --check     # check the translations
 
 The folder: a unit (every 4.X/writing inside), a chapter, or its writing folder.
 
@@ -68,7 +68,7 @@ def load_out(writing):
     f = writing / OUT_NAME
     if f.is_file():
         return json.loads(f.read_text("utf-8"))
-    return {"about": "Arabic of the writing questions, by class name (tools/writing4/translate_ar.py). "
+    return {"about": "Arabic of the writing questions, by class name (tools/writing4/translate_codeQ.py). "
                      "'hash' is the fingerprint of the Hebrew: a manual correction is kept until it changes.",
             "questions": {}}
 

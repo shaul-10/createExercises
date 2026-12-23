@@ -572,13 +572,13 @@ broken46("a JavaDoc of prev changed",
          lambda d: edit(seat46(d), "such as: row 5 seat 12", "for example row 5 seat 12"), r"differs from prev")
 
 
-# ── translation to Arabic (translate_ar.py) and the Arabic page: a fake client, no API ──
+# ── translation to Arabic (translate_codeQ.py) and the Arabic page: a fake client, no API ──
 sys.path[:0] = [str(ROOT / "tools/writing4"), str(ROOT / "tools/tests")]
 import contextlib  # noqa: E402
 import io  # noqa: E402
 import json  # noqa: E402
 import ar_checks  # noqa: E402
-import translate_ar  # noqa: E402
+import translate_codeQ  # noqa: E402
 from fake_openai import FakeClient  # noqa: E402
 
 
@@ -586,7 +586,7 @@ def translate(d, *args):
     c = FakeClient()
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        rc = translate_ar.main([str(d), *args], client=c)
+        rc = translate_codeQ.main([str(d), *args], client=c)
     return rc, c, out.getvalue()
 
 
