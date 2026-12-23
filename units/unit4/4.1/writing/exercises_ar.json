@@ -1,0 +1,154 @@
+{
+  "about": "Arabic of the writing questions, by class name (tools/writing4/translate_codeQ.py). 'hash' is the fingerprint of the Hebrew: a manual correction is kept until it changes.",
+  "questions": {
+    "Seat": {
+      "hash": "f33a9116c802c30d",
+      "title": "مقعد في القاعة",
+      "represents": "الفئة <code dir=\"ltr\">Seat</code> تمثل مقعدًا في قاعة مسرح.",
+      "desc": "يُعرَّف المقعد في القاعة بحسب رقم الصف ورقم المقعد في الصف.",
+      "reqs": [
+        "عملية بنائية تستقبل رقم صف <code dir=\"ltr\">row</code> ورقم مقعد <code dir=\"ltr\">number</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">row 5 seat 12</code>."
+      ]
+    },
+    "Money": {
+      "hash": "27679c1e0febb5f1",
+      "title": "مبلغ مالي",
+      "represents": "الفئة <code dir=\"ltr\">Money</code> تمثل مبلغًا ماليًا.",
+      "desc": "يُحفَظ المبلغ المالي كعدد من الشواقل وعدد من الأغورات (بين 0 و99).",
+      "reqs": [
+        "عملية بنائية تستقبل عدد الشواقل <code dir=\"ltr\">shekels</code> وعدد الأغورات <code dir=\"ltr\">agorot</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع المبلغ مع نقطة عشرية بين الشواقل والأغورات، ودائمًا بمنزلتين بعد النقطة العشرية: 12 شاقلًا و5 أغورات هي <code dir=\"ltr\">12.05</code>."
+      ]
+    },
+    "Planet": {
+      "hash": "ddda5281254ac85e",
+      "title": "كوكب",
+      "represents": "الفئة <code dir=\"ltr\">Planet</code> تمثل كوكبًا.",
+      "desc": "للكوكب اسم، ومسافة عن الشمس بملايين الكيلومترات (عدد حقيقي)، وعدد من الأقمار.",
+      "reqs": [
+        "عملية بنائية تستقبل اسمًا <code dir=\"ltr\">name</code>، ومسافة عن الشمس <code dir=\"ltr\">distance</code>، وعدد الأقمار <code dir=\"ltr\">moons</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">Mars: 227.9 million km, 2 moons</code>."
+      ]
+    },
+    "Smoothie": {
+      "hash": "f923e94417b47a76",
+      "title": "سموثي فواكه",
+      "represents": "الفئة <code dir=\"ltr\">Smoothie</code> تمثل سموثي فواكه.",
+      "desc": "للسموثي فاكهة، وحجم بالملليلترات، وسعر بالشواقل (عدد حقيقي).",
+      "reqs": [
+        "عملية بنائية تستقبل فاكهة <code dir=\"ltr\">fruit</code>، وحجمًا <code dir=\"ltr\">volume</code>، وسعرًا <code dir=\"ltr\">price</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">banana 350 ml - 18.5 NIS</code>."
+      ]
+    },
+    "Sneaker": {
+      "hash": "d13aa512f3239901",
+      "title": "حذاء رياضي",
+      "represents": "الفئة <code dir=\"ltr\">Sneaker</code> تمثل حذاءً رياضيًا.",
+      "desc": "للحذاء الرياضي علامة تجارية ومقاس.",
+      "reqs": [
+        "عملية بنائية تستقبل علامة تجارية <code dir=\"ltr\">brand</code> ومقاسًا <code dir=\"ltr\">size</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع العلامة التجارية ثم المقاس بين قوسين: <code dir=\"ltr\">Nike (size 42)</code>."
+      ]
+    },
+    "Point": {
+      "hash": "8f83373cdec027fc",
+      "title": "نقطة على لوحة",
+      "represents": "الفئة <code dir=\"ltr\">Point</code> تمثل نقطة على لوحة مربعات.",
+      "desc": "تُعرَّف النقطة على لوحة مربعات بإحداثيين صحيحين، <code dir=\"ltr\">x</code> و<code dir=\"ltr\">y</code>.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل إحداثيين، <code dir=\"ltr\">x</code> و<code dir=\"ltr\">y</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع النقطة بين قوسين: <code dir=\"ltr\">(3, 7)</code>."
+      ]
+    },
+    "Version": {
+      "hash": "b525f98db873c69e",
+      "title": "إصدار برنامج",
+      "represents": "الفئة <code dir=\"ltr\">Version</code> تمثل إصدار برنامج.",
+      "desc": "يتكون إصدار البرنامج من ثلاثة أعداد صحيحة: رئيسي، ثانوي وتصحيح.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل عددًا رئيسيًا <code dir=\"ltr\">major</code>، وعددًا ثانويًا <code dir=\"ltr\">minor</code> وعدد تصحيح <code dir=\"ltr\">patch</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع الأعداد الثلاثة مع نقطة بينها: <code dir=\"ltr\">2.10.3</code>."
+      ]
+    },
+    "CalDate": {
+      "hash": "f5b7c8ebb2a01c4b",
+      "title": "التاريخ",
+      "represents": "الفئة <code dir=\"ltr\">CalDate</code> تمثل تاريخًا في التقويم.",
+      "desc": "يتكون التاريخ من يوم وشهر وسنة.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل يومًا <code dir=\"ltr\">day</code>، وشهرًا <code dir=\"ltr\">month</code>، وسنة <code dir=\"ltr\">year</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع التاريخ مع شرطة مائلة بين الأجزاء، ويكون اليوم والشهر دائمًا من منزلتين: <code dir=\"ltr\">05/03/2027</code>."
+      ]
+    },
+    "RaceResult": {
+      "hash": "978812dc21504b46",
+      "title": "نتيجة السباق",
+      "represents": "الفئة <code dir=\"ltr\">RaceResult</code> تمثل نتيجة عداء في سباق.",
+      "desc": "لنتيجة السباق اسم العداء، وعدد الدقائق والثواني التي أنهى فيها السباق.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل اسم عداء <code dir=\"ltr\">runner</code>، ودقائق <code dir=\"ltr\">minutes</code> وثواني <code dir=\"ltr\">seconds</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع الاسم، ومسافة، والوقت مع نقطتين. تكون الثواني دائمًا من منزلتين: <code dir=\"ltr\">Dana 4:07</code>."
+      ]
+    },
+    "LightBulb": {
+      "hash": "bbcf3a7538a9255b",
+      "title": "مصباح",
+      "represents": "الفئة <code dir=\"ltr\">LightBulb</code> تمثل مصباح إنارة.",
+      "desc": "للمصباح نوع، وقدرة بالواط، وحالة: مضاء أو مطفأ (<code dir=\"ltr\">boolean</code>).",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل نوعًا <code dir=\"ltr\">type</code>، وقدرة <code dir=\"ltr\">watts</code>، وحالة <code dir=\"ltr\">on</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">LED 9W (on)</code> لمصباح مضاء، و<code dir=\"ltr\">halogen 40W (off)</code> لمصباح مطفأ. يمكنكم استخدام العامل الثلاثي."
+      ]
+    },
+    "Square": {
+      "hash": "4dbe4a9d6f740ccc",
+      "title": "مربع على رقعة الشطرنج",
+      "represents": "الفئة <code dir=\"ltr\">Square</code> تمثل مربعًا على رقعة الشطرنج.",
+      "desc": "يُعرَّف المربع بواسطة عمود، وهو حرف بين <code dir=\"ltr\">'a'</code> و<code dir=\"ltr\">'h'</code> (من النوع <code dir=\"ltr\">char</code>)، وصف، وهو عدد بين 1 و8.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل عمودًا <code dir=\"ltr\">column</code> وصفًا <code dir=\"ltr\">row</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع الحرف ثم العدد: <code dir=\"ltr\">e4</code>."
+      ]
+    },
+    "Card": {
+      "hash": "abda26a49f66f213",
+      "title": "ورقة لعب",
+      "represents": "الفئة <code dir=\"ltr\">Card</code> تمثل ورقة لعب.",
+      "desc": "لدى ورقة اللعب قيمة، وهي عدد بين 1 و13، وشكل، وهو أحد الرموز <code dir=\"ltr\">'H'</code>، <code dir=\"ltr\">'D'</code>، <code dir=\"ltr\">'C'</code> أو <code dir=\"ltr\">'S'</code>.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل قيمة <code dir=\"ltr\">value</code> وشكلًا <code dir=\"ltr\">suit</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع القيمة، والكلمة <code dir=\"ltr\">of</code> والشكل: <code dir=\"ltr\">7 of S</code>. القيم 11، 12 و13 تُعرض بالرموز <code dir=\"ltr\">J</code>، <code dir=\"ltr\">Q</code> و<code dir=\"ltr\">K</code>: <code dir=\"ltr\">Q of H</code>."
+      ]
+    },
+    "Fraction": {
+      "hash": "aadf1b80f859fe9b",
+      "title": "كسر",
+      "represents": "الفئة <code dir=\"ltr\">Fraction</code> تمثل كسرًا بسيطًا.",
+      "desc": "للكسر بسط ومقام، وكلاهما عددان صحيحان موجبان.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل البسط <code dir=\"ltr\">numerator</code> والمقام <code dir=\"ltr\">denominator</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع البسط وشرطة مائلة والمقام: <code dir=\"ltr\">3/4</code>. عندما يكون المقام 1، يظهر البسط فقط: <code dir=\"ltr\">5</code>. لا حاجة إلى اختزال الكسر."
+      ]
+    },
+    "CityTemp": {
+      "hash": "f7d53433f8ce2556",
+      "title": "درجة الحرارة في مدينة",
+      "represents": "الفئة <code dir=\"ltr\">CityTemp</code> تمثل درجة الحرارة في مدينة.",
+      "desc": "لدرجة الحرارة في مدينة اسم مدينة ودرجة حرارة بالدرجات المئوية (عدد صحيح).",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل اسم مدينة <code dir=\"ltr\">city</code> ودرجة حرارة <code dir=\"ltr\">celsius</code>، وتُهيّئ صفات الكائن.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع درجة الحرارة بالمئوية وبالفهرنهايت: <code dir=\"ltr\">Haifa: 25C / 77F</code>. التحويل إلى فهرنهايت: <code dir=\"ltr\">celsius * 9 / 5 + 32</code>، بحساب الأعداد الصحيحة."
+      ]
+    }
+  }
+}

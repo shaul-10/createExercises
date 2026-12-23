@@ -1,0 +1,171 @@
+{
+  "about": "Arabic of the writing questions, by class name (tools/writing4/translate_codeQ.py). 'hash' is the fingerprint of the Hebrew: a manual correction is kept until it changes.",
+  "questions": {
+    "Seat": {
+      "hash": "ec4ac69bfbfa54ef",
+      "title": "مقعد في القاعة – الصلاحية",
+      "represents": "الفئة <code dir=\"ltr\">Seat</code> تمثل مقعدًا في قاعة مسرح.",
+      "desc": "الصف الصالح يكون بين <code dir=\"ltr\">MIN_ROW</code> و<code dir=\"ltr\">MAX_ROW</code> (من 1 إلى 30)، ورقم المقعد الصالح يكون بين <code dir=\"ltr\">MIN_NUMBER</code> و<code dir=\"ltr\">MAX_NUMBER</code> (من 1 إلى 40). الثوابت موجودة مسبقًا في الفئة.",
+      "reqs": [
+        "حدّثوا العملية البنائية: تُستبدل القيمة غير الصالحة بـ<code dir=\"ltr\">DEF_ROW</code> أو بـ<code dir=\"ltr\">DEF_NUMBER</code>.",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "العمليتان المساعدتان <code dir=\"ltr\">validRow</code> و<code dir=\"ltr\">validNumber</code>، اللتان تُرجعان <code dir=\"ltr\">true</code> عندما تكون القيمة صالحة. استخدموهما في العملية البنائية وفي عمليات التعيين."
+      ]
+    },
+    "Money": {
+      "hash": "2849b00b948cbe48",
+      "title": "مبلغ مالي – الصلاحية",
+      "represents": "الفئة <code dir=\"ltr\">Money</code> تمثل مبلغًا ماليًا.",
+      "desc": "عدد الشواقل الصالح هو على الأقل <code dir=\"ltr\">MIN_SHEKELS</code> (0)، وعدد الأغورات الصالح هو بين <code dir=\"ltr\">MIN_AGOROT</code> و<code dir=\"ltr\">MAX_AGOROT</code> (من 0 إلى 99). الثوابت موجودة بالفعل في الفئة.",
+      "reqs": [
+        "حدّثوا العملية البنائية: تُستبدل القيمة غير الصالحة بـ<code dir=\"ltr\">DEF_SHEKELS</code> أو بـ<code dir=\"ltr\">DEF_AGOROT</code>.",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "العمليتان المساعدتان <code dir=\"ltr\">validShekels</code> و<code dir=\"ltr\">validAgorot</code>، اللتان تُرجعان <code dir=\"ltr\">true</code> عندما تكون القيمة صالحة. استخدموهما في العملية البنائية وفي عمليات التعيين."
+      ]
+    },
+    "Shipment": {
+      "hash": "d3744ee657c21f6d",
+      "title": "شحنة",
+      "represents": "الفئة <code dir=\"ltr\">Shipment</code> تمثل شحنة بريدية.",
+      "desc": "للشحنة وزن بالغرامات، وخيار إرسال سريع. الوزن الصالح هو بين <code dir=\"ltr\">MIN_WEIGHT</code> و<code dir=\"ltr\">MAX_WEIGHT</code> (من 1 إلى 20000 غرام).",
+      "reqs": [
+        "عملية بنائية: يُستبدل الوزن غير الصالح بـ<code dir=\"ltr\">DEF_WEIGHT</code>.",
+        "عمليات الاسترجاع <code dir=\"ltr\">getWeight</code> و<code dir=\"ltr\">isExpress</code>.",
+        "عمليات التعيين <code dir=\"ltr\">setWeight</code> و<code dir=\"ltr\">setExpress</code>. تتجاهل <code dir=\"ltr\">setWeight</code> الوزن غير الصالح: لا يتغير الوزن.",
+        "العملية المساعدة <code dir=\"ltr\">validWeight</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يكون الوزن صالحًا. استخدموها في العملية البنائية وفي <code dir=\"ltr\">setWeight</code>."
+      ]
+    },
+    "RadioStation": {
+      "hash": "061259d52a68e3b2",
+      "title": "محطة إذاعية",
+      "represents": "الفئة <code dir=\"ltr\">RadioStation</code> تمثل محطة إذاعية.",
+      "desc": "لمحطة إذاعية اسم وتردد (عدد حقيقي). التردد الصالح يقع بين <code dir=\"ltr\">MIN_FREQUENCY</code> و<code dir=\"ltr\">MAX_FREQUENCY</code> (من 87.5 إلى 108.0). كل اسم صالح.",
+      "reqs": [
+        "عملية بنائية: يُستبدل التردد غير الصالح بـ<code dir=\"ltr\">DEF_FREQUENCY</code>.",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "العملية المساعدة <code dir=\"ltr\">validFrequency</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يكون التردد صالحًا. استخدموها في العملية البنائية وفي <code dir=\"ltr\">setFrequency</code>."
+      ]
+    },
+    "HotelRoom": {
+      "hash": "a11f3647613ed1ee",
+      "title": "غرفة في فندق",
+      "represents": "الفئة <code dir=\"ltr\">HotelRoom</code> تمثل غرفة في فندق.",
+      "desc": "تُعرَّف الغرفة في الفندق بحسب الطابق والجناح. الطابق الصالح يقع بين <code dir=\"ltr\">MIN_FLOOR</code> و<code dir=\"ltr\">MAX_FLOOR</code> (من 1 إلى 20)، والجناح الصالح هو حرف كبير بين <code dir=\"ltr\">MIN_WING</code> و<code dir=\"ltr\">MAX_WING</code> (من <code dir=\"ltr\">'A'</code> إلى <code dir=\"ltr\">'D'</code>).",
+      "reqs": [
+        "عملية بنائية: تُستبدل القيمة غير الصالحة بـ<code dir=\"ltr\">DEF_FLOOR</code> أو بـ<code dir=\"ltr\">DEF_WING</code>.",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "العمليتان المساعدتان <code dir=\"ltr\">validFloor</code> و<code dir=\"ltr\">validWing</code>، اللتان تُرجعان <code dir=\"ltr\">true</code> عندما تكون القيمة صالحة. استخدموهما في العملية البنائية وفي عمليات التعيين."
+      ]
+    },
+    "Point": {
+      "hash": "c5d43e8ee8be5e09",
+      "title": "النقطة – الصلاحية",
+      "represents": "الفئة <code dir=\"ltr\">Point</code> تمثل نقطة في المستوى.",
+      "desc": "كل واحد من الإحداثيين صالح عندما يكون بين <code dir=\"ltr\">MIN_COORD</code> و<code dir=\"ltr\">MAX_COORD</code> (من 0 إلى 100). الثوابت موجودة بالفعل في الفئة.",
+      "reqs": [
+        "حدّثوا العملية البنائية: تُستبدل القيمة غير الصالحة بـ<code dir=\"ltr\">DEF_COORD</code>.",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "عملية مساعدة خاصة واحدة تفحص ما إذا كانت القيمة صالحة. للإحداثيين النطاق نفسه، ولذلك تخدم العملية نفسها العملية البنائية وعمليتي التعيين."
+      ]
+    },
+    "Version": {
+      "hash": "c321eda5be25f621",
+      "title": "إصدار برنامج – الصلاحية",
+      "represents": "الفئة <code dir=\"ltr\">Version</code> تمثل رقم إصدار لبرنامج.",
+      "desc": "كل واحد من الأجزاء الثلاثة للإصدار صالح عندما يكون بين <code dir=\"ltr\">MIN_PART</code> و<code dir=\"ltr\">MAX_PART</code> (من 0 إلى 99). الثوابت موجودة مسبقًا في الفئة.",
+      "reqs": [
+        "حدّثوا العملية البنائية: يُستبدل الجزء غير الصالح بـ<code dir=\"ltr\">DEF_PART</code>.",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "اكتبوا عملية مساعدة خاصة واحدة تفحص ما إذا كان الجزء صالحًا، وتستخدمها العملية البنائية وجميع عمليات التعيين."
+      ]
+    },
+    "CalDate": {
+      "hash": "bd14bdf859e2ff45",
+      "title": "التاريخ – الصلاحية",
+      "represents": "الفئة <code dir=\"ltr\">CalDate</code> تمثل تاريخًا في التقويم.",
+      "desc": "في تماريننا يحتوي كل شهر على 30 يومًا، ولا توجد سنوات كبيسة. اليوم الصالح هو بين <code dir=\"ltr\">MIN_DAY</code> و<code dir=\"ltr\">MAX_DAY</code> (من 1 إلى 30)، والشهر الصالح هو بين <code dir=\"ltr\">MIN_MONTH</code> و<code dir=\"ltr\">MAX_MONTH</code> (من 1 إلى 12)، والسنة الصالحة هي على الأقل <code dir=\"ltr\">MIN_YEAR</code> (2000). الثوابت موجودة بالفعل في الفئة.",
+      "reqs": [
+        "حدّثوا العملية البنائية: تُستبدل القيمة غير الصالحة بالثابت الافتراضي الخاص بها (<code dir=\"ltr\">DEF_DAY</code>، <code dir=\"ltr\">DEF_MONTH</code>، <code dir=\"ltr\">DEF_YEAR</code>).",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "عملية مساعدة خاصة لفحص كل واحدة من القيم الثلاث."
+      ]
+    },
+    "RecipeCard": {
+      "hash": "36cdc72b31514d9f",
+      "title": "بطاقة وصفة",
+      "represents": "الفئة <code dir=\"ltr\">RecipeCard</code> تمثل بطاقة وصفة.",
+      "desc": "لبطاقة الوصفة اسم، وعدد حصص، ووقت تحضير بالدقائق. عدد الحصص الصالح يكون بين <code dir=\"ltr\">MIN_SERVINGS</code> و<code dir=\"ltr\">MAX_SERVINGS</code> (من 1 إلى 12)، والوقت الصالح يكون بين <code dir=\"ltr\">MIN_MINUTES</code> و<code dir=\"ltr\">MAX_MINUTES</code> (من 1 إلى 240). كل اسم صالح.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية: تُستبدل القيمة غير الصالحة بـ<code dir=\"ltr\">DEF_SERVINGS</code> أو بـ<code dir=\"ltr\">DEF_MINUTES</code>.",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">Pasta: 6 servings, 20 min</code>.",
+        "عملية مساعدة خاصة لفحص كل نطاق. استخدموها في العملية البنائية وفي عملية التعيين."
+      ]
+    },
+    "WifiNetwork": {
+      "hash": "5b7dba8a20ec3881",
+      "title": "شبكة لاسلكية",
+      "represents": "الفئة <code dir=\"ltr\">WifiNetwork</code> تمثل شبكة لاسلكية.",
+      "desc": "للشبكة اللاسلكية اسم وكلمة مرور. الاسم الصالح طوله بين <code dir=\"ltr\">MIN_NAME_LENGTH</code> و<code dir=\"ltr\">MAX_NAME_LENGTH</code> من الرموز (من 1 إلى 15)، وكلمة المرور الصالحة طولها <code dir=\"ltr\">MIN_PASSWORD_LENGTH</code> من الرموز على الأقل (8).",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية: يُستبدل الاسم غير الصالح بـ<code dir=\"ltr\">DEF_NAME</code>، وكلمة المرور غير الصالحة بـ<code dir=\"ltr\">DEF_PASSWORD</code>.",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "عملية مساعدة خاصة لفحص الاسم، وعملية مساعدة خاصة لفحص كلمة المرور."
+      ]
+    },
+    "Square": {
+      "hash": "5143e863b362be4c",
+      "title": "مربع على رقعة الشطرنج – الصلاحية",
+      "represents": "الفئة <code dir=\"ltr\">Square</code> تمثل مربعًا على رقعة الشطرنج.",
+      "desc": "العمود الصالح هو حرف صغير بين <code dir=\"ltr\">MIN_COLUMN</code> و<code dir=\"ltr\">MAX_COLUMN</code> (من <code dir=\"ltr\">'a'</code> إلى <code dir=\"ltr\">'h'</code>)، والصف الصالح هو بين <code dir=\"ltr\">MIN_ROW</code> و<code dir=\"ltr\">MAX_ROW</code> (من 1 إلى 8). القيمة الافتراضية هي المربع <code dir=\"ltr\">a1</code> (<code dir=\"ltr\">DEF_COLUMN</code>، <code dir=\"ltr\">DEF_ROW</code>).",
+      "reqs": [
+        "أضيفوا الثوابت الموجودة في الواجهة.",
+        "حدّثوا العملية البنائية: تُستبدل القيمة غير الصالحة بالقيمة الافتراضية.",
+        "أضيفوا عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "اكتبوا الفحوصات في عمليات مساعدة خاصة."
+      ]
+    },
+    "Card": {
+      "hash": "6ba04f1b8bb0581c",
+      "title": "ورقة لعب – الصلاحية",
+      "represents": "الفئة <code dir=\"ltr\">Card</code> تمثل ورقة لعب في مجموعة أوراق اللعب.",
+      "desc": "القيمة الصالحة تقع بين <code dir=\"ltr\">MIN_VALUE</code> و<code dir=\"ltr\">MAX_VALUE</code> (من 1 إلى 13). الشكل الصالح هو أحد أربعة أحرف كبيرة، وكل منها ثابت: <code dir=\"ltr\">CLUBS</code>، <code dir=\"ltr\">DIAMONDS</code>، <code dir=\"ltr\">HEARTS</code>، <code dir=\"ltr\">SPADES</code> (<code dir=\"ltr\">'C'</code>، <code dir=\"ltr\">'D'</code>، <code dir=\"ltr\">'H'</code>، <code dir=\"ltr\">'S'</code>). القيم الافتراضية: <code dir=\"ltr\">DEF_VALUE</code> (1) و<code dir=\"ltr\">DEF_SUIT</code> (<code dir=\"ltr\">HEARTS</code>).",
+      "reqs": [
+        "أضيفوا الثوابت الموجودة في الواجهة.",
+        "حدّثوا العملية البنائية: تُستبدل القيمة غير الصالحة بالقيمة الافتراضية.",
+        "أضيفوا عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "اكتبوا الفحوصات في عمليات مساعدة خاصة."
+      ]
+    },
+    "PriceTag": {
+      "hash": "3c41d3ea304e5e6f",
+      "title": "بطاقة سعر",
+      "represents": "الفئة <code dir=\"ltr\">PriceTag</code> تمثل بطاقة سعر لمنتج في متجر.",
+      "desc": "لبطاقة السعر سعر وسعر تخفيض، وكلاهما عددان حقيقيان. السعر الصالح يقع بين <code dir=\"ltr\">MIN_PRICE</code> و<code dir=\"ltr\">MAX_PRICE</code> (من 1.0 إلى 1000.0). سعر التخفيض الصالح لا يقل عن <code dir=\"ltr\">MIN_PRICE</code> ولا يزيد عن السعر. في العملية البنائية، يُفحص سعر التخفيض مقابل السعر الذي حُدد للبطاقة.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية: يُستبدل السعر غير الصالح بـ<code dir=\"ltr\">DEF_PRICE</code>، ويُستبدل سعر التخفيض غير الصالح بالسعر نفسه (لا يوجد تخفيض).",
+        "عمليات الاسترجاع <code dir=\"ltr\">getPrice</code> و<code dir=\"ltr\">getSalePrice</code>.",
+        "العملية <code dir=\"ltr\">setSalePrice</code>، التي تتجاهل سعر التخفيض غير الصالح.",
+        "العملية <code dir=\"ltr\">setPrice</code>، التي تتجاهل سعرًا خارج النطاق، وكذلك سعرًا أقل من سعر التخفيض الحالي.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع السعر وسهمًا وسعر التخفيض: <code dir=\"ltr\">100.0 -> 79.9</code>.",
+        "عمليات مساعدة خاصة لفحص الصلاحية."
+      ]
+    },
+    "TrafficLight": {
+      "hash": "2ce6ed795107eaf2",
+      "title": "إشارة مرور",
+      "represents": "الفئة <code dir=\"ltr\">TrafficLight</code> تمثل إشارة مرور عند تقاطع.",
+      "desc": "لإشارة المرور لون ومدة بالثواني. اللون الصالح هو أحد ثلاثة أحرف كبيرة، وكل واحد منها ثابت: <code dir=\"ltr\">RED</code>، <code dir=\"ltr\">YELLOW</code>، <code dir=\"ltr\">GREEN</code> (<code dir=\"ltr\">'R'</code>، <code dir=\"ltr\">'Y'</code>، <code dir=\"ltr\">'G'</code>). المدة الصالحة هي بين <code dir=\"ltr\">MIN_SECONDS</code> و<code dir=\"ltr\">MAX_SECONDS</code> (من 5 إلى 120).",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية: تُستبدل القيمة غير الصالحة بـ<code dir=\"ltr\">DEF_COLOR</code> أو بـ<code dir=\"ltr\">DEF_SECONDS</code>.",
+        "عمليات الاسترجاع وعمليات التعيين. عملية التعيين تتجاهل القيمة غير الصالحة: لا تتغير القيمة.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع اللون، ومسافة، والمدة والحرف <code dir=\"ltr\">s</code>: <code dir=\"ltr\">G 45s</code>.",
+        "عمليات مساعدة خاصة لفحص الصلاحية."
+      ]
+    }
+  }
+}

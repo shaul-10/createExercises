@@ -1,0 +1,166 @@
+{
+  "about": "Arabic of the writing questions, by class name (tools/writing4/translate_codeQ.py). 'hash' is the fingerprint of the Hebrew: a manual correction is kept until it changes.",
+  "questions": {
+    "Pumpkin": {
+      "hash": "5c8219c8a1285129",
+      "title": "يقطينة في مسابقة",
+      "represents": "الفئة <code dir=\"ltr\">Pumpkin</code> تمثل يقطينة في مسابقة يقطينات.",
+      "desc": "في المسابقة تُجرى مقارنة بين اليقطينات حسب وزنها بالكيلوغرامات.",
+      "reqs": [
+        "عملية بنائية تستقبل وزن اليقطينة.",
+        "العملية <code dir=\"ltr\">heavier</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت اليقطينة الحالية أثقل من اليقطينة <code dir=\"ltr\">other</code>. اكتبوا هذه العملية في سطر <code dir=\"ltr\">return</code> واحد، من دون <code dir=\"ltr\">if</code>.",
+        "العملية <code dir=\"ltr\">atLeastAsHeavy</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت اليقطينة الحالية ثقيلة على الأقل مثل <code dir=\"ltr\">other</code>. اكتبوا هذه العملية باستخدام <code dir=\"ltr\">heavier</code>، دون مقارنة الصفات مرة أخرى."
+      ]
+    },
+    "Puppy": {
+      "hash": "9b69c466669c7205",
+      "title": "جرو",
+      "represents": "الفئة <code dir=\"ltr\">Puppy</code> تمثل جروًا.",
+      "desc": "للجرو اسم وعمر بالأشهر.",
+      "reqs": [
+        "عملية بنائية تستقبل اسم الجرو وعمره بالأشهر.",
+        "العملية <code dir=\"ltr\">older</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان الجرو الحالي أكبر عمرًا من الجرو <code dir=\"ltr\">other</code>.",
+        "العملية <code dir=\"ltr\">younger</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان الجرو الحالي أصغر عمرًا من <code dir=\"ltr\">other</code>. اكتبوها باستخدام <code dir=\"ltr\">older</code>: يكون الجرو الحالي أصغر عمرًا عندما يكون <code dir=\"ltr\">other</code> أكبر عمرًا منه.",
+        "العملية <code dir=\"ltr\">sameAge</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان للجروين العمر نفسه. اكتبوها باستخدام <code dir=\"ltr\">older</code> و<code dir=\"ltr\">younger</code>."
+      ]
+    },
+    "QuizResult": {
+      "hash": "baf95fff84eb3f82",
+      "title": "نتيجة اختبار",
+      "represents": "الفئة <code dir=\"ltr\">QuizResult</code> تمثل نتيجة اختبار.",
+      "desc": "للنتيجة اسم الطالب وعدد من النقاط. عدد النقاط الصالح هو بين <code dir=\"ltr\">MIN_POINTS</code> و<code dir=\"ltr\">MAX_POINTS</code>، بما في ذلك الحدّان.",
+      "reqs": [
+        "عملية بنائية تستقبل اسم الطالب وعدد النقاط. إذا كان العدد غير صالح، تعطي العملية البنائية <code dir=\"ltr\">DEF_POINTS</code>.",
+        "العملية <code dir=\"ltr\">getPoints</code>، التي تُرجع عدد النقاط.",
+        "العملية <code dir=\"ltr\">beats</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت النتيجة الحالية تحتوي على نقاط أكثر من <code dir=\"ltr\">other</code>. اكتبوها في سطر <code dir=\"ltr\">return</code> واحد، من دون <code dir=\"ltr\">if</code>.",
+        "العملية <code dir=\"ltr\">tied</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان للنتيجتين العدد نفسه من النقاط. اكتبوها في سطر <code dir=\"ltr\">return</code> واحد، من دون <code dir=\"ltr\">if</code>."
+      ]
+    },
+    "SeriesEpisode": {
+      "hash": "f369e6c252a0ae64",
+      "title": "حلقة في مسلسل",
+      "represents": "الفئة <code dir=\"ltr\">SeriesEpisode</code> تمثل حلقة في مسلسل تلفزيوني.",
+      "desc": "تُعرَّف الحلقة بحسب رقم الموسم ورقم الحلقة في الموسم. الموسم الصالح يكون بين <code dir=\"ltr\">MIN_NUMBER</code> و<code dir=\"ltr\">MAX_SEASON</code>، والحلقة الصالحة تكون بين <code dir=\"ltr\">MIN_NUMBER</code> و<code dir=\"ltr\">MAX_EPISODE</code>.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل رقم موسم ورقم حلقة. إذا كانت القيمة غير صالحة، تعطي العملية البنائية <code dir=\"ltr\">DEF_NUMBER</code>.",
+        "العمليتان <code dir=\"ltr\">getSeason</code> و<code dir=\"ltr\">getEpisode</code>.",
+        "العملية <code dir=\"ltr\">airsBefore</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت الحلقة الحالية تُعرض قبل <code dir=\"ltr\">other</code>: إذا كان موسمها أسبق، أو كانتا في الموسم نفسه وكان رقم الحلقة أصغر.",
+        "العملية <code dir=\"ltr\">airsAfter</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت الحلقة الحالية تُعرض بعد <code dir=\"ltr\">other</code>. اكتبوها باستخدام <code dir=\"ltr\">airsBefore</code>.",
+        "العملية <code dir=\"ltr\">sameSeason</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت الحلقتان في الموسم نفسه."
+      ]
+    },
+    "JumpResult": {
+      "hash": "0746e1090f4610ee",
+      "title": "القفز العالي",
+      "represents": "الفئة <code dir=\"ltr\">JumpResult</code> تمثل نتيجة في القفز العالي.",
+      "desc": "للنتيجة اسم القافز، والارتفاع الذي اجتازه بالسنتيمترات، وعدد المحاولات التي اجتاز فيها هذا الارتفاع. الارتفاع الصالح هو بين <code dir=\"ltr\">MIN_HEIGHT</code> و<code dir=\"ltr\">MAX_HEIGHT</code>، وعدد المحاولات الصالح هو بين <code dir=\"ltr\">MIN_ATTEMPTS</code> و<code dir=\"ltr\">MAX_ATTEMPTS</code>.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل اسمًا وارتفاعًا وعدد محاولات. إذا كان الارتفاع غير صالح، تعطي العملية البنائية <code dir=\"ltr\">DEF_HEIGHT</code>، وإذا كان عدد المحاولات غير صالح تعطي <code dir=\"ltr\">DEF_ATTEMPTS</code>.",
+        "العمليتان <code dir=\"ltr\">getHeight</code> و<code dir=\"ltr\">getAttempts</code>.",
+        "العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان للنتيجتين الارتفاع نفسه وعدد المحاولات نفسه. الاسم لا يهم.",
+        "العملية <code dir=\"ltr\">better</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت النتيجة الحالية أفضل من <code dir=\"ltr\">other</code>: الارتفاع أكبر، أو أن الارتفاع متساوٍ وعدد المحاولات أصغر.",
+        "العملية <code dir=\"ltr\">worse</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت النتيجة الحالية أسوأ. اكتبوا هذه العملية باستخدام <code dir=\"ltr\">better</code> و<code dir=\"ltr\">equals</code> للنتيجة الحالية فقط."
+      ]
+    },
+    "Mattress": {
+      "hash": "17ee61b548a5c2ba",
+      "title": "مرتبة",
+      "represents": "الفئة <code dir=\"ltr\">Mattress</code> تمثل مرتبة.",
+      "desc": "للمرتبة عرض وطول بالسنتيمترات. القياس الصالح هو بين <code dir=\"ltr\">MIN_SIZE</code> و<code dir=\"ltr\">MAX_SIZE</code>، بما في ذلك الحدّان (60 و220).",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل عرضًا وطولًا. للعرض غير الصالح، تعطي العملية البنائية <code dir=\"ltr\">DEF_WIDTH</code> (90)، وللطول غير الصالح <code dir=\"ltr\">DEF_LENGTH</code> (190).",
+        "العمليتان <code dir=\"ltr\">getWidth</code> و<code dir=\"ltr\">getLength</code>.",
+        "العملية <code dir=\"ltr\">largerArea</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت مساحة المرتبة الحالية أكبر من مساحة <code dir=\"ltr\">other</code>.",
+        "العملية <code dir=\"ltr\">fitsOn</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا أمكن وضع المرتبة الحالية على <code dir=\"ltr\">other</code> بحيث لا تبرز عنها، مثل مرتبة رقيقة فوق مرتبة عادية. يجوز تدوير المرتبة الحالية، بحيث يوضع عرضها بمحاذاة طول <code dir=\"ltr\">other</code>. القياسات المتساوية مناسبة."
+      ]
+    },
+    "LeagueTeam": {
+      "hash": "0cc56713bee6b76e",
+      "title": "فريق في دوري",
+      "represents": "الفئة <code dir=\"ltr\">LeagueTeam</code> تمثل فريقًا في دوري.",
+      "desc": "للفريق اسم، وعدد نقاط، وعدد أهداف مسجلة. لا يمكن أن يكون عدد النقاط وعدد الأهداف سالبين.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل اسمًا، وعدد نقاط، وعدد أهداف. إذا كانت القيمة سالبة، تعطي العملية البنائية <code dir=\"ltr\">DEF_SCORE</code> (0).",
+        "العمليتان <code dir=\"ltr\">getPoints</code> و<code dir=\"ltr\">getGoals</code>.",
+        "العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان للفريقين الاسم نفسه، وعدد النقاط نفسه، وعدد الأهداف نفسه.",
+        "العملية <code dir=\"ltr\">ahead</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان الفريق الحالي مصنفًا فوق <code dir=\"ltr\">other</code>: لديه نقاط أكثر، أو عدد النقاط نفسه وأهداف أكثر.",
+        "العملية <code dir=\"ltr\">behind</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان الفريق الحالي مصنفًا تحت <code dir=\"ltr\">other</code>. اكتبوها باستخدام <code dir=\"ltr\">ahead</code>."
+      ]
+    },
+    "Seat": {
+      "hash": "875d57cb36dd9e24",
+      "title": "مقعد في القاعة – ترتيب",
+      "represents": "الفئة <code dir=\"ltr\">Seat</code> تمثل مقعدًا في قاعة مسرح.",
+      "desc": "يأتي مقعد قبل مقعد آخر إذا كان صفه سابقًا، أو إذا كانا في الصف نفسه وكان رقم المقعد أصغر.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">before</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان المقعد الحالي يأتي قبل المقعد <code dir=\"ltr\">other</code>.",
+        "أكملوا العملية <code dir=\"ltr\">sameRow</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان المقعدان في الصف نفسه."
+      ]
+    },
+    "Money": {
+      "hash": "0dcf560f82ed65a0",
+      "title": "مبلغ مالي – رخيص وغالٍ",
+      "represents": "الفئة <code dir=\"ltr\">Money</code> تمثل مبلغًا ماليًا.",
+      "desc": "يكون المبلغ أرخص من مبلغ آخر إذا كان يحتوي على عدد أقل من الشواقل، أو على العدد نفسه من الشواقل وعدد أقل من الأغورات.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">cheaper</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان المبلغ الحالي أرخص من المبلغ <code dir=\"ltr\">other</code>.",
+        "أكملوا العملية <code dir=\"ltr\">moreExpensive</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان المبلغ الحالي أغلى من <code dir=\"ltr\">other</code>. اكتبوها باستخدام <code dir=\"ltr\">cheaper</code>: يكون المبلغ الحالي أغلى عندما يكون <code dir=\"ltr\">other</code> أرخص منه."
+      ]
+    },
+    "Point": {
+      "hash": "8988a0218d8f27c5",
+      "title": "نقطة على لوحة – الموقع",
+      "represents": "الفئة <code dir=\"ltr\">Point</code> تمثل نقطة على لوحة.",
+      "desc": "المحاور كما في الرياضيات: <code dir=\"ltr\">x</code> يزداد نحو اليمين، و<code dir=\"ltr\">y</code> يزداد نحو الأعلى. تُقاس مسافة النقطة عن مبدأ المحاور هنا على أنها مجموع الإحداثيين، <code dir=\"ltr\">x + y</code>.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">isLeftOf</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت النقطة الحالية تقع إلى يسار النقطة <code dir=\"ltr\">other</code>.",
+        "أكملوا العملية <code dir=\"ltr\">isAbove</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت النقطة الحالية فوق <code dir=\"ltr\">other</code>.",
+        "أكملوا العملية <code dir=\"ltr\">closerToOrigin</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت النقطة الحالية أقرب إلى مبدأ المحاور من <code dir=\"ltr\">other</code>."
+      ]
+    },
+    "Version": {
+      "hash": "6bc80deab119a07c",
+      "title": "إصدار برنامج – أحدث وأقدم",
+      "represents": "الفئة <code dir=\"ltr\">Version</code> تمثل إصدار برنامج.",
+      "desc": "تُقارَن الإصدارات أولًا بحسب العدد الرئيسي، ثم بحسب العدد الثانوي، وأخيرًا بحسب التصحيح. يكون إصدار أحدث من إصدار آخر إذا كان أكبر في هذه المقارنة.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">isNewerThan</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان الإصدار الحالي أحدث من الإصدار <code dir=\"ltr\">other</code>.",
+        "أكملوا العملية <code dir=\"ltr\">isOlderThan</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان الإصدار الحالي أقدم من <code dir=\"ltr\">other</code>. اكتبوها باستخدام <code dir=\"ltr\">isNewerThan</code>."
+      ]
+    },
+    "CalDate": {
+      "hash": "b299567e9d3f3bc2",
+      "title": "التاريخ – قبل وبعد",
+      "represents": "الفئة <code dir=\"ltr\">CalDate</code> تمثل تاريخًا.",
+      "desc": "تُقارن التواريخ أولًا حسب السنة، ثم حسب الشهر، وأخيرًا حسب اليوم.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">before</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان التاريخ الحالي أسبق من التاريخ <code dir=\"ltr\">other</code>.",
+        "أكملوا العملية <code dir=\"ltr\">after</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان التاريخ الحالي متأخرًا عن <code dir=\"ltr\">other</code>. اكتبوها باستخدام <code dir=\"ltr\">before</code>."
+      ]
+    },
+    "Square": {
+      "hash": "ea45100a9c3d3ef1",
+      "title": "مربع على رقعة الشطرنج – الموقع",
+      "represents": "الفئة <code dir=\"ltr\">Square</code> تمثل مربعًا على رقعة الشطرنج.",
+      "desc": "الأعمدة مرتبة حسب الحروف، من <code dir=\"ltr\">'a'</code> على اليسار حتى <code dir=\"ltr\">'h'</code> على اليمين.",
+      "reqs": [
+        "أضيفوا العملية <code dir=\"ltr\">isLeftOf</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان المربع الحالي في عمود يقع إلى يسار عمود <code dir=\"ltr\">other</code>.",
+        "أضيفوا العملية <code dir=\"ltr\">sameRow</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان المربعان في الصف نفسه.",
+        "أضيفوا العملية <code dir=\"ltr\">sameColumn</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان المربعان في العمود نفسه."
+      ]
+    },
+    "Card": {
+      "hash": "254385f9fa18f34a",
+      "title": "ورقة لعب – الورقة الأعلى",
+      "represents": "الفئة <code dir=\"ltr\">Card</code> تمثل ورقة لعب.",
+      "desc": "تكون ورقة اللعب أعلى من ورقة لعب أخرى إذا كانت قيمتها أكبر. عند تساوي القيمة، يحدد الشكل الأفضلية، بالترتيب <code dir=\"ltr\">C</code>، <code dir=\"ltr\">D</code>، <code dir=\"ltr\">H</code>، <code dir=\"ltr\">S</code> من الأدنى إلى الأعلى.",
+      "reqs": [
+        "أضيفوا العملية <code dir=\"ltr\">higher</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت ورقة اللعب الحالية أعلى من ورقة اللعب <code dir=\"ltr\">other</code>."
+      ]
+    }
+  }
+}
