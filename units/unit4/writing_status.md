@@ -41,7 +41,7 @@
 ## הכלי (`tools/writing4/`)
 
 - **ב-`main`** (`dd074b9`): כל מה שנדרש ל-4.1–4.6, כולל תיעוד (`javadoc`, `DocCheck`), בדיקת דוגמת הריצה ו-`wrong_solutions.py`.
-- **תרגום ודף ערבי** (`a59e03d`): `translate_ar.py` (`--dry-run`, `--check`) כותב `4.X/writing/exercises_ar.json`, ו-`build.py` בונה ממנו את `_ar.html`.
+- **תרגום ודף ערבי** (`a59e03d`): `translate_codeQ.py` (`--dry-run`, `--check`) כותב `4.X/writing/exercises_ar.json`, ו-`build.py` בונה ממנו את `_ar.html`.
 - **עוד לא נתמך:** מחלקה נתונה ומסגרת API (4.7) · גרסאות עם באג (4.8) · תוכנית בדיקות של התלמיד (4.12).
 
 ## סדר ההמשך
