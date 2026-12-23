@@ -1278,3 +1278,70 @@ API רק באישור · כל התקשורת בעברית.
 
 בשלב זה: קרא את ההוראות ואת המצגת, והצג חלוקה של חומר הפרק לשלוש רמות לשאלות הסגורות.
 ```
+
+---
+
+## שיחת עבודה — פרק 4.7: שאלות כתיבה · 23.12.2026
+
+```
+שיחת עבודה — פרק 4.7: שאלות כתיבה
+
+השאלות הסגורות של הפרק גמורות. עכשיו שאלות הכתיבה: דף HTML ישירות (בלי XML), כמה קובצי Java בכל תרגיל, וסיפורי המשך
+שעוברים מפרק לפרק. 4.1–4.6 הושלמו. 4.7 פותח את השרשרת השנייה: המחלקה המורכבת. אין שלב א' ושלב ב' — הכול בבת אחת.
+
+## לפני הכול
+git merge --no-edit main, ואחריו git merge --no-edit claude/unit4-control-chat-3-6accfe. אם יש שינויים שלא נשמרו או
+התנגשות — עצור ודווח.
+
+## קרא
+- CLAUDE.md, instructions/common.md, ומ-instructions/writing_exercises.md רק את כללי התוכן (סעיף 3), פורמט
+  הטסטר (2.1) והכיווניות (6.3). השאר שם מתאר XML של Moodle ולא חל.
+- units/unit4/unit4_shared.md — סעיפים 2, 2.1, 3 (4.7), 4.1–4.3, 4.10 (כולו), 5.
+- units/unit4/writing_stories_draft.md — "המסגרת המצומצמת", והסיפורים Ticket, Product, Rental, Move.
+- units/unit4/4.6/stories/ — מחלקות הבסיס הסופיות. הן נתונות לתלמיד כמו שהן, ולא משתנות.
+- units/unit4/writing_tools_request.md, הסעיף "מחלקה נתונה, 4.7" — מה הכלי יתמוך. עוד לא נבנה.
+- tools/README.md (writing4), הפורמט בראש tools/writing4/build.py, ולדוגמה units/unit4/4.5/writing/exercises.py.
+- lessons_4.*.md, החלק "שאלות כתיבה", והשאלות הסגורות של 4.7 — כדי לא לחזור עליהן.
+
+## המסגרת (המשתמש אישר, 23.12.2026)
+- 6–8 שאלות בדף: 3–4 שאלות המשך ו-3–4 ממוקדות.
+- שאלות ההמשך: Ticket (Seat), Product (Money), Rental (CalDate), Move (שתי תכונות Square). אלה הסיפורים של כל 4.7–4.12,
+  ולכן ארבעתם נפתחים כאן. התלמיד כותב את כל המחלקה המורכבת, לפי הרמה.
+- שאלה ממוקדת: עם Point, Version או Card כתכונה. המחלקה המורכבת נתונה, והתלמיד כותב שיטה אחת או שתיים או מתקן באג.
+- שלוש הרמות מופיעות בדף.
+
+## כללים לפרק
+- keyword: compositeClass · נושא בכותרות: מחלקה מורכבת / Composite Class.
+- הבנאי מקבל ערכים בסיסיים ויוצר את התכונה ב-new, כמו בשקפים: Ticket(String show, int row, int number, double price).
+- אסור להקדים: getters של המחלקה המורכבת ובנאי העתקה (4.8) · setters, בנאי שמקבל אובייקט, this(...) (4.9) · equals,
+  before (4.10) · שיטות חישוב (4.11). בשקף 15 יש new Time(startTime) — זה חומר של 4.8, לא להשתמש.
+- לכן הבדיקות הן דרך toString בלבד: לבחור ערכים שתופסים ארגומנטים בסדר הפוך, תכונה לא נכונה, וערך לא חוקי גם בתכונה
+  שהיא אובייקט (ברירת המחדל שלה) וגם בתכונה בסיסית.
+- הקובץ שנמסר הוא הבסיס של 4.8–4.12: לבחור שמות תכונות, פרמטרים וקבועים ופורמט toString שיחזיקו לאורך השרשרת.
+- לא Time, לא Event ולא Flight.
+- המחלקות המורכבות בלי הערות תיעוד, כמו ב-4.1–4.5: זה לא נושא הפרק.
+- שמות תפוסים בשאלות הכתיבה: שבעת הסיפורים של הבסיס (Seat, CalDate, Point, Money, Version, Square, Card), השמות האסורים
+  בסעיף 4.1, ו:
+  BasketScore, Bookmark, Bouquet, BusCard, Cabin, Candle, CityTemp, CookieBatch, Coupon, Dice, Floor, Fraction,
+  Garage, Hike, HotelRoom, JumpResult, LeagueTeam, LightBulb, Mattress, Odometer, ParkingMeter, Planet,
+  PriceTag, Pumpkin, Puppy, QuizResult, RaceResult, RadioStation, RecipeCard, RgbColor, Rug, SeriesEpisode,
+  Shipment, Smoothie, Sneaker, Stamp, Suitcase, Tile, TrafficLight, Trophy, WaterTank, WifiNetwork.
+  Frame, App ו-Hand פנויים לשאלות הממוקדות. שמות מהשאלות הסגורות — מותר.
+
+## סדר העבודה
+1. מיזוג וקריאה.
+2. טבלה אחת לכל הפרק: מספר, מחלקה, מחלקת הבסיס, המשך או ממוקדת, רמה, מה נתון ומה התלמיד כותב, תכונות ופורמט toString,
+   דוגמאות בדיקה. ← אישור המשתמש. אין תרגיל לפני אישור הטבלה.
+3. עם הצגת הטבלה — לשלוח לשיחת הבקרה את שמות המחלקות, ואם הטבלה צריכה מהכלי משהו שלא במפרט.
+4. אחרי האישור: אפשר לכתוב את הפתרונות המלאים ב-writing/src/ ולהריץ אותם. הבנייה עם build.py — אחרי שאודיע שהכלי מוכן.
+5. build.py עד ALL OK (unset JAVA_TOOL_OPTIONS), ואז wrong_solutions.py.
+6. מסירה של כל הדף יחד, בנתיב לסייר, בלי צילומי מסך:
+   \\wsl.localhost\Ubuntu\home\shaul\createExercises\.claude\worktrees\zealous-mendel-5ddfbc\units\unit4\4.7\writing\build
+7. אחרי אישור: קומיט של writing/exercises.py, writing/src/, stories/ ו-lessons_4.7.md (וקבצים נתונים, אם יש), בשמם, ודיווח
+   לשיחת הבקרה: "יחידה 4 - שיחת בקרה 3 תרגילי כתיבה" (local_95552029-a122-43a4-92cf-e73e202a7e35).
+
+כללים: אין תרגיל לפני אישור טבלה · כל ערך מאומת בהרצת Java · קובצי Java באנגלית בלבד · בעיה בכלי מדווחים לשיחת
+הבקרה ולא מתקנים · כל התקשורת עם המשתמש בעברית.
+
+בשלב זה: מזג, קרא, והצג את הטבלה.
+```

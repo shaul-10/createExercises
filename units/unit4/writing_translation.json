@@ -1,11 +1,18 @@
 {
   "about": "Glossary terms NOT to send when translating the writing exercises: in these texts the word has another meaning. Key: '*' = every question, or a class name.",
   "skip_terms": {
-    "*": ["מערך", "משתנה", "משתמש", "משלם", "מחשב", "המנה", "דיוק", "טיפוס", "ריצה"],
-    "Point": ["נקודה"],
-    "Version": ["נקודה", "הנחה"],
+    "*": ["מערך", "משתנה", "משתמש", "משלם", "מחשב", "המנה", "דיוק", "טיפוס", "ריצה", "מחלק", "מיקום המחלקה", "פרטיות"],
+    "Point": ["נקודה", "סוג"],
+    "Version": ["נקודה", "הנחה", "אחרת"],
     "CalDate": ["הנחה"],
     "RecipeCard": ["כרטיס"],
-    "BusCard": ["כרטיס"]
+    "BusCard": ["כרטיס", "סכום"],
+    "Seat": ["מספר השורה"],
+    "Money": ["סכום"],
+    "Sneaker": ["סוג"],
+    "Square": ["לקבל"],
+    "HotelRoom": ["גדול"],
+    "Card": ["גדול"],
+    "TrafficLight": ["גדול"]
   }
 }
