@@ -77,6 +77,7 @@ Checks (the build stops with a list of errors, nothing is written):
 Exit code 0 when everything passes.
 """
 import importlib.util
+import html
 import os
 import re
 import shutil
@@ -352,6 +353,12 @@ def wording_checks(tag, e, cls):
     return errs
 
 
+# a Hebrew prefix with a hyphen attached to an operator (also inside <code>): ו-%, ב-<code>==</code>
+HYPHEN_OP = re.compile(r"[\u05d0-\u05ea]-(?:<code\b[^>]*>\s*)?"
+                       r"(?:==|!=|&lt;=|&gt;=|<=|>=|&amp;&amp;|&&|\|\||%|\*|/|=|&lt;|&gt;|<(?!code\b|/)|>|!(?!=)|"
+                       r"\+(?!\d)|-(?!\d))")
+
+
 def text_checks(label, text):
     errs = []
     if INVISIBLE.search(text):
@@ -362,6 +369,9 @@ def text_checks(label, text):
         errs.append(f"{label}: Latin text outside <code>: {w!r}")
     if re.search(r"(^|[\s(])-\d", plain):
         errs.append(f"{label}: a negative number in the text: write 'מינוס 5'")
+    for m in HYPHEN_OP.finditer(text):
+        errs.append(f"{label}: a hyphen attached to an operator ({html.unescape(re.sub(r'<[^>]+>', '', m.group()))!r})"
+                    " - write a space after the hyphen: 'ה- %'")
     return errs
 
 
@@ -371,7 +381,7 @@ def build(folder):
     folder = os.path.abspath(folder)
     ch, exs = load(folder)
     chapter_dir = os.path.dirname(folder)
-    errors, report, built, static_jobs = [], [], [], []
+    errors, report, built, static_jobs, example_jobs = [], [], [], [], []
     seen = {}
     for i, e in enumerate(exs, 1):
         cls = e["cls"]
@@ -521,6 +531,18 @@ def build(folder):
         errors += [f"{tag}: the solution fails a documentation check: {d.strip()}"
                    for d in doc_lines if not d.endswith("    V PASS")]
         sol_out = out
+        # the examples alone, in order: the question must be understood from them
+        shown = sorted(set(examples))
+        if shown:
+            ex_steps = [steps[i] for i in shown]
+            ex_user = tester.user_file(user, title_en, "", iface, ex_steps, list(range(len(ex_steps))))
+            example_jobs.append((tag, shown, ex_steps, {cls + ".java": sol, user + ".java": ex_user}, user))
+        needs_tostring = (any(m.name == "toString" and m.public and m.is_block for m in javaparse.members(sol)[2])
+                          and (not continuation or "toString" in (new_names or ())
+                               or any(javaparse.norm_sig(c) == "toString()" for c in changed)))
+        if needs_tostring and not any(".toString(" in tester.label(steps[i]) for i in shown):
+            errors.append(f"{tag}: the question asks for toString, and no example line shows it - "
+                          "add a check of toString() to examples")
         static_sol = static_fields(sol)
         if static_sol:
             static_jobs.append((tag, {cls + ".java": static_sol, user + ".java": user_src, **extra}, user))
@@ -560,6 +582,18 @@ def build(folder):
                           iface=iface, out=sol_out, continuation=continuation, doc=bool(doc_members)))
     # a likely mistake must be caught: the solution with static fields (in parallel, at the end)
     with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
+        for (tag, shown, ex_steps, files, user), (ok, out) in zip(
+                example_jobs, pool.map(lambda j: run_java(j[3], j[4]), example_jobs)):
+            where = f"{tag}: the example lines alone (steps {', '.join(map(str, shown))})"
+            if not ok:
+                lines = out.split("\n")
+                first = next((ln.split("error:", 1)[1].strip() for ln in lines if "error:" in ln), out.strip()[:200])
+                sym = next((ln.strip() for ln in lines if ln.strip().startswith("symbol:")), "")
+                first += f" ({sym})" if sym else ""
+                errors.append(f"{where} do not compile - a line that creates or changes an object is "
+                              f"missing from examples: {first}")
+                continue
+            errors += [f"{where}: {x}" for x in check_run(split_doc(out)[0], ex_steps, True)]
         for (tag, files, user), (ok, out) in zip(static_jobs,
                                                  pool.map(lambda j: run_java(j[1], j[2]), static_jobs)):
             out = split_doc(out)[0] if ok else out

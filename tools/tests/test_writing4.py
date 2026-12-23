@@ -133,6 +133,38 @@ broken("static fields survive (no recheck of the first object)",
        lambda d: edit(ex(d), '''               ("s1 == s2", "false"),
                ("s1.toString()", '"row 5 seat 12"')],''', '''               ("s1 == s2", "false")],'''),
        r"Seat: every check passes when the fields are static")
+# the examples alone, in order (unit4_shared: the question is understood from them)
+broken("examples without the line that creates the object",
+       lambda d: edit(ex(d), "examples=[0, 1],\n    ),\n    dict(\n        cls=\"Kiln\"",
+                      "examples=[1],\n    ),\n    dict(\n        cls=\"Kiln\""),
+       r"Seat: the example lines alone \(steps 1\) do not compile .*variable s1")
+broken("examples without the line that changes the object",
+       lambda d: edit(ex(d), '''               "Seat s2 = new Seat(1, 3)",
+               ("s2.toString()", '"row 1 seat 3"'),
+               ("s1 == s2", "false"),
+               ("s1.toString()", '"row 5 seat 12"')],
+        examples=[0, 1],''', '''               "s1 = new Seat(1, 3)",
+               ("s1.toString()", '"row 1 seat 3"'),
+               "Seat s2 = new Seat(5, 12)",
+               ("s1.toString()", '"row 1 seat 3"')],
+        examples=[0, 1, 3],'''),
+       r"Seat: the example lines alone \(steps 0, 1, 3\): the solution fails: s1.toString\(\)")
+broken("toString asked for and not in the examples",
+       lambda d: edit(ex(d), "examples=[0, 1],\n    ),\n    dict(\n        cls=\"Kiln\"",
+                      "examples=[0],\n    ),\n    dict(\n        cls=\"Kiln\""),
+       r"Seat: the question asks for toString, and no example line shows it")
+broken("a hyphen attached to an operator in the Hebrew text",
+       lambda d: edit(ex(d), 'reqs_he=["בנאי שמקבל את מספר השורה ואת מספר המושב.",',
+                      'reqs_he=["בנאי שמקבל את מספר השורה ואת מספר המושב (משווים ב-<code dir=\\"ltr\\">==</code>).",'),
+       r"Seat reqs_he 1: a hyphen attached to an operator \('ב-=='\)")
+sys.path.insert(0, str(ROOT / "tools/writing4"))
+import build as build_mod  # noqa: E402
+hy = {t: bool(build_mod.text_checks("t", t)) for t in (
+    "השארית ב-%", 'ו-<code dir="ltr">&amp;&amp;</code>', 'ב-<code dir="ltr">&lt;=</code>',
+    'ה- <code dir="ltr">%</code>', 'ב-<code dir="ltr">toString</code>', "ה-<code>5</code>")}
+expect("text: a hyphen attached to an operator (and not to a word, a number or 'ה- %')",
+       hy == {"השארית ב-%": True, 'ו-<code dir="ltr">&amp;&amp;</code>': True, 'ב-<code dir="ltr">&lt;=</code>': True,
+              'ה- <code dir="ltr">%</code>': False, 'ב-<code dir="ltr">toString</code>': False, "ה-<code>5</code>": False}, hy)
 broken("chapter-forbidden word", lambda d: edit(src(d, "Seat"), "    public String toString() {",
                                                 "    public int getRow() {\n        return _row;\n    }\n\n"
                                                 "    public String toString() {"), r"beyond the chapter")
