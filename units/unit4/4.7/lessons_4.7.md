@@ -97,3 +97,25 @@
 
 ### אישור המשתמש (16.12.2026)
 - מקבץ 03 אושר. השאלות הסגורות של פרק 4.7 (01, 02, 03) הושלמו.
+
+## שאלות כתיבה
+
+### הטבלה אושרה (23.12.2026)
+- 7 שאלות: 4 המשך ו-3 ממוקדות. רמה 1: `Ticket` (`Seat`), `Frame` (`Point`, ממוקדת — הבנאי) · רמה 2: `Product` (`Money`),
+  `Rental` (`CalDate`), `App` (`Version`, ממוקדת — תיקון בנאי) · רמה 3: `Move` (`Square` ×2), `Hand` (`Card` ×2, ממוקדת — בנאי ו-`toString`).
+- **השרשרת 4.8–4.12 נשענת על:**
+  - `Ticket(String show, int row, int number, double price)` — `_show`, `_seat`, `_price`; `MIN_PRICE = 20.0`, `DEF_PRICE = 100.0`;
+    `Hamlet: row 5 seat 12, price 120.5`.
+  - `Product(String name, int shekels, int agorot, int stock)` — `_name`, `_price`, `_stock`; `MIN_STOCK = 0`, `MAX_STOCK = 500`,
+    `DEF_STOCK = 10`; `Milk 6.90 (stock 40)`.
+  - `Rental(String item, int day, int month, int year, int days)` — `_item`, `_start`, `_days`; `MIN_DAYS = 1`, `MAX_DAYS = 30`,
+    `DEF_DAYS = 7`; `Bike from 05/03/2027 for 3 days` / `for 1 day`.
+  - `Move(String piece, char fromColumn, int fromRow, char toColumn, int toRow)` — `_piece`, `_from`, `_to`; `Knight g1-f3`.
+- **ממוקדות:** `Frame(String name, int x, int y, int width, int height)` (`MIN_SIZE = 1`, `MAX_SIZE = 100`, `DEF_SIZE = 10`;
+  `Logo at (3, 7), 20 x 10`) · `App(String name, int major, int minor, int patch, int size)` (`MIN_SIZE = 1`, `DEF_SIZE = 50`;
+  `Waze 4.12.1 (85 MB)`; הקוד השגוי שיינתן: סדר הפוך ב-`new Version` ובלי בדיקת הגודל) · `Hand(String player, int value1, char suit1,
+  int value2, char suit2)` (`Dana: Q of H, 7 of S`).
+- **שינוי מהטבלה:** `DEF_STOCK = 10` במקום 0. כשברירת המחדל שווה לגבול `MIN_STOCK`, הבנאי לא מבחין בין `>` ל-`>=`, ואין
+  setter ב-4.7 שיבדוק את זה.
+- **פתרונות:** `writing/src/<Class>/<Class>.java`, הורצו מול `4.6/stories` (Java 17): כל הדוגמאות בטבלה נותנות את הפלט הצפוי.
+  `exercises.py` והבנייה — אחרי שהכלי יתמוך במחלקה נתונה.
