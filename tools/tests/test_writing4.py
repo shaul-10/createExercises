@@ -542,6 +542,20 @@ broken46("a checked method that returns a value and changes a field",
          r"calls getLevel\(\), which returns a value and also changes a field")
 
 
+# wrong_solutions on a javadoc exercise: DocCheck.java goes with the run file
+w46 = copy46()
+code, out = run(w46)
+ws46 = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(w46 / "writing")],
+                      capture_output=True, text=True, env=env).stdout if code == 0 else ""
+expect("wrong_solutions on the 4.6 sample (javadoc): the wrong solutions compile and are counted",
+       "8 wrong solutions: 3 caught, 5 survived" in ws46 and "WARNING" not in ws46, ws46)
+(w46 / "writing/build/solutions/DocCheck.java").unlink(missing_ok=True)
+ws46 = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(w46 / "writing")],
+                      capture_output=True, text=True, env=env).stdout if code == 0 else ""
+expect("wrong_solutions: a class whose wrong solutions never compile - a warning, not silence",
+       "WARNING  Lamp  none of its 4 wrong solutions compiles" in ws46 and "WARNING  Seat" in ws46, ws46)
+
+
 seat46 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
 lamp46 = lambda d: d / "writing/src/Lamp/Lamp.java"    # noqa: E731
 broken46("a method without JavaDoc",
