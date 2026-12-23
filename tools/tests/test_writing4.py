@@ -571,5 +571,113 @@ broken46("the code of prev changed", lambda d: edit(seat46(d), "return _row;", "
 broken46("a JavaDoc of prev changed",
          lambda d: edit(seat46(d), "such as: row 5 seat 12", "for example row 5 seat 12"), r"differs from prev")
 
+
+# ── translation to Arabic (translate_codeQ.py) and the Arabic page: a fake client, no API ──
+sys.path[:0] = [str(ROOT / "tools/writing4"), str(ROOT / "tools/tests")]
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+import ar_checks  # noqa: E402
+import translate_codeQ  # noqa: E402
+from fake_openai import FakeClient  # noqa: E402
+
+
+def translate(d, *args):
+    c = FakeClient()
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = translate_codeQ.main([str(d), *args], client=c)
+    return rc, c, out.getvalue()
+
+
+def ar_json(d):
+    return json.loads((d / "writing/exercises_ar.json").read_text("utf-8"))
+
+
+tr = copy()
+(tr.parent / "writing_translation.json").write_text(json.dumps({"skip_terms": {"*": ["מספר"], "Kiln": ["טמפרטורה"]}}), "utf-8")
+edit(ex(tr), "אבל לא יותר מהטמפרטורה המקסימלית.", "אבל לא יותר מהטמפרטורה המקסימלית (כמו שיטות האחזור).")
+rc, c, out = translate(tr.parent, "--dry-run")
+expect("translate --dry-run: the plan and a cost, no client", rc == 0 and not c.requests
+       and "3 questions: 3 to translate" in out and "Estimate:" in out, out)
+rc, c, out = translate(tr.parent)
+data = ar_json(tr)["questions"] if rc == 0 else {}
+expect("translate: one call per question, every question written with its fingerprint",
+       rc == 0 and len(c.requests) == 3 and sorted(data) == ["Kiln", "Quill", "Seat"]
+       and all(data[k]["hash"] for k in data), out)
+prompts = [r["messages"][-1]["content"] for r in c.requests]
+seat_p = next(p for p in prompts if "Seat" in p.split("Input:")[0])
+kiln_p = next(p for p in prompts if "Kiln" in p.split("Input:")[0])
+expect("translate: the full first sentence, code as marks only, the English for understanding",
+       '"represents": "המחלקה ⟦C1⟧ מייצגת מושב באולם תיאטרון."' in seat_p and "<code" not in seat_p.split("Input:")[1]
+       and "The class Seat represents a seat in a theatre hall." in seat_p, seat_p)
+expect("translate: skip_terms are not sent (every question, and by class)",
+       "\n- מספר (" not in seat_p and "\n- טמפרטורה (" not in kiln_p and "\n- בנאי (" in kiln_p, kiln_p)
+expect("translate: a two-word term with ה in the second word (שיטות האחזור)", "\n- שיטות אחזור " in kiln_p, kiln_p)
+expect("translate: the code put back in the Arabic",
+       data.get("Seat", {}).get("reqs", ["", ""])[1].count('<code dir="ltr">') == 2
+       and '<code dir="ltr">Seat</code>' in data.get("Seat", {}).get("represents", ""), str(data.get("Seat")))
+code, out = run(tr)
+arp = tr / "writing/build/sample_4.1_codeQ_ar.html"
+expect("build: the Arabic page next to the Hebrew one", code == 0 and arp.is_file() and "arabic:    " in out, out)
+arh = arp.read_text("utf-8") if arp.is_file() else ""
+heh = (tr / "writing/build/sample_4.1_codeQ_heb.html").read_text("utf-8") if code == 0 else ""
+files = lambda h: h.split('id="embedded-files" type="application/json">')[1].split("</script>")[0]  # noqa: E731
+expect("Arabic page: lang ar, the fixed strings, the same embedded files as the Hebrew page",
+       '<html lang="ar"' in arh and "أكملوا الفئة وفق المتطلبات التالية:" in arh and "الفئات والكائنات" in arh
+       and "نزّلوا الملفات" in arh and arh and files(arh) == files(heh))
+rc, c, out = translate(tr.parent)
+expect("translate again: nothing to do, no call", rc == 0 and not c.requests and "0 to translate" in out, out)
+# a manual correction stays; a changed question is translated again; the same Hebrew - the same Arabic
+d0 = ar_json(tr)
+d0["questions"]["Seat"]["title"] = "مقعد في القاعة"
+d0["questions"]["Kiln"]["reqs"][2] = 'العملية <code dir="ltr">toString</code>.'
+(tr / "writing/exercises_ar.json").write_text(json.dumps(d0, ensure_ascii=False), "utf-8")
+edit(ex(tr), "'השיטה <code dir=\"ltr\">toString</code>, לפי הדוגמה.'", "'השיטה <code dir=\"ltr\">toString</code>.'")
+rc, c, out = translate(tr.parent)
+d1 = ar_json(tr)["questions"]
+expect("translate after a change: only that question, a manual correction of another stays",
+       rc == 0 and len(c.requests) == 1 and "Quill" in c.requests[0]["messages"][-1]["content"].split("Input:")[0]
+       and d1["Seat"]["title"] == "مقعد في القاعة", out)
+expect("translate: the same Hebrew string gets the same Arabic (the one already in the files)",
+       d1["Quill"]["reqs"][1] == 'العملية <code dir="ltr">toString</code>.', str(d1["Quill"]))
+# the Arabic page is not written with a problem; the Hebrew page is; an older Arabic page goes
+edit(ex(tr), "בנאי שמקבל צבע דיו וסוג חוד.", "בנאי שמקבל צבע דיו וסוג של חוד.")
+code, out = run(tr)
+expect("build: Hebrew changed since the translation - the Hebrew page, no Arabic page (the older removed)",
+       code == 0 and "Quill: the Hebrew changed since the translation" in out and not arp.exists()
+       and (tr / "writing/build/sample_4.1_codeQ_heb.html").is_file(), out)
+translate(tr.parent)
+bad = ar_json(tr)
+bad["questions"]["Seat"]["reqs"][1] = 'العملية <code dir="ltr">toString</code> שלום.'
+(tr / "writing/exercises_ar.json").write_text(json.dumps(bad, ensure_ascii=False), "utf-8")
+code, out = run(tr)
+expect("build: an error in a translation - no Arabic page, the error with the question and the field",
+       code == 0 and not arp.exists() and "Seat reqs 2: Hebrew letters left" in out
+       and "the code differs from the Hebrew - missing ['<code dir=\"ltr\">row 5 seat 12</code>']" in out, out)
+rc, c, out = translate(tr.parent, "--check")
+expect("translate --check: the errors, no call", rc == 1 and not c.requests and "ERROR   4.1 Seat reqs 2" in out, out)
+
+# the checks of a translation
+he = {"title": "מושב", "represents": 'המחלקה <code dir="ltr">Seat</code> מייצגת מושב.', "desc": "בין 1 ל-30.",
+      "reqs": ['השיטה <code dir="ltr">f</code> מחזירה <strong>תמיד</strong> 5.']}
+ok = {"title": "مقعد", "represents": 'الفئة <code dir="ltr">Seat</code> تمثّل مقعدًا.', "desc": "بين 1 و 30.",
+      "reqs": ['العملية <code dir="ltr">f</code> تعيد <strong>دائمًا</strong> 5.']}
+expect("checks: a good translation has no error", ar_checks.check(he, ok, "Q") == [], ar_checks.check(he, ok, "Q"))
+cases = {
+    "Hebrew letters left": dict(ok, title="مقعد שלום"),
+    "a code mark was not put back": dict(ok, title="مقعد ⟦C3⟧"),
+    "the code differs from the Hebrew - extra/doubled": dict(ok, represents=ok["represents"] + ' <code dir="ltr">Seat</code>'),
+    "numbers outside the code differ": dict(ok, desc="بين 1 و 31."),
+    "Latin text outside <code>": dict(ok, desc="بين 1 و 30 Seat."),
+    "invisible direction marks": dict(ok, desc="بين 1 و\u200f 30."),
+    "a hyphen attached to an operator": dict(ok, reqs=['العملية <code dir="ltr">f</code> و-<code>%</code> <strong>دائمًا</strong> 5.']),
+    "the Arabic question mark": dict(ok, title="مقعد؟"),
+    "a different number of <strong>": dict(ok, reqs=['العملية <code dir="ltr">f</code> تعيد دائمًا 5.']),
+    "requirements, the Hebrew has 1": dict(ok, reqs=ok["reqs"] * 2),
+}
+got = {k: any(k in x for x in ar_checks.check(he, v, "Q")) for k, v in cases.items()}
+expect("checks: each error is found", all(got.values()), str(got))
+
 print(f"\n{'ALL WRITING4 CHECKS PASSED' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)

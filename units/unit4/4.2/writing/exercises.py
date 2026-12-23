@@ -20,7 +20,7 @@ def c(code):
 
 FIELDS_HE = "הגדירו את התכונות."
 FIELDS_EN = "Define the fields."
-GETSET_HE = "שיטות האחזור והעדכון. שיטת עדכון מתעלמת מערך לא חוקי: הערך לא משתנה."
+GETSET_HE = "שיטות האחזור והשיטות הקובעות. שיטה קובעת מתעלמת מערך לא חוקי: הערך לא משתנה."
 GETSET_EN = "The get and set methods. A set method ignores an invalid value: the value does not change."
 
 
@@ -38,7 +38,7 @@ EX = [
         reqs_he=[f"עדכנו את הבנאי: ערך לא חוקי מוחלף ב-{c('DEF_ROW')} או ב-{c('DEF_NUMBER')}.",
                  GETSET_HE,
                  f"שיטות העזר {c('validRow')} ו-{c('validNumber')}, שמחזירות {c('true')} כשהערך חוקי. "
-                 "השתמשו בהן בבנאי ובשיטות העדכון."],
+                 "השתמשו בהן בבנאי ובשיטות הקובעות."],
         reqs_en=["Update the constructor: an invalid value is replaced with DEF_ROW or DEF_NUMBER.",
                  GETSET_EN,
                  "The helper methods validRow and validNumber, which return true when the value is "
@@ -83,7 +83,7 @@ EX = [
         reqs_he=[f"עדכנו את הבנאי: ערך לא חוקי מוחלף ב-{c('DEF_SHEKELS')} או ב-{c('DEF_AGOROT')}.",
                  GETSET_HE,
                  f"שיטות העזר {c('validShekels')} ו-{c('validAgorot')}, שמחזירות {c('true')} כשהערך חוקי. "
-                 "השתמשו בהן בבנאי ובשיטות העדכון."],
+                 "השתמשו בהן בבנאי ובשיטות הקובעות."],
         reqs_en=["Update the constructor: an invalid value is replaced with DEF_SHEKELS or DEF_AGOROT.",
                  GETSET_EN,
                  "The helper methods validShekels and validAgorot, which return true when the value "
@@ -128,7 +128,7 @@ EX = [
                 "MIN_WEIGHT and MAX_WEIGHT (1 to 20000 grams).",
         reqs_he=[f"בנאי: משקל לא חוקי מוחלף ב-{c('DEF_WEIGHT')}.",
                  f"שיטות האחזור {c('getWeight')} ו-{c('isExpress')}.",
-                 f"שיטות העדכון {c('setWeight')} ו-{c('setExpress')}. {c('setWeight')} מתעלמת ממשקל לא "
+                 f"השיטות הקובעות {c('setWeight')} ו-{c('setExpress')}. {c('setWeight')} מתעלמת ממשקל לא "
                  "חוקי: המשקל לא משתנה.",
                  f"שיטת העזר {c('validWeight')}, שמחזירה {c('true')} כשהמשקל חוקי. השתמשו בה בבנאי "
                  f"וב-{c('setWeight')}."],
@@ -208,7 +208,7 @@ EX = [
         reqs_he=[f"בנאי: ערך לא חוקי מוחלף ב-{c('DEF_FLOOR')} או ב-{c('DEF_WING')}.",
                  GETSET_HE,
                  f"שיטות העזר {c('validFloor')} ו-{c('validWing')}, שמחזירות {c('true')} כשהערך חוקי. "
-                 "השתמשו בהן בבנאי ובשיטות העדכון."],
+                 "השתמשו בהן בבנאי ובשיטות הקובעות."],
         reqs_en=["A constructor: an invalid value is replaced with DEF_FLOOR or DEF_WING.",
                  GETSET_EN,
                  "The helper methods validFloor and validWing, which return true when the value is "
@@ -255,7 +255,7 @@ EX = [
         reqs_he=[f"עדכנו את הבנאי: ערך לא חוקי מוחלף ב-{c('DEF_COORD')}.",
                  GETSET_HE,
                  "שיטת עזר פרטית אחת שבודקת אם ערך חוקי. לשתי הקואורדינטות יש אותו טווח, ולכן אותה "
-                 "שיטה משמשת את הבנאי ואת שתי שיטות העדכון."],
+                 "שיטה משמשת את הבנאי ואת שתי השיטות הקובעות."],
         reqs_en=["Update the constructor: an invalid value is replaced with DEF_COORD.",
                  GETSET_EN,
                  "One private helper method that checks whether a value is valid. Both coordinates "
@@ -288,7 +288,7 @@ EX = [
                 "MAX_PART (0 to 99). The constants are already in the class.",
         reqs_he=[f"עדכנו את הבנאי: חלק לא חוקי מוחלף ב-{c('DEF_PART')}.",
                  GETSET_HE,
-                 "שיטת עזר פרטית אחת שבודקת אם חלק חוקי, ומשמשת את הבנאי ואת כל שיטות העדכון."],
+                 "שיטת עזר פרטית אחת שבודקת אם חלק חוקי, ומשמשת את הבנאי ואת כל השיטות הקובעות."],
         reqs_en=["Update the constructor: an invalid part is replaced with DEF_PART.",
                  GETSET_EN,
                  "One private helper method that checks whether a part is valid, and serves the "
@@ -384,7 +384,7 @@ EX = [
                  f"בנאי: ערך לא חוקי מוחלף ב-{c('DEF_SERVINGS')} או ב-{c('DEF_MINUTES')}.",
                  GETSET_HE,
                  f"השיטה {c('toString')}, שמחזירה מחרוזת כמו {c('Pasta: 6 servings, 20 min')}.",
-                 "שיטת עזר פרטית לבדיקת כל טווח. השתמשו בה בבנאי ובשיטת העדכון."],
+                 "שיטת עזר פרטית לבדיקת כל טווח. השתמשו בה בבנאי ובשיטה הקובעת."],
         reqs_en=[FIELDS_EN,
                  "A constructor: an invalid value is replaced with DEF_SERVINGS or DEF_MINUTES.",
                  GETSET_EN,

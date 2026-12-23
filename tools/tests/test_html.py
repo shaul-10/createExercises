@@ -289,8 +289,46 @@ def writing_page(html_path):
             assert path.read_bytes() == (skel_dir / name).read_bytes(), f"{name}: download differs from the skeleton"
         shown = page.query_selector_all("details.code-details")
         assert len(shown) == len(links), f"{len(shown)} code sections, {len(links)} files"
-        return f"{len(cards)} cards, {len(links)} files = skeletons (fetch), 2 click downloads"
+        note = ""
+        if str(html_path).endswith("_ar.html"):           # the same files as the Hebrew page
+            he = Path(str(html_path)[:-len("_ar.html")] + "_heb.html")
+            assert he.is_file(), f"no Hebrew page next to {Path(html_path).name}"
+            assert embedded(he) == embedded(Path(html_path)), "the embedded files differ from the Hebrew page"
+            note = ", the same files as the Hebrew page"
+        return f"{len(cards)} cards, {len(links)} files = skeletons (fetch), 2 click downloads{note}"
     return run
+
+
+def embedded(path):
+    t = Path(path).read_text("utf-8")
+    return t.split('id="embedded-files" type="application/json">')[1].split("</script>")[0]
+
+
+# the Arabic sentence of the sample: code inside it, an Arabic comma after code, و- before code
+AR_REQ = ('العملية <code dir="ltr">toString</code>، التي تعيد نصًا مثل و- <code dir="ltr">row 5 seat 12</code>.')
+
+
+def writing_ar_direction(page):
+    """In Chromium, right to left: the word before the code is to its right, the Arabic comma
+    after the code is to its left, and و- is to the right of the code after it."""
+    r = page.evaluate("""() => {
+        const li = [...document.querySelectorAll('.card-body li')].find(x => x.textContent.includes('row 5 seat 12'));
+        if (!li) return null;
+        const [c1, c2] = li.querySelectorAll('code');
+        const rect = (node, s, e) => { const g = document.createRange(); g.setStart(node, s); g.setEnd(node, e);
+                                       return g.getBoundingClientRect(); };
+        const t0 = li.firstChild, t1 = c1.nextSibling;
+        const wa = t1.textContent.indexOf('و-');
+        return {word: rect(t0, 0, t0.textContent.trimEnd().length), c1: c1.getBoundingClientRect(),
+                comma: rect(t1, 0, 1), waw: rect(t1, wa, wa + 2), c2: c2.getBoundingClientRect(),
+                commaText: t1.textContent[0]};
+    }""")
+    assert r, "no Arabic requirement with the code row 5 seat 12"
+    assert r["commaText"] == "،", f"after the code: {r['commaText']!r}"
+    assert r["word"]["left"] >= r["c1"]["right"] - 1, f"the word before the code is not to its right: {r}"
+    assert r["comma"]["right"] <= r["c1"]["left"] + 1, f"the Arabic comma is not to the left of the code: {r}"
+    assert r["waw"]["left"] >= r["c2"]["right"] - 1, f"و- is not to the right of the code after it: {r}"
+    return "code in an Arabic sentence, ، after code, و- before code: in place"
 
 
 def build_writing_sample():
@@ -302,6 +340,31 @@ def build_writing_sample():
                        capture_output=True, text=True, env=env)
     assert r.returncode == 0, r.stdout + r.stderr
     return next((d / "writing/build").glob("*_heb.html"))
+
+
+def build_writing_sample_ar():
+    """The sample translated with the fake client (no API), one requirement set by hand for the
+    direction checks; built: the Arabic page."""
+    import contextlib
+    import io
+    import json
+    import shutil
+    d = Path(tempfile.mkdtemp()) / "4.1"
+    shutil.copytree(ROOT / "tools/tests/writing4_sample", d)
+    sys.path[:0] = [str(TOOLS / "writing4"), str(TOOLS / "tests")]
+    import translate_codeQ
+    from fake_openai import FakeClient
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert translate_codeQ.main([str(d)], client=FakeClient()) == 0, "fake translation failed"
+    f = d / "writing/exercises_ar.json"
+    data = json.loads(f.read_text("utf-8"))
+    data["questions"]["Seat"]["reqs"][1] = AR_REQ
+    f.write_text(json.dumps(data, ensure_ascii=False), "utf-8")
+    env = {k: v for k, v in __import__("os").environ.items() if k != "JAVA_TOOL_OPTIONS"}
+    r = subprocess.run([sys.executable, str(TOOLS / "writing4/build.py"), str(d / "writing")],
+                       capture_output=True, text=True, env=env)
+    assert r.returncode == 0 and "arabic:    /" in r.stdout, r.stdout + r.stderr
+    return next((d / "writing/build").glob("*_ar.html"))
 
 
 def quiz_builder(page):
@@ -372,6 +435,12 @@ with sync_playwright() as p:
         check(browser, "writing4: sample page", str(wp), writing_page(wp))
     except AssertionError as e:
         report("writing4: sample page", False, f"build failed: {e}")
+    try:
+        ap = build_writing_sample_ar()
+        check(browser, "writing4: Arabic sample page", str(ap), writing_page(ap))
+        check(browser, "writing4: Arabic page direction", str(ap), writing_ar_direction)
+    except AssertionError as e:
+        report("writing4: Arabic sample page", False, f"build failed: {e}")
     if WRITING_DIR:
         wpages = sorted(WRITING_DIR.rglob("writing/build/*_codeQ_*.html"))
         if not wpages:

@@ -88,6 +88,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import ar_checks  # noqa: E402
 import javaparse  # noqa: E402
 import page  # noqa: E402
 import tester  # noqa: E402
@@ -354,9 +355,7 @@ def wording_checks(tag, e, cls):
 
 
 # a Hebrew prefix with a hyphen attached to an operator (also inside <code>): ו-%, ב-<code>==</code>
-HYPHEN_OP = re.compile(r"[\u05d0-\u05ea]-(?:<[A-Za-z][^>]*>\s*)*"
-                       r"(?:==|!=|&lt;=|&gt;=|<=|>=|&amp;&amp;|&&|\|\||%|\*|/|=|&lt;|&gt;|<(?![A-Za-z/])|>|!(?!=)|"
-                       r"\+(?!\d)|-(?!\d))")
+HYPHEN_OP = ar_checks.HYPHEN_OP_HE
 
 
 def text_checks(label, text):
@@ -582,7 +581,8 @@ def build(folder):
                       + (f", DocCheck: {len(doc_members)} members (solution V PASS, skeleton X FAIL)"
                          if doc_members else ""))
         built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src, text_he=text_he,
-                          iface=iface, out=sol_out, continuation=continuation, doc=bool(doc_members)))
+                          iface=iface, out=sol_out, continuation=continuation, doc=bool(doc_members),
+                          write=write))
     # a likely mistake must be caught: the solution with static fields (in parallel, at the end)
     with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
         for (tag, shown, ex_steps, files, user), (ok, out) in zip(
@@ -634,6 +634,7 @@ def build(folder):
     html_path = os.path.join(out_dir, base + "_heb.html")
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(page.page(ch["chapter"], questions, "he"))
+    arabic = arabic_page(folder, ch, built, questions, os.path.join(out_dir, base + "_ar.html"))
     md = [f"# פרק {ch['chapter']} ({ch['keyword']}) — פתרונות עזר לשאלות הכתיבה", "",
           "**לא עולה למאגר הפרסום.**", ""]
     for n, b in enumerate(built, 1):
@@ -654,7 +655,59 @@ def build(folder):
             with open(os.path.join(d, story + ".java"), "w", encoding="utf-8") as f:
                 f.write(b["sol"])
             stories.append(story)
-    return report, html_path, md_path, stories
+    return report, html_path, md_path, stories, arabic
+
+
+def compose_ar(ar, write):
+    """The Arabic question text, from exercises_ar.json, in the structure of compose(.., "he")."""
+    desc = ar["desc"].strip()
+    if desc and not desc.startswith("<"):
+        desc = f"<p>{desc}</p>"
+    heading = page.STRINGS["ar"]["heading"]["write" if write else "complete"]
+    return "\n".join([f"<p>{ar['represents'].strip()}</p>"] + ([desc] if desc else [])
+                     + [f"<p>{heading}</p>", "<ol>"] + [f"<li>{r.strip()}</li>" for r in ar["reqs"]] + ["</ol>"])
+
+
+def arabic_page(folder, ch, built, questions, path):
+    """When exercises_ar.json exists: the Arabic page, the same as the Hebrew one but its text.
+    A question without a translation, with Hebrew that changed since, or with an error in its
+    translation: the Arabic page is not written (an older one is removed) and they are listed.
+    Returns None (no translations), {"path": ...} or {"problems": [...]}."""
+    src = os.path.join(folder, "exercises_ar.json")
+    if not os.path.isfile(src):
+        return None
+    import json
+    try:
+        done = json.load(open(src, encoding="utf-8")).get("questions", {})
+    except (json.JSONDecodeError, AttributeError) as x:
+        done, problems = {}, [f"exercises_ar.json cannot be read: {x}"]
+    else:
+        problems = []
+    topic = page.STRINGS["ar"]["topics"].get(ch["chapter"])
+    if topic is None:
+        problems.append(f"no Arabic topic for chapter {ch['chapter']} (page.py, STRINGS['ar']['topics'])")
+    ar_questions = []
+    for b, q in zip(built, questions):
+        cls, e = b["cls"], b["ex"]
+        ar = done.get(cls)
+        if ar is None:
+            problems.append(f"{cls}: not translated")
+            continue
+        if ar.get("hash") != ar_checks.he_hash(e, cls):
+            problems.append(f"{cls}: the Hebrew changed since the translation")
+            continue
+        errs = ar_checks.check(ar_checks.hebrew(e, cls), ar, cls)
+        if errs:
+            problems += errs
+            continue
+        ar_questions.append(dict(q, title=ar["title"], topic=topic, text=compose_ar(ar, b["write"])))
+    if problems:
+        if os.path.isfile(path):
+            os.remove(path)                       # an older Arabic page would not match the Hebrew one
+        return {"problems": problems}
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(page.page(ch["chapter"], ar_questions, "ar"))
+    return {"path": path}
 
 
 def main():
@@ -662,12 +715,18 @@ def main():
         print(__doc__)
         sys.exit(0 if len(sys.argv) == 2 else 2)
     try:
-        report, html_path, md_path, stories = build(sys.argv[1])
+        report, html_path, md_path, stories, arabic = build(sys.argv[1])
     except BuildError as e:
         print("ERRORS — nothing written:\n" + "\n".join("  " + l for l in str(e).split("\n")))
         sys.exit(1)
     print("\n".join(report))
-    print(f"\npage:      {html_path}\nsolutions: {md_path}")
+    print(f"\npage:      {html_path}")
+    if arabic and "path" in arabic:
+        print(f"arabic:    {arabic['path']}")
+    elif arabic:
+        print("arabic:    NOT WRITTEN (the Hebrew page is) - run tools/writing4/translate_codeQ.py, or fix "
+              "exercises_ar.json:\n" + "\n".join("             " + x for x in arabic["problems"]))
+    print(f"solutions: {md_path}")
     if stories:
         print("stories:   " + ", ".join(f"../stories/{s}.java" for s in stories))
     print("ALL OK")
