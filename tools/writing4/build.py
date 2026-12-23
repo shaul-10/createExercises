@@ -43,10 +43,20 @@ EX = [dict(
     steps=[...],              # see tester.py: statements and (expression, expected) checks
     examples=[0, 1],          # steps shown in the question and in the run file comment
     constants=True,           # constants given in the skeleton (levels 1-2)
-    javadoc=False,            # 4.6: JavaDoc is part of the exercise - the skeleton has a TODO line
+    javadoc=False,            # 4.6: JavaDoc is part of the exercise (True: every member; a list such
+                              # as ["class", "Seat(int, int)", "DEF_ROW"]: only these members, the
+                              # others show the solution's JavaDoc) - the skeleton has a TODO line
                               # in place of each JavaDoc (the class, constructors, public methods
                               # and constants; what came with prev stays); the solution must have
                               # it all (@author, @version, @param, @return) and pass javadoc -Xdoclint
+    code=None,                # "given" (4.6, from the code to the documentation): the skeleton has all the
+                              # solution's code (constants, fields, bodies, helpers) and a TODO line
+                              # only in place of the JavaDoc; the checks pass, the DocCheck lines
+                              # fail; heading "complete". Only with javadoc, not in a continuation
+    docpage=False,            # 4.6: show in the question the documentation page of the solution
+                              # (what javadoc shows: the class, constants, constructors, methods
+                              # with their parameters and return value); the solution must have
+                              # all the JavaDoc. With it, usually interface=False
     helpers=False,            # private helper methods in the skeleton (levels 1-2): False - not
                               # given; True - given with their code; "declare" - declared with
                               # an empty body and TODO (the helper is part of the exercise)
@@ -67,6 +77,7 @@ Checks (the build stops with a list of errors, nothing is written):
 Exit code 0 when everything passes.
 """
 import importlib.util
+import html
 import os
 import re
 import shutil
@@ -146,6 +157,19 @@ def run_java(files, main_cls):
         return True, (r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")).rstrip("\n")
 
 
+DOC_CHECK_SRC = open(os.path.join(HERE, "DocCheck.java"), encoding="utf-8").read()
+DOC_HEADER = "Documentation of "
+
+
+def split_doc(out):
+    """The output of a run: (the lines of the steps, the DocCheck lines)."""
+    lines = out.split("\n")
+    k = next((i for i, line in enumerate(lines) if line.startswith(DOC_HEADER)), None)
+    if k is None:
+        return out, []
+    return "\n".join(lines[:k]), lines[k + 1:]
+
+
 STATIC_FIELD = re.compile(r"^(\s*)private (?!static\b|final\b)(?=[\w<>\[\], ]+ _\w+\s*[;=])", re.M)
 
 
@@ -173,6 +197,27 @@ def javadoc_check(cls, src):
 def touches(expr, names, cls):
     """Does a step use one of the new methods (or a new constructor)?"""
     return any(re.search(rf"\.{n}\s*\(" if n != cls else rf"\bnew\s+{n}\s*\(", expr) for n in names)
+
+
+def mutators(src, cls):
+    """The public methods that return a value and also change a field - directly or through
+    another method of the class. A check that calls one is computed twice in the run file
+    (once printed, once compared), so the field changes twice."""
+    _, _, ms, _, _ = javaparse.members(src)
+    fields = [m.name for m in ms if m.kind in ("field", "constant")]
+    methods = [m for m in ms if m.is_block and not m.is_constructor(cls)]
+    assign = re.compile(r"(?:\+\+|--)\s*(?:\w+\.)?(?:%s)\b|\b(?:%s)\s*(?:[-+*/%%]?=(?!=)|\+\+|--)"
+                        % ("|".join(map(re.escape, fields)), "|".join(map(re.escape, fields)))) if fields else None
+    changes = {m.name for m in methods if assign and assign.search(code_only(m.code.split("{", 1)[1]))}
+    grown = True
+    while grown:                          # through another method of the class
+        grown = False
+        for m in methods:
+            body = code_only(m.code.split("{", 1)[1])
+            if m.name not in changes and any(re.search(rf"\b{re.escape(n)}\s*\(", body) for n in changes):
+                changes.add(m.name)
+                grown = True
+    return {m.name for m in methods if m.public and m.name in changes and m.return_type(cls) not in (None, "void")}
 
 
 def check_run(out, steps, want_pass, new_names=None, cls=None):
@@ -308,6 +353,12 @@ def wording_checks(tag, e, cls):
     return errs
 
 
+# a Hebrew prefix with a hyphen attached to an operator (also inside <code>): ו-%, ב-<code>==</code>
+HYPHEN_OP = re.compile(r"[\u05d0-\u05ea]-(?:<[A-Za-z][^>]*>\s*)*"
+                       r"(?:==|!=|&lt;=|&gt;=|<=|>=|&amp;&amp;|&&|\|\||%|\*|/|=|&lt;|&gt;|<(?![A-Za-z/])|>|!(?!=)|"
+                       r"\+(?!\d)|-(?!\d))")
+
+
 def text_checks(label, text):
     errs = []
     if INVISIBLE.search(text):
@@ -318,6 +369,9 @@ def text_checks(label, text):
         errs.append(f"{label}: Latin text outside <code>: {w!r}")
     if re.search(r"(^|[\s(])-\d", plain):
         errs.append(f"{label}: a negative number in the text: write 'מינוס 5'")
+    for m in HYPHEN_OP.finditer(text):
+        errs.append(f"{label}: a hyphen attached to an operator ({html.unescape(re.sub(r'<[^>]+>', '', m.group()))!r})"
+                    " - write a space after the hyphen: 'ה- %'")
     return errs
 
 
@@ -327,7 +381,7 @@ def build(folder):
     folder = os.path.abspath(folder)
     ch, exs = load(folder)
     chapter_dir = os.path.dirname(folder)
-    errors, report, built, static_jobs = [], [], [], []
+    errors, report, built, static_jobs, example_jobs = [], [], [], [], []
     seen = {}
     for i, e in enumerate(exs, 1):
         cls = e["cls"]
@@ -360,13 +414,24 @@ def build(folder):
         if any(not isinstance(x, int) or not 0 <= x < len(steps) for x in examples):
             errors.append(f"{tag}: examples must be step indexes")
             continue
+        if any(a >= b for a, b in zip(examples, examples[1:])):
+            errors.append(f"{tag}: examples must be in increasing order (the page shows them as written, "
+                          f"and they run in the order of steps): {examples}")
         if tester.n_checks(steps) == 0:
             errors.append(f"{tag}: no checks in steps")
         for s in steps:
             if "._" in (s[0] if tester.is_check(s) else s):
                 errors.append(f"{tag}: a step uses a field ({tester.label(s)}): only the public interface")
-        new_names, old_variants = None, []
+        new_names, old_variants, doc_members = None, [], []
         jdoc = e.get("javadoc", False)
+        given_code = e.get("code") == "given"
+        if e.get("code") not in (None, "given"):
+            errors.append(f'{tag}: code must be "given" (or left out)')
+            continue
+        if given_code and (not jdoc or continuation):
+            errors.append(f'{tag}: code="given" is for a class that is not a continuation, with javadoc '
+                          "(the student writes only the comments)")
+            continue
         if e.get("helpers", False) not in (False, True, "declare"):
             errors.append(f"{tag}: helpers must be False, True or \"declare\"")
             continue
@@ -393,18 +458,46 @@ def build(folder):
                     pass
                 elif not any(tester.is_check(st) and touches(st[0], new_names, cls) for st in steps):
                     errors.append(f"{tag}: no check uses a new method ({', '.join(sorted(new_names))})")
+            elif given_code:
+                skel = sol                        # the code is given: only the JavaDoc is the exercise
             else:
                 skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False))
             if jdoc:
                 # JavaDoc is the exercise: TODO lines in its place (what came with prev stays)
-                keep = set()
+                given = set()
                 if continuation:
                     _, p_header, p_ms, _, _ = javaparse.members(prev)
-                    keep = {m.short_sig() for m in p_ms if javaparse.has_javadoc(m.comment)}
-                    keep |= {"class"} if javaparse.class_doc(p_header) else set()
-                skel = javaparse.javadoc_todo(skel, keep)
+                    given = {m.short_sig() for m in p_ms if javaparse.has_javadoc(m.comment)}
+                    given |= {"class"} if javaparse.class_doc(p_header) else set()
+                all_keys = javaparse.doc_keys(sol, cls)
+                if jdoc is True:
+                    todo = [k for k in all_keys if k not in given]
+                else:
+                    # javadoc=[...]: only these with TODO; the others show the solution's JavaDoc
+                    todo = [javaparse.norm_sig(k) for k in jdoc]
+                    bad = [k for k in todo if k not in all_keys]
+                    if bad:
+                        raise javaparse.JavaError(
+                            f"javadoc: {', '.join(bad)} - not a documented member "
+                            f"(members: {', '.join(all_keys)})")
+                    bad = [k for k in todo if k in given]
+                    if bad:
+                        raise javaparse.JavaError(f"javadoc: {', '.join(bad)} - its JavaDoc came with prev")
+                    skel = javaparse.copy_docs(skel, sol, [k for k in all_keys if k not in todo])
+                skel = javaparse.javadoc_todo(skel, [k for k in all_keys if k not in todo])
+                doc_members = todo
             iface = javaparse.interface(sol)
             stub = javaparse.interface_stub(sol)
+            changing = mutators(sol, cls)
+            for st in steps:
+                if not tester.is_check(st):
+                    continue
+                for n in sorted(changing):
+                    if re.search(rf"\.{re.escape(n)}\s*\(", st[0]):
+                        errors.append(f"{tag}: the check '{tester.label(st)}' calls {n}(), which returns a value "
+                                      "and also changes a field - the run file computes a checked expression "
+                                      "twice. Save the result in a variable in a statement step "
+                                      f"(int r = ....{n}(...);) and check the variable")
         except javaparse.JavaError as x:
             errors.append(f"{tag}: {x}")
             continue
@@ -413,9 +506,10 @@ def build(folder):
         errors += werr
         if werr:
             continue
-        write = e["level"] == 3 and not continuation
+        write = e["level"] == 3 and not continuation and not given_code
         text_he = compose(e, cls, write, "he")
-        user_src = tester.user_file(user, title_en, compose(e, cls, write, "en"), iface, steps, examples)
+        user_src = tester.user_file(user, title_en, compose(e, cls, write, "en"), iface, steps, examples,
+                                    doc_check=(cls, doc_members) if doc_members else None)
         errors += java_checks(cls + ".java", sol) + java_checks(user + ".java", user_src)
         errors += class_checks(cls + ".java", sol, cls)
         for word in ch.get("forbidden", []):
@@ -425,49 +519,87 @@ def build(folder):
             m = re.search(pat, code_only(sol))
             if m:
                 errors.append(f"{tag}: '{m.group()}' is beyond the chapter (CHAPTER forbidden_re {pat!r})")
-        if jdoc:
+        if jdoc or e.get("docpage"):
             errors += [f"{tag}: {x}" for x in javaparse.javadoc_missing(sol)]
             errors += [f"{tag}: {x}" for x in javadoc_check(cls, sol)]
 
-        # Java runs
-        ok, out = run_java({cls + ".java": sol, user + ".java": user_src}, user)
+        # Java runs (with DocCheck.java when the documentation is checked)
+        extra = {"DocCheck.java": DOC_CHECK_SRC} if doc_members else {}
+        ok, out = run_java({cls + ".java": sol, user + ".java": user_src, **extra}, user)
         if not ok:
             errors.append(f"{tag}: the solution does not compile with the run file:\n{out}")
             continue
+        out, doc_lines = split_doc(out)
         errors += [f"{tag}: {x}" for x in check_run(out, steps, True)]
+        errors += [f"{tag}: the solution fails a documentation check: {d.strip()}"
+                   for d in doc_lines if not d.endswith("    V PASS")]
         sol_out = out
+        # the examples alone, in order: the question must be understood from them
+        shown = sorted(set(examples))
+        if shown:
+            ex_steps = [steps[i] for i in shown]
+            ex_user = tester.user_file(user, title_en, "", iface, ex_steps, list(range(len(ex_steps))))
+            example_jobs.append((tag, shown, ex_steps, {cls + ".java": sol, user + ".java": ex_user}, user))
+        needs_tostring = (any(m.name == "toString" and m.public and m.is_block for m in javaparse.members(sol)[2])
+                          and (not continuation or "toString" in (new_names or ())
+                               or any(javaparse.norm_sig(c) == "toString()" for c in changed)))
+        if needs_tostring and not any(".toString(" in tester.label(steps[i]) for i in shown):
+            errors.append(f"{tag}: the question asks for toString, and no example line shows it - "
+                          "add a check of toString() to examples")
         static_sol = static_fields(sol)
         if static_sol:
-            static_jobs.append((tag, {cls + ".java": static_sol, user + ".java": user_src}, user))
-        if e["level"] in (1, 2):
-            ok, out = run_java({cls + ".java": skel, user + ".java": user_src}, user)
+            static_jobs.append((tag, {cls + ".java": static_sol, user + ".java": user_src, **extra}, user))
+        if e["level"] in (1, 2) or given_code:
+            ok, out = run_java({cls + ".java": skel, user + ".java": user_src, **extra}, user)
             if not ok:
                 errors.append(f"{tag}: the skeleton does not compile with the run file:\n{out}")
             else:
-                errors += [f"{tag}: {x}" for x in check_run(out, steps, None, new_names, cls)]
-        for sig, variant in (old_variants if continuation else []):
-            ok, out = run_java({cls + ".java": variant, user + ".java": user_src}, user)
-            if not ok:
-                errors.append(f"{tag}: the solution with the old '{sig}' of prev does not compile:\n{out}")
-            elif "X FAIL" not in out:
-                errors.append(f"{tag}: changed '{sig}': no check fails with its old code from prev "
-                              "(add a check of the new behaviour)")
+                out, doc_lines = split_doc(out)
+                if given_code:                    # the code works: every check passes already
+                    errors += [f"{tag}: the skeleton (given code): {x}" for x in check_run(out, steps, True)]
+                else:
+                    errors += [f"{tag}: {x}" for x in check_run(out, steps, None, new_names, cls)]
+                errors += [f"{tag}: the skeleton passes a documentation check: {d.strip()}"
+                           for d in doc_lines if not d.endswith("    X FAIL")]
         else:
-            ok, out = run_java({cls + ".java": stub, user + ".java": user_src}, user)
+            ok, out = run_java({cls + ".java": stub, user + ".java": user_src, **extra}, user)
             if not ok:
                 errors.append(f"{tag}: the run file does not compile against the interface:\n{out}")
+        for sig, variant in (old_variants if continuation else []):
+            ok, out = run_java({cls + ".java": variant, user + ".java": user_src, **extra}, user)
+            if not ok:
+                errors.append(f"{tag}: the solution with the old '{sig}' of prev does not compile:\n{out}")
+            elif "X FAIL" not in split_doc(out)[0]:
+                errors.append(f"{tag}: changed '{sig}': no check fails with its old code from prev "
+                              "(add a check of the new behaviour)")
         kind = " (continuation of prev)" if continuation else " (story, first stage)" if story else ""
         report.append(f"{tag}{kind}: level {e['level']}, {tester.n_checks(steps)} checks, solution V PASS, "
-                      + ("skeleton = prev with JavaDoc TODO lines" if continuation and jdoc and not new_names
+                      + ("skeleton = the solution's code with JavaDoc TODO lines (checks V PASS)" if given_code
+                         else "skeleton = prev with JavaDoc TODO lines" if continuation and jdoc and not new_names
                          and not old_variants else "skeleton X FAIL" if e["level"] < 3
                          else "run file compiles against the interface")
-                      + (", JavaDoc complete, javadoc -Xdoclint clean" if jdoc else ""))
+                      + (", JavaDoc complete, javadoc -Xdoclint clean" if jdoc else "")
+                      + (f", DocCheck: {len(doc_members)} members (solution V PASS, skeleton X FAIL)"
+                         if doc_members else ""))
         built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src, text_he=text_he,
-                          iface=iface, out=sol_out, continuation=continuation))
+                          iface=iface, out=sol_out, continuation=continuation, doc=bool(doc_members)))
     # a likely mistake must be caught: the solution with static fields (in parallel, at the end)
     with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
+        for (tag, shown, ex_steps, files, user), (ok, out) in zip(
+                example_jobs, pool.map(lambda j: run_java(j[3], j[4]), example_jobs)):
+            where = f"{tag}: the example lines alone (steps {', '.join(map(str, shown))})"
+            if not ok:
+                lines = out.split("\n")
+                first = next((ln.split("error:", 1)[1].strip() for ln in lines if "error:" in ln), out.strip()[:200])
+                sym = next((ln.strip() for ln in lines if ln.strip().startswith("symbol:")), "")
+                first += f" ({sym})" if sym else ""
+                errors.append(f"{where} do not compile - a line that creates or changes an object is "
+                              f"missing from examples: {first}")
+                continue
+            errors += [f"{where}: {x}" for x in check_run(split_doc(out)[0], ex_steps, True)]
         for (tag, files, user), (ok, out) in zip(static_jobs,
                                                  pool.map(lambda j: run_java(j[1], j[2]), static_jobs)):
+            out = split_doc(out)[0] if ok else out
             if ok and "X FAIL" not in out and "V PASS" in out and "[stderr]" not in out:
                 errors.append(f"{tag}: every check passes when the fields are static (a likely mistake) - "
                               "add a check that reads the first object again at the end of steps")
@@ -483,8 +615,9 @@ def build(folder):
     questions = []
     for b in built:
         e = b["ex"]
-        for sub, files in (("skeletons", {b["cls"]: b["skel"], b["user"]: b["user_src"]}),
-                           ("solutions", {b["cls"]: b["sol"], b["user"]: b["user_src"]})):
+        doc = {"DocCheck": DOC_CHECK_SRC} if b["doc"] else {}
+        for sub, files in (("skeletons", {b["cls"]: b["skel"], b["user"]: b["user_src"], **doc}),
+                           ("solutions", {b["cls"]: b["sol"], b["user"]: b["user_src"], **doc})):
             for name, content in files.items():
                 with open(os.path.join(out_dir, sub, name + ".java"), "w", encoding="utf-8") as f:
                     f.write(content)
@@ -493,8 +626,10 @@ def build(folder):
             topic=ch["topic_he"], topic_en=ch["topic_en"], title=e["title_he"], title_en=e["title_en"],
             text=b["text_he"], iface=b["iface"] if e.get("interface", True) else [],
             examples=[tester.label(e["steps"][i]) for i in e.get("examples", [])],
-            files=[(b["cls"] + ".java", b["skel"]), (b["user"] + ".java", b["user_src"])],
-            continuation=b["continuation"], first_stage=bool(e.get("story")) and not b["continuation"]))
+            files=[(b["cls"] + ".java", b["skel"]), (b["user"] + ".java", b["user_src"])]
+            + ([("DocCheck.java", DOC_CHECK_SRC)] if b["doc"] else []),
+            docpage=javaparse.doc_model(b["sol"]) if e.get("docpage") else None,
+            doc_check=b["doc"], continuation=b["continuation"], first_stage=bool(e.get("story")) and not b["continuation"]))
     base = f"{ch['keyword']}_{ch['chapter']}_codeQ"
     html_path = os.path.join(out_dir, base + "_heb.html")
     with open(html_path, "w", encoding="utf-8") as f:

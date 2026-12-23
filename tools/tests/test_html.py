@@ -282,7 +282,7 @@ def writing_page(html_path):
                                        "await (await fetch(h)).arrayBuffer()))", a.get_attribute("href")))
             assert data == (skel_dir / name).read_bytes(), f"{name}: link content differs from the skeleton"
             got.append(name)
-        assert sorted(got) == want, f"links {sorted(got)} / skeletons {want}"
+        assert sorted(set(got)) == want, f"links {sorted(set(got))} / skeletons {want}"   # DocCheck.java: in every JavaDoc card
         for a in {links[0], links[-1]}:     # a real click download: the first and the last link
             name = a.get_attribute("download")
             path = download(page, lambda: a.click())

@@ -91,7 +91,7 @@
 
 ## ה. גרסת תוכנה — `Version` ← `App`
 - **בסיס:** `Version` — major, minor, patch (0–`MAX_PART` = 99). `toString`: `2.10.3`.
-- **4.4:** `isNewerThan` עם שלוש תכונות. כאן קל לטעות בסדר הבדיקות, וזה טוב לשאלות של איתור תקלה.
+- **4.4:** `isNewerThan` עם שלוש תכונות · `isOlderThan` דרך `other.isNewerThan(this)` (נוספה ב-4.4). כאן קל לטעות בסדר הבדיקות, וזה טוב לשאלות של איתור תקלה.
 - **4.5:** `nextPatch()`, `nextMinor()` (מאפסת את patch), `nextMajor()` — כולן מחזירות גרסה חדשה ·
   העמסה `next(int level)`.
 - **החלטה ל-4.5 (18.12.2026; אושרה על ידי המשתמש):** הגבול העליון (`MAX_PART`) לא נבדק. בשאלה כתוב שאפשר להניח שהחלק שגדל
@@ -146,6 +146,62 @@
 
 - **`Square`:** `_column + _row` בלי `""` בהתחלה נותן מספר (`105`) — `char` ועוד `int`. מלכודת טובה גם
   בפרקים הבאים.
+
+### אחרי 4.2 (22.12.2026, ענף `claude/elastic-fermat-b6905e`, קומיט `e80ebe2`)
+
+בכל סיפור: בדיקת חוקיות בבנאי (ערך לא חוקי ← `DEF_`), getter ו-setter לכל תכונה (setter מתעלם מבקשה לא חוקית),
+ו-`validX` פרטית. `toString` לא השתנתה.
+
+| סיפור | טווחים | ברירות מחדל | שיטות עזר |
+|---|---|---|---|
+| `Seat` | שורה 1–30, מושב 1–40 | 1, 1 | `validRow`, `validNumber` |
+| `Money` | שקלים 0 ומעלה (בלי `MAX_`), אגורות 0–99 | 0, 0 | `validShekels`, `validAgorot` |
+| `Point` | 0–100 (`MIN_COORD`, `MAX_COORD`) | 0 (`DEF_COORD`) | `validCoord` משותפת |
+| `Version` | 0–99 (`MIN_PART`, `MAX_PART`) | 0 (`DEF_PART`, בלי `DEF_MAJOR`) | `validPart` משותפת |
+| `CalDate` | יום 1–30, חודש 1–12, שנה מ-2000 | 1, 1, `MIN_YEAR` | `validDay`, `validMonth`, `validYear` |
+| `Square` | עמודה `'a'`–`'h'`, שורה 1–8 | `'a'`, 1 | `validColumn`, `validRow` |
+| `Card` | ערך 1–13, צורה `CLUBS`/`DIAMONDS`/`HEARTS`/`SPADES` | 1, `HEARTS` | `validValue`, `validSuit` |
+
+### אחרי 4.3 (22.12.2026, ענף `claude/keen-burnell-6c6344`, קומיט `812317d`)
+
+בכל סיפור נוספה רק `public boolean equals(<Story> other)`, שמשווה את כל התכונות, ב-`if`/`else`. היא בסוף הקובץ. שאר
+הקובץ זהה למסירה של 4.2.
+
+### אחרי 4.4 (22.12.2026, ענף `claude/practical-khayyam-145c93`, קומיט `26a56b8`)
+
+נוספו רק שיטות היחס, בסוף הקובץ, כל אחת בשורת `return` אחת. שאר הקובץ זהה למסירה של 4.3.
+
+| סיפור | שיטות שנוספו |
+|---|---|
+| `Seat` | `before`, `sameRow` |
+| `Money` | `cheaper`, `moreExpensive` (דרך `other.cheaper(this)`) |
+| `Point` | `isLeftOf`, `isAbove` (y גדול יותר), `closerToOrigin` (לפי `x + y`) |
+| `Version` | `isNewerThan`, `isOlderThan` (דרך `other.isNewerThan(this)`) |
+| `CalDate` | `before` (שלוש תכונות), `after` (דרך `other.before(this)`) |
+| `Square` | `isLeftOf`, `sameRow`, `sameColumn` |
+| `Card` | `higher` (ערך, ובערך שווה צורה: `C < D < H < S`) |
+
+### אחרי 4.5 (23.12.2026, ענף `claude/loving-ramanujan-f8adb3`, קומיט `e76efe4`)
+
+נוספו רק שיטות חדשות, וב-`Money` גם קבוע. כל שיטה שמחזירה אובייקט יוצרת אובייקט חדש דרך הבנאי, ולכן ערך שיוצא מהטווח
+נהפך לברירת המחדל.
+
+| סיפור | מה נוסף |
+|---|---|
+| `Seat` | `getNext()` (דרך `getNext(1)`), `getNext(int seats)`, `distance` (במושבים, לפי הסדר באולם) |
+| `Money` | `add(int, int)`, `add(Money)`, `times(int)`, `difference` (באגורות), והקבוע `AGOROT_PER_SHEKEL` |
+| `Point` | `moveRight`, `moveUp`, `move(int, int)`, `distance` (הפרש ב-x ועוד הפרש ב-y) |
+| `Version` | `nextPatch`, `nextMinor`, `nextMajor` (החלקים הקטנים מתאפסים), `next(int level)` (רמה אחרת — גרסה זהה) |
+| `CalDate` | `getNext()`, `getNext(int days)`, `difference` (בימים), ושיטת עזר פרטית `daysFromStart` |
+| `Square` | `move(int, int)`, `distance` (צעדי מלך), `sameDiagonal` |
+| `Card` | `getNext` (במעגל, אותה צורה), `difference` (ערכים בלבד) |
+
+בשאלות של 4.5 נכתב "אפשר להניח שאינו שלילי" ב-`getNext(int)` (`Seat`, `CalDate`) וב-`add(int, int)`, `times` (`Money`).
+
+### אחרי 4.6 — מחלקות הבסיס הסופיות (23.12.2026, ענף `claude/optimistic-hugle-89e5a3`, קומיט `c89ae5b`)
+
+`units/unit4/4.6/stories/<Story>.java`: הקוד של 4.5 בלי שינוי, עם JavaDoc לכל רכיב ציבורי. 4.7–4.12 משתמשים בקבצים האלה
+כפי שהם, ומסגרת ה-API של מחלקת הבסיס נגזרת מהם.
 
 ---
 

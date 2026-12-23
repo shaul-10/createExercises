@@ -133,6 +133,47 @@ broken("static fields survive (no recheck of the first object)",
        lambda d: edit(ex(d), '''               ("s1 == s2", "false"),
                ("s1.toString()", '"row 5 seat 12"')],''', '''               ("s1 == s2", "false")],'''),
        r"Seat: every check passes when the fields are static")
+# the examples alone, in order (unit4_shared: the question is understood from them)
+broken("examples without the line that creates the object",
+       lambda d: edit(ex(d), "examples=[0, 1],\n    ),\n    dict(\n        cls=\"Kiln\"",
+                      "examples=[1],\n    ),\n    dict(\n        cls=\"Kiln\""),
+       r"Seat: the example lines alone \(steps 1\) do not compile .*variable s1")
+broken("examples without the line that changes the object",
+       lambda d: edit(ex(d), '''               "Seat s2 = new Seat(1, 3)",
+               ("s2.toString()", '"row 1 seat 3"'),
+               ("s1 == s2", "false"),
+               ("s1.toString()", '"row 5 seat 12"')],
+        examples=[0, 1],''', '''               "s1 = new Seat(1, 3)",
+               ("s1.toString()", '"row 1 seat 3"'),
+               "Seat s2 = new Seat(5, 12)",
+               ("s1.toString()", '"row 1 seat 3"')],
+        examples=[0, 1, 3],'''),
+       r"Seat: the example lines alone \(steps 0, 1, 3\): the solution fails: s1.toString\(\)")
+broken("toString asked for and not in the examples",
+       lambda d: edit(ex(d), "examples=[0, 1],\n    ),\n    dict(\n        cls=\"Kiln\"",
+                      "examples=[0],\n    ),\n    dict(\n        cls=\"Kiln\""),
+       r"Seat: the question asks for toString, and no example line shows it")
+broken("a hyphen attached to an operator in the Hebrew text",
+       lambda d: edit(ex(d), 'reqs_he=["בנאי שמקבל את מספר השורה ואת מספר המושב.",',
+                      'reqs_he=["בנאי שמקבל את מספר השורה ואת מספר המושב (משווים ב-<code dir=\\"ltr\\">==</code>).",'),
+       r"Seat reqs_he 1: a hyphen attached to an operator \('ב-=='\)")
+sys.path.insert(0, str(ROOT / "tools/writing4"))
+import build as build_mod  # noqa: E402
+hy = {t: bool(build_mod.text_checks("t", t)) for t in (
+    "השארית ב-%", 'ו-<code dir="ltr">&amp;&amp;</code>', 'ב-<code dir="ltr">&lt;=</code>',
+    'ה- <code dir="ltr">%</code>', 'ב-<code dir="ltr">toString</code>', "ה-<code>5</code>")}
+expect("text: a hyphen attached to an operator (and not to a word, a number or 'ה- %')",
+       hy == {"השארית ב-%": True, 'ו-<code dir="ltr">&amp;&amp;</code>': True, 'ב-<code dir="ltr">&lt;=</code>': True,
+              'ה- <code dir="ltr">%</code>': False, 'ב-<code dir="ltr">toString</code>': False, "ה-<code>5</code>": False}, hy)
+broken("examples not in increasing order",
+       lambda d: edit(ex(d), "examples=[0, 1],\n    ),\n    dict(\n        cls=\"Kiln\"",
+                      "examples=[1, 0],\n    ),\n    dict(\n        cls=\"Kiln\""),
+       r"Seat: examples must be in increasing order")
+hy2 = {t: bool(build_mod.text_checks("t", t)) for t in (
+    "ה-<strong>שיטה</strong> החדשה", "ה-<em>קבוע</em>", 'ה-<strong><code dir="ltr">%</code></strong>')}
+expect("text: a hyphen before an HTML tag (strong, em) is not an operator",
+       hy2 == {"ה-<strong>שיטה</strong> החדשה": False, "ה-<em>קבוע</em>": False,
+               'ה-<strong><code dir="ltr">%</code></strong>': True}, hy2)
 broken("chapter-forbidden word", lambda d: edit(src(d, "Seat"), "    public String toString() {",
                                                 "    public int getRow() {\n        return _row;\n    }\n\n"
                                                 "    public String toString() {"), r"beyond the chapter")
@@ -188,6 +229,16 @@ ws = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.
 expect("wrong_solutions.py on the 4.2 sample: a report, the known survivors",
        ws.returncode == 0 and "SURVIVED  Seat  line" in ws.stdout and re.search(r"\d+ wrong solutions: \d+ caught, 2 survived", ws.stdout),
        ws.stdout + ws.stderr)
+
+
+sys.path.insert(0, str(ROOT / "tools/writing4"))
+import wrong_solutions  # noqa: E402
+eq_src = ('class A {\n    String _n;\n    boolean same(A o) {\n'
+          '        return _n.equals(o.getName()) && "x".equals(_n); // b.equals(c)\n    }\n}')
+eq = [v.split("\n")[3].strip() for desc, v in wrong_solutions.variants(eq_src) if "equals -> ==" in desc]
+expect("wrong_solutions: equals -> == (a call, a string literal; not in a comment)",
+       eq == ['return (_n == o.getName()) && "x".equals(_n); // b.equals(c)',
+              'return _n.equals(o.getName()) && ("x" == _n); // b.equals(c)'], eq)
 
 
 expect("4.2 skeleton and story: new constants at the top, a blank line before the fields",
@@ -300,11 +351,209 @@ expect("4.6 story: the solution with its JavaDoc",
        st == (SAMPLE46 / "writing/src/Seat/Seat.java").read_text("utf-8"), st)
 
 
+seat_user46 = (d / "writing/build/skeletons/SeatUser.java").read_text("utf-8") if code == 0 else ""
+expect("4.6 run file: DocCheck for the members the student documents (not toString, given with prev)",
+       'DocCheck.check("Seat", "class", "MIN_ROW", "MAX_ROW", "DEF_ROW", "Seat(int, int)", "getRow()", "setRow(int)");'
+       in seat_user46, seat_user46)
+expect("4.6: DocCheck.java with the skeletons and on the page",
+       (d / "writing/build/skeletons/DocCheck.java").exists() and "DocCheck: 7 members" in out, out)
+
+
+def doccheck(java, members):
+    """Compile a class with DocCheck.java and run DocCheck on it: the printed lines."""
+    t = Path(tempfile.mkdtemp())
+    shutil.copy(ROOT / "tools/writing4/DocCheck.java", t)
+    (t / "Box.java").write_text(java, "utf-8")
+    args = ", ".join(f'"{m}"' for m in ["Box"] + members)
+    (t / "Main.java").write_text("public class Main { public static void main(String[] a) { DocCheck.check(%s); } }" % args)
+    env = dict(os.environ)
+    env.pop("JAVA_TOOL_OPTIONS", None)
+    subprocess.run(["javac", "DocCheck.java", "Box.java", "Main.java"], cwd=t, check=True, env=env)
+    return subprocess.run(["java", "Main"], cwd=t, capture_output=True, text=True, env=env).stdout
+
+
+BOX = """/**
+ * A box.
+ * @author Java course
+ * @version 1
+ */
+public class Box {
+    /** The widest box. */
+    public static final int MAX_W = 9;
+    private int _w;
+
+    /**
+     * Creates a box.
+     * @param w the width
+     */
+    public Box(int w) {
+        _w = w;
+    }
+
+    /**
+     * Returns the area of a square of this width.
+     * @return the area
+     */
+    public int area() {
+        return _w * _w;
+    }
+}
+"""
+ALL = ["class", "MAX_W", "Box(int)", "area()"]
+o = doccheck(BOX, ALL)
+expect("DocCheck: a documented class - every line V PASS", o.count("V PASS") == 8 and "X FAIL" not in o, o)
+o = doccheck(BOX.replace(" * @version 1\n", ""), ALL)
+expect("DocCheck: a missing tag", "class Box : @version    X FAIL" in o and o.count("X FAIL") == 1, o)
+o = doccheck(BOX.replace("@param w the width", "@param width the width"), ALL)
+expect("DocCheck: a wrong parameter name", "Box(int w) : @param w    X FAIL" in o and o.count("X FAIL") == 1, o)
+o = doccheck(BOX.replace("/** The widest box. */", "/** */"), ALL)
+expect("DocCheck: an empty comment", "MAX_W : has a description    X FAIL" in o and o.count("X FAIL") == 1, o)
+o = doccheck(BOX.replace("     * @return the area\n", "     * @return\n"), ALL)
+expect("DocCheck: a tag without text", "area() : @return    X FAIL" in o, o)
+o = doccheck(BOX, ["volume()"])
+expect("DocCheck: a member that is not in the file", "volume() : not found in Box.java    X FAIL" in o, o)
+t = Path(tempfile.mkdtemp())
+shutil.copy(ROOT / "tools/writing4/DocCheck.java", t)
+(t / "Main.java").write_text('public class Main { public static void main(String[] a) { DocCheck.check("Nothing", "class"); } }')
+env = dict(os.environ)
+env.pop("JAVA_TOOL_OPTIONS", None)
+subprocess.run(["javac", "DocCheck.java", "Main.java"], cwd=t, check=True, env=env)
+r = subprocess.run(["java", "Main"], cwd=t, capture_output=True, text=True, env=env)
+page46 = next((d / "writing/build").glob("*_heb.html"), None)
+expect("4.6 page: the sentence about checking the comments, with the run file",
+       page46 is not None and 'הריצו את <code dir="ltr">LampUser</code>, שבודקת שיש הערה לכל רכיב'
+       in page46.read_text("utf-8"))
+# a class in a package, run from the project folder and from the classes folder (IntelliJ, Eclipse ...)
+pk = Path(tempfile.mkdtemp())
+(pk / "src/shop").mkdir(parents=True)
+(pk / "src/shop/Box.java").write_text("package shop;\n" + BOX, "utf-8")
+(pk / "src/shop/DocCheck.java").write_text("package shop;\n" + (ROOT / "tools/writing4/DocCheck.java").read_text("utf-8"), "utf-8")
+(pk / "src/shop/Main.java").write_text('package shop;\npublic class Main { public static void main(String[] a) { '
+                                       'DocCheck.check("Box", "class", "MAX_W", "Box(int)", "area()"); } }', "utf-8")
+envp = dict(os.environ)
+envp.pop("JAVA_TOOL_OPTIONS", None)
+subprocess.run(["javac", "-d", "out"] + [f"src/shop/{n}.java" for n in ("Box", "DocCheck", "Main")],
+               cwd=pk, check=True, env=envp)
+for where in (pk, pk / "out"):
+    o = subprocess.run(["java", "-cp", str(pk / "out"), "shop.Main"], cwd=where, capture_output=True, text=True, env=envp).stdout
+    expect(f"DocCheck: a class in a package, run from {where.relative_to(pk) if where != pk else 'the project'}",
+           o.count("V PASS") == 8, o)
+o = doccheck(BOX.replace("    public int area() {", "    // TODO: write a JavaDoc comment\n\n    public int area() {"), ALL)
+expect("DocCheck: the TODO line left between the comment and the declaration", "X FAIL" not in o and o.count("V PASS") == 8, o)
+o = doccheck(BOX.replace("/** The widest box. */", "/**/"), ALL)
+expect("DocCheck: /**/ - X FAIL, no exception", "MAX_W : has a description    X FAIL" in o and "Exception" not in o, o)
+o = doccheck(BOX.replace("     * @return the area\n", "     * @return\n     *     the area\n"), ALL)
+expect("DocCheck: the text of a tag on the next line", "area() : @return    V PASS" in o, o)
+o = doccheck(BOX.replace("    /** The widest box. */\n    public static", "    /** The widest box. */ public static"), ALL)
+expect("DocCheck: the comment on the line of the declaration", "MAX_W : has a description    V PASS" in o, o)
+o = doccheck(BOX.replace("     * @return the area\n", "     * @return\n     * @see Box\n"), ALL)
+expect("DocCheck: a tag followed by another tag has no text", "area() : @return    X FAIL" in o, o)
+# two chapters open in one folder (VS Code), the classes outside it: no guessing
+ws = Path(tempfile.mkdtemp())
+for ch, w in (("ch5", BOX.replace("@param w the width", "@param x the width")), ("ch6", BOX)):
+    (ws / ch).mkdir()
+    (ws / ch / "Box.java").write_text(w, "utf-8")
+cl = Path(tempfile.mkdtemp())
+shutil.copy(ROOT / "tools/writing4/DocCheck.java", ws / "ch6")
+(ws / "ch6/Main.java").write_text('public class Main { public static void main(String[] a) { DocCheck.check("Box", "class"); } }')
+envw = dict(os.environ)
+envw.pop("JAVA_TOOL_OPTIONS", None)
+subprocess.run(["javac", "-d", str(cl), "ch6/Box.java", "ch6/DocCheck.java", "ch6/Main.java"], cwd=ws, check=True, env=envw)
+o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ws, capture_output=True, text=True, env=envw).stdout
+expect("DocCheck: two files with the name - a clear message, nothing checked",
+       "more than one Box.java" in o and "ch5" in o and "ch6" in o and "PASS" not in o and "FAIL" not in o, o)
+(ws / "ch5/Box.java").unlink()
+o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ws, capture_output=True, text=True, env=envw).stdout
+expect("DocCheck: a file in a subfolder - checked, with its path", "(the file checked: " in o and "ch6" in o
+       and "class Box : has a description    V PASS" in o, o)
+import time  # noqa: E402
+t0 = time.time()
+o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ROOT, capture_output=True, text=True, env=envw).stdout
+expect(f"DocCheck: not found from a big folder - short ({time.time() - t0:.1f}s)",
+       time.time() - t0 < 10 and "Box.java was not found" in o, o)
+expect("DocCheck: no source file - a clear message, no exception",
+       r.returncode == 0 and "Nothing.java was not found" in r.stdout and not r.stderr.strip(), r.stdout + r.stderr)
+
+
 def broken46(name, change, must_say):
     d = copy46()
     change(d)
     code, out = run(d)
     expect(f"broken 4.6: {name}", code != 0 and re.search(must_say, out) is not None, out)
+
+
+# javadoc=[...]: only these members with TODO, the others with the solution's JavaDoc
+dl = copy46()
+edit(dl / "writing/exercises.py", 'cls="Seat", story="Seat", level=1, javadoc=True,',
+     'cls="Seat", story="Seat", level=1, javadoc=["Seat( int,int )", "DEF_ROW", "getRow()"],')
+code, out = run(dl)
+skl = (dl / "writing/build/skeletons/Seat.java").read_text("utf-8") if code == 0 else ""
+expect("javadoc=[...]: TODO only for the listed members",
+       code == 0 and skl.count("// TODO: write a JavaDoc comment") == 3
+       and "// TODO: write a JavaDoc comment\n    public static final int DEF_ROW" in skl
+       and "/** The last row. */\n    public static final int MAX_ROW" in skl
+       and skl.startswith("/**\n * A seat in a theatre hall") and "@param row the new row" in skl, out + skl)
+usl = (dl / "writing/build/skeletons/SeatUser.java").read_text("utf-8") if code == 0 else ""
+expect("javadoc=[...]: DocCheck only for the listed members",
+       'DocCheck.check("Seat", "Seat(int, int)", "DEF_ROW", "getRow()");' in usl, usl)
+expect("javadoc=[...]: the story with the full JavaDoc",
+       code == 0 and (dl / "stories/Seat.java").read_text("utf-8")
+       == (SAMPLE46 / "writing/src/Seat/Seat.java").read_text("utf-8"))
+broken46("javadoc=[...] with a member that does not exist",
+         lambda d: edit(d / "writing/exercises.py", 'level=1, javadoc=True,\n        title_he="מושב',
+                        'level=1, javadoc=["getSeat()"],\n        title_he="מושב'), r"getSeat\(\) - not a documented member")
+broken46("javadoc=[...] with a member whose JavaDoc came with prev",
+         lambda d: edit(d / "writing/exercises.py", 'level=1, javadoc=True,\n        title_he="מושב',
+                        'level=1, javadoc=["toString()"],\n        title_he="מושב'), r"toString\(\) - its JavaDoc came with prev")
+
+
+# docpage=True: the documentation page of the solution in the question
+dp = copy46()
+edit(dp / "writing/exercises.py", 'cls="Lamp", level=1, javadoc=True,', 'cls="Lamp", level=1, javadoc=True, docpage=True, interface=False,')
+code, out = run(dp)
+pg = next((dp / "writing/build").glob("*_heb.html")).read_text("utf-8") if code == 0 else ""
+expect("docpage: the documentation page in the question (LTR, every member)",
+       code == 0 and pg.count('class="doc-page" dir="ltr"') == 1 and "Class Lamp" in pg
+       and "<code>public static final int MAX_LEVEL</code>" in pg and "<code>level</code> - the brightness level" in pg
+       and "Returns:" in pg and "Version:</b> 4.6" in pg, out)
+broken46("docpage with a solution whose JavaDoc is not complete",
+         lambda d: (edit(d / "writing/exercises.py", 'cls="Lamp", level=1, javadoc=True,', 'cls="Lamp", level=1, docpage=True,'),
+                    edit(d / "writing/src/Lamp/Lamp.java", "     * @return the brightness level\n", "")),
+         r"getLevel\(\)': no @return")
+
+
+# code="given": the code is given, the student writes only the JavaDoc
+cg = copy46()
+edit(cg / "writing/exercises.py", 'cls="Lamp", level=1, javadoc=True,', 'cls="Lamp", level=2, javadoc=True, code="given",')
+code, out = run(cg)
+skg = (cg / "writing/build/skeletons/Lamp.java").read_text("utf-8") if code == 0 else ""
+expect('code="given": the skeleton is the solution\'s code with TODO in place of the JavaDoc',
+       code == 0 and skg.count("// TODO: write a JavaDoc comment") == 4 and "_level = level;" in skg
+       and "private int _level;" in skg and "/**" not in skg
+       and "skeleton = the solution's code with JavaDoc TODO lines (checks V PASS)" in out, out + skg)
+pgg = next((cg / "writing/build").glob("*_heb.html")).read_text("utf-8") if code == 0 else ""
+expect('code="given": the heading is "complete"', "השלימו את המחלקה" in pgg)
+broken46('code="given" without javadoc',
+         lambda d: edit(d / "writing/exercises.py", 'cls="Lamp", level=1, javadoc=True,', 'cls="Lamp", level=1, code="given",'),
+         r'code="given" is for a class that is not a continuation, with javadoc')
+broken46("a checked method that returns a value and changes a field",
+         lambda d: edit(d / "writing/src/Lamp/Lamp.java", "        return _level;\n",
+                        "        _level = _level + 0;\n        return _level;\n"),
+         r"calls getLevel\(\), which returns a value and also changes a field")
+
+
+# wrong_solutions on a javadoc exercise: DocCheck.java goes with the run file
+w46 = copy46()
+code, out = run(w46)
+ws46 = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(w46 / "writing")],
+                      capture_output=True, text=True, env=env).stdout if code == 0 else ""
+expect("wrong_solutions on the 4.6 sample (javadoc): the wrong solutions compile and are counted",
+       "8 wrong solutions: 3 caught, 5 survived" in ws46 and "WARNING" not in ws46, ws46)
+(w46 / "writing/build/solutions/DocCheck.java").unlink(missing_ok=True)
+ws46 = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(w46 / "writing")],
+                      capture_output=True, text=True, env=env).stdout if code == 0 else ""
+expect("wrong_solutions: a class whose wrong solutions never compile - a warning, not silence",
+       "WARNING  Lamp  none of its 4 wrong solutions compiles" in ws46 and "WARNING  Seat" in ws46, ws46)
 
 
 seat46 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731

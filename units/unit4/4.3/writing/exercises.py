@@ -2,6 +2,10 @@
 # Stage A: the independent exercises. The story continuations come in stage B.
 # equals in the style of the slides: public boolean equals(<Class> other), if/else with
 # return true / return false (no shortened boolean return, no this — chapter 4.4).
+# The question wording is composed by the tool (unit4_shared.md 4.10): represents, desc, reqs.
+# The checks: an equal pair, an object that differs in each field, == on equal content,
+# both bounds of every range and the value just outside each bound, and the first object
+# again at the end (fails when the fields are static).
 CHAPTER = dict(
     keyword="objectEquality",
     chapter="4.3",
@@ -12,29 +16,39 @@ CHAPTER = dict(
     forbidden_re=[r"\breturn\s+[^;\n]*(==|!=|&&|\|\||<|>)"],
 )
 
-EQ_HE = """<p>שני אובייקטים שווים כשהתוכן שלהם שווה. מחרוזת משווים בשיטה <code dir="ltr">equals</code>
-של <code dir="ltr">String</code>, ולא ב-<code dir="ltr">==</code>.</p>"""
+
+def c(s):
+    return f'<code dir="ltr">{s}</code>'
+
+
+FIELDS_HE = "הגדירו את התכונות."
+FIELDS_EN = "Define the fields."
+STRING_EQ_HE = f"מחרוזת משווים בשיטה {c('equals')} של {c('String')}, ולא ב- {c('==')}."
+STRING_EQ_EN = "A string is compared with the method equals of String, not with ==."
+
 
 EX = [
     # ── level 1: fields and declarations given ──
     dict(
         cls="Stamp", level=1, helpers=True,
         title_he="בול", title_en="Stamp",
-        text_he="""<p>לבול יש ארץ וערך. הערך הוא מספר שלם בין 1 ל-100, ובבקשה לא חוקית הוא מקבל את ברירת
-המחדל 1.</p>
-<p>השלימו את הבנאי, את שתי שיטות האחזור ואת השיטה <code dir="ltr">equals</code>. שני בולים שווים
-כשהארץ והערך שלהם שווים.</p>""" + EQ_HE,
-        jd="""A stamp has a country and a value. The value is a whole number from 1 to 100;
-a value out of range becomes the default 1.
-
-Complete the constructor, the two getters and equals.
-Two stamps are equal when their country and their value are equal.""",
+        represents_he="בול דואר", represents_en="a postage stamp",
+        desc_he="לבול יש ארץ וערך. הערך הוא מספר שלם בין 1 ל-100.",
+        desc_en="A stamp has a country and a value. The value is a whole number from 1 to 100.",
+        reqs_he=["בנאי המקבל ארץ וערך. ערך לא חוקי מתקבל כברירת המחדל 1.",
+                 f"השיטות {c('getCountry')} ו-{c('getValue')}, שמחזירות את הארץ ואת הערך.",
+                 f"השיטה {c('equals')}, שמחזירה {c('true')} כשהארץ והערך של שני הבולים שווים, "
+                 f"ו-{c('false')} אחרת. " + STRING_EQ_HE],
+        reqs_en=["A constructor that gets a country and a value. A value out of range becomes the default 1.",
+                 "The methods getCountry and getValue, which return the country and the value.",
+                 "The method equals, which returns true when the country and the value of the two "
+                 "stamps are equal, and false otherwise. " + STRING_EQ_EN],
         steps=['Stamp s1 = new Stamp("Israel", 5)',
                ("s1.getCountry()", '"Israel"'),
                ("s1.getValue()", "5"),
                'Stamp s2 = new Stamp("Israel", 5)',
                ("s1.equals(s2)", "true"),
-               ("(s1 == s2)", "false"),
+               ("s1 == s2", "false"),
                'Stamp s3 = new Stamp("France", 5)',
                ("s1.equals(s3)", "false"),
                'Stamp s4 = new Stamp("Israel", 8)',
@@ -42,27 +56,44 @@ Two stamps are equal when their country and their value are equal.""",
                'Stamp s5 = new Stamp("Israel", 150)',
                ("s5.getValue()", "1"),
                'Stamp s6 = new Stamp("Israel", 100)',
-               ("s6.getValue()", "100")],
+               ("s6.getValue()", "100"),
+               'Stamp s7 = new Stamp("Japan", 101)',
+               ("s7.getValue()", "1"),
+               'Stamp s8 = new Stamp("Japan", 0)',
+               ("s8.getValue()", "1"),
+               'Stamp s9 = new Stamp("Japan", 2)',
+               ("s9.getValue()", "2"),
+               # a string built while running: fails when the strings are compared with ==
+               'String part = "Isr"',
+               'Stamp s10 = new Stamp(part + "ael", 5)',
+               ("s1.equals(s10)", "true"),
+               # the first object again: fails when the fields are static
+               ("s1.getCountry()", '"Israel"'),
+               ("s1.getValue()", "5")],
         examples=[0, 3, 4, 5, 6, 7],
     ),
     dict(
         cls="Dice", level=1, helpers=True,
         title_he="קובייה", title_en="Dice",
-        text_he="""<p>לקובייה במשחק יש מספר פאות וצבע. מספר הפאות בין 4 ל-20, ובבקשה לא חוקית הקובייה
-מקבלת 6 פאות.</p>
-<p>השלימו את הבנאי, את שיטות האחזור ואת <code dir="ltr">equals</code>. שתי קוביות שוות כשמספר
-הפאות והצבע שלהן שווים.</p>""" + EQ_HE,
-        jd="""A game dice has a number of faces and a color. The number of faces is from 4 to 20;
-a value out of range gives a dice with 6 faces.
-
-Complete the constructor, the getters and equals.
-Two dice are equal when their number of faces and their color are equal.""",
+        represents_he="קובייה במשחק", represents_en="a game dice",
+        desc_he="לקובייה יש מספר פאות וצבע. מספר הפאות בין 4 ל-20.",
+        desc_en="A dice has a number of faces and a color. The number of faces is from 4 to 20.",
+        reqs_he=["בנאי המקבל מספר פאות וצבע. מספר פאות לא חוקי נותן קובייה עם 6 פאות.",
+                 f"השיטות {c('getFaces')} ו-{c('getColor')}, שמחזירות את מספר הפאות ואת הצבע.",
+                 f"השיטה {c('equals')}, שמחזירה {c('true')} כשמספר הפאות והצבע של שתי הקוביות שווים, "
+                 f"ו-{c('false')} אחרת. " + STRING_EQ_HE],
+        reqs_en=["A constructor that gets a number of faces and a color. A number of faces out of range "
+                 "gives a dice with 6 faces.",
+                 "The methods getFaces and getColor, which return the number of faces and the color.",
+                 "The method equals, which returns true when the number of faces and the color of the two "
+                 "dice are equal, and false otherwise. " + STRING_EQ_EN],
         steps=['Dice d1 = new Dice(6, "red")',
                ("d1.getFaces()", "6"),
                ("d1.getColor()", '"red"'),
                'Dice d2 = new Dice(30, "red")',
                ("d2.getFaces()", "6"),
                ("d1.equals(d2)", "true"),
+               ("d1 == d2", "false"),
                'Dice d3 = new Dice(6, "blue")',
                ("d1.equals(d3)", "false"),
                'Dice d4 = new Dice(12, "red")',
@@ -72,30 +103,44 @@ Two dice are equal when their number of faces and their color are equal.""",
                'Dice d6 = new Dice(20, "white")',
                ("d6.getFaces()", "20"),
                'Dice d7 = new Dice(3, "white")',
-               ("d7.getFaces()", "6")],
-        examples=[0, 3, 4, 5, 6, 7],
+               ("d7.getFaces()", "6"),
+               'Dice d8 = new Dice(21, "white")',
+               ("d8.getFaces()", "6"),
+               # a string built while running: fails when the strings are compared with ==
+               'String part = "re"',
+               'Dice d9 = new Dice(6, part + "d")',
+               ("d1.equals(d9)", "true"),
+               # the first object again: fails when the fields are static
+               ("d1.getFaces()", "6"),
+               ("d1.getColor()", '"red"')],
+        examples=[0, 3, 4, 5, 7, 8],
     ),
 
     # ── level 2: declarations given, the student chooses the fields ──
     dict(
         cls="Bouquet", level=2,
         title_he="זר פרחים", title_en="Bouquet",
-        text_he="""<p>לזר פרחים יש סוג פרח, מספר גבעולים, והאם הוא עטוף (<code dir="ltr">boolean</code>).
-מספר הגבעולים בין 1 ל-50. בבנאי, בקשה לא חוקית נותנת 12 גבעולים. השיטה
-<code dir="ltr">setStems</code> מתעלמת מבקשה לא חוקית.</p>
-<p>הגדירו את התכונות, והשלימו את הבנאי, את השיטות ואת <code dir="ltr">equals</code>. שני זרים שווים
-כששלוש התכונות שלהם שוות.</p>""" + EQ_HE + """
-<p>בדוגמה, <code dir="ltr">b6</code> ו-<code dir="ltr">b1</code> מצביעים על אותו זר, ולכן שינוי דרך
-<code dir="ltr">b6</code> נראה גם דרך <code dir="ltr">b1</code>.</p>""",
-        jd="""A bouquet has a flower type, a number of stems and whether it is wrapped (boolean).
-The number of stems is from 1 to 50. In the constructor a value out of range gives 12
-stems; setStems ignores a value out of range.
-
-Define the fields, and complete the constructor, the methods and equals.
-Two bouquets are equal when all three fields are equal.""",
+        represents_he="זר פרחים", represents_en="a bouquet of flowers",
+        desc_he=f"לזר יש סוג פרח, מספר גבעולים, והאם הוא עטוף ({c('boolean')}). מספר הגבעולים בין 1 ל-50.",
+        desc_en="A bouquet has a flower type, a number of stems and whether it is wrapped (boolean). "
+                "The number of stems is from 1 to 50.",
+        reqs_he=[FIELDS_HE,
+                 "בנאי המקבל סוג פרח, מספר גבעולים והאם הזר עטוף. מספר גבעולים לא חוקי נותן 12 גבעולים.",
+                 f"השיטות {c('getFlower')}, {c('getStems')} ו-{c('getWrapped')}, שמחזירות את שלוש התכונות.",
+                 f"השיטה {c('setStems')}, שמשנה את מספר הגבעולים, ומתעלמת מבקשה לא חוקית.",
+                 f"השיטה {c('equals')}, שמחזירה {c('true')} כששלוש התכונות של שני הזרים שוות, "
+                 f"ו-{c('false')} אחרת. " + STRING_EQ_HE],
+        reqs_en=[FIELDS_EN,
+                 "A constructor that gets a flower type, a number of stems and whether the bouquet is wrapped. "
+                 "A number of stems out of range gives 12 stems.",
+                 "The methods getFlower, getStems and getWrapped, which return the three fields.",
+                 "The method setStems, which changes the number of stems and ignores a value out of range.",
+                 "The method equals, which returns true when all three fields of the two bouquets are equal, "
+                 "and false otherwise. " + STRING_EQ_EN],
         steps=['Bouquet b1 = new Bouquet("rose", 12, true)',
                'Bouquet b2 = new Bouquet("rose", 12, true)',
                ("b1.equals(b2)", "true"),
+               ("b1 == b2", "false"),
                'Bouquet b3 = new Bouquet("tulip", 12, true)',
                ("b1.equals(b3)", "false"),
                'Bouquet b4 = new Bouquet("rose", 24, true)',
@@ -109,32 +154,58 @@ Two bouquets are equal when all three fields are equal.""",
                ("b1.equals(b2)", "false"),
                "b1.setStems(60)",
                ("b1.getStems()", "20"),
+               "b1.setStems(50)",
+               ("b1.getStems()", "50"),
+               "b1.setStems(51)",
+               ("b1.getStems()", "50"),
+               "b1.setStems(1)",
+               ("b1.getStems()", "1"),
+               "b1.setStems(0)",
+               ("b1.getStems()", "1"),
                'Bouquet b7 = new Bouquet("lily", 0, false)',
                ("b7.getStems()", "12"),
-               ("b7.getFlower()", '"lily"')],
-        examples=[0, 1, 2, 10, 11, 12, 13],
+               ("b7.getFlower()", '"lily"'),
+               'Bouquet b8 = new Bouquet("lily", 51, false)',
+               ("b8.getStems()", "12"),
+               'Bouquet b9 = new Bouquet("lily", 1, false)',
+               ("b9.getStems()", "1"),
+               'Bouquet b10 = new Bouquet("lily", 50, false)',
+               ("b10.getStems()", "50"),
+               # a string built while running: fails when the strings are compared with ==
+               'String part = "ro"',
+               'Bouquet b11 = new Bouquet(part + "se", 12, true)',
+               ("b2.equals(b11)", "true"),
+               # the first objects again: fail when the fields are static
+               ("b2.getFlower()", '"rose"'),
+               ("b2.getStems()", "12"),
+               ("b2.getWrapped()", "true")],
+        examples=[0, 1, 2, 11, 12, 13, 14],
     ),
     dict(
         cls="Rug", level=2,
         title_he="שטיח", title_en="Rug",
-        text_he="""<p>לשטיח יש רוחב ואורך בסנטימטרים, וצבע. הרוחב והאורך בין 50 ל-400, ובבקשה לא חוקית
-הם מקבלים 100.</p>
-<p>הגדירו את התכונות, והשלימו את הבנאי, את שיטות האחזור ושתי שיטות השוואה:</p>
-<ul>
-<li><code dir="ltr">equals</code> — שני שטיחים שווים כשהרוחב, האורך והצבע שלהם שווים.</li>
-<li><code dir="ltr">sameSize</code> — שני שטיחים באותו גודל כשהרוחב והאורך שלהם שווים, בלי קשר לצבע.</li>
-</ul>""" + EQ_HE,
-        jd="""A rug has a width and a length in cm, and a color. The width and the length are
-from 50 to 400; a value out of range becomes 100.
-
-Define the fields, and complete the constructor, the getters and two comparisons:
-equals - two rugs are equal when their width, length and color are equal.
-sameSize - two rugs have the same size when their width and length are equal,
-whatever the color.""",
+        represents_he="שטיח", represents_en="a rug",
+        desc_he="לשטיח יש רוחב ואורך בסנטימטרים, וצבע. הרוחב והאורך בין 50 ל-400.",
+        desc_en="A rug has a width and a length in cm, and a color. The width and the length are from 50 to 400.",
+        reqs_he=[FIELDS_HE,
+                 "בנאי המקבל רוחב, אורך וצבע. רוחב או אורך לא חוקיים מתקבלים כ-100.",
+                 f"השיטות {c('getWidth')}, {c('getLength')} ו-{c('getColor')}, שמחזירות את שלוש התכונות.",
+                 f"השיטה {c('equals')}, שמחזירה {c('true')} כשהרוחב, האורך והצבע של שני השטיחים שווים, "
+                 f"ו-{c('false')} אחרת. " + STRING_EQ_HE,
+                 f"השיטה {c('sameSize')}, שמחזירה {c('true')} כשהרוחב והאורך של שני השטיחים שווים, "
+                 f"בלי קשר לצבע, ו-{c('false')} אחרת."],
+        reqs_en=[FIELDS_EN,
+                 "A constructor that gets a width, a length and a color. A width or a length out of range becomes 100.",
+                 "The methods getWidth, getLength and getColor, which return the three fields.",
+                 "The method equals, which returns true when the width, the length and the color of the two "
+                 "rugs are equal, and false otherwise. " + STRING_EQ_EN,
+                 "The method sameSize, which returns true when the width and the length of the two rugs are "
+                 "equal, whatever the color, and false otherwise."],
         steps=['Rug r1 = new Rug(200, 300, "gray")',
                'Rug r2 = new Rug(200, 300, "gray")',
                ("r1.equals(r2)", "true"),
                ("r1.sameSize(r2)", "true"),
+               ("r1 == r2", "false"),
                'Rug r3 = new Rug(200, 300, "blue")',
                ("r1.equals(r3)", "false"),
                ("r1.sameSize(r3)", "true"),
@@ -142,42 +213,87 @@ whatever the color.""",
                ("r1.equals(r4)", "false"),
                ("r1.sameSize(r4)", "false"),
                'Rug r5 = new Rug(150, 300, "gray")',
+               ("r1.equals(r5)", "false"),
                ("r1.sameSize(r5)", "false"),
                'Rug r6 = new Rug(200, 250, "gray")',
+               ("r1.equals(r6)", "false"),
                ("r1.sameSize(r6)", "false"),
                'Rug r7 = new Rug(500, 30, "red")',
                ("r7.getWidth()", "100"),
                ("r7.getLength()", "100"),
-               ("r7.getColor()", '"red"')],
-        examples=[0, 1, 2, 4, 5, 6, 7, 8, 9],
+               ("r7.getColor()", '"red"'),
+               'Rug r8 = new Rug(50, 400, "red")',
+               ("r8.getWidth()", "50"),
+               ("r8.getLength()", "400"),
+               'Rug r9 = new Rug(400, 50, "red")',
+               ("r9.getWidth()", "400"),
+               ("r9.getLength()", "50"),
+               'Rug r10 = new Rug(49, 401, "red")',
+               ("r10.getWidth()", "100"),
+               ("r10.getLength()", "100"),
+               'Rug r11 = new Rug(401, 49, "red")',
+               ("r11.getWidth()", "100"),
+               ("r11.getLength()", "100"),
+               # a string built while running: fails when the strings are compared with ==
+               'String part = "gr"',
+               'Rug r12 = new Rug(200, 300, part + "ay")',
+               ("r1.equals(r12)", "true"),
+               # the first object again: fails when the fields are static
+               ("r1.getWidth()", "200"),
+               ("r1.getLength()", "300"),
+               ("r1.getColor()", '"gray"')],
+        examples=[0, 1, 2, 3, 5, 6, 7, 8, 9, 10],
     ),
     dict(
         cls="Coupon", level=2,
         title_he="קופון הנחה", title_en="Coupon",
-        text_he="""<p>לקופון הנחה יש קוד ואחוז הנחה. אחוז ההנחה בין 5 ל-50. בבנאי, בקשה לא חוקית נותנת
-10, והשיטה <code dir="ltr">setPercent</code> מתעלמת מבקשה לא חוקית.</p>
-<p>הגדירו את התכונות, והשלימו את הבנאי, את השיטות ואת <code dir="ltr">equals</code>.
-<strong>שני קופונים שווים כשהקוד שלהם שווה</strong>, גם אם אחוז ההנחה שונה.</p>""" + EQ_HE,
-        jd="""A coupon has a code and a discount percent. The percent is from 5 to 50.
-In the constructor a value out of range gives 10; setPercent ignores a value out of range.
-
-Define the fields, and complete the constructor, the methods and equals.
-Two coupons are equal when their code is equal, even if the percent is different.""",
+        represents_he="קופון הנחה", represents_en="a discount coupon",
+        desc_he="לקופון יש קוד ואחוז הנחה. אחוז ההנחה בין 5 ל-50.",
+        desc_en="A coupon has a code and a discount percent. The percent is from 5 to 50.",
+        reqs_he=[FIELDS_HE,
+                 "בנאי המקבל קוד ואחוז הנחה. אחוז לא חוקי נותן 10.",
+                 f"השיטות {c('getCode')} ו-{c('getPercent')}, שמחזירות את הקוד ואת אחוז ההנחה.",
+                 f"השיטה {c('setPercent')}, שמשנה את אחוז ההנחה, ומתעלמת מבקשה לא חוקית.",
+                 f"השיטה {c('equals')}: שני קופונים שווים כשהקוד שלהם שווה, גם אם אחוז ההנחה שונה. "
+                 f"היא מחזירה {c('true')} או {c('false')}. " + STRING_EQ_HE],
+        reqs_en=[FIELDS_EN,
+                 "A constructor that gets a code and a discount percent. A percent out of range gives 10.",
+                 "The methods getCode and getPercent, which return the code and the percent.",
+                 "The method setPercent, which changes the percent and ignores a value out of range.",
+                 "The method equals: two coupons are equal when their code is equal, even if the percent is "
+                 "different. It returns true or false. " + STRING_EQ_EN],
         steps=['Coupon c1 = new Coupon("SUMMER", 20)',
                'Coupon c2 = new Coupon("SUMMER", 35)',
                ("c1.equals(c2)", "true"),
-               ("(c1 == c2)", "false"),
+               ("c1 == c2", "false"),
                'Coupon c3 = new Coupon("WINTER", 20)',
                ("c1.equals(c3)", "false"),
                "c1.setPercent(50)",
                ("c1.getPercent()", "50"),
-               "c1.setPercent(60)",
+               "c1.setPercent(51)",
                ("c1.getPercent()", "50"),
                "c1.setPercent(5)",
                ("c1.getPercent()", "5"),
+               "c1.setPercent(4)",
+               ("c1.getPercent()", "5"),
                'Coupon c4 = new Coupon("SPRING", 3)',
                ("c4.getPercent()", "10"),
-               ("c4.getCode()", '"SPRING"')],
+               ("c4.getCode()", '"SPRING"'),
+               'Coupon c5 = new Coupon("SPRING", 4)',
+               ("c5.getPercent()", "10"),
+               'Coupon c6 = new Coupon("SPRING", 5)',
+               ("c6.getPercent()", "5"),
+               'Coupon c7 = new Coupon("SPRING", 50)',
+               ("c7.getPercent()", "50"),
+               'Coupon c8 = new Coupon("SPRING", 51)',
+               ("c8.getPercent()", "10"),
+               # a string built while running: fails when the strings are compared with ==
+               'String part = "SUM"',
+               'Coupon c9 = new Coupon(part + "MER", 10)',
+               ("c1.equals(c9)", "true"),
+               # the first objects again: fail when the fields are static
+               ("c2.getCode()", '"SUMMER"'),
+               ("c2.getPercent()", "35")],
         examples=[0, 1, 2, 3, 4, 5],
     ),
 
@@ -185,23 +301,30 @@ Two coupons are equal when their code is equal, even if the percent is different
     dict(
         cls="RgbColor", level=3,
         title_he="צבע במסך", title_en="RGB Color",
-        text_he="""<p>צבע במסך מורכב משלושה רכיבים: אדום, ירוק וכחול. כל רכיב הוא מספר שלם בין 0 ל-255.
-בבנאי, רכיב לא חוקי מקבל 0. שיטות השינוי מתעלמות מבקשה לא חוקית.</p>
-<p>כתבו את המחלקה <code dir="ltr">RgbColor</code> לפי הממשק: הקבועים, התכונות, הבנאי, שיטות
-האחזור, שיטות השינוי, <code dir="ltr">toString</code> שמחזירה מחרוזת כמו
-<code dir="ltr">rgb(255, 128, 0)</code>, ו-<code dir="ltr">equals</code>. שני צבעים שווים כששלושת
-הרכיבים שלהם שווים.</p>""",
-        jd="""A screen color has three parts: red, green and blue. Each part is a whole number
-from 0 to 255. In the constructor a part out of range becomes 0; the setters ignore a
-value out of range.
-
-Write the class RgbColor by the interface: the constants, the fields, the constructor,
-the getters, the setters, toString, which returns a string such as rgb(255, 128, 0),
-and equals. Two colors are equal when all three parts are equal.""",
+        represents_he="צבע במסך", represents_en="a screen color",
+        desc_he="צבע במסך מורכב משלושה רכיבים: אדום, ירוק וכחול. כל רכיב הוא מספר שלם בין 0 ל-255.",
+        desc_en="A screen color has three parts: red, green and blue. Each part is a whole number from 0 to 255.",
+        reqs_he=[FIELDS_HE,
+                 f"הקבועים {c('MIN_PART')}, {c('MAX_PART')} ו-{c('DEF_PART')} (0, 255 ו-0).",
+                 "בנאי המקבל את שלושת הרכיבים. רכיב לא חוקי מקבל 0.",
+                 f"השיטות {c('getRed')}, {c('getGreen')} ו-{c('getBlue')}, שמחזירות את הרכיבים.",
+                 f"השיטות {c('setRed')}, {c('setGreen')} ו-{c('setBlue')}, שמשנות רכיב, ומתעלמות מבקשה לא חוקית.",
+                 f"השיטה {c('toString')}, שמחזירה מחרוזת כמו {c('rgb(255, 128, 0)')}.",
+                 f"השיטה {c('equals')}, שמחזירה {c('true')} כששלושת הרכיבים של שני הצבעים שווים, "
+                 f"ו-{c('false')} אחרת."],
+        reqs_en=[FIELDS_EN,
+                 "The constants MIN_PART, MAX_PART and DEF_PART (0, 255 and 0).",
+                 "A constructor that gets the three parts. A part out of range becomes 0.",
+                 "The methods getRed, getGreen and getBlue, which return the parts.",
+                 "The methods setRed, setGreen and setBlue, which change a part and ignore a value out of range.",
+                 "The method toString, which returns a string such as rgb(255, 128, 0).",
+                 "The method equals, which returns true when all three parts of the two colors are equal, "
+                 "and false otherwise."],
         steps=["RgbColor c1 = new RgbColor(255, 128, 0)",
                ("c1.toString()", '"rgb(255, 128, 0)"'),
                "RgbColor c2 = new RgbColor(255, 128, 0)",
                ("c1.equals(c2)", "true"),
+               ("c1 == c2", "false"),
                "RgbColor c3 = new RgbColor(0, 128, 0)",
                ("c1.equals(c3)", "false"),
                "RgbColor c4 = new RgbColor(255, 0, 0)",
@@ -218,33 +341,53 @@ and equals. Two colors are equal when all three parts are equal.""",
                "c1.setGreen(256)",
                ("c1.getGreen()", "128"),
                "c1.setRed(0)",
-               ("c1.getRed()", "0")],
-        examples=[0, 1, 2, 3, 10, 11, 12, 13, 14, 15],
+               ("c1.getRed()", "0"),
+               "c1.setRed(-1)",
+               ("c1.getRed()", "0"),
+               "c1.setGreen(255)",
+               ("c1.getGreen()", "255"),
+               "c1.setBlue(0)",
+               ("c1.getBlue()", "0"),
+               "RgbColor c8 = new RgbColor(-1, 256, 255)",
+               ("c8.toString()", '"rgb(0, 0, 255)"'),
+               "RgbColor c9 = new RgbColor(1, 254, 7)",
+               ("c9.toString()", '"rgb(1, 254, 7)"'),
+               # the first objects again: fail when the fields are static
+               ("c2.toString()", '"rgb(255, 128, 0)"')],
+        examples=[0, 1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 17],
     ),
     dict(
         cls="Trophy", level=3,
         title_he="גביע", title_en="Trophy",
-        text_he="""<p>לגביע יש ענף ספורט, שנה ומקום. השנה בין 1900 ל-2100, וברירת המחדל שלה 2000. המקום
-בין 1 ל-3, וברירת המחדל שלו 3.</p>
-<p>כתבו את המחלקה <code dir="ltr">Trophy</code> לפי הממשק: הקבועים, התכונות, הבנאי, שיטות האחזור,
-<code dir="ltr">toString</code> שמחזירה מחרוזת כמו <code dir="ltr">judo 2024, place 1</code>, ושתי
-שיטות השוואה:</p>
-<ul>
-<li><code dir="ltr">equals</code> — שני גביעים שווים כשהענף, השנה והמקום שלהם שווים.</li>
-<li><code dir="ltr">samePlace</code> — שני גביעים באותו מקום, גם בענפים או בשנים שונים.</li>
-</ul>""",
-        jd="""A trophy has a sport, a year and a place. The year is from 1900 to 2100, default
-2000. The place is from 1 to 3, default 3.
-
-Write the class Trophy by the interface: the constants, the fields, the constructor,
-the getters, toString, which returns a string such as judo 2024, place 1, and two
-comparisons:
-equals - two trophies are equal when their sport, year and place are equal.
-samePlace - two trophies have the same place, even in different sports or years.""",
+        represents_he="גביע בתחרות ספורט", represents_en="a trophy in a sports competition",
+        desc_he="לגביע יש ענף ספורט, שנה ומקום. השנה בין 1900 ל-2100, והמקום בין 1 ל-3.",
+        desc_en="A trophy has a sport, a year and a place. The year is from 1900 to 2100, and the place from 1 to 3.",
+        reqs_he=[FIELDS_HE,
+                 f"הקבועים לגבולות ולברירות המחדל: {c('MIN_YEAR')}, {c('MAX_YEAR')}, {c('DEF_YEAR')} (2000), "
+                 f"{c('MIN_PLACE')}, {c('MAX_PLACE')} ו-{c('DEF_PLACE')} (3).",
+                 "בנאי המקבל ענף, שנה ומקום. שנה או מקום לא חוקיים מקבלים את ברירת המחדל.",
+                 f"השיטות {c('getSport')}, {c('getYear')} ו-{c('getPlace')}, שמחזירות את שלוש התכונות.",
+                 f"השיטה {c('toString')}, שמחזירה מחרוזת כמו {c('judo 2024, place 1')}.",
+                 f"השיטה {c('equals')}, שמחזירה {c('true')} כשהענף, השנה והמקום של שני הגביעים שווים, "
+                 f"ו-{c('false')} אחרת.",
+                 f"השיטה {c('samePlace')}, שמחזירה {c('true')} כששני הגביעים באותו מקום, גם בענפים או "
+                 f"בשנים שונים, ו-{c('false')} אחרת."],
+        reqs_en=[FIELDS_EN,
+                 "The constants for the bounds and the defaults: MIN_YEAR, MAX_YEAR, DEF_YEAR (2000), "
+                 "MIN_PLACE, MAX_PLACE and DEF_PLACE (3).",
+                 "A constructor that gets a sport, a year and a place. A year or a place out of range "
+                 "becomes the default.",
+                 "The methods getSport, getYear and getPlace, which return the three fields.",
+                 "The method toString, which returns a string such as judo 2024, place 1.",
+                 "The method equals, which returns true when the sport, the year and the place of the two "
+                 "trophies are equal, and false otherwise.",
+                 "The method samePlace, which returns true when the two trophies have the same place, even "
+                 "in different sports or years, and false otherwise."],
         steps=['Trophy t1 = new Trophy("judo", 2024, 1)',
                ("t1.toString()", '"judo 2024, place 1"'),
                'Trophy t2 = new Trophy("judo", 2024, 1)',
                ("t1.equals(t2)", "true"),
+               ("t1 == t2", "false"),
                'Trophy t3 = new Trophy("swimming", 2024, 1)',
                ("t1.equals(t3)", "false"),
                ("t1.samePlace(t3)", "true"),
@@ -259,7 +402,216 @@ samePlace - two trophies have the same place, even in different sports or years.
                ("t6.equals(t7)", "true"),
                'Trophy t8 = new Trophy("judo", 1850, 1)',
                ("t8.getYear()", "2000"),
-               ("t8.getSport()", '"judo"')],
-        examples=[0, 1, 2, 3, 4, 5, 6, 11, 12],
+               ("t8.getSport()", '"judo"'),
+               'Trophy t9 = new Trophy("rowing", 1900, 1)',
+               ("t9.toString()", '"rowing 1900, place 1"'),
+               'Trophy t10 = new Trophy("rowing", 2100, 2)',
+               ("t10.toString()", '"rowing 2100, place 2"'),
+               'Trophy t11 = new Trophy("rowing", 1899, 0)',
+               ("t11.toString()", '"rowing 2000, place 3"'),
+               'Trophy t12 = new Trophy("rowing", 2101, 4)',
+               ("t12.toString()", '"rowing 2000, place 3"'),
+               # a string built while running: fails when the strings are compared with ==
+               'String part = "ju"',
+               'Trophy t13 = new Trophy(part + "do", 2024, 1)',
+               ("t1.equals(t13)", "true"),
+               # the first object again: fails when the fields are static
+               ("t1.toString()", '"judo 2024, place 1"')],
+        examples=[0, 1, 2, 3, 5, 6, 7, 10, 11, 12],
     ),
+]
+
+
+# ── stage B: the story continuations (prev/ from 4.2; equals is added, nothing changes) ──
+
+def eq_req(fields_he, fields_en, add=True):
+    """The requirement of equals in a continuation."""
+    verb_he, verb_en = ("הוסיפו את", "Add") if add else ("השלימו את", "Complete")
+    return (f"{verb_he} השיטה {c('equals')}, שמחזירה {c('true')} כש{fields_he} של שני האובייקטים שווים, "
+            f"ו-{c('false')} אחרת.",
+            f"{verb_en} the method equals, which returns true when the {fields_en} of the two objects "
+            f"are equal, and false otherwise.")
+
+
+def story(cls, level, title_he, title_en, rep_he, rep_en, desc_he, desc_en, fields_he, fields_en, steps,
+          examples):
+    rh, re_ = eq_req(fields_he, fields_en, add=level == 3)
+    return dict(cls=cls, story=cls, level=level, title_he=title_he, title_en=title_en,
+                represents_he=rep_he, represents_en=rep_en, desc_he=desc_he, desc_en=desc_en,
+                reqs_he=[rh], reqs_en=[re_], steps=steps, examples=examples)
+
+
+EX += [
+    # ── level 1 ──
+    story("Seat", 1, "מושב באולם – השוואה", "Seat – equality",
+          "מושב באולם תיאטרון", "a seat in a theatre hall",
+          "שני מושבים שווים כשהשורה ומספר המושב שלהם שווים.",
+          "Two seats are equal when their row and their seat number are equal.",
+          "השורה ומספר המושב", "row and the seat number",
+          ["Seat s1 = new Seat(5, 12)",
+           "Seat s2 = new Seat(5, 12)",
+           ("s1.equals(s2)", "true"),
+           ("s1 == s2", "false"),
+           "Seat s3 = new Seat(6, 12)",
+           ("s1.equals(s3)", "false"),
+           "Seat s4 = new Seat(5, 13)",
+           ("s1.equals(s4)", "false"),
+           "Seat s5 = s1",
+           "s5.setRow(9)",
+           ("s1.getRow()", "9"),
+           ("s1.equals(s2)", "false"),
+           "Seat s6 = new Seat(31, 12)",
+           "Seat s7 = new Seat(1, 12)",
+           ("s6.equals(s7)", "true"),
+           # the first objects again: fail when the fields are static
+           ("s2.toString()", '"row 5 seat 12"'),
+           ("s1.toString()", '"row 9 seat 12"')],
+          [0, 1, 2, 3, 4, 5, 8, 9, 10, 11]),
+    story("Money", 1, "סכום כסף – השוואה", "Money – equality",
+          "סכום כסף", "an amount of money",
+          "שני סכומים שווים כשמספר השקלים ומספר האגורות שלהם שווים.",
+          "Two amounts are equal when their shekels and their agorot are equal.",
+          "השקלים והאגורות", "shekels and the agorot",
+          ["Money m1 = new Money(12, 5)",
+           "Money m2 = new Money(12, 5)",
+           ("m1.equals(m2)", "true"),
+           ("m1 == m2", "false"),
+           "Money m3 = new Money(12, 50)",
+           ("m1.equals(m3)", "false"),
+           "Money m4 = new Money(5, 12)",
+           ("m1.equals(m4)", "false"),
+           "Money m5 = new Money(13, 5)",
+           ("m1.equals(m5)", "false"),
+           "m5.setShekels(12)",
+           ("m1.equals(m5)", "true"),
+           "Money m6 = new Money(-3, 120)",
+           "Money m7 = new Money(0, 0)",
+           ("m6.equals(m7)", "true"),
+           # the first objects again: fail when the fields are static
+           ("m1.toString()", '"12.05"'),
+           ("m4.toString()", '"5.12"')],
+          [0, 1, 2, 3, 4, 5, 6, 7]),
+
+    # ── level 2 ──
+    story("Point", 2, "נקודה בלוח – השוואה", "Point – equality",
+          "נקודה בלוח", "a point on a board",
+          f"שתי נקודות שוות כששיעור ה-{c('x')} ושיעור ה-{c('y')} שלהן שווים.",
+          "Two points are equal when their x and their y are equal.",
+          "שני השיעורים", "x and the y",
+          ["Point p1 = new Point(3, 7)",
+           "Point p2 = new Point(3, 7)",
+           ("p1.equals(p2)", "true"),
+           ("p1 == p2", "false"),
+           "Point p3 = new Point(7, 3)",
+           ("p1.equals(p3)", "false"),
+           "Point p4 = new Point(4, 7)",
+           ("p1.equals(p4)", "false"),
+           "Point p5 = new Point(3, 8)",
+           ("p1.equals(p5)", "false"),
+           "Point p6 = p1",
+           "p6.setY(8)",
+           ("p1.equals(p5)", "true"),
+           ("p1.equals(p2)", "false"),
+           "Point p7 = new Point(101, 0)",
+           "Point p8 = new Point(0, 0)",
+           ("p7.equals(p8)", "true"),
+           # the first objects again: fail when the fields are static
+           ("p2.toString()", '"(3, 7)"'),
+           ("p1.toString()", '"(3, 8)"')],
+          [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12]),
+    story("Version", 2, "גרסת תוכנה – השוואה", "Version – equality",
+          "גרסה של תוכנה", "a software version",
+          "שתי גרסאות שוות כששלושת החלקים שלהן שווים.",
+          "Two versions are equal when all three parts are equal.",
+          "שלושת החלקים", "three parts",
+          ["Version v1 = new Version(2, 10, 3)",
+           "Version v2 = new Version(2, 10, 3)",
+           ("v1.equals(v2)", "true"),
+           ("v1 == v2", "false"),
+           "Version v3 = new Version(3, 10, 3)",
+           ("v1.equals(v3)", "false"),
+           "Version v4 = new Version(2, 11, 3)",
+           ("v1.equals(v4)", "false"),
+           "Version v5 = new Version(2, 10, 4)",
+           ("v1.equals(v5)", "false"),
+           "v5.setPatch(3)",
+           ("v1.equals(v5)", "true"),
+           "Version v6 = new Version(2, 3, 10)",
+           ("v1.equals(v6)", "false"),
+           # the first objects again: fail when the fields are static
+           ("v1.toString()", '"2.10.3"'),
+           ("v6.toString()", '"2.3.10"')],
+          [0, 1, 2, 3, 4, 5]),
+    story("CalDate", 2, "תאריך – השוואה", "Date – equality",
+          "תאריך בלוח השנה", "a date in the calendar",
+          "שני תאריכים שווים כשהיום, החודש והשנה שלהם שווים.",
+          "Two dates are equal when their day, month and year are equal.",
+          "היום, החודש והשנה", "day, the month and the year",
+          ["CalDate d1 = new CalDate(5, 3, 2027)",
+           "CalDate d2 = new CalDate(5, 3, 2027)",
+           ("d1.equals(d2)", "true"),
+           ("d1 == d2", "false"),
+           "CalDate d3 = new CalDate(3, 5, 2027)",
+           ("d1.equals(d3)", "false"),
+           "CalDate d4 = new CalDate(6, 3, 2027)",
+           ("d1.equals(d4)", "false"),
+           "CalDate d5 = new CalDate(5, 4, 2027)",
+           ("d1.equals(d5)", "false"),
+           "CalDate d6 = new CalDate(5, 3, 2028)",
+           ("d1.equals(d6)", "false"),
+           "CalDate d7 = d6",
+           "d7.setYear(2027)",
+           ("d1.equals(d6)", "true"),
+           # the first objects again: fail when the fields are static
+           ("d1.toString()", '"05/03/2027"'),
+           ("d3.toString()", '"03/05/2027"')],
+          [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14]),
+
+    # ── level 3 ──
+    story("Square", 3, "משבצת בלוח שחמט – השוואה", "Chess square – equality",
+          "משבצת בלוח שחמט", "a square on a chess board",
+          f"שתי משבצות שוות כשהעמודה והשורה שלהן שוות. העמודה היא תו ({c('char')}).",
+          "Two squares are equal when their column and their row are equal. The column is a char.",
+          "העמודה והשורה", "column and the row",
+          ["Square q1 = new Square('e', 4)",
+           "Square q2 = new Square('e', 4)",
+           ("q1.equals(q2)", "true"),
+           ("q1 == q2", "false"),
+           "Square q3 = new Square('d', 4)",
+           ("q1.equals(q3)", "false"),
+           "Square q4 = new Square('e', 5)",
+           ("q1.equals(q4)", "false"),
+           "Square q5 = new Square('z', 9)",
+           "Square q6 = new Square('a', 1)",
+           ("q5.equals(q6)", "true"),
+           "Square q7 = q3",
+           "q7.setColumn('e')",
+           ("q1.equals(q3)", "true"),
+           # the first objects again: fail when the fields are static
+           ("q1.toString()", '"e4"'),
+           ("q4.toString()", '"e5"')],
+          [0, 1, 2, 3, 4, 5, 6, 7]),
+    story("Card", 3, "קלף – השוואה", "Card – equality",
+          "קלף בחפיסת קלפים", "a playing card",
+          "שני קלפים שווים כשהערך והצורה שלהם שווים.",
+          "Two cards are equal when their value and their suit are equal.",
+          "הערך והצורה", "value and the suit",
+          ["Card c1 = new Card(12, 'H')",
+           "Card c2 = new Card(12, 'H')",
+           ("c1.equals(c2)", "true"),
+           ("c1 == c2", "false"),
+           "Card c3 = new Card(12, 'S')",
+           ("c1.equals(c3)", "false"),
+           "Card c4 = new Card(11, 'H')",
+           ("c1.equals(c4)", "false"),
+           "Card c5 = new Card(14, 'X')",
+           "Card c6 = new Card(1, 'H')",
+           ("c5.equals(c6)", "true"),
+           "Card c7 = c4",
+           "c7.setValue(12)",
+           ("c1.equals(c4)", "true"),
+           # the first objects again: fail when the fields are static
+           ("c1.toString()", '"Q of H"'),
+           ("c3.toString()", '"Q of S"')],
+          [0, 1, 2, 3, 4, 5, 6, 7]),
 ]

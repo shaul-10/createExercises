@@ -496,3 +496,81 @@ def javadoc_missing(src):
             if rt and rt != "void" and "@return" not in m.comment:
                 errs.append(f"'{m.signature()}': no @return")
     return errs
+
+
+def norm_sig(sig):
+    """'Seat( int,int )' -> 'Seat(int, int)'; a constant name or "class" as it is."""
+    sig = " ".join(sig.split())
+    sig = re.sub(r"\s*\(\s*", "(", sig)
+    sig = re.sub(r"\s*\)", ")", sig)
+    return re.sub(r"\s*,\s*", ", ", sig)
+
+
+def doc_keys(src, cls):
+    """The members that can have JavaDoc: "class" and every documented member (short_sig)."""
+    return ["class"] + [m.short_sig() for m in members(src)[2] if documented(m, cls)]
+
+
+def copy_docs(dst, sol, keys):
+    """dst with the JavaDoc of the solution for these keys ("class", short_sig)."""
+    cls, d_header, d_ms, _, _ = members(dst)
+    _, s_header, s_ms, _, _ = members(sol)
+    out = dst
+    if "class" in keys:
+        doc = class_doc(s_header)
+        old = class_doc(d_header)
+        if doc and old != doc:
+            decl = re.search(r"^public\s+class\b", d_header, re.M).start()
+            new_header = d_header[:decl - len(old)] + doc + d_header[decl:]
+            out = new_header + out[len(d_header):]
+    s_by = {m.short_sig(): m for m in s_ms}
+    for m in d_ms:
+        s = s_by.get(m.short_sig())
+        if m.short_sig() not in keys or s is None or not has_javadoc(s.comment) or has_javadoc(m.comment):
+            continue
+        old = (m.comment.rstrip("\n") + "\n" if m.comment.strip() else "") + m.code
+        rest = m.comment.strip("\n")
+        new = s.comment.rstrip("\n") + "\n" + (rest + "\n" if rest.strip() else "") + m.code
+        if out.count(old) == 1:
+            out = out.replace(old, new, 1)
+    return out
+
+
+# ── the documentation page (docpage=True): what javadoc shows, from the solution ──
+
+def parse_javadoc(comment):
+    """A /** */ comment -> (description, [(tag, text)]). Leading '*' and spaces removed."""
+    m = re.search(r"/\*\*(.*?)\*/", comment or "", re.S)
+    if not m:
+        return "", []
+    lines = [re.sub(r"^\s*\*?\s?", "", line) for line in m.group(1).split("\n")]
+    desc, tags = [], []
+    for line in lines:
+        t = line.strip()
+        if t.startswith("@"):
+            name, _, text = t.partition(" ")
+            tags.append([name, text.strip()])
+        elif tags:
+            tags[-1][1] = (tags[-1][1] + " " + t).strip()
+        else:
+            desc.append(t)
+    return " ".join(x for x in desc if x).strip(), [tuple(t) for t in tags]
+
+
+def doc_model(src):
+    """The content of the documentation page of a class: its description, author, version,
+    and the public constants, constructors and methods with their description, parameters
+    and return value - in the order of the source."""
+    cls, header, ms, _, _ = members(src)
+    desc, tags = parse_javadoc(class_doc(header))
+    model = dict(cls=cls, desc=desc, author=[t for n, t in tags if n == "@author"],
+                 version=[t for n, t in tags if n == "@version"], fields=[], ctors=[], methods=[])
+    for m in ms:
+        if not documented(m, cls):
+            continue
+        d, t = parse_javadoc(m.comment)
+        item = dict(sig=m.signature() if m.is_block else m.head.split("=")[0].strip().rstrip(";").strip(),
+                    desc=d, params=[tuple(x.split(" ", 1)) if " " in x else (x, "") for n, x in t if n == "@param"],
+                    ret=next((x for n, x in t if n == "@return"), None))
+        model["fields" if not m.is_block else "ctors" if m.is_constructor(cls) else "methods"].append(item)
+    return model
