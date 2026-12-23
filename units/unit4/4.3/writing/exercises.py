@@ -23,7 +23,7 @@ def c(s):
 
 FIELDS_HE = "הגדירו את התכונות."
 FIELDS_EN = "Define the fields."
-STRING_EQ_HE = f"מחרוזת משווים בשיטה {c('equals')} של {c('String')}, ולא ב-{c('==')}."
+STRING_EQ_HE = f"מחרוזת משווים בשיטה {c('equals')} של {c('String')}, ולא ב- {c('==')}."
 STRING_EQ_EN = "A string is compared with the method equals of String, not with ==."
 
 
@@ -354,7 +354,7 @@ EX = [
                ("c9.toString()", '"rgb(1, 254, 7)"'),
                # the first objects again: fail when the fields are static
                ("c2.toString()", '"rgb(255, 128, 0)"')],
-        examples=[0, 1, 2, 3, 4, 13, 14, 15, 16, 17],
+        examples=[0, 1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 17],
     ),
     dict(
         cls="Trophy", level=3,
@@ -417,7 +417,7 @@ EX = [
                ("t1.equals(t13)", "true"),
                # the first object again: fails when the fields are static
                ("t1.toString()", '"judo 2024, place 1"')],
-        examples=[0, 1, 2, 3, 5, 6, 7, 11, 12],
+        examples=[0, 1, 2, 3, 5, 6, 7, 10, 11, 12],
     ),
 ]
 
@@ -518,7 +518,7 @@ EX += [
            # the first objects again: fail when the fields are static
            ("p2.toString()", '"(3, 7)"'),
            ("p1.toString()", '"(3, 8)"')],
-          [0, 1, 2, 3, 4, 5, 10, 11, 12]),
+          [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12]),
     story("Version", 2, "גרסת תוכנה – השוואה", "Version – equality",
           "גרסה של תוכנה", "a software version",
           "שתי גרסאות שוות כששלושת החלקים שלהן שווים.",
@@ -565,7 +565,7 @@ EX += [
            # the first objects again: fail when the fields are static
            ("d1.toString()", '"05/03/2027"'),
            ("d3.toString()", '"03/05/2027"')],
-          [0, 1, 2, 3, 4, 5, 12, 13, 14]),
+          [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14]),
 
     # ── level 3 ──
     story("Square", 3, "משבצת בלוח שחמט – השוואה", "Chess square – equality",
