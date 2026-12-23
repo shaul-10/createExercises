@@ -354,8 +354,8 @@ def wording_checks(tag, e, cls):
 
 
 # a Hebrew prefix with a hyphen attached to an operator (also inside <code>): ו-%, ב-<code>==</code>
-HYPHEN_OP = re.compile(r"[\u05d0-\u05ea]-(?:<code\b[^>]*>\s*)?"
-                       r"(?:==|!=|&lt;=|&gt;=|<=|>=|&amp;&amp;|&&|\|\||%|\*|/|=|&lt;|&gt;|<(?!code\b|/)|>|!(?!=)|"
+HYPHEN_OP = re.compile(r"[\u05d0-\u05ea]-(?:<[A-Za-z][^>]*>\s*)*"
+                       r"(?:==|!=|&lt;=|&gt;=|<=|>=|&amp;&amp;|&&|\|\||%|\*|/|=|&lt;|&gt;|<(?![A-Za-z/])|>|!(?!=)|"
                        r"\+(?!\d)|-(?!\d))")
 
 
@@ -414,6 +414,9 @@ def build(folder):
         if any(not isinstance(x, int) or not 0 <= x < len(steps) for x in examples):
             errors.append(f"{tag}: examples must be step indexes")
             continue
+        if any(a >= b for a, b in zip(examples, examples[1:])):
+            errors.append(f"{tag}: examples must be in increasing order (the page shows them as written, "
+                          f"and they run in the order of steps): {examples}")
         if tester.n_checks(steps) == 0:
             errors.append(f"{tag}: no checks in steps")
         for s in steps:

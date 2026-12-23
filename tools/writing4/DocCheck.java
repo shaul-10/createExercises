@@ -174,7 +174,7 @@ public class DocCheck {
             at += end + 2;                        // the comment is on the line of the declaration
         }
         String comment = commentBefore(src, at);
-        print(label + " : has a comment", comment != null && !description(comment).isEmpty());
+        print(label + " : has a description", comment != null && !description(comment).isEmpty());
         if (member.equals("class")) {
             print(label + " : @author", hasTag(comment, "@author"));
             print(label + " : @version", hasTag(comment, "@version"));

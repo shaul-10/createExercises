@@ -165,6 +165,15 @@ hy = {t: bool(build_mod.text_checks("t", t)) for t in (
 expect("text: a hyphen attached to an operator (and not to a word, a number or 'ה- %')",
        hy == {"השארית ב-%": True, 'ו-<code dir="ltr">&amp;&amp;</code>': True, 'ב-<code dir="ltr">&lt;=</code>': True,
               'ה- <code dir="ltr">%</code>': False, 'ב-<code dir="ltr">toString</code>': False, "ה-<code>5</code>": False}, hy)
+broken("examples not in increasing order",
+       lambda d: edit(ex(d), "examples=[0, 1],\n    ),\n    dict(\n        cls=\"Kiln\"",
+                      "examples=[1, 0],\n    ),\n    dict(\n        cls=\"Kiln\""),
+       r"Seat: examples must be in increasing order")
+hy2 = {t: bool(build_mod.text_checks("t", t)) for t in (
+    "ה-<strong>שיטה</strong> החדשה", "ה-<em>קבוע</em>", 'ה-<strong><code dir="ltr">%</code></strong>')}
+expect("text: a hyphen before an HTML tag (strong, em) is not an operator",
+       hy2 == {"ה-<strong>שיטה</strong> החדשה": False, "ה-<em>קבוע</em>": False,
+               'ה-<strong><code dir="ltr">%</code></strong>': True}, hy2)
 broken("chapter-forbidden word", lambda d: edit(src(d, "Seat"), "    public String toString() {",
                                                 "    public int getRow() {\n        return _row;\n    }\n\n"
                                                 "    public String toString() {"), r"beyond the chapter")
@@ -398,7 +407,7 @@ expect("DocCheck: a missing tag", "class Box : @version    X FAIL" in o and o.co
 o = doccheck(BOX.replace("@param w the width", "@param width the width"), ALL)
 expect("DocCheck: a wrong parameter name", "Box(int w) : @param w    X FAIL" in o and o.count("X FAIL") == 1, o)
 o = doccheck(BOX.replace("/** The widest box. */", "/** */"), ALL)
-expect("DocCheck: an empty comment", "MAX_W : has a comment    X FAIL" in o and o.count("X FAIL") == 1, o)
+expect("DocCheck: an empty comment", "MAX_W : has a description    X FAIL" in o and o.count("X FAIL") == 1, o)
 o = doccheck(BOX.replace("     * @return the area\n", "     * @return\n"), ALL)
 expect("DocCheck: a tag without text", "area() : @return    X FAIL" in o, o)
 o = doccheck(BOX, ["volume()"])
@@ -432,11 +441,11 @@ for where in (pk, pk / "out"):
 o = doccheck(BOX.replace("    public int area() {", "    // TODO: write a JavaDoc comment\n\n    public int area() {"), ALL)
 expect("DocCheck: the TODO line left between the comment and the declaration", "X FAIL" not in o and o.count("V PASS") == 8, o)
 o = doccheck(BOX.replace("/** The widest box. */", "/**/"), ALL)
-expect("DocCheck: /**/ - X FAIL, no exception", "MAX_W : has a comment    X FAIL" in o and "Exception" not in o, o)
+expect("DocCheck: /**/ - X FAIL, no exception", "MAX_W : has a description    X FAIL" in o and "Exception" not in o, o)
 o = doccheck(BOX.replace("     * @return the area\n", "     * @return\n     *     the area\n"), ALL)
 expect("DocCheck: the text of a tag on the next line", "area() : @return    V PASS" in o, o)
 o = doccheck(BOX.replace("    /** The widest box. */\n    public static", "    /** The widest box. */ public static"), ALL)
-expect("DocCheck: the comment on the line of the declaration", "MAX_W : has a comment    V PASS" in o, o)
+expect("DocCheck: the comment on the line of the declaration", "MAX_W : has a description    V PASS" in o, o)
 o = doccheck(BOX.replace("     * @return the area\n", "     * @return\n     * @see Box\n"), ALL)
 expect("DocCheck: a tag followed by another tag has no text", "area() : @return    X FAIL" in o, o)
 # two chapters open in one folder (VS Code), the classes outside it: no guessing
@@ -456,7 +465,7 @@ expect("DocCheck: two files with the name - a clear message, nothing checked",
 (ws / "ch5/Box.java").unlink()
 o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ws, capture_output=True, text=True, env=envw).stdout
 expect("DocCheck: a file in a subfolder - checked, with its path", "(the file checked: " in o and "ch6" in o
-       and "class Box : has a comment    V PASS" in o, o)
+       and "class Box : has a description    V PASS" in o, o)
 import time  # noqa: E402
 t0 = time.time()
 o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ROOT, capture_output=True, text=True, env=envw).stdout
