@@ -351,7 +351,7 @@ EX = [
                ("m1.fitsOn(m11)", "true"),
                # the first object again: fails when the fields are static
                ("m1.fitsOn(m2)", "true")],
-        examples=[0, 1, 2, 5, 7, 11, 13, 18],
+        examples=[0, 1, 2, 3, 5, 7, 11, 13, 18],
     ),
     dict(
         cls="LeagueTeam", level=3,
@@ -580,7 +580,7 @@ EX += [
            ("v4.isOlderThan(v3)", "true"),
            # the first object again: fails when the fields are static
            ("v1.isNewerThan(v2)", "true")],
-          [0, 1, 2, 3, 9, 11, 13, 15, 22]),
+          [0, 1, 2, 3, 4, 5, 9, 11, 13, 15, 22]),
     story("CalDate", 2, "תאריך – לפני ואחרי", "Calendar Date – before and after",
           "תאריך", "a calendar date",
           "משווים תאריכים קודם לפי השנה, אחר כך לפי החודש, ובסוף לפי היום.",
@@ -618,7 +618,7 @@ EX += [
            ("d4.after(d3)", "true"),
            # the first object again: fails when the fields are static
            ("d2.before(d1)", "true")],
-          [0, 1, 2, 3, 9, 11, 13, 21]),
+          [0, 1, 2, 3, 4, 9, 11, 13, 21]),
 
     # ── level 3 ──
     story("Square", 3, "משבצת בלוח שחמט – מיקום", "Chess Square – position",
@@ -686,5 +686,5 @@ EX += [
            ("c8.higher(c7)", "false"),
            # the first object again: fails when the fields are static
            ("c1.higher(c2)", "true")],
-          [0, 1, 2, 3, 8, 10, 12, 13]),
+          [0, 1, 2, 3, 4, 8, 10, 12, 13]),
 ]
