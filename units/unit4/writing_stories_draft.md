@@ -181,6 +181,23 @@
 | `Square` | `isLeftOf`, `sameRow`, `sameColumn` |
 | `Card` | `higher` (ערך, ובערך שווה צורה: `C < D < H < S`) |
 
+### אחרי 4.5 (23.12.2026, ענף `claude/loving-ramanujan-f8adb3`, קומיט `e76efe4`)
+
+נוספו רק שיטות חדשות, וב-`Money` גם קבוע. כל שיטה שמחזירה אובייקט יוצרת אובייקט חדש דרך הבנאי, ולכן ערך שיוצא מהטווח
+נהפך לברירת המחדל.
+
+| סיפור | מה נוסף |
+|---|---|
+| `Seat` | `getNext()` (דרך `getNext(1)`), `getNext(int seats)`, `distance` (במושבים, לפי הסדר באולם) |
+| `Money` | `add(int, int)`, `add(Money)`, `times(int)`, `difference` (באגורות), והקבוע `AGOROT_PER_SHEKEL` |
+| `Point` | `moveRight`, `moveUp`, `move(int, int)`, `distance` (הפרש ב-x ועוד הפרש ב-y) |
+| `Version` | `nextPatch`, `nextMinor`, `nextMajor` (החלקים הקטנים מתאפסים), `next(int level)` (רמה אחרת — גרסה זהה) |
+| `CalDate` | `getNext()`, `getNext(int days)`, `difference` (בימים), ושיטת עזר פרטית `daysFromStart` |
+| `Square` | `move(int, int)`, `distance` (צעדי מלך), `sameDiagonal` |
+| `Card` | `getNext` (במעגל, אותה צורה), `difference` (ערכים בלבד) |
+
+בשאלות של 4.5 נכתב "אפשר להניח שאינו שלילי" ב-`getNext(int)` (`Seat`, `CalDate`) וב-`add(int, int)`, `times` (`Money`).
+
 ---
 
 ## שאלה פתוחה
