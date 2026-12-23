@@ -1233,9 +1233,9 @@ git merge --no-edit main. הענף שלך מאחורי main ואין בו קומ
 ```
 פרק 4.6, שלב א': הכלי מוכן — לבנות את WaterTank, Bookmark, Candle, BusCard, Hike
 
-המשתמש ניסה את בודק התיעוד ב-BlueJ והוא עובד. הכלי נבדק אצלי (קומיט aa6d3d9).
+המשתמש ניסה את בודק התיעוד ב-BlueJ והוא עובד. הכלי נבדק אצלי (קומיט 26fa61d).
 
-1. git merge --no-edit aa6d3d9 (ישירות, בלי לחכות ל-main). לקרוא ב-tools/README.md את החלק על JavaDoc.
+1. git merge --no-edit 26fa61d (ישירות, בלי לחכות ל-main). לקרוא ב-tools/README.md את החלק על JavaDoc.
 2. השדות לכל סוג:
    - WaterTank (א, רמה 3): docpage=True, interface=False. בלי javadoc. דף התיעוד לא מציג את ערכי הקבועים, ולכן הערכים
      צריכים להופיע בתיאור.
