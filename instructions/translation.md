@@ -166,7 +166,7 @@ python3 tools/closed/build_quiz.py units/unitN
 **1. תרגום** — אחרי שהעברית אושרה, כי תיקון בעברית מחייב תרגום חוזר של השאלה:
 
 ```bash
-venv/bin/python tools/writing4/translate_codeQ.py units/unitN --dry-run
+/home/shaul/createExercises/venv/bin/python3 tools/writing4/translate_codeQ.py units/unitN --dry-run
 ```
 
 - **ההרצה בלי `--dry-run` — של המשתמש, במסוף שלו, אחרי אישור העלות** (כמו בסעיף ב). הרצה חוזרת מתרגמת רק שאלה
@@ -181,7 +181,7 @@ venv/bin/python tools/writing4/translate_codeQ.py units/unitN --dry-run
 **2. בנייה — תמיד מחדש מ-`main`**, כי `build/` לא בגיט ויכול להיות ישן. עד שלושה פרקים במקביל:
 
 ```bash
-unset JAVA_TOOL_OPTIONS && venv/bin/python3 tools/writing4/build.py units/unitN/N.X/writing
+unset JAVA_TOOL_OPTIONS && python3 tools/writing4/build.py units/unitN/N.X/writing
 ```
 
 כל פרק מסתיים ב-`ALL OK`. כשיש תרגום מלא ומעודכן נבנה גם הדף הערבי; אחרת הבעיות מודפסות והוא לא נכתב.

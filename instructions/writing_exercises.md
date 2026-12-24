@@ -402,7 +402,8 @@ System.out.println("lottoNumber() ==> between 1 and 37    Actual: " + num1
 | `writing/exercises.py` | ההגדרות: `CHAPTER` ו-`EX` | כן |
 | `writing/src/<Class>/<Class>.java` | הפתרון המלא, תיקייה לכל תרגיל | כן |
 | `writing/prev/<Story>.java` | בשאלת המשך: המחלקה שהתקבלה מהפרק הקודם | כן |
-| `writing/given/<Name>.java` | מחלקה נתונה שהתלמיד לא משנה | כן |
+| `writing/given/<Name>.java` | מחלקה נתונה שהתלמיד לא משנה. `given_show` בוחר אילו רכיבים מהממשק שלה מוצגים בשאלה | כן |
+| `writing/src/<Class>/start/<Class>.java` | בשאלה ממוקדת: הקוד שהתלמיד מקבל (סעיף 9.2) | כן |
 | `stories/<Story>.java` | הפתרון המאומת, שהפרק מוסר לפרק הבא | כן |
 | `writing/exercises_ar.json` | התרגום לערבית (`translation.md`) | כן |
 | `writing/build/` | הדף, השלדים, קובצי ההרצה והפתרונות — נבנים מחדש בכל הרצה | **לא** |
@@ -415,6 +416,10 @@ System.out.println("lottoNumber() ==> between 1 and 37    Actual: " + num1
   1. בסיסי — התכונות וההצהרות נתונות, הגופים ריקים.
   2. ביניים — ההצהרות נתונות, בלי התכונות.
   3. מתקדם — רק `public class X {}`.
+- **בשאלה ממוקדת (`focused=True`, מ-4.7) השלד לא נגזר מהרמה, אלא מקובץ ההתחלה** `start/<Class>.java`: התלמיד משלים
+  שיטה אחת או שתיים, או מתקן באג, במחלקה שרובה נתונה. רכיב שחסר בקובץ ההתחלה מופיע עם TODO וגוף ריק; רכיב
+  שברשימת `changed` מופיע עם הקוד השגוי ושורת TODO. כשיש תיקון, הכותרת היא "תקנו את המחלקה לפי הדרישות הבאות:".
+  שאלה ממוקדת אינה שאלת סיפור.
 - **נוסח השאלה מורכב משדות, והכלי מסדר אותם:** "המחלקה `X` מייצגת …" ← תיאור ← "השלימו את המחלקה לפי הדרישות
   הבאות:" (כשהתלמיד כותב הכול: "כתבו את המחלקה …") ← רשימה ממוספרת ← הממשק ← דוגמת הריצה.
 - **הטסטים** נכתבים ב-`steps`, והערך הצפוי נכתב ביד, בלי להריץ. `examples` בוחר מתוכם את דוגמת הריצה (סעיף 3.1).
@@ -424,8 +429,11 @@ System.out.println("lottoNumber() ==> between 1 and 37    Actual: " + num1
 
 ### 9.3 בנייה
 
+שיחת פרק עובדת ב-worktree, ושם אין `venv/`. `build.py`, `wrong_solutions.py` ו-`names.py` לא צריכים אותה — `python3`
+מספיק. לכלי שכן צריך (`translate_codeQ.py`, `test_html.py`): `/home/shaul/createExercises/venv/bin/python3`.
+
 ```bash
-unset JAVA_TOOL_OPTIONS && venv/bin/python3 tools/writing4/build.py units/unitN/N.X/writing
+unset JAVA_TOOL_OPTIONS && python3 tools/writing4/build.py units/unitN/N.X/writing
 ```
 
 הבנייה מסתיימת ב-`ALL OK`, או מדפיסה את כל השגיאות ולא כותבת כלום. היא מאמתת ב-Java 17 שהפתרון עובר כל טסט,
@@ -433,7 +441,7 @@ unset JAVA_TOOL_OPTIONS && venv/bin/python3 tools/writing4/build.py units/unitN/
 
 ### 9.4 בדיקה אחרי `ALL OK`
 
-1. `venv/bin/python3 tools/writing4/wrong_solutions.py units/unitN/N.X/writing` — על כל שורת `SURVIVED` מוסיפים
+1. `python3 tools/writing4/wrong_solutions.py units/unitN/N.X/writing` — על כל שורת `SURVIVED` מוסיפים
    טסט, או קובעים שזו לא טעות (אותה תוצאה לכל קלט).
 2. `python3 tools/writing4/names.py units/unitN` — שמות המחלקות ייחודיים בכל היחידה. גם אחרי מיזוג פרקים.
 3. קריאה של כל דוגמת ריצה מול הנוסח (סעיף 3.1).
