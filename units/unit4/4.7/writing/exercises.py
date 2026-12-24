@@ -21,7 +21,7 @@ def c(code):
 TOSTRING = c("toString")
 FIELDS_HE = "הגדירו את התכונות."
 FIELDS_EN = "Define the fields."
-NEW_HE = "הבנאי יוצר בעזרת " + c("new") + " את העצמים שבתכונות. אל תשנו את המחלקה הנתונה."
+NEW_HE = "הבנאי יוצר בעזרת " + c("new") + " את האובייקטים שבתכונות. אל תשנו את המחלקה הנתונה."
 NEW_EN = "The constructor creates the objects in the fields with new. Do not change the given class."
 
 # what the student needs from a given class: the range constants, the constructor and toString
@@ -51,7 +51,7 @@ EX = [
         cls="Ticket", story="Ticket", level=1, **given("Seat"),
         title_he="כרטיס להצגה", title_en="Ticket",
         represents_he="כרטיס להצגה בתיאטרון", represents_en="a ticket to a show in a theatre",
-        desc_he=f"לכרטיס יש שם הצגה, מושב (עצם מהמחלקה {c('Seat')}) ומחיר.",
+        desc_he=f"לכרטיס יש שם הצגה, מושב (אובייקט מהמחלקה {c('Seat')}) ומחיר.",
         desc_en="A ticket has the name of the show, a seat (an object of the class Seat) and a price.",
         reqs_he=[f"בנאי שמקבל את שם ההצגה {c('show')}, מספר שורה {c('row')}, מספר מושב {c('number')} ומחיר "
                  f"{c('price')}. הבנאי יוצר את המושב מהשורה ומהמספר. מחיר נמוך מ- {c('MIN_PRICE')} מוחלף "
@@ -79,7 +79,7 @@ EX = [
         cls="Frame", level=1, focused=True, **given("Point"),
         title_he="מסגרת על המסך", title_en="Frame",
         represents_he="מסגרת מלבנית על המסך", represents_en="a rectangular frame on the screen",
-        desc_he=f"למסגרת יש שם, פינה שמאלית עליונה (עצם מהמחלקה {c('Point')}), רוחב וגובה. התכונות, הקבועים "
+        desc_he=f"למסגרת יש שם, פינה שמאלית עליונה (אובייקט מהמחלקה {c('Point')}), רוחב וגובה. התכונות, הקבועים "
                 f"והשיטה {TOSTRING} כבר כתובים.",
         desc_en="A frame has a name, a top left corner (an object of the class Point), a width and a height. "
                 "The fields, the constants and the method toString are given.",
@@ -114,7 +114,7 @@ EX = [
         cls="Product", story="Product", level=2, **given("Money"),
         title_he="מוצר בחנות", title_en="Product",
         represents_he="מוצר בחנות", represents_en="a product in a shop",
-        desc_he=f"למוצר יש שם, מחיר (עצם מהמחלקה {c('Money')}) וכמות במלאי.",
+        desc_he=f"למוצר יש שם, מחיר (אובייקט מהמחלקה {c('Money')}) וכמות במלאי.",
         desc_en="A product has a name, a price (an object of the class Money) and a quantity in stock.",
         reqs_he=[FIELDS_HE,
                  f"בנאי שמקבל שם {c('name')}, את המחיר בשקלים {c('shekels')} ובאגורות {c('agorot')}, וכמות "
@@ -149,7 +149,7 @@ EX = [
         cls="Rental", story="Rental", level=2, **given("CalDate"),
         title_he="השכרת ציוד", title_en="Rental",
         represents_he="השכרה של פריט ציוד", represents_en="the rental of an item of equipment",
-        desc_he=f"להשכרה יש שם פריט, תאריך התחלה (עצם מהמחלקה {c('CalDate')}) ומספר ימים.",
+        desc_he=f"להשכרה יש שם פריט, תאריך התחלה (אובייקט מהמחלקה {c('CalDate')}) ומספר ימים.",
         desc_en="A rental has the name of an item, a start date (an object of the class CalDate) and a number "
                 "of days.",
         reqs_he=[FIELDS_HE,
@@ -189,7 +189,7 @@ EX = [
         changed={"App(String, int, int, int, int)": "this constructor does not keep the values as required"},
         title_he="אפליקציה", title_en="App",
         represents_he="אפליקציה בטלפון", represents_en="an app on a phone",
-        desc_he=f"לאפליקציה יש שם, גרסה (עצם מהמחלקה {c('Version')}) וגודל במגה-בייט. המחלקה כתובה, אבל "
+        desc_he=f"לאפליקציה יש שם, גרסה (אובייקט מהמחלקה {c('Version')}) וגודל במגה-בייט. המחלקה כתובה, אבל "
                 "הבנאי שלה לא עובד כנדרש.",
         desc_en="An app has a name, a version (an object of the class Version) and a size in megabytes. The "
                 "class is written, but its constructor does not work as required.",
@@ -221,7 +221,7 @@ EX = [
         cls="Move", story="Move", level=3, **given("Square"),
         title_he="מהלך בשחמט", title_en="Move",
         represents_he="מהלך של כלי על לוח שחמט", represents_en="a move of a piece on a chess board",
-        desc_he=f"למהלך יש שם כלי, משבצת מוצא ומשבצת יעד (שתיהן עצמים מהמחלקה {c('Square')}).",
+        desc_he=f"למהלך יש שם כלי, משבצת מוצא ומשבצת יעד (שתיהן אובייקטים מהמחלקה {c('Square')}).",
         desc_en="A move has the name of a piece, a from square and a to square (both objects of the class Square).",
         reqs_he=[FIELDS_HE,
                  f"בנאי שמקבל שם כלי {c('piece')}, את משבצת המוצא בעמודה {c('fromColumn')} ובשורה "
@@ -254,8 +254,8 @@ EX = [
     dict(
         cls="Hand", level=3, focused=True, **given("Card"),
         title_he="יד במשחק קלפים", title_en="Hand",
-        represents_he="שני הקלפים שבידו של שחקן", represents_en="the two cards in the hand of a player",
-        desc_he=f"ליד יש שם שחקן, קלף ראשון וקלף שני (שניהם עצמים מהמחלקה {c('Card')}). התכונות כבר מוגדרות.",
+        represents_he="את שני הקלפים שבידו של שחקן", represents_en="the two cards in the hand of a player",
+        desc_he=f"ליד יש שם שחקן, קלף ראשון וקלף שני (שניהם אובייקטים מהמחלקה {c('Card')}). התכונות כבר מוגדרות.",
         desc_en="A hand has the name of a player, a first card and a second card (both objects of the class Card). "
                 "The fields are given.",
         reqs_he=[f"בנאי שמקבל שם שחקן {c('player')}, את הקלף הראשון בערך {c('value1')} ובצורה {c('suit1')}, "
