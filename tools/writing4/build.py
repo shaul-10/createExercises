@@ -78,6 +78,8 @@ Exit code 0 when everything passes.
 """
 import importlib.util
 import html
+import json
+import hashlib
 import os
 import re
 import shutil
@@ -146,17 +148,40 @@ def load(folder):
 
 # ── Java ──
 
+# many short runs: a light JVM (quick compiler only, one GC thread); the output is the same
+JVM = ["-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC"]
+JVM_J = ["-J" + x for x in JVM]
+
+
 def run_java(files, main_cls):
     """files: {name: content}. Returns (compiled, output or compiler errors)."""
+    # only for test_writing4.py: a folder, new in every run of the test, where the result of a run
+    # is kept, so that builds with exactly the same files do not run them again. Never set in a real build
+    cache = os.environ.get("WRITING4_TEST_CACHE")
+    if not cache:
+        return _run_java(files, main_cls)
+    key = hashlib.sha256(json.dumps([main_cls, sorted(files.items())]).encode()).hexdigest()
+    path = os.path.join(cache, key)
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            return tuple(json.load(f))
+    result = _run_java(files, main_cls)
+    with tempfile.NamedTemporaryFile("w", dir=cache, delete=False, encoding="utf-8") as f:
+        json.dump(result, f)
+    os.replace(f.name, path)               # whole or not at all: builds run at the same time
+    return result
+
+
+def _run_java(files, main_cls):
     with tempfile.TemporaryDirectory() as d:
         for name, content in files.items():
             with open(os.path.join(d, name), "w", encoding="utf-8") as f:
                 f.write(content)
-        c = subprocess.run(["javac", "-encoding", "UTF-8"] + sorted(files), cwd=d,
+        c = subprocess.run(["javac", *JVM_J, "-encoding", "UTF-8"] + sorted(files), cwd=d,
                            capture_output=True, text=True, env=JAVA_ENV)
         if c.returncode:
             return False, c.stderr.strip()
-        r = subprocess.run(["java", "-cp", d, main_cls], cwd=d, capture_output=True, text=True,
+        r = subprocess.run(["java", *JVM, "-cp", d, main_cls], cwd=d, capture_output=True, text=True,
                            env=JAVA_ENV, timeout=30)
         return True, (r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")).rstrip("\n")
 
@@ -188,7 +213,7 @@ def javadoc_check(cls, src):
     with tempfile.TemporaryDirectory() as d:
         with open(os.path.join(d, cls + ".java"), "w", encoding="utf-8") as f:
             f.write(src)
-        r = subprocess.run(["javadoc", "-quiet", "-Xdoclint:all,-missing", "-author", "-version",
+        r = subprocess.run(["javadoc", *JVM_J, "-quiet", "-Xdoclint:all,-missing", "-author", "-version",
                             "-encoding", "UTF-8", "-d", os.path.join(d, "doc"), cls + ".java"],
                            cwd=d, capture_output=True, text=True, env=JAVA_ENV)
         out = (r.stdout + r.stderr).strip()
@@ -286,14 +311,14 @@ def in_solution_order(sol, skel):
     return re.sub(r"\n{3,}", "\n\n", out).replace("{\n\n\n", "{\n")
 
 
-def written_variants(sol, start, cls):
+def written_variants(sol, start, cls, given):
     """A focused question: for each member the student writes (in the solution, not in the start
     file), the solution with that member empty."""
     have = {m.short_sig() for m in javaparse.members(start)[2]}
     out = []
     for m in javaparse.members(sol)[2]:
         if m.is_block and m.short_sig() not in have:
-            out.append((m.short_sig(), sol.replace(m.code, javaparse.empty_body(m, cls), 1)))
+            out.append((m.short_sig(), sol.replace(m.code, javaparse.empty_body(m, cls, given), 1)))
     return out
 
 
@@ -560,7 +585,7 @@ def build(folder):
                     changed = {c: "correct this code" for c in changed}
                 skel, new_names, perr = javaparse.continuation(prev, sol, e["level"], e.get("constants", True),
                                                                e.get("helpers", False), changed=changed,
-                                                               javadoc=jdoc)
+                                                               javadoc=jdoc, given=given_src)
                 errors += [f"{tag}: {x if continuation else x.replace('prev', 'start/' + cls + '.java')}"
                            for x in perr]
                 if perr:
@@ -587,7 +612,8 @@ def build(folder):
             elif given_code:
                 skel = sol                        # the code is given: only the JavaDoc is the exercise
             else:
-                skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False))
+                skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False),
+                                          given=given_src)
             if jdoc:
                 # JavaDoc is the exercise: TODO lines in its place (what came with prev stays)
                 given = set()
@@ -702,7 +728,7 @@ def build(folder):
             elif not failed(out):
                 errors.append(f"{tag}: changed '{sig}': no check fails with its old code from {src_name} "
                               "(add a check of the new behaviour)")
-        for sig, variant in (written_variants(sol, prev, cls) if focused else []):
+        for sig, variant in (written_variants(sol, prev, cls, given_src) if focused else []):
             ok, out = run_java({cls + ".java": variant, user + ".java": user_src, **extra}, user)
             if ok and not failed(out):
                 errors.append(f"{tag}: '{sig}' (the student writes it): no check fails when it is empty "

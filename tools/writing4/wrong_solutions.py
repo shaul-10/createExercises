@@ -103,12 +103,12 @@ def run(job):
             shutil.copy(f"{folder}/{name}", tmp)
         with open(f"{tmp}/{cls}.java", "w", encoding="utf-8") as out:
             out.write(source)
-        c = subprocess.run(["javac", "-J-XX:TieredStopAtLevel=1", f"{cls}.java"] + given,
+        c = subprocess.run(["javac", *build.JVM_J, f"{cls}.java"] + given,
                            cwd=tmp, capture_output=True, text=True)
         if c.returncode:
             return "no compile"
         try:
-            r = subprocess.run(["java", "-XX:TieredStopAtLevel=1", f"{cls}User"],
+            r = subprocess.run(["java", *build.JVM, f"{cls}User"],
                                cwd=tmp, capture_output=True, text=True, timeout=20)
         except subprocess.TimeoutExpired:
             return "caught"
