@@ -1,13 +1,3 @@
-/**
- * The class Tent (Tent.java, with Point.java) is given and correct: do not change it.
- * This test program has four mistakes. Run it, find why there are lines with - Error
- * on a correct class, and fix the test program.
- *
- * Check yourself:
- * - With the given Tent.java every line ends with - pass.
- * - The folder bug holds another Tent.java, with a bug. Put it in place of the given file
- *   and run again: at least one line must end with - Error.
- */
 public class TentTester {
     public static void main(String [] args) {
         Tent t1 = new Tent(10, 20, 4);

@@ -1,17 +1,23 @@
-"""Verify the 4.12 test-program exercises in Java, until the writing tool supports them.
+"""Verify the 4.12 tester exercises (exercises.py) in Java, until tools/writing4 supports them.
 Run: python3 verify_tests.py [Class ...]     (unset JAVA_TOOL_OPTIONS first)
 
-For every exercise in SPEC:
-1. The reference <Class>Tester on the correct class: every line is "msg : exp=..., act=... - pass".
-2. The starting tester (start/<Class>Tester.java) compiles; its output is not a finished solution
-   (no output, an Error line, or fewer lines than the reference).
-3. Every buggy variant of the class: the reference tester prints at least one " - Error" line
-   (and, when given, the Error is in the named test).
-4. bug/<Class>.java (the file the student downloads) is written from the variant "student_bug".
-   For Duel the given class itself has the bug: start/Duel.java is written from it.
-5. Wrong assertEquals (String with ==, always pass): the output differs from the reference,
-   on the correct class or on the student's bug file.
+The layout follows the tool: src/<Class>/<Class>.java (prev/Rental.java for the story),
+src/<Class>/<Class>Tester.java (the reference), start/<Class>Tester.java only when needed,
+src/Duel/start/Duel.java (the given class with the bug). Nothing is written to src/.
+
+Checks, per exercise:
+1. The reference on the correct class: every line is "msg : exp=..., act=... - pass".
+2. The start tester (start/ file, or the reference with the members in writes emptied) compiles,
+   and its output is not a finished solution: no output, an Error line, or fewer lines.
+3. Every bug (old found exactly once, in member when given): the reference prints an Error line,
+   starting with caught_by when given.
+4. student_bug is one of the bugs. Duel: start/Duel.java differs from Duel.java only in the members
+   in changed, the reference prints Error on it, and pass only on the correct class.
+5. When the student writes assertEquals: every overload catches at least one bug.
+6. The table: one row for each output line; the exp= value appears in the last column of its row.
+7. Wrong assertEquals (String with ==, always pass): output differs from the reference.
 """
+import html
 import os
 import re
 import subprocess
@@ -20,115 +26,16 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LINE = re.compile(r"^.+ : exp=.*, act=.* - (pass|Error)$")
-UNIT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+from exercises import EX  # noqa: E402
+
+LINE = re.compile(r"^(.+) : exp=(.*), act=(.*) - (pass|Error)$")
+TYPES = re.compile(r"\b(public|private|protected)\s+[^;{=()]*?\b(\w+)\s*\(([^)]*)\)\s*\{")
 
 
 def read(*p):
     with open(os.path.join(*p), encoding="utf-8") as f:
         return f.read()
-
-
-def write(path, text):
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
-
-
-BASE = {
-    "Money": os.path.join(HERE, "given", "Money.java"),
-    "CalDate": os.path.join(HERE, "given", "CalDate.java"),
-    "Card": os.path.join(UNIT, "4.8", "stories", "Card.java"),
-    "Point": os.path.join(UNIT, "4.8", "stories", "Point.java"),
-    "Version": os.path.join(UNIT, "4.6", "stories", "Version.java"),
-}
-
-SPEC = {
-    "Duel": dict(
-        base=["Card"],
-        student_bug="winner returns my card itself",
-        bug_is_given=True,      # the given class (start/Duel.java) is this variant
-        bugs={
-            "winner returns my card itself": ("        return new Card(_mine);\n    }\n\n    /**\n     * Returns a new duel",
-                                              "        return _mine;\n    }\n\n    /**\n     * Returns a new duel"),
-            "winner returns their card itself": ("return new Card(_theirs);\n        }", "return _theirs;\n        }"),
-            "getMine returns the field": ("    public Card getMine() {\n        return new Card(_mine);",
-                                          "    public Card getMine() {\n        return _mine;"),
-            "getTheirs returns the field": ("    public Card getTheirs() {\n        return new Card(_theirs);",
-                                            "    public Card getTheirs() {\n        return _theirs;"),
-            "constructor keeps mine": ("_mine = new Card(mine);", "_mine = mine;"),
-            "constructor keeps theirs": ("_theirs = new Card(theirs);", "_theirs = theirs;"),
-            "winner by value only": ("if (_theirs.higher(_mine)) {", "if (_theirs.getValue() > _mine.getValue()) {"),
-            "swap keeps the order": ("return new Duel(_theirs, _mine);", "return new Duel(_mine, _theirs);"),
-            "swap changes this duel": ("        return new Duel(_theirs, _mine);",
-                                       "        Card c = _mine;\n        _mine = _theirs;\n        _theirs = c;\n        return this;"),
-        }),
-    "Kite": dict(
-        base=["Point"],
-        student_bug="setHeight without the upper limit",
-        bugs={
-            "setHeight without the upper limit": ("        if (height >= MIN_HEIGHT && height <= MAX_HEIGHT) {\n            _height = height;\n        }\n    }\n\n    /**\n     * Checks",
-                                                  "        if (height >= MIN_HEIGHT) {\n            _height = height;\n        }\n    }\n\n    /**\n     * Checks"),
-            "isHigherThan with >=": ("return _height > other._height;", "return _height >= other._height;"),
-            "getPlace returns the field": ("return new Point(_place);", "return _place;"),
-            "default height MIN_HEIGHT": ("_height = DEF_HEIGHT;", "_height = MIN_HEIGHT;"),
-        }),
-    "Locker": dict(
-        base=["Point"],
-        student_bug="code: < instead of <= at MAX_CODE",
-        bugs={
-            "number: > instead of >= at MIN_NUMBER": ("number >= MIN_NUMBER", "number > MIN_NUMBER"),
-            "number: < instead of <= at MAX_NUMBER": ("number <= MAX_NUMBER", "number < MAX_NUMBER"),
-            "code: > instead of >= at MIN_CODE": ("code >= MIN_CODE", "code > MIN_CODE"),
-            "code: < instead of <= at MAX_CODE": ("code <= MAX_CODE", "code < MAX_CODE"),
-            "number gets DEF_CODE": ("_number = DEF_NUMBER;", "_number = DEF_CODE;"),
-            "setCode without the check": ("        if (validCode(code)) {\n            _code = code;\n        }\n",
-                                          "        _code = code;\n"),
-            "constructor ignores the code check": ("        if (validCode(code)) {\n            _code = code;\n        } else {\n            _code = DEF_CODE;\n        }\n",
-                                                   "        _code = code;\n"),
-        }),
-    "Badge": dict(
-        base=["Version"],
-        student_bug="app compared with ==",
-        bugs={
-            "app compared with ==": ("_app.equals(other._app)", "_app == other._app"),
-            "equals ignores the app": ("return _app.equals(other._app) && _version.equals(other._version);",
-                                       "return _version.equals(other._version);"),
-            "equals ignores the version": ("return _app.equals(other._app) && _version.equals(other._version);",
-                                           "return _app.equals(other._app);"),
-            "equals compares the major part only": ("_version.equals(other._version)",
-                                                    "_version.getMajor() == other._version.getMajor()"),
-            "newerThan true for an equal version": ("return _version.isNewerThan(other._version);",
-                                                    "return !_version.isOlderThan(other._version);"),
-            "newerThan reversed": ("return _version.isNewerThan(other._version);",
-                                   "return _version.isOlderThan(other._version);"),
-            "newerThan by the major part only": ("return _version.isNewerThan(other._version);",
-                                                 "return _version.getMajor() > other._version.getMajor();"),
-        }),
-    "Tent": dict(
-        base=["Point"],
-        student_bug="moveTo changes this tent",
-        bugs={
-            "moveTo changes this tent": ("        return new Tent(x, y, _beds);",
-                                         "        _place = new Point(x, y);\n        return this;"),
-            "moveTo keeps y": ("return new Tent(x, y, _beds);", "return new Tent(x, _place.getY(), _beds);"),
-            "beds without the check": ("        if (beds >= MIN_BEDS && beds <= MAX_BEDS) {\n            _beds = beds;\n        } else {\n            _beds = DEF_BEDS;\n        }\n",
-                                       "        _beds = beds;\n"),
-            "constructor swaps x and y": ("_place = new Point(x, y);\n        if", "_place = new Point(y, x);\n        if"),
-        }),
-    "Rental": dict(
-        base=["CalDate"],
-        cls_path=os.path.join(UNIT, "4.11", "stories", "Rental.java"),
-        student_bug="getStart returns the field",
-        bugs={
-            "constructor keeps the date": ("        _start = new CalDate(start);\n        if",
-                                           "        _start = start;\n        if"),
-            "getStart returns the field": ("return new CalDate(_start);", "return _start;"),
-            "setStart keeps the date": ("    public void setStart(CalDate start) {\n        _start = new CalDate(start);",
-                                        "    public void setStart(CalDate start) {\n        _start = start;"),
-        },
-        must_catch={"constructor keeps the date": "test #2", "getStart returns the field": "test #3",
-                    "setStart keeps the date": "test #5"}),
-}
 
 
 def run(files, main):
@@ -137,7 +44,8 @@ def run(files, main):
         for src in files:
             name = re.search(r"public class (\w+)", src).group(1)
             names.append(name + ".java")
-            write(os.path.join(d, name + ".java"), src)
+            with open(os.path.join(d, name + ".java"), "w", encoding="utf-8") as f:
+                f.write(src)
         env = {k: v for k, v in os.environ.items() if k != "JAVA_TOOL_OPTIONS"}
         c = subprocess.run(["javac"] + names, cwd=d, capture_output=True, text=True, env=env)
         if c.returncode:
@@ -146,88 +54,174 @@ def run(files, main):
         return r.stdout.rstrip("\n"), r.stderr
 
 
+def lines_of(out):
+    return out.split("\n") if out else []
+
+
 def errors(out):
-    return [x for x in (out or "").split("\n") if x.endswith(" - Error")]
+    return [x for x in lines_of(out) if x.endswith(" - Error")]
 
 
-def check(cls):
-    spec = SPEC[cls]
+def members(src):
+    """{signature: (start, end)} for every method and constructor; signature like 'use(Money)'."""
+    found = {}
+    for m in TYPES.finditer(src):
+        params = [p.strip() for p in m.group(3).split(",") if p.strip()]
+        types = [re.sub(r"\s+\w+$", "", p).replace(" ", "") for p in params]
+        sig = "%s(%s)" % (m.group(2), ", ".join(types))
+        depth, i = 0, m.end() - 1
+        while True:
+            depth += {"{": 1, "}": -1}.get(src[i], 0)
+            i += 1
+            if depth == 0:
+                break
+        found[sig] = (m.start(), i)
+    return found
+
+
+def apply_bug(src, bug, cls):
+    lo, hi = 0, len(src)
+    if bug.get("member"):
+        ms = members(src)
+        if bug["member"] not in ms:
+            raise SystemExit("%s / %s: no member %s (%s)" % (cls, bug["name"], bug["member"], sorted(ms)))
+        lo, hi = ms[bug["member"]]
+    part = src[lo:hi]
+    if part.count(bug["old"]) != 1:
+        raise SystemExit("%s / %s: old text appears %d times" % (cls, bug["name"], part.count(bug["old"])))
+    return src[:lo] + part.replace(bug["old"], bug["new"]) + src[hi:]
+
+
+def empty_members(tester, writes):
+    """The reference tester with the bodies of the members in writes emptied."""
+    ms = members(tester)
+    chosen = [s for s in ms if s in writes or s.split("(")[0] in writes]
+    for sig in sorted(chosen, key=lambda s: -ms[s][0]):
+        a, b = members(tester)[sig]
+        head = tester[a:tester.index("{", a) + 1]
+        tester = tester[:a] + head + "\n    }" + tester[b:]
+    return tester
+
+
+def tag_overloads(tester):
+    """Each assertEquals prints - Error@<signature>, to see which overload caught a bug."""
+    ms = members(tester)
+    for sig in sorted([s for s in ms if s.startswith("assertEquals(")], key=lambda s: -ms[s][0]):
+        a, b = ms[sig]
+        body = tester[a:b].replace('" - Error"', '" - Error@%s"' % sig)
+        tester = tester[:a] + body + tester[b:]
+    return tester
+
+
+def plain(cell):
+    return html.unescape(re.sub(r"<[^>]+>", "", cell))
+
+
+def check(ex):
+    cls = ex["cls"]
     src = os.path.join(HERE, "src", cls)
-    good = read(spec.get("cls_path") or os.path.join(src, cls + ".java"))
+    good = read(HERE, "prev", cls + ".java") if ex.get("story") else read(src, cls + ".java")
     tester = read(src, cls + "Tester.java")
-    start = read(src, "start", cls + "Tester.java")
-    base = [read(BASE[b]) for b in spec["base"]]
+    base = [read(HERE, "given", g + ".java") for g in ex["given"]]
     main = cls + "Tester"
+    bugs = {b["name"]: b for b in ex["bugs"]}
     bad = 0
+    print("=" * 20, cls, "(tester=%s, writes=%s)" % (ex["tester"], ex["writes"]))
 
-    def variant(name):
-        old, new = spec["bugs"][name]
-        n = good.count(old)
-        if n != 1:
-            raise SystemExit("%s / %s: the old text appears %d times" % (cls, name, n))
-        return good.replace(old, new)
-
-    print("=" * 20, cls)
     out, err = run(base + [good, tester], main)
-    lines = out.split("\n") if out else []
-    ok = bool(lines) and all(LINE.match(x) and x.endswith(" - pass") for x in lines)
-    print("1. reference on the correct class: %s (%d lines)%s" % ("OK" if ok else "FAIL", len(lines),
+    ref = lines_of(out)
+    ok = bool(ref) and all(LINE.match(x) and x.endswith(" - pass") for x in ref)
+    bad += not ok
+    print("1. reference on the correct class: %s (%d lines)%s" % ("OK" if ok else "FAIL", len(ref),
                                                                  "" if out is not None else "\n" + err))
-    print("\n".join("   " + x for x in lines))
-    bad += not ok
-    ref_lines = len(lines)
+    for i, x in enumerate(ref, 1):
+        print("   %s%s" % ("*" if i in ex.get("shown", []) else " ", x))
 
+    start_path = os.path.join(src, "start", cls + "Tester.java")
+    has_start = os.path.exists(start_path)
+    start = read(start_path) if has_start else empty_members(tester, ex["writes"])
+    if has_start and start.lstrip().startswith("/*"):
+        bad += 1
+        print("   FAIL: start/%sTester.java begins with a comment (the tool writes the description)" % cls)
     sout, serr = run(base + [good, start], main)
-    slines = sout.split("\n") if sout else []
-    ok = sout is not None and (not sout or errors(sout) or len(slines) < ref_lines)
-    print("2. start tester compiles, not a finished solution: %s (%d lines, %d Error)%s"
-          % ("OK" if ok else "FAIL", len(slines), len(errors(sout)), "" if sout is not None else "\n" + serr))
-    if sout:
-        print("\n".join("   " + x for x in slines))
+    sl = lines_of(sout)
+    ok = sout is not None and (not sout or errors(sout) or len(sl) < len(ref))
     bad += not ok
+    print("2. start tester (%s): %s (%d lines, %d Error)%s" % ("start/ file" if has_start else "derived",
+          "OK" if ok else "FAIL", len(sl), len(errors(sout)), "" if sout is not None else "\n" + serr))
 
-    print("3. buggy variants:")
+    tagged = tag_overloads(tester)
+    print("3. bugs:")
     with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(lambda n: (n, run(base + [variant(n), tester], main)), spec["bugs"]))
-    for name, (out, err) in results:
-        errs = errors(out)
-        need = spec.get("must_catch", {}).get(name)
-        ok = out is not None and errs and (need is None or any(e.startswith(need + " ") for e in errs))
+        results = list(pool.map(lambda b: (b, run(base + [apply_bug(good, b, cls), tagged], main)), ex["bugs"]))
+    caught_by_overload = set()
+    for b, (o, e) in results:
+        errs = [x for x in lines_of(o) if " - Error@" in x]
+        for x in errs:
+            caught_by_overload.add(x.split(" - Error@")[1])
+        need = b.get("caught_by")
+        ok = o is not None and errs and (need is None or any(x.startswith(need) for x in errs))
         bad += not ok
-        print("   %-40s %s  %s" % (name, "CAUGHT" if ok else "SURVIVED",
-                                   errs[0] if errs else (err[:150] if out is None else "")))
+        first = errs[0].split(" - Error@")[0] if errs else (e[:150] if o is None else "")
+        print("   %-40s %s  %s" % (b["name"], "CAUGHT" if ok else "SURVIVED", first))
 
-    bug_src = variant(spec["student_bug"])
-    if spec.get("bug_is_given"):
-        write(os.path.join(src, "start", cls + ".java"), bug_src)
-        print("4. start/%s.java (the given class) written from: %s" % (cls, spec["student_bug"]))
-    else:
-        os.makedirs(os.path.join(src, "bug"), exist_ok=True)
-        write(os.path.join(src, "bug", cls + ".java"), bug_src)
-        print("4. bug/%s.java written from: %s" % (cls, spec["student_bug"]))
-    bout, _ = run(base + [bug_src, tester], main)
-    print("\n".join("   " + x for x in errors(bout)))
+    if ex.get("student_bug"):
+        ok = ex["student_bug"] in bugs
+        bad += not ok
+        print("4. student_bug: %s %s" % (ex["student_bug"], "OK" if ok else "NOT IN bugs"))
+    if ex.get("changed"):
+        given_bad = read(src, "start", cls + ".java")
+        mg, mb = members(good), members(given_bad)
+        same = set(mg) == set(mb) and all(
+            good[slice(*mg[s])] == given_bad[slice(*mb[s])] for s in mg if s not in ex["changed"])
+        diff_in = [s for s in ex["changed"] if good[slice(*mg[s])] != given_bad[slice(*mb[s])]]
+        go, _ = run(base + [given_bad, tester], main)
+        ok = same and diff_in == ex["changed"] and bool(errors(go))
+        bad += not ok
+        print("4. start/%s.java differs only in %s, Error on it: %s" % (cls, ex["changed"], "OK" if ok else "FAIL"))
+        print("\n".join("   " + x for x in errors(go)))
 
-    wrongs = {
-        "String compared with ==": tester.replace("exp.equals(act) ? ", "exp == act ? "),
-        "always pass": tester.replace('? " - pass" : " - Error"', '? " - pass" : " - pass"'),
-    }
+    if any(w.startswith("assertEquals") for w in ex["writes"]):
+        overloads = [s for s in members(tester) if s.startswith("assertEquals(")]
+        wanted = [s for s in overloads if "assertEquals" in ex["writes"] or s in ex["writes"]]
+        for s in wanted:
+            ok = s in caught_by_overload
+            bad += not ok
+            print("5. overload %s catches a bug: %s" % (s, "OK" if ok else "NO"))
+
+    if "table" in ex:
+        rows = ex["table"]["rows"]
+        ok = len(rows) == len(ref) and all(len(r) == len(ex["table"]["head"]) for r in rows)
+        print("6. table: %d rows, %d output lines: %s" % (len(rows), len(ref), "OK" if ok else "FAIL"))
+        bad += not ok
+        for i, (r, x) in enumerate(zip(rows, ref), 1):
+            exp = LINE.match(x).group(2)
+            if exp not in plain(r[-1]):
+                bad += 1
+                print("   row %d: exp=%s not in the last column: %s" % (i, exp, plain(r[-1])))
+    elif "topics_he" in ex:
+        print("6. topics_he: %d topics" % len(ex["topics_he"]))
+
+    stud = apply_bug(good, bugs[ex["student_bug"]], cls) if ex.get("student_bug") else read(src, "start", cls + ".java")
+    bout, _ = run(base + [stud, tester], main)
+    wrongs = {"String compared with ==": tester.replace("exp.equals(act) ? ", "exp == act ? "),
+              "always pass": tester.replace('? " - pass" : " - Error"', '? " - pass" : " - pass"')}
     for wname, wt in wrongs.items():
         if wt == tester:
-            print("5. wrong assertEquals (%s): not applicable" % wname)
+            print("7. wrong assertEquals (%s): not applicable" % wname)
             continue
         o1, _ = run(base + [good, wt], main)
-        o2, _ = run(base + [bug_src, wt], main)
-        r1, _ = run(base + [good, tester], main)
-        ok = (o1, o2) != (r1, bout)
+        o2, _ = run(base + [stud, wt], main)
+        ok = (o1, o2) != (out, bout)
         bad += not ok
-        print("5. wrong assertEquals (%s): %s" % (wname, "differs from the reference" if ok else "SAME OUTPUT"))
+        print("7. wrong assertEquals (%s): %s" % (wname, "differs from the reference" if ok else "SAME OUTPUT"))
     print("%s: %s" % (cls, "OK" if not bad else "FAILURES %d" % bad))
     return bad
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(SPEC)
-    total = sum(check(n) for n in names)
+    names = sys.argv[1:]
+    todo = [e for e in EX if not names or e["cls"] in names]
+    total = sum(check(e) for e in todo)
     print("ALL OK" if not total else "FAILURES: %d" % total)
     sys.exit(1 if total else 0)
