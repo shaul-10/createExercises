@@ -848,11 +848,14 @@ expect("4.8 sample: ALL OK (two classes, aliasing steps, a given class with a ne
        code == 0 and "also in Seat: Seat(Seat)" in out and "ALL OK" in out, out)
 b48 = d48 / "writing/build"
 rd = lambda f: f.read_text("utf-8") if f.exists() else ""  # noqa: E731
+CTOR_END = "        _row = row;\n        _number = number;\n    }\n"
+COPY_DOC = ("\n    /**\n     * Constructs a copy of another seat.\n     * @param other the seat to copy\n     */\n"
+            "    public Seat(Seat other) {\n")
 prev48 = rd(d48 / "writing/prev/Seat.java")
 expect("4.8 base skeleton: prev unchanged, the new constructor with its JavaDoc and an empty body",
-       rd(b48 / "skeletons/Seat.java") == prev48.rstrip()[:-1] + "\n    /**\n     * Constructs a copy of another seat.\n"
-       "     * @param other the seat to copy\n     */\n    public Seat(Seat other) {\n        // TODO: write your code here\n"
-       "    }\n}\n", rd(b48 / "skeletons/Seat.java"))
+       rd(b48 / "skeletons/Seat.java") == prev48.replace(CTOR_END, CTOR_END + COPY_DOC
+                                                         + "        // TODO: write your code here\n    }\n", 1)
+       and prev48.count(CTOR_END) == 1, rd(b48 / "skeletons/Seat.java"))
 tu = rd(b48 / "skeletons/TicketUser.java")
 expect("4.8 interface: the members of Ticket, then // Seat and the new member only",
        " *   public int getPrice()\n *   // Seat\n *   public Seat(Seat other)\n *\n * Examples:" in tu, tu)
@@ -911,9 +914,9 @@ broken48("only a check that two default objects pass uses getSeat",
 broken48("the getter returns the object itself (aliasing)",
          lambda d: edit(d / "writing/src/Ticket/Ticket.java", "return new Seat(_seat);", "return _seat;"), r"the solution fails")
 broken48("a forbidden word in the new part of the base class",
-         lambda d: edit(seat48(d), "        _row = other._row;\n        _number = other._number;\n    }\n}",
+         lambda d: edit(seat48(d), "        _row = other._row;\n        _number = other._number;\n    }\n",
                         "        _row = other._row;\n        _number = other._number;\n        if (other.equals(other)) {\n"
-                        "            _row = other._row;\n        }\n    }\n}"), r"'equals' is beyond the chapter")
+                        "            _row = other._row;\n        }\n    }\n"), r"'equals' is beyond the chapter")
 broken48("the base class is also given in another question",
          lambda d: (edit(ex(d), 'given=["Money"]', 'given=["Money", "Seat"]'),
                     shutil.copy(seat48(d), d / "writing/given/Seat.java"),
@@ -931,8 +934,35 @@ broken48("given_new with a member that is not in the file",
          lambda d: edit(ex(d), '["Money(Money)"]', '["getAgorot()"]'), r"given_new: getAgorot\(\) is not in the file")
 broken48("given_new with a member that was there before",
          lambda d: edit(ex(d), '["Money(Money)"]', '["Money(Money)", "getShekels()"]'), r"given_new: getShekels\(\) is already in")
+MONEY_COPY = ("\n    public Money(Money other) {\n        _shekels = other._shekels;\n        _agorot = other._agorot;\n    }\n")
+broken48("given_new: the new constructor after the methods",
+         lambda d: (edit(d / "writing/given/Money.java", MONEY_COPY, ""),
+                    edit(d / "writing/given/Money.java", 'return _shekels + " shekels " + _agorot;\n    }\n',
+                         'return _shekels + " shekels " + _agorot;\n    }\n' + MONEY_COPY)),
+         r"given_new: the constructor Money\(Money\) must come right after the last constructor")
+broken48("given_new: the new constructor before the old one",
+         lambda d: (edit(d / "writing/given/Money.java", MONEY_COPY, ""),
+                    edit(d / "writing/given/Money.java", "    private int _agorot;\n", "    private int _agorot;\n" + MONEY_COPY)),
+         r"given_new: the constructor Money\(Money\) must come right after the last constructor")
 broken48("given_new without a file handed over",
          lambda d: (d.parent / "4.7/stories/Money.java").unlink(), r"given_new: no file handed over by an earlier chapter")
+
+# a new constructor in a continuation: after the last constructor, also when that one is changed
+PC = ("public class A {\n    private int _n;\n\n    public A(int n) {\n        _n = n;\n    }\n\n"
+      "    public int get() {\n        return _n;\n    }\n}\n")
+SC = PC.replace("_n = n;", "_n = n + 1;")[:-2] + (
+    "\n    public void set(int n) {\n        _n = n;\n    }\n\n    public A(A other) {\n        _n = other._n;\n    }\n}\n")
+ORDER = ["A(int)", "A(A)", "get()", "set(int)"]
+got = [javaparse.continuation(PC, SC, lv, fill=fl, changed=["A(int)"]) for lv, fl in ((1, False), (1, True), (3, False))]
+sigs = [[m.short_sig() for m in javaparse.members(g[0])[2] if m.is_block] for g in got]
+expect("continuation: a new constructor after the last one, new methods at the end (skeleton, solution, level 3)",
+       sigs == [ORDER, ORDER, ["A(int)", "get()"]] and not any(g[2] for g in got)
+       and "    }\n\n    public A(A other) {\n        _n = other._n;\n    }\n\n    public int get()" in got[1][0], str(sigs) + got[1][0])
+PN = "public class A {\n    private int _n;\n\n    public int get() {\n        return _n;\n    }\n}\n"
+got = javaparse.continuation(PN, PN.replace("    public int get", "    public A() {\n        _n = 1;\n    }\n\n    public int get"),
+                             1, fill=True)[0]
+expect("continuation: the first constructor of the class, after the fields",
+       got == PN.replace("    public int get", "    public A() {\n        _n = 1;\n    }\n\n    public int get"), got)
 
 # a focused question: the last members of the class left out - no blank line before the last }
 SOLF = "public class A {\n    private int _n;\n\n    public A() {\n        _n = 1;\n    }\n\n    public int get() {\n        return _n;\n    }\n}\n"

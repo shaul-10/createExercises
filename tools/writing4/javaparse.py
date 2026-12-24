@@ -319,7 +319,8 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
     """
     The skeleton of a continuation question: the previous chapter's file exactly as it is,
     with the solution's new members added (methods with an empty body; at level 3 the new
-    methods are not declared). Returns (skeleton, new_names, errors):
+    methods are not declared). New constructors come after the last constructor, new methods at
+    the end. Returns (skeleton, new_names, errors):
     fill=True: every new member with its code (the full solution in the layout of the
     skeleton: this is the file handed over to the next chapter).
     new_names = names of the new public methods / constructors (to check that the tests
@@ -370,10 +371,15 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
     p_keys = {_key(m) for m in p_ms}
     new = [m for m in s_ms if _key(m) not in p_keys]
     new_fields, new_methods, names = [], [], set()
+    new_ctors = []
     for m in new:
         if fill:
-            (new_fields if not m.is_block else new_methods).append(
-                m if not m.is_block else ("", m.code, m.comment))
+            if not m.is_block:
+                new_fields.append(m)
+            elif m.is_constructor(cls):
+                new_ctors.append((m.code, m.comment))
+            else:
+                new_methods.append(("", m.code, m.comment))
             if m.is_block and (m.public or m.is_constructor(cls)):
                 names.add(m.name)
         elif m.kind == "constant":
@@ -384,7 +390,9 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
                 new_fields.append(m)
         elif m.public or m.is_constructor(cls):
             names.add(m.name)
-            if level < 3:
+            if level < 3 and m.is_constructor(cls):
+                new_ctors.append((empty_body(m, cls, given), m.comment))
+            elif level < 3:
                 new_methods.append(("", empty_body(m, cls, given), m.comment))
         elif helpers == "declare" and level < 3:
             new_methods.append(("", empty_body(m, cls, given), m.comment))        # a private helper, declared
@@ -437,6 +445,16 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
             at = top()
             block = lines(new_consts, False) + ("\n" if out[at:at + 1] not in ("\n", "}") else "")
         out = out[:at] + block + out[at:]
+    if new_ctors:                       # after the last constructor (constants, fields, constructors, methods)
+        block = "".join(text(comment, code) for code, comment in new_ctors)
+        now = members(out)[2]
+        before = [m for m in now if m.is_block and m.is_constructor(cls)] or [m for m in now if not m.is_block]
+        if before:
+            at = after(before[-1])
+            out = out[:at] + block + out[at:]
+        else:
+            at = top()
+            out = out[:at] + block[1:] + ("\n" if out[at:at + 1] not in ("\n", "}") else "") + out[at:]
     if new_methods:
         end = out.rstrip().rfind("}")
         body = out[:end].rstrip("\n") + "\n"
