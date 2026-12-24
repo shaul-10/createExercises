@@ -1138,6 +1138,8 @@ expect("4.12 page: the table (19 + 6 rows), the topics, the three headings, the 
 expect("4.12 page: a class with a bug, and how the student checks the program",
        'המחלקה <code dir="ltr">Duel</code> נתונה, ויש בה באג.' in p412 and p412.count('class="self-check"') == 5
        and p412.count("וחלצו אותו") == 4 and p412.count("לפני שמתקנים") == 1)
+expect("4.12 page: check yourself says pass and Error without the hyphen of the output",
+       p412.count('להסתיים ב-<code dir="ltr">pass</code>.') == 5 and p412.count('להסתיים ב-<code dir="ltr">Error</code>.') == 5)
 expect("a page without 4.12 has nothing of it", "test-table" not in html and "self-check" not in html)
 if code == 0:
     first_zip = (b412 / "skeletons/Voucher_bug.zip").read_bytes()
@@ -1168,6 +1170,9 @@ broken412("a bug found by another test", "Rental", lambda d: edit(ex(d), 'caught
           r"must be caught by 'test #5', but the Error lines are: test #3")
 broken412("caught_by: test #1 is not test #10", "Duel", lambda d: edit(ex(d), 'caught_by="test #10"', 'caught_by="test #1"'),
           r"must be caught by 'test #1', but")
+d = copy412("Rental")
+later(d, lambda d: edit(ex(d), 'caught_by="test #3"', 'caught_by=" test #3 "'), lambda code, out: expect(
+    "4.12: spaces around caught_by do not matter", code == 0, out))
 broken412("a bug that does not compile", "Tent", lambda d: edit(ex(d), "new Tent(x, _place.getY(), _beds)", "new Tent(x)"),
           r"bug 'moveTo keeps y' does not compile")
 broken412("no bug that shows assertEquals of boolean always printing pass", "Kite",
