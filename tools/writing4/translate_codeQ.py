@@ -180,6 +180,10 @@ def plan(folder):
     result = []
     for w in chapters(folder):
         ch, exs = build.load(str(w))
+        later = [e["cls"] for e in exs if e.get("tester")]
+        if later:                      # 4.12: the table, the topics and the fixed strings are not translated yet
+            print(f"NOT TRANSLATED {ch['chapter']}: {', '.join(later)} - a question with tester is not supported yet")
+        exs = [e for e in exs if not e.get("tester")]
         done = load_out(w)["questions"]
         items = [(e["cls"], e, done.get(e["cls"], {}).get("hash") != ar_checks.he_hash(e, e["cls"])) for e in exs]
         result.append((w, ch, items))

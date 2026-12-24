@@ -23,6 +23,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -270,8 +271,8 @@ def writing_page(html_path):
 
     def run(page):
         cards = page.query_selector_all(".question-card")
-        links = page.query_selector_all(".download-p a[download]")
-        want = sorted(p.name for p in skel_dir.glob("*.java"))
+        links = page.query_selector_all(".download-p a[download], .self-check a[download]")   # self-check: 4.12
+        want = sorted(p.name for p in skel_dir.iterdir())
         assert len(cards) * 2 <= len(links), f"{len(cards)} cards, {len(links)} links"
         got = []
         for a in links:
@@ -288,13 +289,32 @@ def writing_page(html_path):
             path = download(page, lambda: a.click())
             assert path.read_bytes() == (skel_dir / name).read_bytes(), f"{name}: download differs from the skeleton"
         shown = page.query_selector_all("details.code-details")
-        assert len(shown) == len(links), f"{len(shown)} code sections, {len(links)} files"
-        note = ""
+        zips = [n for n in got if n.endswith(".zip")]     # the class with the bug: its code is not shown
+        assert len(shown) == len(links) - len(zips), f"{len(shown)} code sections, {len(links)} files, {len(zips)} zip"
+        note = f", {len(zips)} zip" if zips else ""
+        for name in zips:
+            cls = name[:-len("_bug.zip")]
+            with zipfile.ZipFile(skel_dir / name) as z:
+                files = {n: z.read(n) for n in z.namelist()}
+            assert f"{cls}_bug/{cls}.java" in files and not any(n.endswith(("Tester.java", "User.java")) for n in files), \
+                f"{name}: {sorted(files)}"
+            for n, data in files.items():
+                same = data == (skel_dir / Path(n).name).read_bytes()
+                assert same != (n == f"{cls}_bug/{cls}.java"), f"{name}: {n} {'has no bug' if same else 'differs from the file on the page'}"
+            assert files[f"{cls}_bug/{cls}.java"].decode() not in page.content()
+        if page.query_selector(".test-table"):             # a narrow screen: the table scrolls, not the page
+            size = page.viewport_size
+            page.set_viewport_size({"width": 375, "height": 700})
+            wide = page.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
+            t = page.evaluate("Array.from(document.querySelectorAll('.table-wrap')).map(w => w.scrollWidth > w.clientWidth)")
+            page.set_viewport_size(size)
+            assert wide[0] <= wide[1] and all(t), f"narrow screen: page {wide}, tables scroll: {t}"
+            note += f", {len(t)} tables scroll on a narrow screen"
         if str(html_path).endswith("_ar.html"):           # the same files as the Hebrew page
             he = Path(str(html_path)[:-len("_ar.html")] + "_heb.html")
             assert he.is_file(), f"no Hebrew page next to {Path(html_path).name}"
             assert embedded(he) == embedded(Path(html_path)), "the embedded files differ from the Hebrew page"
-            note = ", the same files as the Hebrew page"
+            note += ", the same files as the Hebrew page"
         return f"{len(cards)} cards, {len(links)} files = skeletons (fetch), 2 click downloads{note}"
     return run
 
@@ -331,10 +351,10 @@ def writing_ar_direction(page):
     return "code in an Arabic sentence, ، after code, و- before code: in place"
 
 
-def build_writing_sample():
-    d = Path(tempfile.mkdtemp()) / "4.1"
+def build_writing_sample(sample="writing4_sample", chapter="4.1"):
+    d = Path(tempfile.mkdtemp()) / chapter
     import shutil
-    shutil.copytree(ROOT / "tools/tests/writing4_sample", d)
+    shutil.copytree(ROOT / "tools/tests" / sample, d)
     env = {k: v for k, v in __import__("os").environ.items() if k != "JAVA_TOOL_OPTIONS"}
     r = subprocess.run([sys.executable, str(TOOLS / "writing4/build.py"), str(d / "writing")],
                        capture_output=True, text=True, env=env)
@@ -435,6 +455,11 @@ with sync_playwright() as p:
         check(browser, "writing4: sample page", str(wp), writing_page(wp))
     except AssertionError as e:
         report("writing4: sample page", False, f"build failed: {e}")
+    try:
+        wp = build_writing_sample("writing4_sample_4.12", "4.12")
+        check(browser, "writing4: 4.12 sample page", str(wp), writing_page(wp))
+    except AssertionError as e:
+        report("writing4: 4.12 sample page", False, f"build failed: {e}")
     try:
         ap = build_writing_sample_ar()
         check(browser, "writing4: Arabic sample page", str(ap), writing_page(ap))
