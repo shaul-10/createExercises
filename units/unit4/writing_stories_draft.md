@@ -215,8 +215,8 @@
 | `Rental` | `(String item, int day, int month, int year, int days)` | `_item`, `_start`, `_days` | `MIN_DAYS` 1, `MAX_DAYS` 30, `DEF_DAYS` 7 | `Bike from 05/03/2027 for 3 days`, `for 1 day` |
 | `Move` | `(String piece, char fromColumn, int fromRow, char toColumn, int toRow)` | `_piece`, `_from`, `_to` | — | `Knight g1-f3` |
 
-- **למחלקות הבסיס אין בנאי העתקה.** ב-4.8 מחלקת הבסיס נתונה ולא משתנה, ולכן עותק של תכונה נוצר מה-getters:
-  `new Seat(_seat.getRow(), _seat.getNumber())`. בנאי העתקה נכתב למחלקה המורכבת או בשאלה ממוקדת. להחליט בטבלה של 4.8.
+- **מחלקות הבסיס מגיעות ל-4.8 בלי בנאי העתקה**, והוא נוסף שם (המשתמש, 24.12.2026): בשני סיפורים התלמיד כותב אותו במחלקת
+  הבסיס, ובשניים הוא נתון ומודיעים על כך. אילו שניים — בטבלה של 4.8.
 
 ---
 
