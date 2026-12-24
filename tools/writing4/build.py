@@ -719,9 +719,10 @@ def build(folder):
                                   f"{'prev' if continuation else 'the start file'} and changes nothing")
                 elif not new_names:
                     pass
-                elif not any(touches(st[0], new_names, cls) if tester.is_check(st)
-                             else cls in new_names and touches(st, {cls}, cls) for st in steps):
-                    # a check of a new method; a new constructor: a statement that creates an object
+                elif not any(touches(st[0] if tester.is_check(st) else st, new_names, cls)
+                             and any(tester.is_check(x) for x in steps[k:]) for k, st in enumerate(steps)):
+                    # a check of a new method, or a statement that uses it (a setter, a new
+                    # constructor) with a check after it
                     errors.append(f"{tag}: no check uses a new method ({', '.join(sorted(new_names))})")
             elif given_code:
                 skel = sol                        # the code is given: only the JavaDoc is the exercise
@@ -873,11 +874,13 @@ def build(folder):
         # new member of the base class, and everything the student writes in the class of the question
         parts = [] if focused else [(f"'{m.short_sig()}'", {cls + ".java": sol.replace(
             m.code, javaparse.empty_body(m, cls, other_src), 1)}) for m in objects]
-        if continuation:              # a second constructor: the steps may use only the first one
+        if continuation:              # a second constructor: the steps may use only the first one;
+            # a setter: only a check after it can fail
             had = {m.signature() for m in javaparse.members(prev)[2]}
             parts += [(f"'{m.short_sig()}'", {cls + ".java": sol.replace(m.code, javaparse.empty_body(m, cls), 1)})
                       for m in javaparse.members(sol)[2]
-                      if m.is_block and m.is_constructor(cls) and m.signature() not in had]
+                      if m.is_block and m.public and m.signature() not in had
+                      and (m.is_constructor(cls) or m.return_type(cls) == "void")]
         if base:
             parts += [(f"'{sig}' of {base['name']}", {base_file: variant}) for sig, variant in
                       written_variants(base["sol"], base["prev"], base["name"], {})]

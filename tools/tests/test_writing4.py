@@ -324,13 +324,35 @@ src42 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
 broken42("the solution changes the given part",
          lambda d: edit(src42(d), 'return "row " + _row', 'return "Row " + _row'), r"differs from prev")
 broken42("prev missing", lambda d: (d / "writing/prev/Seat.java").unlink(), r"needs prev/Seat.java")
-broken42("no check of a new method",
-         lambda d: edit(d / "writing/exercises.py", '("s1.getRow()", "5"),', '("s1.toString()", \'"row 5 seat 12"\'),')
-         or edit(d / "writing/exercises.py", '("s1.getRow()", "7"),\n               "s1.setRow(40)",\n               ("s1.getRow()", "7"),',
-                 '"s1.setRow(40)",')
-         or edit(d / "writing/exercises.py", '("s2.getRow()", "1"),\n               ("s1.getRow()", "7")',
-                 '("s2.toString()", \'"row 1 seat 3"\'),\n               ("s1.toString()", \'"row 1 seat 12"\')'),
+
+
+def use_steps(d, steps):
+    f = d / "writing/exercises.py"
+    t = f.read_text("utf-8")
+    f.write_text(re.sub(r"steps=\[.*?\],\n        examples", "steps=[" + steps + "],\n        examples", t, flags=re.S), "utf-8")
+
+
+def setter_only(d, steps):
+    """The only new public method is a setter: it can be used only in a statement."""
+    f = src42(d)
+    t = f.read_text("utf-8")
+    f.write_text(re.sub(r"\n    public int getRow\(\) \{.*?\n    \}\n", "", t, count=1, flags=re.S), "utf-8")
+    use_steps(d, steps)
+
+
+SETTER = ("'Seat s1 = new Seat(5, 12)', 's1.setRow(%s)', ('s1.toString()', '\"row %s seat 12\"'), "
+          "'Seat s2 = new Seat(40, 3)', ('s2.toString()', '\"row 1 seat 3\"'), ('s1.toString()', '\"row %s seat 12\"')")
+broken42("no step uses a new method",
+         lambda d: use_steps(d, (SETTER % (7, 5, 5)).replace("'s1.setRow(7)'", "'Seat s3 = new Seat(1, 1)'")),
          r"no check uses a new method")
+broken42("a new method is used only after the last check",
+         lambda d: use_steps(d, (SETTER % (7, 5, 5)).replace("'s1.setRow(7)', ", "") + ", 's1.setRow(7)'"),
+         r"no check uses a new method")
+d = copy42()
+later(d, lambda d: setter_only(d, SETTER % (7, 7, 7)), lambda code, out: expect(
+    "4.2: the only new method is a setter, checked with toString after it: builds", code == 0, out))
+broken42("the only new method is a setter, and no check needs it", lambda d: setter_only(d, SETTER % (40, 5, 5)),
+         r"'setRow\(int\)' \(the student writes it\): no check fails when it is empty")
 expect("4.2 skeleton: helpers=\"declare\" - the helper declared with TODO",
        "private boolean validRow(int row) {\n        // TODO: write your code here\n        return false;\n    }" in skel, skel)
 expect("4.2 story: the helper with its code", "return row >= MIN_ROW && row <= MAX_ROW;" in story, story)
