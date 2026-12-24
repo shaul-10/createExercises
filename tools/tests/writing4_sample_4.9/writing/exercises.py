@@ -1,0 +1,63 @@
+# Sample chapter 4.9 for the regression test of tools/writing4 (fictional exercises): a story
+# question with a second constructor (this(...)), a setter that keeps a copy and a new private
+# helper that changes the first constructor, and a focused question that corrects a constructor
+# that keeps the object it gets.
+CHAPTER = dict(
+    keyword="sample",
+    chapter="4.9",
+    topic_he="שיטות קובעות",
+    topic_en="Setters",
+)
+
+EX = [
+    dict(
+        cls="Ticket", story="Ticket", level=1, given=["Seat"],
+        changed={"Ticket(int, int, int)": "check the price with validPrice"},
+        same_result=["Ticket(int, int, int)"],
+        title_he="כרטיס להצגה", title_en="Ticket",
+        represents_he="כרטיס להצגה באולם", represents_en="a ticket to a show in a hall",
+        desc_he='לכרטיס יש מושב (עצם מהמחלקה <code dir="ltr">Seat</code>) ומחיר.',
+        desc_en="A ticket has a seat (an object of the class Seat) and a price.",
+        reqs_he=['בנאי נוסף, שמקבל מושב ומחיר.',
+                 'השיטות <code dir="ltr">setSeat</code> ו- <code dir="ltr">setPrice</code>.',
+                 'שיטת עזר פרטית <code dir="ltr">validPrice</code>, גם בבנאי הקיים.'],
+        reqs_en=["Another constructor, which gets a seat and a price.",
+                 "The methods setSeat and setPrice.",
+                 "A private helper method validPrice, also in the first constructor."],
+        steps=["Seat s = new Seat(5, 12)",
+               "Ticket t1 = new Ticket(s, 80)",
+               ("t1.toString()", '"row 5 seat 12 price 80"'),
+               "s.setRow(9)",
+               ("t1.toString()", '"row 5 seat 12 price 80"'),
+               "t1.setSeat(s)",
+               ("t1.toString()", '"row 9 seat 12 price 80"'),
+               "s.setRow(1)",
+               ("t1.getSeat().toString()", '"row 9 seat 12"'),
+               "t1.setPrice(20)",
+               ("t1.toString()", '"row 9 seat 12 price 20"'),
+               "t1.setPrice(19)",
+               ("t1.toString()", '"row 9 seat 12 price 20"'),
+               "Ticket t2 = new Ticket(3, 4, 19)",
+               ("t2.toString()", '"row 3 seat 4 price 100"'),
+               ("t1.toString()", '"row 9 seat 12 price 20"')],
+        examples=[0, 1, 2, 3, 4],
+    ),
+    dict(
+        cls="Frame", level=2, focused=True, given=["Seat"],
+        changed=["Frame(Seat, int)"],
+        title_he="מסגרת", title_en="Frame",
+        represents_he="מסגרת באולם", represents_en="a frame in the hall",
+        desc_he='למסגרת יש פינה (עצם מהמחלקה <code dir="ltr">Seat</code>) וגודל.',
+        desc_en="A frame has a corner (an object of the class Seat) and a size.",
+        reqs_he=["הבנאי השני צריך לשמור עותק של הפינה."],
+        reqs_en=["The second constructor should keep a copy of the corner."],
+        steps=["Seat c = new Seat(2, 3)",
+               "Frame f = new Frame(c, 7)",
+               "c.setRow(8)",
+               ("f.toString()", '"row 2 seat 3 size 7"'),
+               "Frame g = new Frame(1, 1, 4)",
+               ("g.toString()", '"row 1 seat 1 size 4"'),
+               ("f.toString()", '"row 2 seat 3 size 7"')],
+        examples=[0, 1, 2, 3],
+    ),
+]

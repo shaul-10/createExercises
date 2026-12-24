@@ -30,7 +30,7 @@
 
 | שיחה | ענף | תיקייה בסייר |
 |---|---|---|
-| בקרה — שאלות הכתיבה ביחידה 4 (שיחה 4, מ-24.12.2026) | לרשום כשנפתחת | |
+| בקרה — שאלות הכתיבה ביחידה 4 (שיחה 4, מ-24.12.2026) | `claude/unit4-control-chat-4-2fa4dc` | `\\wsl.localhost\Ubuntu\home\shaul\createExercises\.claude\worktrees\unit4-control-chat-4-2fa4dc\units\unit4` |
 | בקרה — שאלות הכתיבה, שיחה 3 (הוחלפה) | `claude/unit4-control-chat-3-6accfe` | `\\wsl.localhost\Ubuntu\home\shaul\createExercises\.claude\worktrees\unit4-control-chat-3-6accfe\units\unit4` |
 | בקרה — שאלות הכתיבה, שיחה 2 (הוחלפה) | `claude/unit4-control-chat-92621d` | `\\wsl.localhost\Ubuntu\home\shaul\createExercises\.claude\worktrees\unit4-control-chat-92621d\units\unit4` |
 | בקרה — שאריות השאלות הסגורות ביחידה 4 | `claude/unit4-class-writing-15dda1` | `\\wsl.localhost\Ubuntu\home\shaul\createExercises\.claude\worktrees\unit4-class-writing-15dda1\units\unit4` |
