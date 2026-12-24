@@ -87,7 +87,7 @@ EX = [
             dict(name="toString without the height", old='", height " + _height', new='", height " + DEF_HEIGHT'),
         ],
         student_bug="setHeight without the upper limit",
-        shown=[0, 1, 4],
+        shown=[1, 2, 5],
     ),
     dict(
         cls="Rental", story="Rental", level=1, tester="complete", writes=["main"], given=["CalDate"],
@@ -118,7 +118,7 @@ EX = [
                  caught_by="test #5"),
         ],
         student_bug="getStart returns the field",
-        shown=[0],
+        shown=[1],
         tested=["Rental(String, CalDate, int)", "getStart()", "setStart(CalDate)"],
     ),
     dict(
@@ -137,7 +137,7 @@ EX = [
             dict(name="moveTo keeps y", old="new Tent(x, y, _beds)", new="new Tent(x, _place.getY(), _beds)"),
         ],
         student_bug="moveTo changes this tent",
-        shown=[0, 1, 2, 3, 4, 5],
+        shown=[1, 2, 3, 4, 5, 6],
     ),
     dict(
         cls="Duel", level=3, tester="write", writes=["main", "assertEquals"], given=["Card"], changed=["winner()"],
@@ -161,6 +161,6 @@ EX = [
             dict(name="winner by value only", old="_theirs.higher(_mine)", new="_theirs.getValue() > _mine.getValue()"),
             dict(name="swap keeps the order", old="new Duel(_theirs, _mine)", new="new Duel(_mine, _theirs)"),
         ],
-        shown=[0, 1],
+        shown=[1, 2],
     ),
 ]

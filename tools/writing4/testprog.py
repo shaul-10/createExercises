@@ -1,7 +1,7 @@
 """
 testprog.py — a question in which the student writes the test program (4.12). The class is given and
 the student writes, completes or corrects <Class>Tester. Used by build.py for an exercise with the
-key tester; there is no run file <Class>User.
+key tester; there is no run file <Class>User. The key focused has no meaning here (writes says it all).
 
 Files:
     src/<Class>/<Class>.java            the class under test, correct (a story: prev/<Class>.java in its place)
@@ -27,7 +27,8 @@ EX = [dict(
                                        # the expected value in the last column. The column # is added
     topics_he=[...],                   # in place of table: the topics that the tests must cover. One of the
                                        # two is required when the student writes main (not in "fix")
-    shown=[0, 1, 2],                   # the lines of the real output in the question (default: the first 3)
+    shown=[1, 2, 3],                   # the lines of the real output in the question, from 1 as in the table
+                                       # (default: the first 3)
     tested=["setExpiry(CalDate)"],     # wrong_solutions.py changes only these members (default: all)
 )]
 
@@ -47,7 +48,7 @@ import javaparse
 import tester
 
 KINDS = ("write", "complete", "fix")
-NOT_HERE = ("steps", "examples", "focused", "base", "javadoc", "code", "docpage", "given_new", "same_result")
+NOT_HERE = ("steps", "examples", "base", "javadoc", "code", "docpage", "given_new", "same_result")
 LINE = re.compile(r"^\S.*? : exp=(.*), act=(.*) - (pass|Error)$")
 COMMENT = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])+\'|(//[^\n]*|/\*.*?\*/)', re.S)
 LITERAL_ERROR = re.compile(r'"([^"\n]*)Error([^"\n]*)"')
@@ -429,7 +430,7 @@ def _question(b, folder, chapter_dir, ch, e, cls, user):
                 errs.append(f"bug '{n}' does not compile:\n{head(got)}")
             elif not hits:
                 errs.append(f"bug '{n}': the solution prints no Error line - a test is missing")
-            elif by and not any(re.match(re.escape(by) + r"(?!\w)", x) for x in hits):
+            elif by and not any(re.match(re.escape(by.strip()) + r"(?!\w)", x) for x in hits):
                 errs.append(f"bug '{n}' must be caught by '{by}', but the Error lines are: {' | '.join(hits)}")
         if changed:
             ok, student_out = f_given.result()
@@ -457,22 +458,22 @@ def _question(b, folder, chapter_dir, ch, e, cls, user):
                      zip(wrong, pool.map(lambda w: not_seen(w[1]), wrong)) if why]
     if table and not errs:
         errs += table_errors(table, lines)
-    shown = e.get("shown", list(range(min(3, len(lines)))))
-    if not isinstance(shown, (list, tuple)) or any(not isinstance(k, int) or not 0 <= k < len(lines) for k in shown) \
+    shown = e.get("shown", list(range(1, min(3, len(lines)) + 1)))
+    if not isinstance(shown, (list, tuple)) or any(not isinstance(k, int) or not 1 <= k <= len(lines) for k in shown) \
             or list(shown) != sorted(set(shown)):
-        errs.append(f"shown must be line numbers of the output, 0 to {len(lines) - 1}, in increasing order")
+        errs.append(f"shown must be line numbers of the output, 1 to {len(lines)}, in increasing order")
     if errs:
         return fail(*errs)
 
-    first = list(shown) == list(range(len(shown)))
+    first = list(shown) == list(range(1, len(shown) + 1))
     which = "" if len(shown) == len(lines) else " (the first tests)" if first else " (some of the tests)"
-    doc = program_doc(b, e, cls, user, f"{ch['topic_en']} – {e['title_en']}", [lines[k] for k in shown], which)
+    doc = program_doc(b, e, cls, user, f"{ch['topic_en']} – {e['title_en']}", [lines[k - 1] for k in shown], which)
     zipped = None if changed else bug_zip(cls, {**base, c_file: bugs[student][1]})
     n_err = len(errors_of(student_out))
     built = dict(ex=e, cls=cls, user=user, sol=good, skel=buggy or good, user_src=sol, out=out, given=given, mode=kind,
                  continuation=False, doc=False, base=None, iface=[],
                  tests=dict(kind=kind, skel=doc + without_doc(start), zip=zipped, table=table, topics=topics,
-                            bug=bool(changed), shown=[lines[k] for k in shown], first=first,
+                            bug=bool(changed), shown=[lines[k - 1] for k in shown], first=first,
                             all=len(shown) == len(lines), student_out=student_out))
     return built, [], (f"{user} (the student writes the tests, {kind}): level {e['level']}, {len(lines)} tests, "
                        f"solution - pass, {len(bugs)} bugs caught, "

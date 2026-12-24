@@ -589,6 +589,10 @@ def wording_checks(tag, e, cls):
 HYPHEN_OP = ar_checks.HYPHEN_OP_HE
 
 
+# a term with no Hebrew word in the course, written in the sentence as it is (approved, 4.12)
+LATIN_TERMS = {"aliasing"}
+
+
 def text_checks(label, text):
     errs = []
     if INVISIBLE.search(text):
@@ -596,6 +600,8 @@ def text_checks(label, text):
     plain = re.sub(r"<(code|pre)\b[^>]*>.*?</\1>", " ", text, flags=re.S)
     plain = re.sub(r"<[^>]+>", " ", plain)
     for w in re.findall(r"[A-Za-z][A-Za-z0-9_.()]*", plain):
+        if w.rstrip(".") in LATIN_TERMS:
+            continue
         errs.append(f"{label}: Latin text outside <code>: {w!r}")
     if re.search(r"(^|[\s(])-\d", plain):
         errs.append(f"{label}: a negative number in the text: write 'מינוס 5'")

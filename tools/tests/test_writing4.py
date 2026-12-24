@@ -1214,7 +1214,9 @@ broken412("student_bug is not in bugs", "Kite", lambda d: edit(ex(d), 'student_b
 broken412("the story class is not the one handed over", "Rental",
           lambda d: edit(d / "writing/prev/Rental.java", "public class Rental {", "public class Rental {\n"),
           r"prev/Rental.java differs from .*4.11/stories/Rental.java")
-broken412("steps in a question with tester", "Kite", lambda d: edit(ex(d), "shown=[0, 1, 4]", 'steps=["int x = 1"]'),
+broken412("shown counts the lines from 1", "Kite", lambda d: edit(ex(d), "shown=[1, 2, 5]", "shown=[0, 1]"),
+          r"shown must be line numbers of the output, 1 to 11")
+broken412("steps in a question with tester", "Kite", lambda d: edit(ex(d), "shown=[1, 2, 5]", 'steps=["int x = 1"]'),
           r"steps: not in a question with tester")
 
 # the broken cases, in the order of the file
