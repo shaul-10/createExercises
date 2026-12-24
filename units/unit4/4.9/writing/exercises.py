@@ -51,8 +51,8 @@ def set_valid_en(name, what):
     return f"Add the setter {name}, which changes {what}. An invalid value does not change the field."
 
 
-def set_obj_he(name, what, whole):
-    return (f"הוסיפו את השיטה הקובעת {c(name)}, ששומרת עותק של {what} שהתקבל: אובייקט חדש עם אותם ערכים. "
+def set_obj_he(name, what, whole, fem=False):
+    return (f"הוסיפו את השיטה הקובעת {c(name)}, ששומרת עותק של {what} {'שהתקבלה' if fem else 'שהתקבל'}: אובייקט חדש עם אותם ערכים. "
             f"שינוי של האובייקט שהתקבל, אחרי הזימון, לא משנה את {whole}.")
 
 
@@ -278,7 +278,7 @@ EX = [
                 "getter and the setter of the version are missing.",
         reqs_he=[f"תקנו את הבנאי, כך שישמור עותק של הגרסה: אובייקט חדש עם אותם ערכים.",
                  f"הוסיפו את שיטת האחזור {c('getVersion')}, שמחזירה עותק של הגרסה. שינוי של האובייקט שהוחזר לא משנה את המכשיר.",
-                 set_obj_he("setVersion", "הגרסה", "המכשיר"),
+                 set_obj_he("setVersion", "הגרסה", "המכשיר", fem=True),
                  "אל תשנו את שאר המחלקה."],
         reqs_en=["Correct the constructor, so that it keeps a copy of the version: a new object with the same values.",
                  "Add the getter getVersion, which returns a copy of the version. A change in the returned object "
@@ -319,8 +319,8 @@ EX = [
         reqs_he=[f"הוסיפו בנאי שמקבל שם כלי, משבצת מוצא ומשבצת יעד (אובייקטים מהמחלקה {c('Square')}). הבנאי מפעיל "
                  f"את הבנאי הקיים בעזרת {c('this(...)')}.",
                  set_he("setPiece", "שם הכלי"),
-                 set_obj_he("setFrom", "משבצת המוצא", "המהלך"),
-                 set_obj_he("setTo", "משבצת היעד", "המהלך")],
+                 set_obj_he("setFrom", "משבצת המוצא", "המהלך", fem=True),
+                 set_obj_he("setTo", "משבצת היעד", "המהלך", fem=True)],
         reqs_en=["Add a constructor that gets the name of a piece, a from square and a to square (objects of the "
                  "class Square). The constructor calls the existing constructor with this(...).",
                  set_en("setPiece", "the name of the piece"),
