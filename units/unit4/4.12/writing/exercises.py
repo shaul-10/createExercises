@@ -115,11 +115,15 @@ EX = [
         represents_he="דו-קרב בין שני קלפים", represents_en="a duel between two cards",
         desc_he=f"בדו-קרב יש שני קלפים (אובייקטים מהמחלקה {c('Card')}): הקלף שלי והקלף שלו. הדו-קרב שומר עותקים של "
                 f"הקלפים, ושיטות האחזור מחזירות עותקים. {c('winner')} מחזירה עותק של הקלף הגבוה, לפי השיטה "
-                f"{c('higher')} של {c('Card')}, ועותק של הקלף שלי כשהקלפים שווים. {c('swap')} מחזירה דו-קרב חדש "
+                f"{c('higher')} של {c('Card')}: הערך הגבוה מנצח, וכשהערכים שווים מחליטה הסדרה, לפי הסדר "
+                f"{c('C')} < {c('D')} < {c('H')} < {c('S')}. כששני הקלפים זהים — אותו ערך ואותה סדרה — "
+                f"{c('winner')} מחזירה עותק של הקלף שלי. {c('swap')} מחזירה דו-קרב חדש "
                 "שבו הקלפים מתחלפים, והדו-קרב המקורי לא משתנה.",
         desc_en="A duel has two cards (objects of the class Card): my card and their card. The duel keeps copies of the "
                 "cards, and the getters return copies. winner returns a copy of the higher card, by the method higher "
-                "of Card, and a copy of my card when the cards are equal. swap returns a new duel in which the two "
+                "of Card: the higher value wins, and when the values are equal the suit decides, in the order "
+                "C < D < H < S. When the two cards are the same (the same value and the same suit), winner returns a "
+                "copy of my card. swap returns a new duel in which the two "
                 "cards change places, and the original duel does not change.",
         reqs_he=[f"במחלקה {c('Duel')} שנתונה יש באג. כתבו את המחלקה {c('DuelTester')}: תכננו את הבדיקות לפי הנושאים "
                  f"ברשימה, וכתבו אותן ואת ההעמסות של {c('assertEquals')} שאתם צריכים.",
@@ -357,14 +361,14 @@ EX = [
         desc_en="A tent has a place (an object of the class Point) and a number of beds from MIN_BEDS (1) to MAX_BEDS "
                 "(8). An invalid number of beds is replaced by DEF_BEDS (2). moveTo returns a new tent at another "
                 "place, with the same number of beds, and the original tent does not change.",
-        reqs_he=[f"המחלקה {c('Tent')} נתונה ותקינה. ב-{c('TentTester')} יש ארבע טעויות: הריצו, ומצאו למה יש שורות "
-                 f"{c('- Error')} על מחלקה תקינה.",
-                 "תקנו את תוכנית הבדיקות, בלי להוסיף בדיקות ובלי למחוק. שימו לב: לא כל טעות בתוכנית בדיקות מדפיסה "
-                 f"{c('- Error')} — יש בדיקה שעוברת אבל לא בודקת את מה שכתוב בהודעה שלה."],
-        reqs_en=["The class Tent is given and correct. TentTester has four mistakes: run it, and find why there are "
-                 "lines with - Error on a correct class.",
-                 "Fix the test program, without adding or removing tests. Note: not every mistake in a test program "
-                 "prints - Error; one test passes, but does not check what its message says."],
+        reqs_he=[f"המחלקה {c('Tent')} נתונה ותקינה, והטעויות הן בתוכנית הבדיקות {c('TentTester')}: הריצו, ומצאו למה "
+                 f"יש שורות {c('- Error')} על מחלקה תקינה.",
+                 "תקנו את תוכנית הבדיקות, בלי להוסיף בדיקות ובלי למחוק. שימו לב: גם אחרי שכל השורות מסתיימות ב-"
+                 f"{c('- pass')}, ייתכן שבדיקה לא בודקת את מה שכתוב בהודעה שלה. קראו כל בדיקה."],
+        reqs_en=["The class Tent is given and correct, and the mistakes are in the test program TentTester: run it, "
+                 "and find why there are lines with - Error on a correct class.",
+                 "Fix the test program, without adding or removing tests. Note: even after every line ends with "
+                 "- pass, a test may not check what its message says. Read every test."],
         tester="fix", writes=["main", "assertEquals(String, String, String)"],
         bugs=[
             dict(name="moveTo changes this tent", member="moveTo(int, int)",
@@ -378,6 +382,6 @@ EX = [
                  new="_place = new Point(y, x);\n        if"),
         ],
         student_bug="moveTo changes this tent",
-        shown=[1, 2, 3, 4, 5, 6],
+        shown=[1, 3],
     ),
 ]
