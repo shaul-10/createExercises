@@ -96,10 +96,12 @@ broken("skeleton passes", lambda d: edit(ex(d), "\"row 1 seat 3\"')", "\"row 1 s
        r"skeleton passes a check that should fail")
 expect("skeleton: a method returning its own class returns this",
        "public Kiln hotter(int degrees) {\n        // TODO: write your code here\n        return this;\n    }" in kiln, kiln)
-broken("returns another class", lambda d: edit(src(d, "Kiln"), "    public Kiln hotter(int degrees) {",
-                                               "    public String[] parts() {\n        return null;\n    }\n\n"
-                                               "    public Kiln hotter(int degrees) {"),
-       r"returns String\[\], not the class Kiln itself.*not supported yet")
+import importlib  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools/writing4"))
+jp = importlib.import_module("javaparse")
+m_other = jp.members("public class A {\n    public B make() {\n        return new B();\n    }\n}\n")[2][0]
+expect("skeleton: a method returning another class (a given class, 4.7) returns null",
+       "return null;" in jp.empty_body(m_other, "A"), jp.empty_body(m_other, "A"))
 broken("this in a solution (forbidden)", lambda d: edit(src(d, "Kiln"), "_model = model;", "this._model = model;"),
        r"'this' is beyond the chapter")
 broken("loop", lambda d: edit(src(d, "Seat"), "_row = row;", "_row = row;\n        while (false) { }"), r"a loop")
@@ -678,6 +680,98 @@ cases = {
 }
 got = {k: any(k in x for x in ar_checks.check(he, v, "Q")) for k, v in cases.items()}
 expect("checks: each error is found", all(got.values()), str(got))
+
+
+# ── 4.7: given classes (given/), focused questions (start/), a correction ──
+SAMPLE47 = ROOT / "tools/tests/writing4_sample_4.7"
+
+
+def copy47(stories=True):
+    d = Path(tempfile.mkdtemp()) / "4.7"
+    shutil.copytree(SAMPLE47, d)
+    if stories:                                  # the chapter before hands Seat over, unchanged
+        (d.parent / "4.6/stories").mkdir(parents=True)
+        shutil.copy(SAMPLE47 / "writing/given/Seat.java", d.parent / "4.6/stories/Seat.java")
+    return d
+
+
+def broken47(name, change, must_say):
+    d = copy47()
+    change(d)
+    code, out = run(d)
+    expect(f"broken 4.7: {name}", code != 0 and re.search(must_say, out) is not None, out)
+
+
+d47 = copy47()
+code, out = run(d47)
+expect("4.7 sample: ALL OK (a given class, a focused question, a correction)", code == 0 and "ALL OK" in out, out)
+b47 = d47 / "writing/build"
+sk = lambda n: (b47 / "skeletons" / n).read_text("utf-8") if (b47 / "skeletons" / n).exists() else ""  # noqa: E731
+expect("4.7: the given classes, unchanged, with the skeletons and the solutions",
+       all(sk(g + ".java") == (SAMPLE47 / f"writing/given/{g}.java").read_text("utf-8")
+           and (b47 / "solutions" / f"{g}.java").exists() for g in ("Seat", "Point")))
+expect("4.7: a method returning a given class returns null in the skeleton (the run stops: a failure)",
+       "public Seat getSeat() {\n        // TODO: write your code here\n        return null;\n    }" in sk("Ticket.java")
+       and "Ticket (story, first stage): level 2, 5 checks, solution V PASS, skeleton X FAIL, given: Seat" in out,
+       sk("Ticket.java") + out)
+expect("4.7 focused: the constructor to write, where it is in the solution; the rest as in start/",
+       sk("Frame.java").startswith("public class Frame {\n    private Point _topLeft;\n    private Point _bottomRight;\n\n"
+                                   "    public Frame(Point topLeft, Point bottomRight) {\n        // TODO: write your code here\n    }\n\n"
+                                   "    public int width() {\n        return _bottomRight.getX() - _topLeft.getX();"), sk("Frame.java"))
+expect("4.7 correction: the wrong code of start/ with the TODO note",
+       "// TODO: this method returns the wrong point - correct it\n        return new Point((_start.getY()" in sk("Segment.java"),
+       sk("Segment.java"))
+segu = sk("SegmentUser.java")
+expect("4.7 run file: the given class sentence and the heading 'Correct the class'",
+       "The class Point is given (Point.java): use it, do not change it." in segu
+       and "Correct the class according to the following requirements:" in segu, segu)
+p47 = next(b47.glob("*_heb.html")).read_text("utf-8") if code == 0 else ""
+expect("4.7 page: Point (in two questions) embedded once, a link in each",
+       p47.count('"n": "Point.java"') == 1 and p47.count('download="Point.java"') == 2, str(p47.count('"n": "Point.java"')))
+expect("4.7 page: the given frame - all the interface, or the members chosen (given_show)",
+       'המחלקה <code dir="ltr">Point</code> נתונה, ואין לשנות אותה. הממשק שלה:' in p47
+       and 'המחלקה <code dir="ltr">Seat</code> נתונה, ואין לשנות אותה. חלק מהממשק שלה:' in p47
+       and "public int getNumber()" not in p47 and "תקנו את המחלקה לפי הדרישות הבאות:" in p47)
+broken47("a given class missing", lambda d: (d / "writing/given/Point.java").unlink(), r"given: missing given/Point.java")
+broken47("a story base class changed (not as handed over by 4.6)",
+         lambda d: edit(d / "writing/given/Seat.java", "return _row;", "return _row + 0;"),
+         r"given/Seat.java differs from .*4.6/stories/Seat.java")
+broken47("given_show with a member that does not exist",
+         lambda d: edit(ex(d), '"getRow()", "toString()"]', '"getRow()", "getSeat()"]'), r"given_show Seat: getSeat\(\) - not a public member")
+broken47("a class in src/<Class>/ other than the exercise",
+         lambda d: shutil.copy(d / "writing/given/Point.java", d / "writing/src/Frame/Point.java"),
+         r"Point.java in src/Frame/ - a given class goes in given/")
+broken47("focused: start/ differs from the solution in a member not to write or correct",
+         lambda d: edit(d / "writing/src/Frame/start/Frame.java", "return _bottomRight.getY() - _topLeft.getY();",
+                        "return _topLeft.getY() - _bottomRight.getY();"), r"Frame: .*differs from start/Frame.java")
+broken47("focused: a member to write that no check needs",
+         lambda d: edit(d / "writing/src/Frame/Frame.java", "    public int height() {",
+                        "    public int area() {\n        return width() * height();\n    }\n\n    public int height() {"),
+         r"'area\(\)' \(the student writes it\): no check fails when it is empty")
+broken47("focused: no start file", lambda d: shutil.rmtree(d / "writing/src/Frame/start"),
+         r"a focused question needs src/Frame/start/Frame.java")
+ws47 = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(d47 / "writing")],
+                      capture_output=True, text=True).stdout if code == 0 else ""
+expect("wrong_solutions 4.7: the given classes compiled, new X(a, b) swapped, focused: only what the student writes",
+       "6 wrong solutions: 6 caught, 0 survived" in ws47 and "NOTE     Frame" in ws47, ws47)
+wsrc = (b47 / "solutions/Segment.java").read_text("utf-8") if code == 0 else ""
+wv = [desc for desc, _ in __import__("wrong_solutions").variants(wsrc)]
+expect("wrong_solutions: the swap of two arguments of new Point(...)", any("new Point(" in x and "swapped" in x for x in wv), str(wv))
+# names.py: a given class with the name of an exercise class of another chapter
+nm = copy47(stories=False)
+shutil.copytree(SAMPLE, nm.parent / "4.1")
+edit(ex(nm), 'given=["Point"],\n        title_he="מסגרת"', 'given=["Point", "Kiln"],\n        title_he="מסגרת"')
+nr = subprocess.run([sys.executable, str(ROOT / "tools/writing4/names.py"), str(nm.parent)], capture_output=True, text=True)
+expect("names.py: a given class may repeat; not the name of an exercise class",
+       nr.returncode == 1 and "Kiln: a given class (4.7) and an exercise class (4.1)" in nr.stdout
+       and "Point:" not in nr.stdout, nr.stdout)
+# the Arabic page waits for the new fixed strings
+ar47 = copy47()
+translate(ar47)
+code, out = run(ar47)
+expect("4.7 Arabic page: not written until the new fixed strings have Arabic",
+       code == 0 and "no Arabic yet for the fixed string given" in out and "heading fix" in out
+       and not list((ar47 / "writing/build").glob("*_ar.html")), out)
 
 print(f"\n{'ALL WRITING4 CHECKS PASSED' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)

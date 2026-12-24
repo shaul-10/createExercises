@@ -25,6 +25,8 @@ STRINGS = {
         "question": "שאלה",
         "sep": ", ",
         "interface": "הממשק:",
+        "given": "המחלקה {cls} נתונה, ואין לשנות אותה. הממשק שלה:",
+        "given_part": "המחלקה {cls} נתונה, ואין לשנות אותה. חלק מהממשק שלה:",
         "doc_page": "דף התיעוד של המחלקה:",
         "examples": "דוגמאות ריצה:",
         "show": "הצגת שלד הקוד",
@@ -116,6 +118,18 @@ def pre(text):
     return f'<pre>{html.escape(text)}</pre>'
 
 
+def missing_strings(lang, modes=(), given=False):
+    """The fixed strings a page needs that the language does not have yet (a new string is
+    added in Hebrew first; the Arabic comes after the teacher)."""
+    S = STRINGS[lang]
+    need = [k for k in STRINGS["he"] if k not in ("heading", "topics")] if lang != "he" else []
+    if not given:
+        need = [k for k in need if k not in ("given", "given_part")]
+    out = [k for k in need if k not in S]
+    out += [f"heading {m}" for m in sorted(set(modes)) if m not in S.get("heading", {})]
+    return out
+
+
 def doc_text(text):
     """JavaDoc text as HTML: escaped, {@code x} and <code>x</code> as code."""
     t = html.escape(text, quote=False)
@@ -168,6 +182,9 @@ def card(q, n, lang, file_index):
         body += [f'<p><strong>{S["doc_page"]}</strong></p>', doc_page(q["docpage"])]
     if q["iface"]:
         body += [f'<p><strong>{S["interface"]}</strong></p>', pre("\n".join(q["iface"]))]
+    for g, lines, part in q.get("given", []):
+        head = S["given_part" if part else "given"].format(cls='<code dir="ltr">' + g + "</code>")
+        body += [f"<p><strong>{head}</strong></p>", pre("\n".join(lines))]
     if q["examples"]:
         body += [f'<p><strong>{S["examples"]}</strong></p>', pre("\n".join(q["examples"]))]
     links = S["sep"].join(
