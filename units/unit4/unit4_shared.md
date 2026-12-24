@@ -263,6 +263,7 @@
 - **שמות שמורים — פרקים שעובדים במקביל** (שיחת הבקרה מאשרת לפי סדר ההגעה; אחרי המסירה עוברים לסעיף 5):
   - 4.6 (22.12.2026): `ParkingMeter`, `Suitcase`, `WaterTank`, `Bookmark`, `Candle`, `BusCard`, `Hike`.
   - המחלקות המורכבות של הסיפורים, מ-4.7: `Ticket`, `Rental`, `Product`, `Move`. (`Frame`, `App`, `Hand` — פנויים לשאלות הממוקדות, 23.12.2026.)
+  - 4.9, ממוקדות (24.12.2026): `CardGuess`, `Beacon`, `Gadget` (שני האחרונים במקום `MapPin` ו-`Plugin`, שנתפסו ב-4.10 וב-4.11).
   - 4.10, ממוקדות (24.12.2026): `MapPin`, `Firmware`, `CardPair`.
   - 4.11, ממוקדות (24.12.2026): `Sticker`, `Banner`, `Plugin`.
   - 4.12, ממוקדות (24.12.2026): `Kite`, `Voucher`, `Duel`.
