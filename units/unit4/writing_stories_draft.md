@@ -220,6 +220,9 @@
 - **לפי טבלת 4.8 (אושרה 24.12.2026):** התלמיד כותב אותו ב-`Seat` וב-`Money`, בשאלות הראשונות (החלטת המשתמש בשיחת
   הפרק: אחר כך הוא נתון, כי העניין הוא המחלקה המורכבת); נתון ב-`CalDate`, `Square`, `Point` ו-`Card`. `Version` נשארת בלי בנאי
   העתקה עד סוף היחידה, כי 4.9–4.12 נבנים במקביל וצריכים אותה מחלקה.
+- **ההצהרות ש-4.9 מוסיפה (נמסר ב-`715ec59`, `4.9/stories/`):** בנאי שני `Ticket(String show, Seat seat, double price)`,
+  `Product(String name, Money price, int stock)`, `Rental(String item, CalDate start, int days)`, `Move(String piece, Square from, Square to)`,
+  ו-setter לכל תכונה, ששומר עותק כשהתכונה היא אובייקט.
 
 ---
 
