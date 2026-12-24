@@ -505,6 +505,10 @@ API (4.7) · גרסאות עם באג ו-aliasing (4.8) · תוכנית בדיק
 
 ## בקשה: 4.12 — תוכנית בדיקות שהתלמיד כותב (24.12.2026)
 
+> **ההצעה של שיחת הכלים אושרה (24.12.2026), בבנייה:** `<Class>_bug.zip` עם תיקייה שלמה (המחלקה עם הבאג ומחלקות הבסיס), והתלמיד מוסיף
+> את ה-Tester שלו · מפתחות: `tester` ("write"/"complete"/"fix"), `writes`, `bugs`, `student_bug`, `table` או `topics_he`, `shown`, `tested` ·
+> שורה בטבלה לכל שורת פלט. בלי טבלה ובלי נושאים: `Kite`, `Tent`. התרגום לערבית של `table` ו-`topics_he` — בקשה נפרדת, עם תרגום 4.7–4.12.
+
 השאלות: `Voucher`, `Duel`, `Kite`, `Locker`, `Badge`, `Tent`, `Rental`. ההצעות: `4.12/writing_proposals.md`, ודוגמה שלמה שנבנתה ידנית:
 `4.12/writing/` (`Voucher_question.md`, `verify_voucher.py`) — שתיהן בענף `claude/eloquent-elion-591b8f`, קומיט `d97110e`.
 
