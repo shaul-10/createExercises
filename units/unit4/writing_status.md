@@ -56,7 +56,8 @@
 - **תרגום ודף ערבי** (`a59e03d`): `translate_codeQ.py` (`--dry-run`, `--check`) כותב `4.X/writing/exercises_ar.json`, ו-`build.py` בונה ממנו את `_ar.html`.
 - **מחלקה נתונה ושאלה ממוקדת, 4.7** (`dd2a372`): הפורמט בראש `build.py`, דוגמה ב-`tools/tests/writing4_sample_4.7`.
 - **4.8** (`32dce1d`): `base`, `given_new`, aliasing. דוגמה ב-`tools/tests/writing4_sample_4.8`.
-- **עוד לא נתמך:** פתרון שגוי של aliasing ב-setter ובבנאי, `_seat = seat` (4.9) · תוכנית בדיקות של התלמיד (4.12).
+- **4.9** (`50f5c17`): aliasing בשיטה קובעת ובבנאי, בנאי שני, `same_result`. דוגמה ב-`tools/tests/writing4_sample_4.9`.
+- **עוד לא נתמך:** תוכנית בדיקות של התלמיד (4.12). הדרישה תיכתב אחרי שהמשתמש מאשר את הטבלה של 4.12.
 
 ## סדר ההמשך
 
