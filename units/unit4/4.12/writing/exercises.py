@@ -3,8 +3,7 @@
 # Base classes: Money, CalDate, Card, Point from 4.8/stories, Version from 4.6/stories (given/).
 # Rental is the story class of 4.11, unchanged (prev/Rental.java).
 #
-# DRAFT: the keys, the bugs and the test tables only. The question texts (titles, descriptions,
-# requirements) are written after the user approves the tables. Verified by verify_tests.py.
+# The test tables were approved by the user (24.12.2026). Verified by verify_tests.py.
 CHAPTER = dict(
     keyword="autoTests",
     chapter="4.12",
@@ -17,12 +16,46 @@ def c(code):
     return f'<code dir="ltr">{code}</code>'
 
 
+SHOW = {
+    "Money": ["Money(int, int)", "Money(Money)", "toString()", "getShekels()", "getAgorot()", "setShekels(int)",
+              "cheaper(Money)", "moreExpensive(Money)", "difference(Money)"],
+    "CalDate": ["CalDate(int, int, int)", "CalDate(CalDate)", "toString()", "getDay()", "getMonth()", "getYear()",
+                "setDay(int)", "setMonth(int)", "setYear(int)", "before(CalDate)", "after(CalDate)", "getNext(int)"],
+    "Card": ["Card(int, char)", "Card(Card)", "toString()", "getValue()", "getSuit()", "setValue(int)",
+             "higher(Card)"],
+    "Point": ["Point(int, int)", "Point(Point)", "toString()", "getX()", "getY()", "setX(int)"],
+    "Version": ["Version(int, int, int)", "toString()", "getMajor()", "getMinor()", "getPatch()",
+                "isNewerThan(Version)", "isOlderThan(Version)"],
+}
+
 HEAD = ["מה בודקים", "הפעולה", "התוצאה הצפויה"]
 
 EX = [
     # ── large ──
     dict(
         cls="Voucher", level=2, given=["Money", "CalDate"],
+        given_show={"Money": SHOW["Money"], "CalDate": SHOW["CalDate"]},
+        title_he="שובר מתנה", title_en="Gift Voucher",
+        represents_he="שובר מתנה לחנות", represents_en="a gift voucher for a shop",
+        desc_he=f"לשובר יש שם חנות, סכום (אובייקט מהמחלקה {c('Money')}) ותאריך תפוגה (אובייקט מהמחלקה {c('CalDate')}). "
+                f"סכום שהשקלים בו פחות מ-{c('MIN_SHEKELS')} (10) מוחלף בסכום {c('DEF_SHEKELS')} (100). "
+                f"השובר תקף עד יום התפוגה, כולל אותו יום. {c('use')} משלמת מחיר מהשובר: אם המחיר גדול מהסכום, "
+                f"היא מחזירה {c('false')} והסכום לא משתנה, ואחרת הסכום קטן במחיר והיא מחזירה {c('true')}.",
+        desc_en="A voucher has the name of a shop, an amount (an object of the class Money) and an expiry date (an object "
+                "of the class CalDate). An amount with fewer shekels than MIN_SHEKELS (10) is replaced by DEF_SHEKELS "
+                "(100). The voucher is valid until the expiry day, including that day. use pays a price from the "
+                "voucher: if the price is larger than the amount, it returns false and the amount does not change; "
+                "otherwise the amount is smaller by the price, and it returns true.",
+        reqs_he=[f"המחלקה {c('Voucher')} נתונה ותקינה. כתבו את המחלקה {c('VoucherTester')}: תוכנית בדיקות שבודקת "
+                 "את כל השורות בטבלת הבדיקות, לפי הסדר, בדיקה אחת לכל שורה.",
+                 f"כתבו שלוש העמסות של {c('assertEquals')} — ל-{c('int')}, ל-{c('boolean')} ול-{c('String')}. "
+                 f"כל אחת מדפיסה שורה אחת בפורמט {c('msg : exp=..., act=... - pass')}, ו-{c('- Error')} במקום "
+                 f"{c('- pass')} כשהערך הצפוי והערך שהתקבל שונים."],
+        reqs_en=["The class Voucher is given and correct. Write the class VoucherTester: a test program that checks "
+                 "every row of the test table, in order, one test for each row.",
+                 "Write three overloads of assertEquals, for int, boolean and String. Each one prints one line: "
+                 "msg : exp=..., act=... - pass, and - Error in place of - pass when the expected and the actual "
+                 "values are different."],
         tester="write", writes=["main", "assertEquals"],
         bugs=[
             dict(name="boundary > instead of >=", member="validAmount(Money)",
@@ -77,6 +110,25 @@ EX = [
     ),
     dict(
         cls="Duel", level=3, given=["Card"],
+        given_show={"Card": SHOW["Card"]},
+        title_he="דו-קרב קלפים", title_en="Card Duel",
+        represents_he="דו-קרב בין שני קלפים", represents_en="a duel between two cards",
+        desc_he=f"בדו-קרב יש שני קלפים (אובייקטים מהמחלקה {c('Card')}): הקלף שלי והקלף שלו. הדו-קרב שומר עותקים של "
+                f"הקלפים, ושיטות האחזור מחזירות עותקים. {c('winner')} מחזירה עותק של הקלף הגבוה, לפי השיטה "
+                f"{c('higher')} של {c('Card')}, ועותק של הקלף שלי כשהקלפים שווים. {c('swap')} מחזירה דו-קרב חדש "
+                "שבו הקלפים מתחלפים, והדו-קרב המקורי לא משתנה.",
+        desc_en="A duel has two cards (objects of the class Card): my card and their card. The duel keeps copies of the "
+                "cards, and the getters return copies. winner returns a copy of the higher card, by the method higher "
+                "of Card, and a copy of my card when the cards are equal. swap returns a new duel in which the two "
+                "cards change places, and the original duel does not change.",
+        reqs_he=[f"במחלקה {c('Duel')} שנתונה יש באג. כתבו את המחלקה {c('DuelTester')}: תכננו את הבדיקות לפי הנושאים "
+                 f"ברשימה, וכתבו אותן ואת ההעמסות של {c('assertEquals')} שאתם צריכים.",
+                 f"הריצו: לפחות בדיקה אחת צריכה להדפיס {c('- Error')}. מצאו את הבאג ותקנו את {c('Duel')}. "
+                 f"אחרי התיקון כל השורות מסתיימות ב-{c('- pass')}."],
+        reqs_en=["The given class Duel has a bug. Write the class DuelTester: plan the tests by the topics in the list, "
+                 "and write them and the overloads of assertEquals that you need.",
+                 "Run: at least one test must print - Error. Find the bug and fix Duel. After the fix every line "
+                 "ends with - pass."],
         tester="write", writes=["main", "assertEquals"], changed=["winner()"],
         bugs=[
             dict(name="winner returns my card itself", member="winner()",
@@ -109,6 +161,25 @@ EX = [
     # ── focused ──
     dict(
         cls="Kite", level=1, focused=True, given=["Point"],
+        given_show={"Point": SHOW["Point"]},
+        title_he="עפיפון", title_en="Kite",
+        represents_he="עפיפון בשמיים", represents_en="a kite in the sky",
+        desc_he=f"לעפיפון יש צבע, מקום (אובייקט מהמחלקה {c('Point')}) וגובה בין {c('MIN_HEIGHT')} (10) ל-"
+                f"{c('MAX_HEIGHT')} (200). גובה לא חוקי בבנאי מוחלף ב-{c('DEF_HEIGHT')} (50), ו-{c('setHeight')} "
+                "מתעלמת ממנו.",
+        desc_en="A kite has a color, a place (an object of the class Point) and a height from MIN_HEIGHT (10) to "
+                "MAX_HEIGHT (200). An invalid height in the constructor is replaced by DEF_HEIGHT (50), and setHeight "
+                "ignores it.",
+        reqs_he=[f"המחלקה {c('Kite')} נתונה ותקינה, וב-{c('KiteTester')} כל הבדיקות כבר כתובות ב-{c('main')}.",
+                 f"השלימו את שלוש ההעמסות של {c('assertEquals')} — ל-{c('int')}, ל-{c('boolean')} ול-{c('String')}. "
+                 f"כל אחת מדפיסה שורה אחת בפורמט {c('msg : exp=..., act=... - pass')}, ו-{c('- Error')} במקום "
+                 f"{c('- pass')} כשהערך הצפוי והערך שהתקבל שונים. השוו מחרוזות ב-{c('equals')}: אחת הבדיקות "
+                 "משווה לצבע שנבנה בזמן ריצה."],
+        reqs_en=["The class Kite is given and correct, and in KiteTester all the tests are already written in main.",
+                 "Complete the three overloads of assertEquals, for int, boolean and String. Each one prints one line: "
+                 "msg : exp=..., act=... - pass, and - Error in place of - pass when the expected and the actual "
+                 "values are different. Compare String values with equals: one of the tests compares a color that "
+                 "is built while the program runs."],
         tester="complete", writes=["assertEquals"],
         bugs=[
             dict(name="setHeight without the upper limit", member="setHeight(int)",
@@ -124,6 +195,23 @@ EX = [
     ),
     dict(
         cls="Locker", level=1, focused=True, given=["Point"],
+        given_show={"Point": SHOW["Point"]},
+        title_he="תא אחסון", title_en="Locker",
+        represents_he="תא אחסון בקיר של תאים", represents_en="a locker in a wall of lockers",
+        desc_he=f"לתא יש מספר בין {c('MIN_NUMBER')} (1) ל-{c('MAX_NUMBER')} (200), מקום בקיר (אובייקט מהמחלקה "
+                f"{c('Point')}) וקוד בין {c('MIN_CODE')} (1000) ל-{c('MAX_CODE')} (9999). בבנאי, מספר לא חוקי מוחלף "
+                f"ב-{c('DEF_NUMBER')} (100) וקוד לא חוקי ב-{c('DEF_CODE')} (1234). {c('setCode')} מתעלמת מקוד לא חוקי.",
+        desc_en="A locker has a number from MIN_NUMBER (1) to MAX_NUMBER (200), a place in the wall (an object of the "
+                "class Point) and a code from MIN_CODE (1000) to MAX_CODE (9999). In the constructor, an invalid "
+                "number is replaced by DEF_NUMBER (100) and an invalid code by DEF_CODE (1234). setCode ignores an "
+                "invalid code.",
+        reqs_he=[f"המחלקה {c('Locker')} נתונה ותקינה, ו-{c('assertEquals')} ב-{c('LockerTester')} מוכנה.",
+                 f"כתבו ב-{c('main')} בדיקה לכל שורה בטבלת הבדיקות, לפי הסדר. שתי הבדיקות הראשונות כבר כתובות. "
+                 "בכל גבול בודקים את הגבול עצמו ואת הערך הצמוד לו מבחוץ, וכל תכונה בודקים לחוד."],
+        reqs_en=["The class Locker is given and correct, and assertEquals in LockerTester is ready.",
+                 "In main, write a test for every row of the test table, in order. The first two tests are already "
+                 "written. At every limit test the limit itself and the value just outside it, and test each "
+                 "attribute on its own."],
         tester="complete", writes=["main"],
         bugs=[
             dict(name="number: > instead of >= at MIN_NUMBER", old="number >= MIN_NUMBER", new="number > MIN_NUMBER",
@@ -164,6 +252,26 @@ EX = [
     ),
     dict(
         cls="Rental", story="Rental", level=2, focused=True, given=["CalDate"],
+        given_show={"CalDate": SHOW["CalDate"]},
+        title_he="השכרה — בדיקות aliasing", title_en="Rental: Aliasing Tests",
+        represents_he="השכרה של פריט לכמה ימים", represents_en="a rental of an item for a number of days",
+        desc_he=f"המחלקה {c('Rental')} מהפרק הקודם: לכל השכרה יש שם פריט, תאריך התחלה (אובייקט מהמחלקה {c('CalDate')}) "
+                f"ומספר ימים. הבנאי שמקבל תאריך, {c('getStart')} ו-{c('setStart')} עובדים עם עותקים של התאריך, "
+                f"ו-{c('getReturnDate')} מחזירה את תאריך ההחזרה.",
+        desc_en="The class Rental from the previous chapter: a rental has the name of an item, a start date (an object "
+                "of the class CalDate) and a number of days. The constructor that receives a date, getStart and "
+                "setStart work with copies of the date, and getReturnDate returns the return date.",
+        reqs_he=[f"המחלקה {c('Rental')} נתונה ותקינה, וההעמסות של {c('assertEquals')} ב-{c('RentalTester')} מוכנות.",
+                 f"בודקים רק את הרכיבים האלה: הבנאי {c('Rental(String, CalDate, int)')}, {c('getStart')}, "
+                 f"{c('setStart')} ו-{c('getReturnDate')}. כתבו ב-{c('main')} בדיקה לכל שורה בטבלת הבדיקות, לפי "
+                 "הסדר. הבדיקה הראשונה כבר כתובה.",
+                 "בבדיקת aliasing משנים את האובייקט מבחוץ, ובודקים שהתאריך בהשכרה לא השתנה."],
+        reqs_en=["The class Rental is given and correct, and the overloads of assertEquals in RentalTester are ready.",
+                 "Test only these members: the constructor Rental(String, CalDate, int), getStart, setStart and "
+                 "getReturnDate. In main, write a test for every row of the test table, in order. The first test is "
+                 "already written.",
+                 "In an aliasing test, change the object from outside, and check that the date in the rental did "
+                 "not change."],
         tester="complete", writes=["main"],
         tested=["Rental(String, CalDate, int)", "getStart()", "setStart(CalDate)", "getReturnDate()"],
         bugs=[
@@ -189,6 +297,22 @@ EX = [
     ),
     dict(
         cls="Badge", level=2, focused=True, given=["Version"],
+        given_show={"Version": SHOW["Version"]},
+        title_he="תג גרסה", title_en="Version Badge",
+        represents_he="תג גרסה של אפליקציה", represents_en="a version badge of an app",
+        desc_he=f"לתג יש שם אפליקציה וגרסה (אובייקט מהמחלקה {c('Version')}). {c('equals')} מחזירה {c('true')} "
+                f"כשהשמות שווים והגרסאות שוות. {c('newerThan')} מחזירה {c('true')} כשהגרסה של התג הנוכחי חדשה יותר.",
+        desc_en="A badge has the name of an app and a version (an object of the class Version). equals returns true "
+                "when the names are equal and the versions are equal. newerThan returns true when the version of this "
+                "badge is newer.",
+        reqs_he=[f"המחלקה {c('Badge')} נתונה ותקינה, ו-{c('assertEquals')} ב-{c('BadgeTester')} מוכנה. "
+                 f"בתחילת {c('main')} כבר נבנו שני תגים זהים, {c('b1')} ו-{c('b2')}. השם של {c('b2')} נבנה בזמן ריצה.",
+                 f"כתבו בדיקה לכל שורה בטבלת הבדיקות, לפי הסדר: שתי השיטות, תוצאה {c('true')} ותוצאה {c('false')}, "
+                 "הבדל בכל תכונה לחוד, ושני הכיוונים של היחס."],
+        reqs_en=["The class Badge is given and correct, and assertEquals in BadgeTester is ready. At the start of main "
+                 "two equal badges are already built, b1 and b2. The name of b2 is built while the program runs.",
+                 "Write a test for every row of the test table, in order: both methods, a true result and a false "
+                 "result, a difference in each attribute on its own, and both directions of the relation."],
         tester="complete", writes=["main"],
         bugs=[
             dict(name="app compared with ==", old="_app.equals(other._app)", new="_app == other._app"),
@@ -224,6 +348,23 @@ EX = [
     ),
     dict(
         cls="Tent", level=2, focused=True, given=["Point"],
+        given_show={"Point": SHOW["Point"]},
+        title_he="אוהל — תיקון תוכנית בדיקות", title_en="Tent: Fix the Tests",
+        represents_he="אוהל במחנה", represents_en="a tent in a camp",
+        desc_he=f"לאוהל יש מקום (אובייקט מהמחלקה {c('Point')}) ומספר מיטות בין {c('MIN_BEDS')} (1) ל-{c('MAX_BEDS')} "
+                f"(8). מספר מיטות לא חוקי מוחלף ב-{c('DEF_BEDS')} (2). {c('moveTo')} מחזירה אוהל חדש במקום אחר, "
+                "עם אותו מספר מיטות, והאוהל המקורי לא משתנה.",
+        desc_en="A tent has a place (an object of the class Point) and a number of beds from MIN_BEDS (1) to MAX_BEDS "
+                "(8). An invalid number of beds is replaced by DEF_BEDS (2). moveTo returns a new tent at another "
+                "place, with the same number of beds, and the original tent does not change.",
+        reqs_he=[f"המחלקה {c('Tent')} נתונה ותקינה. ב-{c('TentTester')} יש ארבע טעויות: הריצו, ומצאו למה יש שורות "
+                 f"{c('- Error')} על מחלקה תקינה.",
+                 "תקנו את תוכנית הבדיקות, בלי להוסיף בדיקות ובלי למחוק. שימו לב: לא כל טעות בתוכנית בדיקות מדפיסה "
+                 f"{c('- Error')} — יש בדיקה שעוברת אבל לא בודקת את מה שכתוב בהודעה שלה."],
+        reqs_en=["The class Tent is given and correct. TentTester has four mistakes: run it, and find why there are "
+                 "lines with - Error on a correct class.",
+                 "Fix the test program, without adding or removing tests. Note: not every mistake in a test program "
+                 "prints - Error; one test passes, but does not check what its message says."],
         tester="fix", writes=["main", "assertEquals(String, String, String)"],
         bugs=[
             dict(name="moveTo changes this tent", member="moveTo(int, int)",

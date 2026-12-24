@@ -202,6 +202,19 @@ def check(ex):
     elif "topics_he" in ex:
         print("6. topics_he: %d topics" % len(ex["topics_he"]))
 
+    for g, shown in ex.get("given_show", {}).items():
+        known = set(members(read(HERE, "given", g + ".java")))
+        missing = [m for m in shown if m not in known]
+        bad += bool(missing) or g not in ex["given"]
+        print("8. given_show %s: %s" % (g, "OK" if not missing and g in ex["given"] else "MISSING %s" % missing))
+    for k in ("title_he", "title_en", "desc_he", "desc_en", "reqs_he", "reqs_en"):
+        if not ex.get(k):
+            bad += 1
+            print("9. missing text: %s" % k)
+    if len(ex.get("reqs_he", [])) != len(ex.get("reqs_en", [])):
+        bad += 1
+        print("9. reqs_he and reqs_en differ in length")
+
     stud = apply_bug(good, bugs[ex["student_bug"]], cls) if ex.get("student_bug") else read(src, "start", cls + ".java")
     bout, _ = run(base + [stud, tester], main)
     wrongs = {"String compared with ==": tester.replace("exp.equals(act) ? ", "exp == act ? "),
