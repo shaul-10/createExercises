@@ -7,6 +7,10 @@ For every exercise in build/solutions/ it makes one change at a time in <Class>.
   operator  one operator is replaced (<= and <, && and ||, / and *, ...)
   equals    a.equals(b) -> (a == b)
   new       two neighbouring arguments of new X(a, b, ...) swapped (what does not compile is skipped)
+  copy      return new X(_f) or new X(_f.getA(), _f.getB()) -> return _f (the object itself, no copy)
+  copy constructor (a constructor that gets an object of its own class): one assignment left out, or
+            copied from another field of the same type
+In a question with a base class (base, 4.8) both classes are changed, one at a time.
 The given classes of the exercise (given/) are compiled with it. In a focused question only the
 members the student writes or corrects are changed (the rest is given in the start file).
 A line SURVIVED means that every check printed V PASS for the wrong solution. Go over each one: add a
@@ -55,6 +59,46 @@ def new_args(masked, start):
     return []
 
 
+RETURN_NEW = re.compile(r"\breturn\s+new\s+\w+\s*(\()")
+FIELD_VALUE = re.compile(r"(_\w+)(?:\.\w+\(\))?$")
+
+
+def copy_variants(source, masked):
+    """(position, description, wrong source): the object itself in place of a copy, and mistakes in
+    a copy constructor."""
+    for m in RETURN_NEW.finditer(masked):
+        args = new_args(masked, m.start(1))
+        roots = [FIELD_VALUE.match(masked[a:b].strip()) for a, b in args]
+        end = masked.index(";", m.end())
+        if not args or not all(roots) or len({r.group(1) for r in roots}) != 1 \
+                or masked[args[-1][1] + 1:end].strip():
+            continue
+        field = roots[0].group(1)
+        yield (m.start(), f"{source[m.start():end + 1]} -> return {field};",
+               source[:m.start()] + f"return {field};" + source[end + 1:])
+    cls, _, ms, _, _ = javaparse.members(source)
+    fields = {f.name: f.code.split("=")[0].split(";")[0].split()[-2] for f in ms if f.kind == "field"}
+    for c in ms:
+        params = c.short_sig().split("(", 1)[1][:-1] if c.is_block and c.is_constructor(cls) else ""
+        if params != cls:
+            continue
+        other = c.head.rsplit(")", 1)[0].split()[-1]
+        at = source.index(c.code)
+        for m in re.finditer(rf"^[ \t]*(_\w+)\s*=\s*([^;]*\b{re.escape(other)}\b[^;]*);[ \t]*\n",
+                             masked[at:at + len(c.code)], re.M):
+            line = source[at + m.start():at + m.end()].strip()
+            pos = at + m.start()
+            yield pos, f"copy constructor without {line}", source[:pos] + source[at + m.end():]
+            name = m.group(1)
+            if not re.fullmatch(rf"{re.escape(other)}\.\w+(\(\))?", m.group(2).strip()):
+                continue                                # a computed value, not one field
+            for f, t in fields.items():
+                if f != name and t == fields.get(name):
+                    a, b = at + m.start(2), at + m.end(2)
+                    yield pos, f"copy constructor: {line} -> {name} = {other}.{f};", \
+                        source[:a] + f"{other}.{f}" + source[b:]
+
+
 def variants(source, frozen=()):
     """(description, wrong source) for every change. frozen: spans (start, end) of the source
     that the student does not write (a focused question): no change there."""
@@ -75,6 +119,9 @@ def variants(source, frozen=()):
                 continue
             swapped = source[:a1] + source[a1:b1].replace(x, y, 1) + "," + source[a2:b2].replace(y, x, 1) + source[b2:]
             yield f"line {number + 1}: new {m.group(1)}(... {x}, {y} ...) swapped    {lines[number].strip()}", swapped
+    for pos, what, wrong in copy_variants(source, masked):
+        if not inside(pos):
+            yield f"line {source[:pos].count(chr(10)) + 1}: {' '.join(what.split())}", wrong
     for m in OPERATOR.finditer(masked):
         if inside(m.start()):
             continue
@@ -94,21 +141,21 @@ def variants(source, frozen=()):
 
 
 def run(job):
-    cls, what, source, folder, extra = job
+    cls, what, source, folder, extra, target = job
     tmp = tempfile.mkdtemp(dir=os.environ.get("TMPDIR"))
     try:
         given = ([f"{cls}User.java"] + (["DocCheck.java"] if os.path.isfile(f"{folder}/DocCheck.java") else [])
-                 + [g + ".java" for g in extra])
+                 + [g + ".java" for g in [cls] + extra if g != target])
         for name in given:                         # the run file, the documentation checker, the given classes
             shutil.copy(f"{folder}/{name}", tmp)
-        with open(f"{tmp}/{cls}.java", "w", encoding="utf-8") as out:
+        with open(f"{tmp}/{target}.java", "w", encoding="utf-8") as out:
             out.write(source)
-        c = subprocess.run(["javac", "-J-XX:TieredStopAtLevel=1", f"{cls}.java"] + given,
+        c = subprocess.run(["javac", *build.JVM_J, f"{target}.java"] + given,
                            cwd=tmp, capture_output=True, text=True)
         if c.returncode:
             return "no compile"
         try:
-            r = subprocess.run(["java", "-XX:TieredStopAtLevel=1", f"{cls}User"],
+            r = subprocess.run(["java", *build.JVM, f"{cls}User"],
                                cwd=tmp, capture_output=True, text=True, timeout=20)
         except subprocess.TimeoutExpired:
             return "caught"
@@ -124,7 +171,11 @@ def frozen_spans(writing, e, source):
     """A focused question: the spans of the members given unchanged in the start file."""
     if not e.get("focused"):
         return ()
-    start = os.path.join(writing, "src", e["cls"], "start", e["cls"] + ".java")
+    return same_members(os.path.join(writing, "src", e["cls"], "start", e["cls"] + ".java"), source)
+
+
+def same_members(start, source):
+    """The spans of the members of source that are the same in the file start."""
     norm = lambda t: " ".join(t.split())  # noqa: E731
     have = {m.short_sig(): norm(m.code) for m in javaparse.members(open(start, encoding="utf-8").read())[2]}
     spans = []
@@ -148,8 +199,15 @@ def main():
         e = exercises[cls]
         with open(f"{folder}/{cls}.java", encoding="utf-8") as f:
             source = f.read()
-        jobs += [(cls, what, wrong, folder, e.get("given", []))
+        base = e.get("base")
+        extra = list(e.get("given", [])) + ([base] if base else [])
+        jobs += [(cls, what, wrong, folder, extra, cls)
                  for what, wrong in variants(source, frozen_spans(sys.argv[1], e, source))]
+        if base:                                   # what the student writes in the base class
+            with open(f"{folder}/{base}.java", encoding="utf-8") as f:
+                source = f.read()
+            jobs += [(cls, f"{base}.java {what}", wrong, folder, extra, base) for what, wrong in
+                     variants(source, same_members(os.path.join(sys.argv[1], "prev", base + ".java"), source))]
     if not jobs and not any(os.path.isfile(f"{folder}/{c}.java") for c in exercises):
         sys.exit(f"no solutions in {folder} - run build.py first")
     for cls in exercises:
@@ -157,11 +215,11 @@ def main():
             print(f"NOTE     {cls}  no change to try in the code the student writes")
     with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
         results = list(pool.map(run, jobs))
-    for (cls, what, _, _, _), result in zip(jobs, results):
+    for (cls, what, *_), result in zip(jobs, results):
         if result not in ("caught", "no compile"):
             print(f"{result}  {cls}  {what}")
     for cls in sorted({j[0] for j in jobs}):
-        mine = [r for (c, _, _, _, _), r in zip(jobs, results) if c == cls]
+        mine = [r for (c, *_), r in zip(jobs, results) if c == cls]
         if all(r == "no compile" for r in mine):
             print(f"WARNING  {cls}  none of its {len(mine)} wrong solutions compiles - nothing was checked "
                   "(a file missing from the run?)")

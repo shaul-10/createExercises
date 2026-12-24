@@ -8,6 +8,7 @@ The folder holds:
     exercises.py              CHAPTER and EX (format below)
     src/<Class>/<Class>.java  the full solution of every exercise (one folder per exercise)
     prev/<Story>.java         a story class handed over by the previous chapter (from 4.2)
+    given/<Name>.java         a class given to the student (from 4.7)
 Written:
     build/skeletons/          the files the student gets: <Class>.java and <Class>User.java
     build/solutions/          the solution and the same run file
@@ -28,6 +29,12 @@ EX = [dict(
                               # (or {"Seat(int, int)": "add the validity check"}, the TODO note).
                               # The skeleton shows the old code with a TODO line; a check must
                               # fail when only this member has its old code
+    base="Seat",              # 4.8, a continuation in which the student writes in two classes: new members
+                              # also in the base class. prev/Seat.java as handed over, src/Seat/Seat.java
+                              # with the new members. Its skeleton: prev and the new members with an empty
+                              # body and their JavaDoc; in the interface after a line '// Seat'
+    given_new={"Money": ["Money(Money)"]},  # 4.8: given/Money.java = the file handed over by the last
+                              # chapter and these members; it is handed over to the next chapter
     level=1,                  # 1 basic: fields and declarations given · 2 intermediate:
                               # declarations given · 3 advanced: only 'public class Seat {}'
     title_he="...", title_en="...",
@@ -78,6 +85,8 @@ Exit code 0 when everything passes.
 """
 import importlib.util
 import html
+import json
+import hashlib
 import os
 import re
 import shutil
@@ -146,17 +155,40 @@ def load(folder):
 
 # ── Java ──
 
+# many short runs: a light JVM (quick compiler only, one GC thread); the output is the same
+JVM = ["-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC"]
+JVM_J = ["-J" + x for x in JVM]
+
+
 def run_java(files, main_cls):
     """files: {name: content}. Returns (compiled, output or compiler errors)."""
+    # only for test_writing4.py: a folder, new in every run of the test, where the result of a run
+    # is kept, so that builds with exactly the same files do not run them again. Never set in a real build
+    cache = os.environ.get("WRITING4_TEST_CACHE")
+    if not cache:
+        return _run_java(files, main_cls)
+    key = hashlib.sha256(json.dumps([main_cls, sorted(files.items())]).encode()).hexdigest()
+    path = os.path.join(cache, key)
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            return tuple(json.load(f))
+    result = _run_java(files, main_cls)
+    with tempfile.NamedTemporaryFile("w", dir=cache, delete=False, encoding="utf-8") as f:
+        json.dump(result, f)
+    os.replace(f.name, path)               # whole or not at all: builds run at the same time
+    return result
+
+
+def _run_java(files, main_cls):
     with tempfile.TemporaryDirectory() as d:
         for name, content in files.items():
             with open(os.path.join(d, name), "w", encoding="utf-8") as f:
                 f.write(content)
-        c = subprocess.run(["javac", "-encoding", "UTF-8"] + sorted(files), cwd=d,
+        c = subprocess.run(["javac", *JVM_J, "-encoding", "UTF-8"] + sorted(files), cwd=d,
                            capture_output=True, text=True, env=JAVA_ENV)
         if c.returncode:
             return False, c.stderr.strip()
-        r = subprocess.run(["java", "-cp", d, main_cls], cwd=d, capture_output=True, text=True,
+        r = subprocess.run(["java", *JVM, "-cp", d, main_cls], cwd=d, capture_output=True, text=True,
                            env=JAVA_ENV, timeout=30)
         return True, (r.stdout + (("\n[stderr]\n" + r.stderr) if r.stderr.strip() else "")).rstrip("\n")
 
@@ -188,7 +220,7 @@ def javadoc_check(cls, src):
     with tempfile.TemporaryDirectory() as d:
         with open(os.path.join(d, cls + ".java"), "w", encoding="utf-8") as f:
             f.write(src)
-        r = subprocess.run(["javadoc", "-quiet", "-Xdoclint:all,-missing", "-author", "-version",
+        r = subprocess.run(["javadoc", *JVM_J, "-quiet", "-Xdoclint:all,-missing", "-author", "-version",
                             "-encoding", "UTF-8", "-d", os.path.join(d, "doc"), cls + ".java"],
                            cwd=d, capture_output=True, text=True, env=JAVA_ENV)
         out = (r.stdout + r.stderr).strip()
@@ -211,6 +243,10 @@ def given_classes(folder, chapter_dir, e, cls):
     if not isinstance(names, (list, tuple)) or not all(isinstance(g, str) for g in names):
         return {}, ['given must be a list of class names, such as ["Seat"]']
     out, errs = {}, []
+    added = e.get("given_new", {})
+    if not isinstance(added, dict) or not all(isinstance(v, (list, tuple)) and v for v in added.values()):
+        return {}, ['given_new must be {"Money": ["Money(Money)"]}']
+    errs += [f"given_new: {g} is not in given" for g in added if g not in names]
     for g in names:
         path = os.path.join(folder, "given", g + ".java")
         if g == cls:
@@ -224,9 +260,13 @@ def given_classes(folder, chapter_dir, e, cls):
             errs.append(f"given/{g}.java: no 'public class {g}'")
             continue
         story = handed_over(chapter_dir, g)
-        if story and open(story, encoding="utf-8").read() != src:
+        if g in added:
+            errs += [f"given/{g}.java: {x}" for x in
+                     given_new_errors(src, story and open(story, encoding="utf-8").read(), added[g],
+                                      story and os.path.relpath(story, folder))]
+        elif story and open(story, encoding="utf-8").read() != src:
             errs.append(f"given/{g}.java differs from {os.path.relpath(story, folder)} (the story base class: "
-                        "the file handed over, unchanged)")
+                        "the file handed over, unchanged; members added in this chapter are declared in given_new)")
         out[g] = src
     show = e.get("given_show", {})
     for g, sigs in (show.items() if isinstance(show, dict) else []):
@@ -239,6 +279,64 @@ def given_classes(folder, chapter_dir, e, cls):
         if bad:
             errs.append(f"given_show {g}: {', '.join(bad)} - not a public member (members: {', '.join(sorted(known))})")
     return out, errs
+
+
+def given_new_errors(src, before, sigs, before_name):
+    """given_new: is src exactly the file handed over (before) and the members sigs? The new members
+    are taken out of src, with their comments, and the rest must be the same text."""
+    if not before:
+        return ["given_new: no file handed over by an earlier chapter to compare with (leave given_new out)"]
+    sigs = [javaparse.norm_sig(x) for x in sigs]
+    try:
+        had = {m.short_sig() for m in javaparse.members(before)[2]}
+        ms = {m.short_sig(): m for m in javaparse.members(src)[2]}
+    except javaparse.JavaError as x:
+        return [str(x)]
+    errs = [f"given_new: {x} is not in the file" for x in sigs if x not in ms]
+    errs += [f"given_new: {x} is already in {before_name}" for x in sigs if x in had]
+    if errs:
+        return errs
+    rest = src
+    for x in sigs:
+        whole = ((ms[x].comment.strip("\n") + "\n") if ms[x].comment.strip() else "") + ms[x].code.strip("\n")
+        if rest.count(whole) != 1:
+            return [f"given_new: {x} cannot be told apart in the file"]
+        rest = rest.replace(whole, "", 1)
+    flat = lambda t: [ln.rstrip() for ln in t.split("\n") if ln.strip()]  # noqa: E731
+    if flat(rest) != flat(before):
+        return [f"differs from {before_name} in more than the members of given_new ({', '.join(sigs)})"]
+    return []
+
+
+def base_class(folder, chapter_dir, e, cls):
+    """base="Seat" (4.8): the student also writes new members in the base class.
+    Returns (dict(name, prev, sol, skel, new), errors); sol in the layout of the skeleton."""
+    name = e["base"]
+    if not isinstance(name, str) or name == cls:
+        return None, ["base must be the name of another class, such as \"Seat\""]
+    prev_path = os.path.join(folder, "prev", name + ".java")
+    sol_path = os.path.join(folder, "src", name, name + ".java")
+    errs = [f"base: missing {os.path.relpath(p, folder)}" for p in (prev_path, sol_path) if not os.path.isfile(p)]
+    if name in e.get("given", []):
+        errs.append(f"base: {name} is also in given")
+    if errs:
+        return None, errs
+    prev, sol = (open(p, encoding="utf-8").read() for p in (prev_path, sol_path))
+    story = handed_over(chapter_dir, name)
+    if story and open(story, encoding="utf-8").read() != prev:
+        errs.append(f"prev/{name}.java differs from {os.path.relpath(story, folder)} (the file handed over, unchanged)")
+    skel, new_names, perr = javaparse.continuation(prev, sol, 1, given={name: sol})
+    errs += [f"base {name}: {x}" for x in perr]
+    if not perr and not new_names:
+        errs.append(f"base {name}: src/{name}/{name}.java adds no public member to prev")
+    if errs:
+        return None, errs
+    sol = javaparse.continuation(prev, sol, 1, fill=True)[0]
+    have = {m.signature() for m in javaparse.members(prev)[2]}
+    new = [m for m in javaparse.members(sol)[2] if m.signature() not in have]
+    if javaparse.class_doc(javaparse.members(prev)[1]):       # a documented class: its new members too
+        errs += [f"base {name}: {x}" for x in javaparse.javadoc_missing(sol) + javadoc_check(name, sol)]
+    return dict(name=name, prev=prev, sol=sol, skel=skel, new=new), errs
 
 
 def handed_over(chapter_dir, name):
@@ -283,17 +381,18 @@ def in_solution_order(sol, skel):
         else:
             whole = ((m.comment.rstrip("\n") + "\n") if m.comment.strip() else "") + m.code
             out = out.replace(whole, "", 1)
-    return re.sub(r"\n{3,}", "\n\n", out).replace("{\n\n\n", "{\n")
+    out = re.sub(r"\n{3,}", "\n\n", out).replace("{\n\n\n", "{\n")
+    return re.sub(r"\n\n+\}\s*$", "\n}\n", out)            # the last members left out: no blank line before }
 
 
-def written_variants(sol, start, cls):
+def written_variants(sol, start, cls, given):
     """A focused question: for each member the student writes (in the solution, not in the start
     file), the solution with that member empty."""
     have = {m.short_sig() for m in javaparse.members(start)[2]}
     out = []
     for m in javaparse.members(sol)[2]:
         if m.is_block and m.short_sig() not in have:
-            out.append((m.short_sig(), sol.replace(m.code, javaparse.empty_body(m, cls), 1)))
+            out.append((m.short_sig(), sol.replace(m.code, javaparse.empty_body(m, cls, given), 1)))
     return out
 
 
@@ -318,8 +417,19 @@ def mutators(src, cls):
     return {m.name for m in methods if m.public and m.name in changes and m.return_type(cls) not in (None, "void")}
 
 
-def check_run(out, steps, want_pass, new_names=None, cls=None):
+def object_methods(sol, prev, cls, classes):
+    """The methods the student writes (not in prev) that return an object of another class of the
+    question (getSeat): in the skeleton they return a default object."""
+    have = {m.signature() for m in javaparse.members(prev)[2]} if prev else set()
+    return [m for m in javaparse.members(sol)[2]
+            if m.is_block and m.public and m.return_type(cls) in classes and m.signature() not in have]
+
+
+def check_run(out, steps, want_pass, new_names=None, cls=None, objects=()):
     """Compare a run with the steps. want_pass: True (solution) / None (skeleton).
+    objects: names of methods that return a default object in the skeleton (object_methods). Two
+    default objects are equal, so a check with one of them that expects true may pass there
+    (s.equals(t1.getSeat())); build() makes sure that another check fails when only it is empty.
     new_names (a continuation): only a check of a new method must fail in the skeleton;
     the given part of the class already works."""
     errs = []
@@ -343,6 +453,8 @@ def check_run(out, steps, want_pass, new_names=None, cls=None):
         if want_pass and not passed:
             errs.append(f"the solution fails: {line}")
         if want_pass is None and passed and step[1] not in javaparse.DEFAULT_LITERALS:
+            if step[1] == "true" and touches(step[0], objects, None):
+                continue
             if new_names is None or touches(step[0], new_names, cls):
                 errs.append(f"the skeleton passes a check that should fail: {line}")
     return errs
@@ -525,6 +637,19 @@ def build(folder):
             errors.append(f"{tag}: a continuation question needs {os.path.relpath(prev_path, folder)} "
                           f"(git show <branch of the previous chapter>:units/unit4/<N.X>/stories/{story}.java)")
             continue
+        base = None
+        if e.get("base"):
+            if not continuation:
+                errors.append(f"{tag}: base is only for a continuation question")
+                continue
+            try:
+                base, berr = base_class(folder, chapter_dir, e, cls)
+            except javaparse.JavaError as x:
+                berr = [f"base: {x}"]
+            errors += [f"{tag}: {x}" for x in berr]
+            if berr:
+                continue
+        other_src = {**given_src, **({base["name"]: base["sol"]} if base else {})}
         steps = e["steps"]
         examples = e.get("examples", [])
         if any(not isinstance(x, int) or not 0 <= x < len(steps) for x in examples):
@@ -560,7 +685,7 @@ def build(folder):
                     changed = {c: "correct this code" for c in changed}
                 skel, new_names, perr = javaparse.continuation(prev, sol, e["level"], e.get("constants", True),
                                                                e.get("helpers", False), changed=changed,
-                                                               javadoc=jdoc)
+                                                               javadoc=jdoc, given=other_src)
                 errors += [f"{tag}: {x if continuation else x.replace('prev', 'start/' + cls + '.java')}"
                            for x in perr]
                 if perr:
@@ -587,7 +712,8 @@ def build(folder):
             elif given_code:
                 skel = sol                        # the code is given: only the JavaDoc is the exercise
             else:
-                skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False))
+                skel = javaparse.skeleton(sol, e["level"], e.get("constants", True), e.get("helpers", False),
+                                          given=other_src)
             if jdoc:
                 # JavaDoc is the exercise: TODO lines in its place (what came with prev stays)
                 given = set()
@@ -613,6 +739,8 @@ def build(folder):
                 skel = javaparse.javadoc_todo(skel, [k for k in all_keys if k not in todo])
                 doc_members = todo
             iface = javaparse.interface(sol)
+            if base:
+                iface += [f"// {base['name']}"] + [m.signature() for m in base["new"] if m.public]
             stub = javaparse.interface_stub(sol)
             changing = mutators(sol, cls)
             for st in steps:
@@ -639,11 +767,16 @@ def build(folder):
                                     doc_check=(cls, doc_members) if doc_members else None)
         errors += java_checks(cls + ".java", sol) + java_checks(user + ".java", user_src)
         errors += class_checks(cls + ".java", sol, cls)
+        if base:
+            errors += java_checks(base["name"] + ".java", base["sol"])
+            errors += class_checks(base["name"] + ".java", base["sol"], base["name"])
+        # the chapter's limits: the class, and what the student writes in the base class
+        written = code_only("\n".join([sol] + ([m.code for m in base["new"]] if base else [])))
         for word in ch.get("forbidden", []):
-            if re.search(rf"\b{re.escape(word)}\b", code_only(sol)):
+            if re.search(rf"\b{re.escape(word)}\b", written):
                 errors.append(f"{tag}: '{word}' is beyond the chapter (CHAPTER forbidden)")
         for pat in ch.get("forbidden_re", []):
-            m = re.search(pat, code_only(sol))
+            m = re.search(pat, written)
             if m:
                 errors.append(f"{tag}: '{m.group()}' is beyond the chapter (CHAPTER forbidden_re {pat!r})")
         if jdoc or e.get("docpage"):
@@ -652,7 +785,12 @@ def build(folder):
 
         # Java runs (with DocCheck.java when the documentation is checked)
         extra = {**({"DocCheck.java": DOC_CHECK_SRC} if doc_members else {}),
-                 **{g + ".java": src for g, src in given_src.items()}}
+                 **{g + ".java": src for g, src in other_src.items()}}
+        # the skeleton and the interface: with the base class as the student gets it
+        base_file = base["name"] + ".java" if base else None
+        extra_skel = {**extra, **({base_file: base["skel"]} if base else {})}
+        extra_stub = {**extra, **({base_file: javaparse.interface_stub(base["sol"])} if base else {})}
+        objects = object_methods(sol, prev if based else None, cls, other_src)
         ok, out = run_java({cls + ".java": sol, user + ".java": user_src, **extra}, user)
         if not ok:
             errors.append(f"{tag}: the solution does not compile with the run file:\n{out}")
@@ -668,7 +806,7 @@ def build(folder):
             ex_steps = [steps[i] for i in shown]
             ex_user = tester.user_file(user, title_en, "", iface, ex_steps, list(range(len(ex_steps))))
             example_jobs.append((tag, shown, ex_steps, {cls + ".java": sol, user + ".java": ex_user,
-                                                        **{g + ".java": v for g, v in given_src.items()}}, user))
+                                                        **{g + ".java": v for g, v in other_src.items()}}, user))
         needs_tostring = (any(m.name == "toString" and m.public and m.is_block for m in javaparse.members(sol)[2])
                           and (not based or "toString" in (new_names or ())
                                or any(javaparse.norm_sig(c) == "toString()" for c in changed)))
@@ -679,7 +817,7 @@ def build(folder):
         if static_sol:
             static_jobs.append((tag, {cls + ".java": static_sol, user + ".java": user_src, **extra}, user))
         if e["level"] in (1, 2) or given_code:
-            ok, out = run_java({cls + ".java": skel, user + ".java": user_src, **extra}, user)
+            ok, out = run_java({cls + ".java": skel, user + ".java": user_src, **extra_skel}, user)
             if not ok:
                 errors.append(f"{tag}: the skeleton does not compile with the run file:\n{out}")
             else:
@@ -687,11 +825,12 @@ def build(folder):
                 if given_code:                    # the code works: every check passes already
                     errors += [f"{tag}: the skeleton (given code): {x}" for x in check_run(out, steps, True)]
                 else:
-                    errors += [f"{tag}: {x}" for x in check_run(out, steps, None, new_names, cls)]
+                    errors += [f"{tag}: {x}" for x in check_run(out, steps, None, new_names, cls,
+                                                                     [m.name for m in objects])]
                 errors += [f"{tag}: the skeleton passes a documentation check: {d.strip()}"
                            for d in doc_lines if not d.endswith("    X FAIL")]
         else:
-            ok, out = run_java({cls + ".java": stub, user + ".java": user_src, **extra}, user)
+            ok, out = run_java({cls + ".java": stub, user + ".java": user_src, **extra_stub}, user)
             if not ok:
                 errors.append(f"{tag}: the run file does not compile against the interface:\n{out}")
         src_name = "prev" if continuation else "start/" + cls + ".java"
@@ -702,10 +841,26 @@ def build(folder):
             elif not failed(out):
                 errors.append(f"{tag}: changed '{sig}': no check fails with its old code from {src_name} "
                               "(add a check of the new behaviour)")
-        for sig, variant in (written_variants(sol, prev, cls) if focused else []):
+        for sig, variant in (written_variants(sol, prev, cls, given_src) if focused else []):
             ok, out = run_java({cls + ".java": variant, user + ".java": user_src, **extra}, user)
             if ok and not failed(out):
                 errors.append(f"{tag}: '{sig}' (the student writes it): no check fails when it is empty "
+                              "(add a check that uses it)")
+        # one part missing: a method that returns an object, and in a question with a base class each
+        # new member of the base class, and everything the student writes in the class of the question
+        parts = [] if focused else [(f"'{m.short_sig()}'", {cls + ".java": sol.replace(
+            m.code, javaparse.empty_body(m, cls, other_src), 1)}) for m in objects]
+        if base:
+            parts += [(f"'{sig}' of {base['name']}", {base_file: variant}) for sig, variant in
+                      written_variants(base["sol"], base["prev"], base["name"], {})]
+            parts.append((f"the part of {cls}", {cls + ".java": javaparse.continuation(
+                prev, sol, 1, True, True, changed=changed, given=other_src)[0]}))
+        for what, files in parts:
+            ok, out = run_java({cls + ".java": sol, user + ".java": user_src, **extra, **files}, user)
+            if not ok:
+                errors.append(f"{tag}: the solution without {what} does not compile:\n{out}")
+            elif not failed(out):
+                errors.append(f"{tag}: {what} (the student writes it): no check fails when it is empty "
                               "(add a check that uses it)")
         kind = (" (continuation of prev)" if continuation else " (focused: start file)" if focused
                 else " (story, first stage)" if story else "")
@@ -716,11 +871,12 @@ def build(folder):
                          else "run file compiles against the interface")
                       + (", JavaDoc complete, javadoc -Xdoclint clean" if jdoc else "")
                       + (f", given: {', '.join(given_src)}" if given_src else "")
+                      + (f", also in {base['name']}: {', '.join(m.short_sig() for m in base['new'])}" if base else "")
                       + (f", DocCheck: {len(doc_members)} members (solution V PASS, skeleton X FAIL)"
                          if doc_members else ""))
         built.append(dict(ex=e, cls=cls, user=user, sol=sol, skel=skel, user_src=user_src, text_he=text_he,
                           iface=iface, out=sol_out, continuation=continuation, doc=bool(doc_members),
-                          mode=mode, given=given_src))
+                          mode=mode, given=given_src, base=base))
     # a likely mistake must be caught: the solution with static fields (in parallel, at the end)
     with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
         for (tag, shown, ex_steps, files, user), (ok, out) in zip(
@@ -741,6 +897,17 @@ def build(folder):
             if ok and "X FAIL" not in out and "V PASS" in out and "[stderr]" not in out:
                 errors.append(f"{tag}: every check passes when the fields are static (a likely mistake) - "
                               "add a check that reads the first object again at the end of steps")
+    # a class has one version in the chapter: it is one file on the page and in stories/
+    bases = [e["base"] for e in exs if e.get("base")]
+    for name in sorted(set(bases)):
+        users = [e["cls"] for e in exs if e.get("base") == name]
+        if len(users) > 1:
+            errors.append(f"base: {name} is the base of {len(users)} questions ({', '.join(users)})")
+        if name in seen:
+            errors.append(f"base: {name} is also the class of a question")
+        users = [e["cls"] for e in exs if name in e.get("given", [])]
+        if users:
+            errors.append(f"base: {name} is also given ({', '.join(users)}) - that file would show the solution")
     if errors:
         raise BuildError("\n".join(errors))
 
@@ -754,8 +921,11 @@ def build(folder):
     for b in built:
         e = b["ex"]
         doc = {**({"DocCheck": DOC_CHECK_SRC} if b["doc"] else {}), **b["given"]}   # unchanged, in every question
-        for sub, files in (("skeletons", {b["cls"]: b["skel"], b["user"]: b["user_src"], **doc}),
-                           ("solutions", {b["cls"]: b["sol"], b["user"]: b["user_src"], **doc})):
+        base = b["base"]
+        for sub, files in (("skeletons", {b["cls"]: b["skel"], b["user"]: b["user_src"], **doc,
+                                          **({base["name"]: base["skel"]} if base else {})}),
+                           ("solutions", {b["cls"]: b["sol"], b["user"]: b["user_src"], **doc,
+                                          **({base["name"]: base["sol"]} if base else {})})):
             for name, content in files.items():
                 with open(os.path.join(out_dir, sub, name + ".java"), "w", encoding="utf-8") as f:
                     f.write(content)
@@ -764,25 +934,29 @@ def build(folder):
             topic=ch["topic_he"], topic_en=ch["topic_en"], title=e["title_he"], title_en=e["title_en"],
             text=b["text_he"], iface=b["iface"] if e.get("interface", True) else [],
             examples=[tester.label(e["steps"][i]) for i in e.get("examples", [])],
-            files=[(b["cls"] + ".java", b["skel"]), (b["user"] + ".java", b["user_src"])]
+            files=[(b["cls"] + ".java", b["skel"])] + ([(base["name"] + ".java", base["skel"])] if base else [])
+            + [(b["user"] + ".java", b["user_src"])]
             + [(g + ".java", src) for g, src in b["given"].items()]
             + ([("DocCheck.java", DOC_CHECK_SRC)] if b["doc"] else []),
             given=[(g, given_iface(src, e.get("given_show", {}).get(g)), bool(e.get("given_show", {}).get(g)))
                    for g, src in b["given"].items()],
             docpage=javaparse.doc_model(b["sol"]) if e.get("docpage") else None,
             doc_check=b["doc"], continuation=b["continuation"], first_stage=bool(e.get("story")) and not b["continuation"]))
-    base = f"{ch['keyword']}_{ch['chapter']}_codeQ"
-    html_path = os.path.join(out_dir, base + "_heb.html")
+    file_base = f"{ch['keyword']}_{ch['chapter']}_codeQ"
+    html_path = os.path.join(out_dir, file_base + "_heb.html")
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(page.page(ch["chapter"], questions, "he"))
-    arabic = arabic_page(folder, ch, built, questions, os.path.join(out_dir, base + "_ar.html"))
+    arabic = arabic_page(folder, ch, built, questions, os.path.join(out_dir, file_base + "_ar.html"))
     md = [f"# פרק {ch['chapter']} ({ch['keyword']}) — פתרונות עזר לשאלות הכתיבה", "",
           "**לא עולה למאגר הפרסום.**", ""]
     for n, b in enumerate(built, 1):
         md += [f"## שאלה {n} – {b['ex']['title_he']} (`{b['cls']}`, רמה {b['ex']['level']})", "",
-               "```java", b["sol"].rstrip(), "```", "", "פלט אמיתי של `" + b["user"] + "`:", "",
+               "```java", b["sol"].rstrip(), "```", ""]
+        if b["base"]:
+            md += [f"`{b['base']['name']}.java`:", "", "```java", b["base"]["sol"].rstrip(), "```", ""]
+        md += ["פלט אמיתי של `" + b["user"] + "`:", "",
                "```", b["out"], "```", ""]
-    md_path = os.path.join(out_dir, base + "_solutions.md")
+    md_path = os.path.join(out_dir, file_base + "_solutions.md")
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(md))
     stories = []
@@ -791,11 +965,17 @@ def build(folder):
         if story:
             if story != b["cls"]:
                 raise BuildError(f"{b['cls']}: story {story} — the story class must have the story's name")
+            over = {story: b["sol"], **({b["base"]["name"]: b["base"]["sol"]} if b["base"] else {})}
+        else:
+            over = {}
+        over.update({g: b["given"][g] for g in b["ex"].get("given_new", {})})     # with its new members
+        for name, content in over.items():
             d = os.path.join(chapter_dir, "stories")
             os.makedirs(d, exist_ok=True)
-            with open(os.path.join(d, story + ".java"), "w", encoding="utf-8") as f:
-                f.write(b["sol"])
-            stories.append(story)
+            with open(os.path.join(d, name + ".java"), "w", encoding="utf-8") as f:
+                f.write(content)
+            if name not in stories:
+                stories.append(name)
     return report, html_path, md_path, stories, arabic
 
 

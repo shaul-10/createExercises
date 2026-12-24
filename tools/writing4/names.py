@@ -40,6 +40,8 @@ def main():
             n += 1
             for g in e.get("given", []):
                 given[g].add(chapter)
+            if e.get("base"):
+                stories.add(e["base"])          # the base class of a story, with new members (4.8)
             names = {e["cls"]}
             src = os.path.join(d, "src", e["cls"])
             if os.path.isdir(src):

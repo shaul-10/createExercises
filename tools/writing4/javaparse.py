@@ -176,9 +176,28 @@ def _indent(member_code):
     return first[:len(first) - len(first.lstrip())]
 
 
-def empty_body(member, cls):
-    """The member with an empty body: // TODO and a default return
-    (a primitive or String: its default value; the class itself: this; another class: null)."""
+def default_object(name, src):
+    """new Seat(0, 0): the first public constructor of a given class, with a default value for
+    each parameter by its type."""
+    first = next((m for m in members(src)[2] if m.public and m.is_constructor(name)), None)
+    if first is None:
+        raise JavaError(f"no default object of {name} for the skeleton: given/{name}.java has no public constructor")
+    params = first.short_sig().split("(", 1)[1][:-1]
+    values = []
+    for t in (params.split(", ") if params else []):
+        t = t.removeprefix("final ")
+        if t not in PRIMITIVE_DEFAULT:
+            raise JavaError(f"no default object of {name} for the skeleton: its first constructor "
+                            f"{first.short_sig()} has a parameter of type {t} (only primitives and String)")
+        values.append(f"({t}) 0" if t in ("byte", "short") else PRIMITIVE_DEFAULT[t])
+    return f"new {name}({', '.join(values)})"
+
+
+def empty_body(member, cls, given=None, stub=False):
+    """The member with an empty body: // TODO and a default return (a primitive or String: its
+    default value; the class itself: this; a given class: default_object, so that the run of the
+    skeleton goes on to all the checks, and no null, which is not in the unit).
+    given: {class name: source}. stub: for the compiler only, any other class returns null."""
     ind = _indent(member.code)
     head = member.code.split("{", 1)[0].rstrip()
     rt = member.return_type(cls)
@@ -192,9 +211,16 @@ def empty_body(member, cls):
         elif rt == cls:
             raise JavaError(f"{member.signature()}: a static method that returns {cls}: "
                             "no default value for the skeleton (not supported yet)")
+        elif stub:
+            lines.append(f"{ind}    return null;")
+        elif rt in (given or {}):
+            try:
+                lines.append(f"{ind}    return {default_object(rt, given[rt])};")
+            except JavaError as x:
+                raise JavaError(f"{member.signature()}: {x}") from None
         else:
-            lines.append(f"{ind}    return null;")      # another class (a given class, 4.7): the run
-                                                        # file may stop with an exception - a failure
+            raise JavaError(f"{member.signature()}: returns {rt}, which is not a given class (given=[...]): "
+                            "no default value for the skeleton")
     lines.append(f"{ind}}}")
     return "\n".join(lines)
 
@@ -208,7 +234,7 @@ def _join(parts):
     return out.rstrip("\n")
 
 
-def skeleton(src, level, constants=True, helpers=False):
+def skeleton(src, level, constants=True, helpers=False, given=None):
     """
     level 1: constants, fields and declarations given, bodies empty.
     level 2: declarations given, no fields (constants as chosen).
@@ -216,6 +242,7 @@ def skeleton(src, level, constants=True, helpers=False):
     constants: are the constants given.
     helpers: the private helper methods - False: not given; True: given with their code;
     "declare": declared with an empty body (TODO), like a public method.
+    given: the given classes, {name: source} (empty_body).
     """
     cls, header, ms, tail, footer = members(src)
     if level == 3:
@@ -229,9 +256,9 @@ def skeleton(src, level, constants=True, helpers=False):
             if level == 1:
                 parts.append((m.comment, m.code, m.blank_before))
         elif m.public or m.is_constructor(cls):
-            parts.append((m.comment, empty_body(m, cls), m.blank_before))
+            parts.append((m.comment, empty_body(m, cls, given), m.blank_before))
         elif helpers == "declare":
-            parts.append((m.comment, empty_body(m, cls), m.blank_before))
+            parts.append((m.comment, empty_body(m, cls, given), m.blank_before))
         elif helpers:
             parts.append((m.comment, m.code, m.blank_before))
     return f"{header.rstrip()}\n{_join(parts)}\n}}\n".replace("{\n", "{\n", 1)
@@ -247,7 +274,7 @@ def interface_stub(src):
         if m.kind == "constant":
             parts.append(("", m.code, m.blank_before))
         elif m.kind == "method" and (m.public or m.is_constructor(cls)):
-            parts.append(("", empty_body(m, cls), True))
+            parts.append(("", empty_body(m, cls, stub=True), True))
     return f"{header.rstrip()}\n{_join(parts)}\n}}\n"
 
 
@@ -288,7 +315,7 @@ def _with_todo(code, note):
 
 
 def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=False, changed=(),
-                 javadoc=False):
+                 javadoc=False, given=None):
     """
     The skeleton of a continuation question: the previous chapter's file exactly as it is,
     with the solution's new members added (methods with an empty body; at level 3 the new
@@ -358,9 +385,9 @@ def continuation(prev_src, sol_src, level, constants=True, helpers=False, fill=F
         elif m.public or m.is_constructor(cls):
             names.add(m.name)
             if level < 3:
-                new_methods.append(("", empty_body(m, cls), m.comment))
+                new_methods.append(("", empty_body(m, cls, given), m.comment))
         elif helpers == "declare" and level < 3:
-            new_methods.append(("", empty_body(m, cls), m.comment))        # a private helper, declared
+            new_methods.append(("", empty_body(m, cls, given), m.comment))        # a private helper, declared
         elif helpers and level < 3:
             new_methods.append(("", m.code, m.comment))                    # a private helper, given
 

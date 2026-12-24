@@ -9,6 +9,8 @@ Regression test of tools/writing4 (unit 4 writing exercises). No browser, no API
    solution, a skeleton that passes, a loop, a field without _, Hebrew in Java, Latin
    outside <code> in the question, a forbidden class name, a step that reads a field,
    an example index out of range, a chapter-forbidden word.
+The broken cases are independent builds: they run five at a time in the background, and their
+results are printed at the end. Everything else runs in order in the main thread.
 """
 import os
 import re
@@ -16,13 +18,17 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE = ROOT / "tools/tests/writing4_sample"
 BUILD = ROOT / "tools/writing4/build.py"
 os.environ.pop("JAVA_TOOL_OPTIONS", None)
+os.environ["WRITING4_TEST_CACHE"] = tempfile.mkdtemp()      # build.run_java: the same files run once
 fails = []
+pool = ThreadPoolExecutor(5)
+waiting = []                                      # (future of (code, out), report function)
 
 
 def run(folder):
@@ -42,6 +48,14 @@ def expect(name, cond, detail=""):
         fails.append(name)
         if detail:
             print("      " + detail.replace("\n", "\n      "))
+
+
+def later(d, change, report):
+    """A broken case in the background: change the copy d, build it; report(code, out) at the end."""
+    def job():
+        change(d)
+        return run(d)
+    waiting.append((pool.submit(job), report))
 
 
 # 1. the sample builds
@@ -75,11 +89,11 @@ expect("solutions file with real output", md is not None and "V PASS" in md.read
 # 2. broken cases
 def broken(name, change, must_say):
     d = copy()
-    change(d)
-    code, out = run(d)
-    ok = code != 0 and re.search(must_say, out) is not None
-    expect(f"broken: {name}", ok, out)
-    expect(f"broken: {name} — nothing written", not (d / "writing/build").exists())
+
+    def report(code, out):
+        expect(f"broken: {name}", code != 0 and re.search(must_say, out) is not None, out)
+        expect(f"broken: {name} — nothing written", not (d / "writing/build").exists())
+    later(d, change, report)
 
 
 def edit(path, a, b_):
@@ -100,8 +114,25 @@ import importlib  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools/writing4"))
 jp = importlib.import_module("javaparse")
 m_other = jp.members("public class A {\n    public B make() {\n        return new B();\n    }\n}\n")[2][0]
-expect("skeleton: a method returning another class (a given class, 4.7) returns null",
-       "return null;" in jp.empty_body(m_other, "A"), jp.empty_body(m_other, "A"))
+B_SRC = ("public class B {\n    private int _n;\n\n    public B(int n, String s, char c, boolean b, double x, short k) {\n"
+         "        _n = n;\n    }\n\n    public B() {\n        _n = 1;\n    }\n}\n")
+expect("skeleton: a method returning a given class returns its first constructor with default values",
+       "return new B(0, \"\", ' ', false, 0.0, (short) 0);" in jp.empty_body(m_other, "A", {"B": B_SRC}),
+       jp.empty_body(m_other, "A", {"B": B_SRC}))
+
+
+def java_error(given):
+    try:
+        return "no error: " + jp.empty_body(m_other, "A", given)
+    except jp.JavaError as x:
+        return str(x)
+
+
+for what, given, say in (
+        ("not a given class", {}, "returns B, which is not a given class"),
+        ("a constructor with an object parameter", {"B": B_SRC.replace("int n,", "A n,")}, "B(A, String, char, boolean, double, short) has a parameter of type A"),
+        ("no public constructor", {"B": "public class B {\n    private int _n;\n}\n"}, "has no public constructor")):
+    expect(f"skeleton: a clear error - {what}", say in java_error(given), java_error(given))
 broken("this in a solution (forbidden)", lambda d: edit(src(d, "Kiln"), "_model = model;", "this._model = model;"),
        r"'this' is beyond the chapter")
 broken("loop", lambda d: edit(src(d, "Seat"), "_row = row;", "_row = row;\n        while (false) { }"), r"a loop")
@@ -235,7 +266,7 @@ expect("wrong_solutions.py on the 4.2 sample: a report, the known survivors",
 
 sys.path.insert(0, str(ROOT / "tools/writing4"))
 import wrong_solutions  # noqa: E402
-eq_src = ('class A {\n    String _n;\n    boolean same(A o) {\n'
+eq_src = ('public class A {\n    String _n;\n    boolean same(A o) {\n'
           '        return _n.equals(o.getName()) && "x".equals(_n); // b.equals(c)\n    }\n}')
 eq = [v.split("\n")[3].strip() for desc, v in wrong_solutions.variants(eq_src) if "equals -> ==" in desc]
 expect("wrong_solutions: equals -> == (a call, a string literal; not in a comment)",
@@ -285,10 +316,8 @@ expect("continuation: the first constant at the top with one blank line", got2 =
 
 
 def broken42(name, change, must_say):
-    d = copy42()
-    change(d)
-    code, out = run(d)
-    expect(f"broken 4.2: {name}", code != 0 and re.search(must_say, out) is not None, out)
+    later(copy42(), change, lambda code, out: expect(
+        f"broken 4.2: {name}", code != 0 and re.search(must_say, out) is not None, out))
 
 
 src42 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
@@ -370,8 +399,8 @@ def doccheck(java, members):
     (t / "Main.java").write_text("public class Main { public static void main(String[] a) { DocCheck.check(%s); } }" % args)
     env = dict(os.environ)
     env.pop("JAVA_TOOL_OPTIONS", None)
-    subprocess.run(["javac", "DocCheck.java", "Box.java", "Main.java"], cwd=t, check=True, env=env)
-    return subprocess.run(["java", "Main"], cwd=t, capture_output=True, text=True, env=env).stdout
+    subprocess.run(["javac", "-J-XX:TieredStopAtLevel=1", "-J-XX:+UseSerialGC", "DocCheck.java", "Box.java", "Main.java"], cwd=t, check=True, env=env)
+    return subprocess.run(["java", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "Main"], cwd=t, capture_output=True, text=True, env=env).stdout
 
 
 BOX = """/**
@@ -419,8 +448,8 @@ shutil.copy(ROOT / "tools/writing4/DocCheck.java", t)
 (t / "Main.java").write_text('public class Main { public static void main(String[] a) { DocCheck.check("Nothing", "class"); } }')
 env = dict(os.environ)
 env.pop("JAVA_TOOL_OPTIONS", None)
-subprocess.run(["javac", "DocCheck.java", "Main.java"], cwd=t, check=True, env=env)
-r = subprocess.run(["java", "Main"], cwd=t, capture_output=True, text=True, env=env)
+subprocess.run(["javac", "-J-XX:TieredStopAtLevel=1", "-J-XX:+UseSerialGC", "DocCheck.java", "Main.java"], cwd=t, check=True, env=env)
+r = subprocess.run(["java", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "Main"], cwd=t, capture_output=True, text=True, env=env)
 page46 = next((d / "writing/build").glob("*_heb.html"), None)
 expect("4.6 page: the sentence about checking the comments, with the run file",
        page46 is not None and 'הריצו את <code dir="ltr">LampUser</code>, שבודקת שיש הערה לכל רכיב'
@@ -434,10 +463,10 @@ pk = Path(tempfile.mkdtemp())
                                        'DocCheck.check("Box", "class", "MAX_W", "Box(int)", "area()"); } }', "utf-8")
 envp = dict(os.environ)
 envp.pop("JAVA_TOOL_OPTIONS", None)
-subprocess.run(["javac", "-d", "out"] + [f"src/shop/{n}.java" for n in ("Box", "DocCheck", "Main")],
+subprocess.run(["javac", "-J-XX:TieredStopAtLevel=1", "-J-XX:+UseSerialGC", "-d", "out"] + [f"src/shop/{n}.java" for n in ("Box", "DocCheck", "Main")],
                cwd=pk, check=True, env=envp)
 for where in (pk, pk / "out"):
-    o = subprocess.run(["java", "-cp", str(pk / "out"), "shop.Main"], cwd=where, capture_output=True, text=True, env=envp).stdout
+    o = subprocess.run(["java", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-cp", str(pk / "out"), "shop.Main"], cwd=where, capture_output=True, text=True, env=envp).stdout
     expect(f"DocCheck: a class in a package, run from {where.relative_to(pk) if where != pk else 'the project'}",
            o.count("V PASS") == 8, o)
 o = doccheck(BOX.replace("    public int area() {", "    // TODO: write a JavaDoc comment\n\n    public int area() {"), ALL)
@@ -460,17 +489,17 @@ shutil.copy(ROOT / "tools/writing4/DocCheck.java", ws / "ch6")
 (ws / "ch6/Main.java").write_text('public class Main { public static void main(String[] a) { DocCheck.check("Box", "class"); } }')
 envw = dict(os.environ)
 envw.pop("JAVA_TOOL_OPTIONS", None)
-subprocess.run(["javac", "-d", str(cl), "ch6/Box.java", "ch6/DocCheck.java", "ch6/Main.java"], cwd=ws, check=True, env=envw)
-o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ws, capture_output=True, text=True, env=envw).stdout
+subprocess.run(["javac", "-J-XX:TieredStopAtLevel=1", "-J-XX:+UseSerialGC", "-d", str(cl), "ch6/Box.java", "ch6/DocCheck.java", "ch6/Main.java"], cwd=ws, check=True, env=envw)
+o = subprocess.run(["java", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-cp", str(cl), "Main"], cwd=ws, capture_output=True, text=True, env=envw).stdout
 expect("DocCheck: two files with the name - a clear message, nothing checked",
        "more than one Box.java" in o and "ch5" in o and "ch6" in o and "PASS" not in o and "FAIL" not in o, o)
 (ws / "ch5/Box.java").unlink()
-o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ws, capture_output=True, text=True, env=envw).stdout
+o = subprocess.run(["java", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-cp", str(cl), "Main"], cwd=ws, capture_output=True, text=True, env=envw).stdout
 expect("DocCheck: a file in a subfolder - checked, with its path", "(the file checked: " in o and "ch6" in o
        and "class Box : has a description    V PASS" in o, o)
 import time  # noqa: E402
 t0 = time.time()
-o = subprocess.run(["java", "-cp", str(cl), "Main"], cwd=ROOT, capture_output=True, text=True, env=envw).stdout
+o = subprocess.run(["java", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-cp", str(cl), "Main"], cwd=ROOT, capture_output=True, text=True, env=envw).stdout
 expect(f"DocCheck: not found from a big folder - short ({time.time() - t0:.1f}s)",
        time.time() - t0 < 10 and "Box.java was not found" in o, o)
 expect("DocCheck: no source file - a clear message, no exception",
@@ -478,10 +507,8 @@ expect("DocCheck: no source file - a clear message, no exception",
 
 
 def broken46(name, change, must_say):
-    d = copy46()
-    change(d)
-    code, out = run(d)
-    expect(f"broken 4.6: {name}", code != 0 and re.search(must_say, out) is not None, out)
+    later(copy46(), change, lambda code, out: expect(
+        f"broken 4.6: {name}", code != 0 and re.search(must_say, out) is not None, out))
 
 
 # javadoc=[...]: only these members with TODO, the others with the solution's JavaDoc
@@ -696,10 +723,8 @@ def copy47(stories=True):
 
 
 def broken47(name, change, must_say):
-    d = copy47()
-    change(d)
-    code, out = run(d)
-    expect(f"broken 4.7: {name}", code != 0 and re.search(must_say, out) is not None, out)
+    later(copy47(), change, lambda code, out: expect(
+        f"broken 4.7: {name}", code != 0 and re.search(must_say, out) is not None, out))
 
 
 d47 = copy47()
@@ -710,8 +735,8 @@ sk = lambda n: (b47 / "skeletons" / n).read_text("utf-8") if (b47 / "skeletons" 
 expect("4.7: the given classes, unchanged, with the skeletons and the solutions",
        all(sk(g + ".java") == (SAMPLE47 / f"writing/given/{g}.java").read_text("utf-8")
            and (b47 / "solutions" / f"{g}.java").exists() for g in ("Seat", "Point")))
-expect("4.7: a method returning a given class returns null in the skeleton (the run stops: a failure)",
-       "public Seat getSeat() {\n        // TODO: write your code here\n        return null;\n    }" in sk("Ticket.java")
+expect("4.7: a method returning a given class returns new Seat(0, 0) in the skeleton",
+       "public Seat getSeat() {\n        // TODO: write your code here\n        return new Seat(0, 0);\n    }" in sk("Ticket.java")
        and "Ticket (story, first stage): level 2, 5 checks, solution V PASS, skeleton X FAIL, given: Seat" in out,
        sk("Ticket.java") + out)
 expect("4.7 focused: the constructor to write, where it is in the solution; the rest as in start/",
@@ -765,13 +790,159 @@ nr = subprocess.run([sys.executable, str(ROOT / "tools/writing4/names.py"), str(
 expect("names.py: a given class may repeat; not the name of an exercise class",
        nr.returncode == 1 and "Kiln: a given class (4.7) and an exercise class (4.1)" in nr.stdout
        and "Point:" not in nr.stdout, nr.stdout)
-# the Arabic page waits for the new fixed strings
+tk = b47 / "skeletons"
+subprocess.run(["javac", "-J-XX:TieredStopAtLevel=1", "-J-XX:+UseSerialGC", "-d", str(d47 / "out"), "Ticket.java", "TicketUser.java", "Seat.java"], cwd=tk, check=True)
+o = subprocess.run(["java", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-cp", str(d47 / "out"), "TicketUser"], capture_output=True, text=True)
+expect("4.7: the skeleton runs to the end - every check printed, no exception",
+       o.returncode == 0 and not o.stderr and o.stdout.count("V PASS") + o.stdout.count("X FAIL") == 5
+       and "X FAIL" in o.stdout, o.stdout + o.stderr)
+broken47("a method returns a given class whose first constructor gets an object",
+         lambda d: (edit(d / "writing/given/Seat.java", "    public Seat(int row, int number) {",
+                         "    public Seat(Seat other) {\n        _row = other._row;\n        _number = other._number;\n    }\n\n"
+                         "    public Seat(int row, int number) {"),
+                    shutil.copy(d / "writing/given/Seat.java", d.parent / "4.6/stories/Seat.java")),
+         r"public Seat getSeat\(\): no default object of Seat .*Seat\(Seat\) has a parameter of type Seat")
+# the Arabic page: the given class, the correction; a chapter whose fixed strings are missing
 ar47 = copy47()
 translate(ar47)
 code, out = run(ar47)
-expect("4.7 Arabic page: not written until the new fixed strings have Arabic",
-       code == 0 and "no Arabic yet for the fixed string given" in out and "heading fix" in out
-       and not list((ar47 / "writing/build").glob("*_ar.html")), out)
+arp = next((ar47 / "writing/build").glob("*_ar.html"), None)
+arh = arp.read_text("utf-8") if arp else ""
+expect("4.7 Arabic page: the given class, a part of its interface, the correction heading, the topic",
+       code == 0 and 'الفئة <code dir="ltr">Point</code> معطاة، ولا يجوز تغييرها. واجهتها:' in arh
+       and 'الفئة <code dir="ltr">Seat</code> معطاة، ولا يجوز تغييرها. جزء من واجهتها:' in arh
+       and "صحّحوا الفئة وفق المتطلبات التالية:" in arh and "فئة مركّبة" in arh, out)
+page_mod = importlib.import_module("page")
+was = page_mod.STRINGS["ar"]
+page_mod.STRINGS["ar"] = {**{k: v for k, v in was.items() if k != "given"}, "heading": {"complete": "x"}}
+expect("Arabic page: a fixed string without Arabic is reported (the page is not written)",
+       page_mod.missing_strings("ar", ["complete", "fix"], True) == ["given", "heading fix"]
+       and page_mod.missing_strings("ar", ["complete"], False) == [], str(page_mod.missing_strings("ar", ["fix"], True)))
+page_mod.STRINGS["ar"] = was
+
+
+# ── 4.8: a continuation in two classes (base), a given class with a new member (given_new) ──
+SAMPLE48 = ROOT / "tools/tests/writing4_sample_4.8"
+
+
+def copy48():
+    d = Path(tempfile.mkdtemp()) / "4.8"
+    shutil.copytree(SAMPLE48, d)
+    before = d.parent / "4.7/stories"
+    before.mkdir(parents=True)
+    shutil.copy(d / "handed_over/Money.java", before)
+    for n in ("Seat", "Ticket", "Product"):
+        shutil.copy(d / f"writing/prev/{n}.java", before)
+    return d
+
+
+def broken48(name, change, must_say):
+    later(copy48(), change, lambda code, out: expect(
+        f"broken 4.8: {name}", code != 0 and re.search(must_say, out) is not None, out))
+
+
+seat48 = lambda d: d / "writing/src/Seat/Seat.java"    # noqa: E731
+d48 = copy48()
+code, out = run(d48)
+expect("4.8 sample: ALL OK (two classes, aliasing steps, a given class with a new member)",
+       code == 0 and "also in Seat: Seat(Seat)" in out and "ALL OK" in out, out)
+b48 = d48 / "writing/build"
+rd = lambda f: f.read_text("utf-8") if f.exists() else ""  # noqa: E731
+prev48 = rd(d48 / "writing/prev/Seat.java")
+expect("4.8 base skeleton: prev unchanged, the new constructor with its JavaDoc and an empty body",
+       rd(b48 / "skeletons/Seat.java") == prev48.rstrip()[:-1] + "\n    /**\n     * Constructs a copy of another seat.\n"
+       "     * @param other the seat to copy\n     */\n    public Seat(Seat other) {\n        // TODO: write your code here\n"
+       "    }\n}\n", rd(b48 / "skeletons/Seat.java"))
+tu = rd(b48 / "skeletons/TicketUser.java")
+expect("4.8 interface: the members of Ticket, then // Seat and the new member only",
+       " *   public int getPrice()\n *   // Seat\n *   public Seat(Seat other)\n *\n * Examples:" in tu, tu)
+p48 = next(b48.glob("*_heb.html"), None)
+p48 = p48.read_text("utf-8") if p48 else ""
+expect("4.8 page: Seat.java for download in the question of Ticket, no 'given' sentence for it",
+       p48.count('download="Seat.java"') == 1 and p48.count('"n": "Seat.java"') == 1
+       and 'המחלקה <code dir="ltr">Seat</code> נתונה' not in p48)
+expect("4.8 stories: both classes of the question, and the given class with its new member",
+       rd(d48 / "stories/Seat.java") == rd(seat48(d48)) and "getSeat" in rd(d48 / "stories/Ticket.java")
+       and rd(d48 / "stories/Money.java") == rd(d48 / "writing/given/Money.java"), out)
+md48 = next(b48.glob("*_solutions.md"), None)
+expect("4.8 solutions file: the base class too", md48 is not None and "_number = other._number;" in md48.read_text("utf-8"))
+ws48 = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(d48 / "writing")],
+                      capture_output=True, text=True)
+expect("wrong_solutions 4.8: both classes, every one caught", "10 wrong solutions: 10 caught, 0 survived" in ws48.stdout,
+       ws48.stdout + ws48.stderr)
+v48 = [x.split(": ", 1)[1] for x, _ in wrong_solutions.variants(
+    rd(seat48(d48)), wrong_solutions.same_members(str(d48 / "writing/prev/Seat.java"), rd(seat48(d48))))]
+expect("wrong_solutions: a copy constructor - an assignment left out, or from the wrong field; not in the old part",
+       v48 == ["copy constructor without _row = other._row;", "copy constructor: _row = other._row; -> _row = other._number;",
+               "copy constructor without _number = other._number;",
+               "copy constructor: _number = other._number; -> _number = other._row;"], str(v48))
+GET = "public class A {\n    private Seat _s;\n    private int _n;\n\n    public Seat getS() {\n        return %s;\n    }\n}\n"
+v48 = {x: any("-> return _s;" in y for y, _ in wrong_solutions.variants(GET % x)) for x in (
+    "new Seat(_s)", "new Seat(_s.getRow(), _s.getNumber())", "new Seat(_s.getRow(), _n)", "new Seat(_s).getNext()")}
+expect("wrong_solutions: a getter that returns the object itself (only when it returns a copy of one field)",
+       list(v48.values()) == [True, True, False, False], str(v48))
+nr = subprocess.run([sys.executable, str(ROOT / "tools/writing4/names.py"), str(d48.parent)], capture_output=True, text=True)
+expect("names.py: the base class is a story name", nr.returncode == 0 and "3 stories" in nr.stdout, nr.stdout)
+l3 = copy48()
+edit(ex(l3), 'story="Ticket", level=1', 'story="Ticket", level=3')
+code, out = run(l3)
+expect("4.8 level 3: the getters not declared, the constructor of Seat declared",
+       code == 0 and "getSeat" not in rd(l3 / "writing/build/skeletons/Ticket.java")
+       and "public Seat(Seat other) {\n        // TODO" in rd(l3 / "writing/build/skeletons/Seat.java"), out)
+
+broken48("prev of the base class is not the file handed over",
+         lambda d: edit(d / "writing/prev/Seat.java", "return _row;", "return _row + 0;"),
+         r"prev/Seat.java differs from .*4.7/stories/Seat.java")
+broken48("the base solution changes the old part",
+         lambda d: edit(seat48(d), "return _row;", "return _row + 0;"), r"base Seat: 'public int getRow\(\)' differs from prev")
+broken48("the base solution adds nothing",
+         lambda d: shutil.copy(d / "writing/prev/Seat.java", seat48(d)), r"base Seat: .* adds no public member")
+broken48("no JavaDoc on the new constructor of a documented base class",
+         lambda d: edit(seat48(d), "    /**\n     * Constructs a copy of another seat.\n     * @param other the seat to copy\n     */\n", ""),
+         r"base Seat: .*Seat\(Seat")
+broken48("no check needs the copy constructor",
+         lambda d: edit(d / "writing/src/Ticket/Ticket.java", "return new Seat(_seat);",
+                        "return new Seat(_seat.getRow(), _seat.getNumber());"),
+         r"'Seat\(Seat\)' of Seat \(the student writes it\): no check fails when it is empty")
+broken48("only a check that two default objects pass uses getSeat",
+         lambda d: (edit(ex(d), '("s.toString()", \'"row 5 seat 12"\')', '("t1.toString()", \'"row 5 seat 12 price 80"\')'),
+                    edit(ex(d), '("s.toString()", \'"row 9 seat 12"\')', '("s.getRow()", "9")')),
+         r"'getSeat\(\)' \(the student writes it\): no check fails when it is empty")
+broken48("the getter returns the object itself (aliasing)",
+         lambda d: edit(d / "writing/src/Ticket/Ticket.java", "return new Seat(_seat);", "return _seat;"), r"the solution fails")
+broken48("a forbidden word in the new part of the base class",
+         lambda d: edit(seat48(d), "        _row = other._row;\n        _number = other._number;\n    }\n}",
+                        "        _row = other._row;\n        _number = other._number;\n        if (other.equals(other)) {\n"
+                        "            _row = other._row;\n        }\n    }\n}"), r"'equals' is beyond the chapter")
+broken48("the base class is also given in another question",
+         lambda d: (edit(ex(d), 'given=["Money"]', 'given=["Money", "Seat"]'),
+                    shutil.copy(seat48(d), d / "writing/given/Seat.java"),
+                    edit(ex(d), 'given_new={"Money": ["Money(Money)"]}',
+                         'given_new={"Money": ["Money(Money)"], "Seat": ["Seat(Seat)"]}')),
+         r"base: Seat is also given \(Product\)")
+broken48("a base class in a focused question", lambda d: edit(ex(d), 'story="Ticket", level=1', "story=None, level=1"),
+         r"base is only for a continuation question")
+broken48("a new member of a given class that is not declared",
+         lambda d: edit(ex(d), ', given_new={"Money": ["Money(Money)"]}', ""), r"given/Money.java differs from .*declared in given_new")
+broken48("a given class changed in more than the declared member",
+         lambda d: edit(d / "writing/given/Money.java", "return _shekels;", "return _shekels + 0;"),
+         r"differs from .*4.7/stories/Money.java in more than the members of given_new \(Money\(Money\)\)")
+broken48("given_new with a member that is not in the file",
+         lambda d: edit(ex(d), '["Money(Money)"]', '["getAgorot()"]'), r"given_new: getAgorot\(\) is not in the file")
+broken48("given_new with a member that was there before",
+         lambda d: edit(ex(d), '["Money(Money)"]', '["Money(Money)", "getShekels()"]'), r"given_new: getShekels\(\) is already in")
+broken48("given_new without a file handed over",
+         lambda d: (d.parent / "4.7/stories/Money.java").unlink(), r"given_new: no file handed over by an earlier chapter")
+
+# a focused question: the last members of the class left out - no blank line before the last }
+SOLF = "public class A {\n    private int _n;\n\n    public A() {\n        _n = 1;\n    }\n\n    public int get() {\n        return _n;\n    }\n}\n"
+expect("focused level 3: no blank line before the closing brace",
+       build_mod.in_solution_order(SOLF, "public class A {\n    private int _n;\n}\n")
+       == "public class A {\n    private int _n;\n}\n", build_mod.in_solution_order(SOLF, "public class A {\n    private int _n;\n}\n"))
+
+# the broken cases, in the order of the file
+for future, report in waiting:
+    report(*future.result())
 
 print(f"\n{'ALL WRITING4 CHECKS PASSED' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)
