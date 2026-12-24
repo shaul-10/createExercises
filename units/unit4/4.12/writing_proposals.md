@@ -27,8 +27,9 @@
   `msg : exp=..., act=... - pass` / `- Error`. מקף רגיל, הודעה בלי רווח בסוף, `assertEquals` אחרי `main`.
 - המחלקה הנבדקת ומחלקות הבסיס נתונות, ואין לשנות אותן — חוץ מ-`Duel`, שבה מתקנים את המחלקה.
 - **בכל שאלה כל גרסה עם באג נתפסת**, ובדרך כלל בבדיקה שנכתבה בשבילה. בעמודה "נתפס ב-" — הבדיקה הראשונה שמדפיסה `Error`.
-- הקבצים: `writing/src/<Class>/` — `<Class>.java` (התקינה), `<Class>Tester.java` (פתרון העזר), `start/<Class>Tester.java`
-  (מה שהתלמיד מקבל), `bug/<Class>.java` (הגרסה עם הבאג להורדה; ב-`Duel` — `start/Duel.java`). `Rental` — מ-`4.11/stories`.
+- הקבצים, לפי מבנה הכלי: `writing/src/<Class>/` — `<Class>.java` (התקינה; `Rental` ב-`prev/`), `<Class>Tester.java`
+  (פתרון העזר), `start/<Class>Tester.java` רק ל-`Locker`, `Badge`, `Rental`, `Tent` (בלי הערת תיאור), ו-`src/Duel/start/Duel.java`.
+  אין תיקיית `bug`: הכלי יוצר את הגרסה להורדה מ-`bugs` לפי `student_bug`.
 
 ---
 

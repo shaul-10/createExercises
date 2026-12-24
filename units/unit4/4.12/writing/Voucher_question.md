@@ -1,7 +1,7 @@
 # שאלה — `Voucher`: תוכנית בדיקות לפי טבלה (רמה 2)
 
 טיוטת הנוסח לדף. נבנה ידנית, עד שהכלי יתמוך בתוכנית בדיקות שהתלמיד כותב. כל הערכים אומתו ב-Java
-(`verify_voucher.py`: ‏ALL OK).
+(`verify_tests.py`: ‏ALL OK). המפתחות, הבאגים והטבלה — ב-`exercises.py`.
 
 ## הנוסח
 
@@ -73,13 +73,13 @@ test #3 amount below MIN_SHEKELS : exp=100.00, act=100.00 - pass
 | קובץ | מה | התלמיד מקבל |
 |---|---|---|
 | `src/Voucher/Voucher.java` | המחלקה התקינה, עם JavaDoc | כן |
-| `src/Voucher/bug/Voucher.java` | אותה מחלקה עם באג: `isValidOn` לא כוללת את יום התפוגה (נכתב מ-`verify_voucher.py`) | כן, בתיקייה `bug` |
+| (נוצר בכלי, zip) | אותה מחלקה עם באג: `isValidOn` לא כוללת את יום התפוגה (`student_bug`) | כן, להורדה |
 | `given/Money.java`, `given/CalDate.java` | מחלקות הבסיס מ-`4.8/stories`, עם בנאי העתקה | כן |
-| `src/Voucher/start/VoucherTester.java` | השלד: תיאור התרגיל, `main` ריקה, `assertEquals` עם גוף ריק | כן |
+| (נגזר בכלי) | השלד: תיאור התרגיל, `main` ריקה, `assertEquals` עם גוף ריק | כן |
 | `src/Voucher/VoucherTester.java` | פתרון העזר | לא |
-| `verify_voucher.py` | האימות | לא |
+| `verify_tests.py` | האימות | לא |
 
-## האימות (`verify_voucher.py`)
+## האימות (`verify_tests.py`)
 
 - פתרון העזר על המחלקה התקינה: 19 שורות, כולן `- pass`.
 - השלד מתקמפל ולא מדפיס כלום.
