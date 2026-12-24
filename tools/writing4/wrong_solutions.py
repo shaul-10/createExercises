@@ -6,8 +6,10 @@ For every exercise in build/solutions/ it makes one change at a time in <Class>.
   static    all the private fields are static
   operator  one operator is replaced (<= and <, && and ||, / and *, ...)
   equals    a.equals(b) -> (a == b)
-  new       two neighbouring arguments of new X(a, b, ...) swapped (what does not compile is skipped)
+  new       two neighbouring arguments of new X(a, b, ...) or this(a, b, ...) swapped (what does not compile is skipped)
   copy      return new X(_f) or new X(_f.getA(), _f.getB()) -> return _f (the object itself, no copy)
+            _f = new X(p) or new X(p.getA(), p.getB()) -> _f = p (a setter or a constructor that keeps
+            the object it gets; also _f = new X(other._f) -> _f = other._f)
   copy constructor (a constructor that gets an object of its own class): one assignment left out, or
             copied from another field of the same type
 In a question with a base class (base, 4.8) both classes are changed, one at a time.
@@ -36,7 +38,7 @@ import javaparse  # noqa: E402
 SWAP = {"<=": "<", "<": "<=", ">=": ">", ">": ">=", "&&": "||", "||": "&&", "==": "!=",
         "*": "/", "/": "*", "%": "/", "+": "-", "-": "+"}
 EQUALS = re.compile(r"(~+|[\w.]+(?:\([^()\n]*\))?)\.equals\(([^()\n]*(?:\([^()\n]*\))?[^()\n]*)\)")
-NEW = re.compile(r"\bnew\s+(\w+)\s*\(")
+NEW = re.compile(r"\b(new\s+\w+|this)\s*\(")
 OPERATOR = re.compile(r"<=|>=|==|&&|\|\||(?<= )[<>*/%+-](?= )")
 os.environ.pop("JAVA_TOOL_OPTIONS", None)
 
@@ -61,6 +63,15 @@ def new_args(masked, start):
 
 RETURN_NEW = re.compile(r"\breturn\s+new\s+\w+\s*(\()")
 FIELD_VALUE = re.compile(r"(_\w+)(?:\.\w+\(\))?$")
+KEEP_NEW = re.compile(r"^[ \t]*(_\w+)\s*=\s*new\s+\w+\s*(\()", re.M)
+# a parameter, a field of it (other._seat), or a method / field of one of them (seat.getRow(), other._row)
+OBJECT_VALUE = re.compile(r"([a-z]\w*(?:\._\w+(?=\.\w+\(\)$|$))?)(?:\.\w+\(\))?$")
+
+
+def one_root(masked, args, pattern):
+    """The one object that all the arguments come from, or None."""
+    roots = [pattern.match(masked[a:b].strip()) for a, b in args]
+    return roots[0].group(1) if roots and all(roots) and len({r.group(1) for r in roots}) == 1 else None
 
 
 def copy_variants(source, masked):
@@ -68,14 +79,20 @@ def copy_variants(source, masked):
     a copy constructor."""
     for m in RETURN_NEW.finditer(masked):
         args = new_args(masked, m.start(1))
-        roots = [FIELD_VALUE.match(masked[a:b].strip()) for a, b in args]
+        field = one_root(masked, args, FIELD_VALUE)
         end = masked.index(";", m.end())
-        if not args or not all(roots) or len({r.group(1) for r in roots}) != 1 \
-                or masked[args[-1][1] + 1:end].strip():
+        if not field or masked[args[-1][1] + 1:end].strip():
             continue
-        field = roots[0].group(1)
         yield (m.start(), f"{source[m.start():end + 1]} -> return {field};",
                source[:m.start()] + f"return {field};" + source[end + 1:])
+    for m in KEEP_NEW.finditer(masked):
+        args = new_args(masked, m.start(2))
+        end = masked.index(";", m.end())
+        # _seat = new Seat(other._row, other._number): from other; one argument other._seat: that object
+        obj = one_root(masked, args, OBJECT_VALUE) or one_root(masked, args, re.compile(r"([a-z]\w*)\._\w+$"))
+        if obj and not masked[args[-1][1] + 1:end].strip():
+            yield (m.start(1), f"{source[m.start(1):end + 1]} -> {m.group(1)} = {obj};",
+                   source[:m.start(1)] + f"{m.group(1)} = {obj};" + source[end + 1:])
     cls, _, ms, _, _ = javaparse.members(source)
     fields = {f.name: f.code.split("=")[0].split(";")[0].split()[-2] for f in ms if f.kind == "field"}
     for c in ms:
@@ -118,7 +135,7 @@ def variants(source, frozen=()):
             if x == y:
                 continue
             swapped = source[:a1] + source[a1:b1].replace(x, y, 1) + "," + source[a2:b2].replace(y, x, 1) + source[b2:]
-            yield f"line {number + 1}: new {m.group(1)}(... {x}, {y} ...) swapped    {lines[number].strip()}", swapped
+            yield f"line {number + 1}: {' '.join(m.group(1).split())}(... {x}, {y} ...) swapped    {lines[number].strip()}", swapped
     for pos, what, wrong in copy_variants(source, masked):
         if not inside(pos):
             yield f"line {source[:pos].count(chr(10)) + 1}: {' '.join(what.split())}", wrong

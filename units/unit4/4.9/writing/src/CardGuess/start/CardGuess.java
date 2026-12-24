@@ -1,0 +1,39 @@
+public class CardGuess {
+    public static final int MIN_POINTS = 1;
+    public static final int MAX_POINTS = 10;
+    public static final int DEF_POINTS = 5;
+
+    private String _player;
+    private Card _card;
+    private int _points;
+
+    public CardGuess(String player, int value, char suit, int points) {
+        _player = player;
+        _card = new Card(value, suit);
+        if (validPoints(points)) {
+            _points = points;
+        } else {
+            _points = DEF_POINTS;
+        }
+    }
+
+    public String toString() {
+        return _player + ": " + _card + " (" + _points + " points)";
+    }
+
+    public String getPlayer() {
+        return _player;
+    }
+
+    public Card getCard() {
+        return new Card(_card);
+    }
+
+    public int getPoints() {
+        return _points;
+    }
+
+    private boolean validPoints(int points) {
+        return points >= MIN_POINTS && points <= MAX_POINTS;
+    }
+}
