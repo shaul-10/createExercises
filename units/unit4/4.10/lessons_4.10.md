@@ -104,3 +104,27 @@
 ממצא בהרצה: ההשוואה המוצלבת ב-02/10 מדפיסה גם `w1 w2 false`, לא רק `w1 w4 true`.
 
 **אישור המשתמש (16.12.2026):** שלושת קובצי השאלות הסגורות של 4.10 מאושרים. שאלות הכתיבה — לפי הנחיות שיגיעו בהמשך.
+
+## שאלות כתיבה
+
+### הטבלה אושרה (24.12.2026)
+- 7 שאלות: 4 המשך ו-3 ממוקדות. רמה 1: `Ticket` (המשך) · `MapPin` (`Point`, תיקון `equals` עם `==` על המחרוזת ועל
+  התכונה). רמה 2: `Product` (המשך) · `Rental` (המשך) · `Firmware` (`Version`, כתיבת `newerThan` ו-`olderThan`).
+  רמה 3: `Move` (המשך) · `CardPair` (`Card` ×2, כתיבת `equals` ו-`sameCards`).
+- **ההצהרות לשאלות ההמשך (ש-4.11 נשען עליהן):** `Ticket` — `equals(Ticket)`, `before(Ticket)` (לפי המושב), `cheaper(Ticket)` ·
+  `Product` — `equals(Product)`, `cheaper(Product)`, `moreExpensive(Product)` (דרך `other.cheaper(this)`) · `Rental` —
+  `equals(Rental)`, `before(Rental)`, `after(Rental)` (דרך `other.before(this)`), `longer(Rental)` · `Move` — `equals(Move)`,
+  `isReverseOf(Move)` (אותו כלי, משבצות מוחלפות), `continuesWith(Move)` (המהלך השני מתחיל איפה שהראשון נגמר).
+- שמות `MapPin`, `Firmware`, `CardPair` — אושרו על ידי שיחת הבקרה 4 (24.12.2026).
+
+### שלב א' — השאלות הממוקדות (24.12.2026)
+- `given/` — `Point`, `Card` מ-`4.8/stories`, `Version` מ-`4.6/stories`, בלי שינוי. `given_show`: הבנאי, `toString`, `equals`
+  (וב-`Version` גם `isNewerThan`, בלי `isOlderThan`, כדי ש-`olderThan` תיכתב דרך `newerThan`).
+- `build.py` ‏ALL OK בבנייה הראשונה · `names.py` ייחודי (101 תרגילים ביחידה) · `test_html.py --writing units/unit4/4.10`:
+  ‏3 כרטיסים, 9 קבצים, 0 כישלונות. (הארגומנט הוא תיקייה, לא קובץ ה-HTML.)
+- `wrong_solutions.py`: ‏15 נתפסו, 0 שרדו. ב-`Firmware` הכלי לא מצא שינוי לנסות.
+- **בדיקה ידנית, 16 טעויות — כולן נתפסו:** `MapPin` — תיקון רק של המחרוזת או רק של התכונה, `||`. `Firmware` —
+  `!newerThan(other)`, `newerThan` הפוכה, `olderThan` = `newerThan`, `!newer && !equals`, השוואת מכשיר, "שונה" במקום "חדשה".
+  `CardPair` — `sameCards` רק בסדר הפוך או רק באותו סדר, "כל קלף נמצא" (נתפס בזוג `7H 7H` מול `7H 2S`), `equals` בלי שחקן
+  או עם `==` על השחקן, `||` בבדיקת הסדר ההפוך, `equals` דרך `sameCards`.
+- שאלות ההמשך — בשלב ב', אחרי הקומיט מ-4.9.
