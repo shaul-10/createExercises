@@ -203,6 +203,21 @@
 `units/unit4/4.6/stories/<Story>.java`: הקוד של 4.5 בלי שינוי, עם JavaDoc לכל רכיב ציבורי. 4.7–4.12 משתמשים בקבצים האלה
 כפי שהם, ומסגרת ה-API של מחלקת הבסיס נגזרת מהם.
 
+### אחרי 4.7 — ארבע המחלקות המורכבות (24.12.2026, ענף `claude/zealous-mendel-5ddfbc`, `units/unit4/4.7/stories/`)
+
+בנאי שמקבל ערכים בסיסיים ויוצר את התכונה ב-`new`, ו-`toString`. ערך לא חוקי של התכונה הבסיסית ← `DEF_`; את התכונה שהיא אובייקט
+בודקת מחלקת הבסיס. בלי JavaDoc.
+
+| סיפור | בנאי | תכונות | קבועים | `toString` |
+|---|---|---|---|---|
+| `Ticket` | `(String show, int row, int number, double price)` | `_show`, `_seat`, `_price` | `MIN_PRICE` 20.0, `DEF_PRICE` 100.0 | `Hamlet: row 5 seat 12, price 120.5` |
+| `Product` | `(String name, int shekels, int agorot, int stock)` | `_name`, `_price`, `_stock` | `MIN_STOCK` 0, `MAX_STOCK` 500, `DEF_STOCK` 10 | `Milk 6.90 (stock 40)` |
+| `Rental` | `(String item, int day, int month, int year, int days)` | `_item`, `_start`, `_days` | `MIN_DAYS` 1, `MAX_DAYS` 30, `DEF_DAYS` 7 | `Bike from 05/03/2027 for 3 days`, `for 1 day` |
+| `Move` | `(String piece, char fromColumn, int fromRow, char toColumn, int toRow)` | `_piece`, `_from`, `_to` | — | `Knight g1-f3` |
+
+- **מחלקות הבסיס מגיעות ל-4.8 בלי בנאי העתקה**, והוא נוסף שם (המשתמש, 24.12.2026): בשני סיפורים התלמיד כותב אותו במחלקת
+  הבסיס, ובשניים הוא נתון ומודיעים על כך. אילו שניים — בטבלה של 4.8.
+
 ---
 
 ## המסגרת המצומצמת ל-4.7–4.12 (אושרה על ידי המשתמש, 23.12.2026)
@@ -228,7 +243,7 @@
 | 4.11 | שיטה אחת שמחזירה אובייקט חדש, או שיטת חפיפה אחת |
 | 4.12 | להוסיף בדיקות שחושפות באג נתון |
 
-- **כלים שחסרים:** מחלקה נתונה ומסגרת API (4.7) · בדיקה שתופסת aliasing וגרסאות עם באג (4.8) · תוכנית בדיקות של התלמיד (4.12).
+- **כלים:** מחלקה נתונה ושאלה ממוקדת — נבנו (4.7). **חסרים:** בדיקה שתופסת aliasing וגרסאות עם באג (4.8) · תוכנית בדיקות של התלמיד (4.12).
 - נשאר כמו ב-4.1–4.6: מבנה הנוסח, כללי הטסטים ודוגמאות הריצה (`unit4_shared.md` 4.10).
 
 ---
