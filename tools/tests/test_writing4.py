@@ -96,10 +96,12 @@ broken("skeleton passes", lambda d: edit(ex(d), "\"row 1 seat 3\"')", "\"row 1 s
        r"skeleton passes a check that should fail")
 expect("skeleton: a method returning its own class returns this",
        "public Kiln hotter(int degrees) {\n        // TODO: write your code here\n        return this;\n    }" in kiln, kiln)
-broken("returns another class", lambda d: edit(src(d, "Kiln"), "    public Kiln hotter(int degrees) {",
-                                               "    public String[] parts() {\n        return null;\n    }\n\n"
-                                               "    public Kiln hotter(int degrees) {"),
-       r"returns String\[\], not the class Kiln itself.*not supported yet")
+import importlib  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools/writing4"))
+jp = importlib.import_module("javaparse")
+m_other = jp.members("public class A {\n    public B make() {\n        return new B();\n    }\n}\n")[2][0]
+expect("skeleton: a method returning another class (a given class, 4.7) returns null",
+       "return null;" in jp.empty_body(m_other, "A"), jp.empty_body(m_other, "A"))
 broken("this in a solution (forbidden)", lambda d: edit(src(d, "Kiln"), "_model = model;", "this._model = model;"),
        r"'this' is beyond the chapter")
 broken("loop", lambda d: edit(src(d, "Seat"), "_row = row;", "_row = row;\n        while (false) { }"), r"a loop")
@@ -570,6 +572,206 @@ broken46("the code of prev changed", lambda d: edit(seat46(d), "return _row;", "
          r"differs from prev")
 broken46("a JavaDoc of prev changed",
          lambda d: edit(seat46(d), "such as: row 5 seat 12", "for example row 5 seat 12"), r"differs from prev")
+
+
+# ── translation to Arabic (translate_codeQ.py) and the Arabic page: a fake client, no API ──
+sys.path[:0] = [str(ROOT / "tools/writing4"), str(ROOT / "tools/tests")]
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+import ar_checks  # noqa: E402
+import translate_codeQ  # noqa: E402
+from fake_openai import FakeClient  # noqa: E402
+
+
+def translate(d, *args):
+    c = FakeClient()
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = translate_codeQ.main([str(d), *args], client=c)
+    return rc, c, out.getvalue()
+
+
+def ar_json(d):
+    return json.loads((d / "writing/exercises_ar.json").read_text("utf-8"))
+
+
+tr = copy()
+(tr.parent / "writing_translation.json").write_text(json.dumps({"skip_terms": {"*": ["מספר"], "Kiln": ["טמפרטורה"]}}), "utf-8")
+edit(ex(tr), "אבל לא יותר מהטמפרטורה המקסימלית.", "אבל לא יותר מהטמפרטורה המקסימלית (כמו שיטות האחזור).")
+rc, c, out = translate(tr.parent, "--dry-run")
+expect("translate --dry-run: the plan and a cost, no client", rc == 0 and not c.requests
+       and "3 questions: 3 to translate" in out and "Estimate:" in out, out)
+rc, c, out = translate(tr.parent)
+data = ar_json(tr)["questions"] if rc == 0 else {}
+expect("translate: one call per question, every question written with its fingerprint",
+       rc == 0 and len(c.requests) == 3 and sorted(data) == ["Kiln", "Quill", "Seat"]
+       and all(data[k]["hash"] for k in data), out)
+prompts = [r["messages"][-1]["content"] for r in c.requests]
+seat_p = next(p for p in prompts if "Seat" in p.split("Input:")[0])
+kiln_p = next(p for p in prompts if "Kiln" in p.split("Input:")[0])
+expect("translate: the full first sentence, code as marks only, the English for understanding",
+       '"represents": "המחלקה ⟦C1⟧ מייצגת מושב באולם תיאטרון."' in seat_p and "<code" not in seat_p.split("Input:")[1]
+       and "The class Seat represents a seat in a theatre hall." in seat_p, seat_p)
+expect("translate: skip_terms are not sent (every question, and by class)",
+       "\n- מספר (" not in seat_p and "\n- טמפרטורה (" not in kiln_p and "\n- בנאי (" in kiln_p, kiln_p)
+expect("translate: a two-word term with ה in the second word (שיטות האחזור)", "\n- שיטות אחזור " in kiln_p, kiln_p)
+expect("translate: the code put back in the Arabic",
+       data.get("Seat", {}).get("reqs", ["", ""])[1].count('<code dir="ltr">') == 2
+       and '<code dir="ltr">Seat</code>' in data.get("Seat", {}).get("represents", ""), str(data.get("Seat")))
+code, out = run(tr)
+arp = tr / "writing/build/sample_4.1_codeQ_ar.html"
+expect("build: the Arabic page next to the Hebrew one", code == 0 and arp.is_file() and "arabic:    " in out, out)
+arh = arp.read_text("utf-8") if arp.is_file() else ""
+heh = (tr / "writing/build/sample_4.1_codeQ_heb.html").read_text("utf-8") if code == 0 else ""
+files = lambda h: h.split('id="embedded-files" type="application/json">')[1].split("</script>")[0]  # noqa: E731
+expect("Arabic page: lang ar, the fixed strings, the same embedded files as the Hebrew page",
+       '<html lang="ar"' in arh and "أكملوا الفئة وفق المتطلبات التالية:" in arh and "الفئات والكائنات" in arh
+       and "نزّلوا الملفات" in arh and arh and files(arh) == files(heh))
+rc, c, out = translate(tr.parent)
+expect("translate again: nothing to do, no call", rc == 0 and not c.requests and "0 to translate" in out, out)
+# a manual correction stays; a changed question is translated again; the same Hebrew - the same Arabic
+d0 = ar_json(tr)
+d0["questions"]["Seat"]["title"] = "مقعد في القاعة"
+d0["questions"]["Kiln"]["reqs"][2] = 'العملية <code dir="ltr">toString</code>.'
+(tr / "writing/exercises_ar.json").write_text(json.dumps(d0, ensure_ascii=False), "utf-8")
+edit(ex(tr), "'השיטה <code dir=\"ltr\">toString</code>, לפי הדוגמה.'", "'השיטה <code dir=\"ltr\">toString</code>.'")
+rc, c, out = translate(tr.parent)
+d1 = ar_json(tr)["questions"]
+expect("translate after a change: only that question, a manual correction of another stays",
+       rc == 0 and len(c.requests) == 1 and "Quill" in c.requests[0]["messages"][-1]["content"].split("Input:")[0]
+       and d1["Seat"]["title"] == "مقعد في القاعة", out)
+expect("translate: the same Hebrew string gets the same Arabic (the one already in the files)",
+       d1["Quill"]["reqs"][1] == 'العملية <code dir="ltr">toString</code>.', str(d1["Quill"]))
+# the Arabic page is not written with a problem; the Hebrew page is; an older Arabic page goes
+edit(ex(tr), "בנאי שמקבל צבע דיו וסוג חוד.", "בנאי שמקבל צבע דיו וסוג של חוד.")
+code, out = run(tr)
+expect("build: Hebrew changed since the translation - the Hebrew page, no Arabic page (the older removed)",
+       code == 0 and "Quill: the Hebrew changed since the translation" in out and not arp.exists()
+       and (tr / "writing/build/sample_4.1_codeQ_heb.html").is_file(), out)
+translate(tr.parent)
+bad = ar_json(tr)
+bad["questions"]["Seat"]["reqs"][1] = 'العملية <code dir="ltr">toString</code> שלום.'
+(tr / "writing/exercises_ar.json").write_text(json.dumps(bad, ensure_ascii=False), "utf-8")
+code, out = run(tr)
+expect("build: an error in a translation - no Arabic page, the error with the question and the field",
+       code == 0 and not arp.exists() and "Seat reqs 2: Hebrew letters left" in out
+       and "the code differs from the Hebrew - missing ['<code dir=\"ltr\">row 5 seat 12</code>']" in out, out)
+rc, c, out = translate(tr.parent, "--check")
+expect("translate --check: the errors, no call", rc == 1 and not c.requests and "ERROR   4.1 Seat reqs 2" in out, out)
+
+# the checks of a translation
+he = {"title": "מושב", "represents": 'המחלקה <code dir="ltr">Seat</code> מייצגת מושב.', "desc": "בין 1 ל-30.",
+      "reqs": ['השיטה <code dir="ltr">f</code> מחזירה <strong>תמיד</strong> 5.']}
+ok = {"title": "مقعد", "represents": 'الفئة <code dir="ltr">Seat</code> تمثّل مقعدًا.', "desc": "بين 1 و 30.",
+      "reqs": ['العملية <code dir="ltr">f</code> تعيد <strong>دائمًا</strong> 5.']}
+expect("checks: a good translation has no error", ar_checks.check(he, ok, "Q") == [], ar_checks.check(he, ok, "Q"))
+cases = {
+    "Hebrew letters left": dict(ok, title="مقعد שלום"),
+    "a code mark was not put back": dict(ok, title="مقعد ⟦C3⟧"),
+    "the code differs from the Hebrew - extra/doubled": dict(ok, represents=ok["represents"] + ' <code dir="ltr">Seat</code>'),
+    "numbers outside the code differ": dict(ok, desc="بين 1 و 31."),
+    "Latin text outside <code>": dict(ok, desc="بين 1 و 30 Seat."),
+    "invisible direction marks": dict(ok, desc="بين 1 و\u200f 30."),
+    "a hyphen attached to an operator": dict(ok, reqs=['العملية <code dir="ltr">f</code> و-<code>%</code> <strong>دائمًا</strong> 5.']),
+    "the Arabic question mark": dict(ok, title="مقعد؟"),
+    "a different number of <strong>": dict(ok, reqs=['العملية <code dir="ltr">f</code> تعيد دائمًا 5.']),
+    "requirements, the Hebrew has 1": dict(ok, reqs=ok["reqs"] * 2),
+}
+got = {k: any(k in x for x in ar_checks.check(he, v, "Q")) for k, v in cases.items()}
+expect("checks: each error is found", all(got.values()), str(got))
+
+
+# ── 4.7: given classes (given/), focused questions (start/), a correction ──
+SAMPLE47 = ROOT / "tools/tests/writing4_sample_4.7"
+
+
+def copy47(stories=True):
+    d = Path(tempfile.mkdtemp()) / "4.7"
+    shutil.copytree(SAMPLE47, d)
+    if stories:                                  # the chapter before hands Seat over, unchanged
+        (d.parent / "4.6/stories").mkdir(parents=True)
+        shutil.copy(SAMPLE47 / "writing/given/Seat.java", d.parent / "4.6/stories/Seat.java")
+    return d
+
+
+def broken47(name, change, must_say):
+    d = copy47()
+    change(d)
+    code, out = run(d)
+    expect(f"broken 4.7: {name}", code != 0 and re.search(must_say, out) is not None, out)
+
+
+d47 = copy47()
+code, out = run(d47)
+expect("4.7 sample: ALL OK (a given class, a focused question, a correction)", code == 0 and "ALL OK" in out, out)
+b47 = d47 / "writing/build"
+sk = lambda n: (b47 / "skeletons" / n).read_text("utf-8") if (b47 / "skeletons" / n).exists() else ""  # noqa: E731
+expect("4.7: the given classes, unchanged, with the skeletons and the solutions",
+       all(sk(g + ".java") == (SAMPLE47 / f"writing/given/{g}.java").read_text("utf-8")
+           and (b47 / "solutions" / f"{g}.java").exists() for g in ("Seat", "Point")))
+expect("4.7: a method returning a given class returns null in the skeleton (the run stops: a failure)",
+       "public Seat getSeat() {\n        // TODO: write your code here\n        return null;\n    }" in sk("Ticket.java")
+       and "Ticket (story, first stage): level 2, 5 checks, solution V PASS, skeleton X FAIL, given: Seat" in out,
+       sk("Ticket.java") + out)
+expect("4.7 focused: the constructor to write, where it is in the solution; the rest as in start/",
+       sk("Frame.java").startswith("public class Frame {\n    private Point _topLeft;\n    private Point _bottomRight;\n\n"
+                                   "    public Frame(Point topLeft, Point bottomRight) {\n        // TODO: write your code here\n    }\n\n"
+                                   "    public int width() {\n        return _bottomRight.getX() - _topLeft.getX();"), sk("Frame.java"))
+expect("4.7 correction: the wrong code of start/ with the TODO note",
+       "// TODO: this method returns the wrong point - correct it\n        return new Point((_start.getY()" in sk("Segment.java"),
+       sk("Segment.java"))
+segu = sk("SegmentUser.java")
+expect("4.7 run file: the given class sentence and the heading 'Correct the class'",
+       "The class Point is given (Point.java): use it, do not change it." in segu
+       and "Correct the class according to the following requirements:" in segu, segu)
+p47 = next(b47.glob("*_heb.html")).read_text("utf-8") if code == 0 else ""
+expect("4.7 page: Point (in two questions) embedded once, a link in each",
+       p47.count('"n": "Point.java"') == 1 and p47.count('download="Point.java"') == 2, str(p47.count('"n": "Point.java"')))
+expect("4.7 page: the given frame - all the interface, or the members chosen (given_show)",
+       'המחלקה <code dir="ltr">Point</code> נתונה, ואין לשנות אותה. הממשק שלה:' in p47
+       and 'המחלקה <code dir="ltr">Seat</code> נתונה, ואין לשנות אותה. חלק מהממשק שלה:' in p47
+       and "public int getNumber()" not in p47 and "תקנו את המחלקה לפי הדרישות הבאות:" in p47)
+broken47("a given class missing", lambda d: (d / "writing/given/Point.java").unlink(), r"given: missing given/Point.java")
+broken47("a story base class changed (not as handed over by 4.6)",
+         lambda d: edit(d / "writing/given/Seat.java", "return _row;", "return _row + 0;"),
+         r"given/Seat.java differs from .*4.6/stories/Seat.java")
+broken47("given_show with a member that does not exist",
+         lambda d: edit(ex(d), '"getRow()", "toString()"]', '"getRow()", "getSeat()"]'), r"given_show Seat: getSeat\(\) - not a public member")
+broken47("a class in src/<Class>/ other than the exercise",
+         lambda d: shutil.copy(d / "writing/given/Point.java", d / "writing/src/Frame/Point.java"),
+         r"Point.java in src/Frame/ - a given class goes in given/")
+broken47("focused: start/ differs from the solution in a member not to write or correct",
+         lambda d: edit(d / "writing/src/Frame/start/Frame.java", "return _bottomRight.getY() - _topLeft.getY();",
+                        "return _topLeft.getY() - _bottomRight.getY();"), r"Frame: .*differs from start/Frame.java")
+broken47("focused: a member to write that no check needs",
+         lambda d: edit(d / "writing/src/Frame/Frame.java", "    public int height() {",
+                        "    public int area() {\n        return width() * height();\n    }\n\n    public int height() {"),
+         r"'area\(\)' \(the student writes it\): no check fails when it is empty")
+broken47("focused: no start file", lambda d: shutil.rmtree(d / "writing/src/Frame/start"),
+         r"a focused question needs src/Frame/start/Frame.java")
+ws47 = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(d47 / "writing")],
+                      capture_output=True, text=True).stdout if code == 0 else ""
+expect("wrong_solutions 4.7: the given classes compiled, new X(a, b) swapped, focused: only what the student writes",
+       "6 wrong solutions: 6 caught, 0 survived" in ws47 and "NOTE     Frame" in ws47, ws47)
+wsrc = (b47 / "solutions/Segment.java").read_text("utf-8") if code == 0 else ""
+wv = [desc for desc, _ in __import__("wrong_solutions").variants(wsrc)]
+expect("wrong_solutions: the swap of two arguments of new Point(...)", any("new Point(" in x and "swapped" in x for x in wv), str(wv))
+# names.py: a given class with the name of an exercise class of another chapter
+nm = copy47(stories=False)
+shutil.copytree(SAMPLE, nm.parent / "4.1")
+edit(ex(nm), 'given=["Point"],\n        title_he="מסגרת"', 'given=["Point", "Kiln"],\n        title_he="מסגרת"')
+nr = subprocess.run([sys.executable, str(ROOT / "tools/writing4/names.py"), str(nm.parent)], capture_output=True, text=True)
+expect("names.py: a given class may repeat; not the name of an exercise class",
+       nr.returncode == 1 and "Kiln: a given class (4.7) and an exercise class (4.1)" in nr.stdout
+       and "Point:" not in nr.stdout, nr.stdout)
+# the Arabic page waits for the new fixed strings
+ar47 = copy47()
+translate(ar47)
+code, out = run(ar47)
+expect("4.7 Arabic page: not written until the new fixed strings have Arabic",
+       code == 0 and "no Arabic yet for the fixed string given" in out and "heading fix" in out
+       and not list((ar47 / "writing/build").glob("*_ar.html")), out)
 
 print(f"\n{'ALL WRITING4 CHECKS PASSED' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)

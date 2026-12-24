@@ -23,7 +23,10 @@ STRINGS = {
         "footer": "הקבצים מוטמעים בדף — ההורדה פועלת גם ללא חיבור לאינטרנט",
         "levels": {1: "רמה 1 – בסיסי", 2: "רמה 2 – ביניים", 3: "רמה 3 – מתקדם"},
         "question": "שאלה",
+        "sep": ", ",
         "interface": "הממשק:",
+        "given": "המחלקה {cls} נתונה, ואין לשנות אותה. הממשק שלה:",
+        "given_part": "המחלקה {cls} נתונה, ואין לשנות אותה. חלק מהממשק שלה:",
         "doc_page": "דף התיעוד של המחלקה:",
         "examples": "דוגמאות ריצה:",
         "show": "הצגת שלד הקוד",
@@ -36,6 +39,37 @@ STRINGS = {
         "first_stage": "מחלקה זו תמשיך איתנו גם בפרקים הבאים, ובהם נוסיף לה שיטות.",
         "continuation": "זו מחלקת המשך: הקובץ {cls_file} כבר כולל את הפתרון מהפרק הקודם, ואליו מוסיפים את "
                         "מה שנדרש בפרק הזה. הקבצים החדשים מחליפים את הקבצים {cls_file} ו-{user_file} מהפרק הקודם.",
+    },
+    # Arabic: units/unit4/writing_strings_ar.md - a DRAFT until the teacher approves it; every fixed
+    # string of the Arabic page is here (also the heading of the requirements and the topics)
+    "ar": {
+        "lang": "ar",
+        "title": "تمارين كتابة للوحدة {chapter}",
+        "subtitle": "Java أ – مقدمة في علم الحاسوب  |  عدد الأسئلة: {n}، بمستوى صعوبة متصاعد",
+        "width": "العرض", "narrow": "ضيّق", "medium": "متوسط", "wide": "واسع", "full": "كامل",
+        "code": "الكود", "dark": "داكن", "light": "فاتح",
+        "toc": "المحتويات",
+        "footer": "الملفات مضمّنة في الصفحة — التنزيل يعمل أيضًا بدون اتصال بالإنترنت",
+        "levels": {1: "المستوى 1 – أساسي", 2: "المستوى 2 – متوسط", 3: "المستوى 3 – متقدم"},
+        "question": "سؤال",
+        "sep": "، ",
+        "interface": "الواجهة:",
+        "doc_page": "صفحة التوثيق للفئة:",
+        "examples": "أمثلة تشغيل:",
+        "show": "عرض هيكل الكود",
+        "to_top": "↑ العودة إلى المحتويات",
+        "story": "قصة",
+        "download": "نزّلوا الملفات {files} إلى بيئة التطوير، أكملوا الفئة {cls} وشغّلوا {user}.",
+        "doc_check": "نفحص التعليقات بطريقتين: شغّلوا {user}، التي تفحص أنّ لكل مكوّن تعليقًا وأنّ الوسوم كاملة. "
+                     "بعد ذلك أنشئوا صفحة التوثيق (في <span dir=\"ltr\">BlueJ: Documentation</span>) واقرؤوها: "
+                     "هل يعرف من يرى الصفحة فقط كيف يستخدم الفئة، وماذا يحدث عندما تكون القيمة غير صالحة?",
+        "first_stage": "سترافقنا هذه الفئة في الفصول القادمة أيضًا، وسنضيف إليها عمليات.",
+        "continuation": "هذه فئة متابعة: الملف {cls_file} يتضمّن حلّ الفصل السابق، ونضيف إليه ما هو مطلوب في "
+                        "هذا الفصل. الملفات الجديدة تحلّ محلّ الملفين {cls_file} و- {user_file} من الفصل السابق.",
+        "heading": {"complete": "أكملوا الفئة وفق المتطلبات التالية:",
+                    "write": "اكتبوا الفئة وفق المتطلبات التالية:"},
+        "topics": {"4.1": "الفئات والكائنات", "4.2": "صلاحية الكائن", "4.3": "المقارنة بين الكائنات",
+                   "4.4": "العلاقات بين الكائنات", "4.5": "عمليات الكائن", "4.6": "واجهة المستخدم API"},
     },
 }
 LEVEL_COLORS = {1: "#27ae60", 2: "#e67e22", 3: "#c0392b"}
@@ -82,6 +116,18 @@ def highlight(src):
 
 def pre(text):
     return f'<pre>{html.escape(text)}</pre>'
+
+
+def missing_strings(lang, modes=(), given=False):
+    """The fixed strings a page needs that the language does not have yet (a new string is
+    added in Hebrew first; the Arabic comes after the teacher)."""
+    S = STRINGS[lang]
+    need = [k for k in STRINGS["he"] if k not in ("heading", "topics")] if lang != "he" else []
+    if not given:
+        need = [k for k in need if k not in ("given", "given_part")]
+    out = [k for k in need if k not in S]
+    out += [f"heading {m}" for m in sorted(set(modes)) if m not in S.get("heading", {})]
+    return out
 
 
 def doc_text(text):
@@ -136,9 +182,12 @@ def card(q, n, lang, file_index):
         body += [f'<p><strong>{S["doc_page"]}</strong></p>', doc_page(q["docpage"])]
     if q["iface"]:
         body += [f'<p><strong>{S["interface"]}</strong></p>', pre("\n".join(q["iface"]))]
+    for g, lines, part in q.get("given", []):
+        head = S["given_part" if part else "given"].format(cls='<code dir="ltr">' + g + "</code>")
+        body += [f"<p><strong>{head}</strong></p>", pre("\n".join(lines))]
     if q["examples"]:
         body += [f'<p><strong>{S["examples"]}</strong></p>', pre("\n".join(q["examples"]))]
-    links = ", ".join(
+    links = S["sep"].join(
         f'<strong><a href="#dl-{file_index[name]}" download="{name}" style="text-decoration: underline;">{name}</a></strong>'
         for name, _ in q["files"])
     body.append('<p class="download-p">' + S["download"].format(

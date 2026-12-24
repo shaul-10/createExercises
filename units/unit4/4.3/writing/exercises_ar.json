@@ -1,0 +1,159 @@
+{
+  "about": "Arabic of the writing questions, by class name (tools/writing4/translate_codeQ.py). 'hash' is the fingerprint of the Hebrew: a manual correction is kept until it changes.",
+  "questions": {
+    "Stamp": {
+      "hash": "d0b1504df472824c",
+      "title": "طابع",
+      "represents": "الفئة <code dir=\"ltr\">Stamp</code> تمثل طابع بريد.",
+      "desc": "للطابع بلد وقيمة. القيمة هي عدد صحيح بين 1 و100.",
+      "reqs": [
+        "عملية بنائية تستقبل بلدًا وقيمة. القيمة غير الصالحة تصبح القيمة الافتراضية 1.",
+        "العمليتان <code dir=\"ltr\">getCountry</code> و<code dir=\"ltr\">getValue</code>، اللتان تُرجعان البلد والقيمة.",
+        "العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يتساوى البلد والقيمة في الطابعين، و<code dir=\"ltr\">false</code> خلاف ذلك. تُقارَن النصوص بواسطة العملية <code dir=\"ltr\">equals</code> التابعة لـ<code dir=\"ltr\">String</code>، وليس بواسطة <code dir=\"ltr\">==</code>."
+      ]
+    },
+    "Dice": {
+      "hash": "e229cda0cf6c569b",
+      "title": "حجر نرد",
+      "represents": "الفئة <code dir=\"ltr\">Dice</code> تمثل حجر نرد في لعبة.",
+      "desc": "لحجر النرد عدد أوجه ولون. عدد الأوجه بين 4 و20.",
+      "reqs": [
+        "عملية بنائية تستقبل عدد الأوجه واللون. إذا كان عدد الأوجه غير صالح، يكون لحجر النرد 6 أوجه.",
+        "العمليتان <code dir=\"ltr\">getFaces</code> و<code dir=\"ltr\">getColor</code>، اللتان تُرجعان عدد الأوجه واللون.",
+        "العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يتساوى عدد الأوجه واللون في حجري النرد، و<code dir=\"ltr\">false</code> خلاف ذلك. تُقارَن النصوص بواسطة العملية <code dir=\"ltr\">equals</code> التابعة لـ<code dir=\"ltr\">String</code>، وليس بواسطة <code dir=\"ltr\">==</code>."
+      ]
+    },
+    "Bouquet": {
+      "hash": "9f015e63bf88ad69",
+      "title": "باقة زهور",
+      "represents": "الفئة <code dir=\"ltr\">Bouquet</code> تمثل باقة زهور.",
+      "desc": "للباقة نوع الزهرة، وعدد السيقان، وما إذا كانت ملفوفة (<code dir=\"ltr\">boolean</code>). عدد السيقان بين 1 و50.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل نوع الزهرة، وعدد السيقان، وما إذا كانت الباقة ملفوفة. إذا كان عدد السيقان غير صالح، يكون في الباقة 12 ساقًا.",
+        "العمليات <code dir=\"ltr\">getFlower</code>، <code dir=\"ltr\">getStems</code> و<code dir=\"ltr\">getWrapped</code>، التي تُرجع الصفات الثلاث.",
+        "العملية <code dir=\"ltr\">setStems</code>، التي تغيّر عدد السيقان، وتتجاهل الطلب غير الصالح.",
+        "العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما تتساوى الصفات الثلاث في الباقتين، و<code dir=\"ltr\">false</code> خلاف ذلك. تُقارَن النصوص بواسطة العملية <code dir=\"ltr\">equals</code> التابعة لـ<code dir=\"ltr\">String</code>، وليس بواسطة <code dir=\"ltr\">==</code>."
+      ]
+    },
+    "Rug": {
+      "hash": "d0ff8c0da6938e95",
+      "title": "سجادة",
+      "represents": "الفئة <code dir=\"ltr\">Rug</code> تمثل سجادة.",
+      "desc": "للسجادة عرض وطول بالسنتيمترات، ولون. العرض والطول بين 50 و400.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل عرضًا وطولًا ولونًا. العرض أو الطول غير الصالح يتحول إلى 100.",
+        "العمليات <code dir=\"ltr\">getWidth</code>، <code dir=\"ltr\">getLength</code> و<code dir=\"ltr\">getColor</code>، التي تُرجع الصفات الثلاث.",
+        "العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يتساوى العرض والطول واللون في السجادتين، و<code dir=\"ltr\">false</code> خلاف ذلك. تُقارَن النصوص بواسطة العملية <code dir=\"ltr\">equals</code> التابعة لـ<code dir=\"ltr\">String</code>، وليس بواسطة <code dir=\"ltr\">==</code>.",
+        "العملية <code dir=\"ltr\">sameSize</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يتساوى العرض والطول في السجادتين، بغض النظر عن اللون، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    },
+    "Coupon": {
+      "hash": "f64dfc6b56f2d34f",
+      "title": "قسيمة تخفيض",
+      "represents": "الفئة <code dir=\"ltr\">Coupon</code> تمثل قسيمة تخفيض.",
+      "desc": "للقسيمة رمز ونسبة مئوية للتخفيض. نسبة التخفيض بين 5 و50.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "عملية بنائية تستقبل رمزًا ونسبة مئوية للتخفيض. إذا كانت النسبة غير صالحة، تكون 10.",
+        "العمليتان <code dir=\"ltr\">getCode</code> و<code dir=\"ltr\">getPercent</code>، اللتان تُرجعان الرمز ونسبة التخفيض.",
+        "العملية <code dir=\"ltr\">setPercent</code>، التي تغيّر نسبة التخفيض وتتجاهل الطلب غير الصالح.",
+        "العملية <code dir=\"ltr\">equals</code>: تتساوى قسيمتان عندما يتساوى رمزاهما، حتى لو كانت نسبة التخفيض مختلفة. وهي تُرجع <code dir=\"ltr\">true</code> أو <code dir=\"ltr\">false</code>. تُقارَن النصوص بواسطة العملية <code dir=\"ltr\">equals</code> التابعة لـ<code dir=\"ltr\">String</code>، وليس بواسطة <code dir=\"ltr\">==</code>."
+      ]
+    },
+    "RgbColor": {
+      "hash": "16029e0d4eeb9fcc",
+      "title": "لون على الشاشة",
+      "represents": "الفئة <code dir=\"ltr\">RgbColor</code> تمثل لونًا على الشاشة.",
+      "desc": "يتكون اللون على الشاشة من ثلاثة مكونات: الأحمر والأخضر والأزرق. كل مكون هو عدد صحيح بين 0 و255.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "الثوابت <code dir=\"ltr\">MIN_PART</code>، <code dir=\"ltr\">MAX_PART</code> و<code dir=\"ltr\">DEF_PART</code> (0، 255 و0).",
+        "عملية بنائية تستقبل المكونات الثلاثة. المكون غير الصالح يصبح 0.",
+        "العمليات <code dir=\"ltr\">getRed</code>، <code dir=\"ltr\">getGreen</code> و<code dir=\"ltr\">getBlue</code>، التي تُرجع المكونات.",
+        "العمليات <code dir=\"ltr\">setRed</code>، <code dir=\"ltr\">setGreen</code> و<code dir=\"ltr\">setBlue</code>، التي تغير مكونًا وتتجاهل الطلب غير الصالح.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">rgb(255, 128, 0)</code>.",
+        "العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما تتساوى المكونات الثلاثة في اللونين، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    },
+    "Trophy": {
+      "hash": "da42f79e72a78bd9",
+      "title": "كأس",
+      "represents": "الفئة <code dir=\"ltr\">Trophy</code> تمثل كأسًا في مسابقة رياضية.",
+      "desc": "للكأس فرع رياضي وسنة ومكان. السنة بين 1900 و2100، والمكان بين 1 و3.",
+      "reqs": [
+        "عرّفوا الصفات.",
+        "الثوابت للحدود والقيم الافتراضية: <code dir=\"ltr\">MIN_YEAR</code>، <code dir=\"ltr\">MAX_YEAR</code>، <code dir=\"ltr\">DEF_YEAR</code> (2000)، <code dir=\"ltr\">MIN_PLACE</code>، <code dir=\"ltr\">MAX_PLACE</code> و<code dir=\"ltr\">DEF_PLACE</code> (3).",
+        "عملية بنائية تستقبل فرعًا وسنة ومكانًا. السنة أو المكان غير الصالحين يصبحان القيمة الافتراضية.",
+        "العمليات <code dir=\"ltr\">getSport</code>، <code dir=\"ltr\">getYear</code> و<code dir=\"ltr\">getPlace</code>، التي تُرجع الصفات الثلاث.",
+        "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">judo 2024, place 1</code>.",
+        "العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يتساوى الفرع والسنة والمكان في الكأسين، و<code dir=\"ltr\">false</code> خلاف ذلك.",
+        "العملية <code dir=\"ltr\">samePlace</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يكون الكأسان في المكان نفسه، حتى لو كانا في فروع أو سنوات مختلفة، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    },
+    "Seat": {
+      "hash": "859509ad9e6a4018",
+      "title": "مقعد في القاعة – مقارنة",
+      "represents": "الفئة <code dir=\"ltr\">Seat</code> تمثل مقعدًا في قاعة مسرح.",
+      "desc": "يكون مقعدان متساويين عندما يتساوى الصف ورقم المقعد فيهما.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يتساوى الصف ورقم المقعد في الكائنين، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    },
+    "Money": {
+      "hash": "08b33cc4957bf941",
+      "title": "مبلغ مالي – مقارنة",
+      "represents": "الفئة <code dir=\"ltr\">Money</code> تمثل مبلغًا ماليًا.",
+      "desc": "يكون مبلغان متساويين عندما يتساوى فيهما عدد الشواقل وعدد الأغورات.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما تتساوى الشواقل والأغورات في الكائنين، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    },
+    "Point": {
+      "hash": "2c18b5e3773eb651",
+      "title": "نقطة على لوحة – مقارنة",
+      "represents": "الفئة <code dir=\"ltr\">Point</code> تمثل نقطة على لوحة.",
+      "desc": "تتساوى نقطتان عندما يتساوى إحداثيا <code dir=\"ltr\">x</code> و<code dir=\"ltr\">y</code> فيهما.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يتساوى الإحداثيان في الكائنين، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    },
+    "Version": {
+      "hash": "dc9a3bbe20c8d7b7",
+      "title": "إصدار برنامج – مقارنة",
+      "represents": "الفئة <code dir=\"ltr\">Version</code> تمثل إصدارًا من برنامج.",
+      "desc": "يكون إصداران متساويين عندما تكون أجزاؤهما الثلاثة متساوية.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما تتساوى الأجزاء الثلاثة في الكائنين، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    },
+    "CalDate": {
+      "hash": "7ab09bd7a1fd679c",
+      "title": "التاريخ – مقارنة",
+      "represents": "الفئة <code dir=\"ltr\">CalDate</code> تمثل تاريخًا في التقويم.",
+      "desc": "يكون تاريخان متساويين عندما يكون اليوم والشهر والسنة فيهما متساوية.",
+      "reqs": [
+        "أكملوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يتساوى اليوم والشهر والسنة في الكائنين، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    },
+    "Square": {
+      "hash": "fa0e10af1148a0e7",
+      "title": "مربع على رقعة الشطرنج – مقارنة",
+      "represents": "الفئة <code dir=\"ltr\">Square</code> تمثل مربعًا على رقعة الشطرنج.",
+      "desc": "يكون مربعان متساويين عندما يتساوى العمود والصف فيهما. العمود هو رمز (<code dir=\"ltr\">char</code>).",
+      "reqs": [
+        "أضيفوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما يتساوى العمود والصف في الكائنين، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    },
+    "Card": {
+      "hash": "828ffd77fd94f040",
+      "title": "ورقة لعب – مقارنة",
+      "represents": "الفئة <code dir=\"ltr\">Card</code> تمثل ورقة لعب في مجموعة أوراق اللعب.",
+      "desc": "تتساوى ورقتا لعب عندما تتساوى قيمتاهما وشكلاهما.",
+      "reqs": [
+        "أضيفوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> عندما تتساوى القيمة والشكل في الكائنين، و<code dir=\"ltr\">false</code> خلاف ذلك."
+      ]
+    }
+  }
+}
