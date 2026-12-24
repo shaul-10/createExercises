@@ -104,3 +104,43 @@
 ממצא בהרצה: ההשוואה המוצלבת ב-02/10 מדפיסה גם `w1 w2 false`, לא רק `w1 w4 true`.
 
 **אישור המשתמש (16.12.2026):** שלושת קובצי השאלות הסגורות של 4.10 מאושרים. שאלות הכתיבה — לפי הנחיות שיגיעו בהמשך.
+
+## שאלות כתיבה
+
+### הטבלה אושרה (24.12.2026)
+- 7 שאלות: 4 המשך ו-3 ממוקדות. רמה 1: `Ticket` (המשך) · `MapPin` (`Point`, תיקון `equals` עם `==` על המחרוזת ועל
+  התכונה). רמה 2: `Product` (המשך) · `Rental` (המשך) · `Firmware` (`Version`, כתיבת `newerThan` ו-`olderThan`).
+  רמה 3: `Move` (המשך) · `CardPair` (`Card` ×2, כתיבת `equals` ו-`sameCards`).
+- **ההצהרות לשאלות ההמשך (ש-4.11 נשען עליהן):** `Ticket` — `equals(Ticket)`, `before(Ticket)` (לפי המושב), `cheaper(Ticket)` ·
+  `Product` — `equals(Product)`, `cheaper(Product)`, `moreExpensive(Product)` (דרך `other.cheaper(this)`) · `Rental` —
+  `equals(Rental)`, `before(Rental)`, `after(Rental)` (דרך `other.before(this)`), `longer(Rental)` · `Move` — `equals(Move)`,
+  `isReverseOf(Move)` (אותו כלי, משבצות מוחלפות), `continuesWith(Move)` (המהלך השני מתחיל איפה שהראשון נגמר).
+- שמות `MapPin`, `Firmware`, `CardPair` — אושרו על ידי שיחת הבקרה 4 (24.12.2026).
+
+### שלב א' — השאלות הממוקדות (24.12.2026)
+- `given/` — `Point`, `Card` מ-`4.8/stories`, `Version` מ-`4.6/stories`, בלי שינוי. `given_show`: הבנאי, `toString`, `equals`
+  (וב-`Version` גם `isNewerThan`, בלי `isOlderThan`, כדי ש-`olderThan` תיכתב דרך `newerThan`).
+- `build.py` ‏ALL OK בבנייה הראשונה · `names.py` ייחודי (101 תרגילים ביחידה) · `test_html.py --writing units/unit4/4.10`:
+  ‏3 כרטיסים, 9 קבצים, 0 כישלונות. (הארגומנט הוא תיקייה, לא קובץ ה-HTML.)
+- `wrong_solutions.py`: ‏15 נתפסו, 0 שרדו. ב-`Firmware` הכלי לא מצא שינוי לנסות.
+- **בדיקה ידנית, 16 טעויות — כולן נתפסו:** `MapPin` — תיקון רק של המחרוזת או רק של התכונה, `||`. `Firmware` —
+  `!newerThan(other)`, `newerThan` הפוכה, `olderThan` = `newerThan`, `!newer && !equals`, השוואת מכשיר, "שונה" במקום "חדשה".
+  `CardPair` — `sameCards` רק בסדר הפוך או רק באותו סדר, "כל קלף נמצא" (נתפס בזוג `7H 7H` מול `7H 2S`), `equals` בלי שחקן
+  או עם `==` על השחקן, `||` בבדיקת הסדר ההפוך, `equals` דרך `sameCards`.
+- שאלות ההמשך — בשלב ב', אחרי הקומיט מ-4.9.
+
+### שלב ב' — שאלות ההמשך (24.12.2026)
+- מוזג `715ec59` (המסירה של 4.9). `prev/` — `Ticket`, `Product`, `Rental`, `Move` מ-`4.9/stories`, בלי שינוי. `given/` — גם `Seat`,
+  `Money`, `CalDate`, `Square` מ-`4.8/stories`. `given_show`: הבנאים, `toString`, `equals`, ושיטת היחס שהשאלה נשענת עליה
+  (`before` של `Seat` ושל `CalDate`, `cheaper` של `Money`).
+- כל השיטות שהטבלה נשענת עליהן נמצאו ב-`prev`. ההצהרות כמו בטבלה. בכל שאלה נבדק גם הבנאי החדש של 4.9 (שמקבל אובייקט) מול
+  `equals`.
+- `build.py` ‏ALL OK · `names.py` ייחודי (112 תרגילים) · `test_html.py`: ‏7 כרטיסים, 21 קבצים, 0 כישלונות.
+- `wrong_solutions.py`: ‏73, ‏54 נתפסו, 19 שרדו — כולם בקוד שהתקבל מ-4.9 (getters, setters, `validX`). אחד שרד בקוד של הפרק:
+  `==` על שם הכלי ב-`isReverseOf`. נוספה בדיקה עם שם שנבנה בזמן ריצה (`m15`).
+- **בדיקה ידנית, 16 טעויות — כולן נתפסו:** `before` הפוכה, `<=` ב-`cheaper`, `>=` ב-`longer`, `==` על התכונה שהיא אובייקט,
+  `!cheaper` במקום `moreExpensive`, `!before` במקום `after`, השוואה לפי חלק אחד של התכונה (שקלים, יום, עמודה), `isReverseOf`
+  בלי כלי או עם משבצת אחת, `continuesWith` הפוכה, `equals` מוצלבת.
+- `stories/` — ארבע המחלקות עם שיטות היחס, למסירה ל-4.11.
+
+**הדף אושר על ידי המשתמש (24.12.2026).** נמסר ל-4.11 ולשיחת הבקרה. שמות: `MapPin`, `Firmware`, `CardPair`.

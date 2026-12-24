@@ -970,6 +970,81 @@ expect("focused level 3: no blank line before the closing brace",
        build_mod.in_solution_order(SOLF, "public class A {\n    private int _n;\n}\n")
        == "public class A {\n    private int _n;\n}\n", build_mod.in_solution_order(SOLF, "public class A {\n    private int _n;\n}\n"))
 
+
+# ── 4.9: a second constructor, setters that keep a copy, a change with the same results ──
+SAMPLE49 = ROOT / "tools/tests/writing4_sample_4.9"
+
+
+def copy49():
+    d = Path(tempfile.mkdtemp()) / "4.9"
+    shutil.copytree(SAMPLE49, d)
+    return d
+
+
+def broken49(name, change, must_say):
+    later(copy49(), change, lambda code, out: expect(
+        f"broken 4.9: {name}", code != 0 and re.search(must_say, out) is not None, out))
+
+
+tick49 = lambda d: d / "writing/src/Ticket/Ticket.java"    # noqa: E731
+THIS = "this(seat.getRow(), seat.getNumber(), price);"
+COPIES = "_seat = new Seat(seat);\n        _price = price;"
+outs = {}
+for lv in (1, 2, 3):
+    for body in (THIS, COPIES):
+        d = copy49()
+        edit(ex(d), 'story="Ticket", level=1', f'story="Ticket", level={lv}')
+        if body != THIS:
+            edit(tick49(d), THIS, body)
+        outs[lv, body] = (*run(d), d)
+expect("4.9: a second constructor, with this(...) and with a copy, builds at every level",
+       all(c == 0 and "ALL OK" in o for c, o, _ in outs.values()), "\n".join(o for c, o, _ in outs.values() if c))
+d49 = outs[1, THIS][2]
+sk49 = rd(d49 / "writing/build/skeletons/Ticket.java")
+expect("4.9 skeleton: the first constructor with its old code and the note, the second one empty right after it",
+       "        // TODO: check the price with validPrice\n        _seat = new Seat(row, number);\n        if (price >= MIN_PRICE) {" in sk49
+       and "    }\n\n    public Ticket(Seat seat, int price) {\n        // TODO: write your code here\n    }\n\n    public Seat getSeat()" in sk49
+       and "validPrice(int" not in sk49, sk49)
+sk49 = rd(outs[3, THIS][2] / "writing/build/skeletons/Ticket.java")
+expect("4.9 skeleton level 3: the second constructor is not declared, the first one has the note",
+       "Ticket(Seat" not in sk49 and "// TODO: check the price with validPrice" in sk49, sk49)
+sk49 = rd(d49 / "writing/build/skeletons/Frame.java")
+expect("4.9 focused: the constructor to correct, with its wrong code",
+       "// TODO: correct this code\n        _corner = corner;" in sk49, sk49)
+ws49 = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(d49 / "writing")],
+                      capture_output=True, text=True)
+expect("wrong_solutions 4.9: the known survivor only (getSeat, given with prev)",
+       "9 wrong solutions: 8 caught, 1 survived" in ws49.stdout and "SURVIVED  Ticket  line 22: return new Seat(_seat);" in ws49.stdout,
+       ws49.stdout + ws49.stderr)
+KEEP = "public class A {\n    private Seat _s;\n\n    public void setS(Seat seat, Seat b, int n) {\n        _s = new Seat(%s);\n    }\n}\n"
+v49 = {x: [y.split("_s = ")[-1] for y, _ in wrong_solutions.variants(KEEP % x) if "-> _s = " in y] for x in (
+    "seat", "seat.getRow(), seat.getNumber()", "other._row, other._number", "other._s", "other._s.getRow(), other._s.getNumber()",
+    "seat.getRow(), n", "seat.getRow(), b.getNumber()", "1, 1")}
+expect("wrong_solutions: a setter or a constructor that keeps the object it gets",
+       [v49[k] for k in list(v49)[:5]] == [["seat;"], ["seat;"], ["other;"], ["other._s;"], ["other._s;"]]
+       and not any(v49[k] for k in list(v49)[5:]), str(v49))
+v49 = [x for x, _ in wrong_solutions.variants(rd(tick49(d49))) if "this(" in x]
+expect("wrong_solutions: two neighbouring arguments of this(...) swapped", len(v49) == 2
+       and "this(... seat.getRow(), seat.getNumber() ...) swapped" in v49[0], str(v49))
+
+broken49("the second constructor is not used in the steps",
+         lambda d: edit(ex(d), '"Ticket t1 = new Ticket(s, 80)"', '"Ticket t1 = new Ticket(5, 12, 80)"'),
+         r"'Ticket\(Seat, int\)' \(the student writes it\): no check fails when it is empty")
+broken49("a setter that keeps the object it gets", lambda d: edit(tick49(d), "_seat = new Seat(seat);", "_seat = seat;"),
+         r"the solution fails")
+broken49("a change with the same results, not declared",
+         lambda d: edit(ex(d), '        same_result=["Ticket(int, int, int)"],\n', ""),
+         r"changed 'Ticket\(int, int, int\)': no check fails with its old code from prev .*same_result")
+broken49("same_result, but the results are not the same",
+         lambda d: (edit(d / "writing/prev/Ticket.java", "price >= MIN_PRICE", "price > 0")),
+         r"same_result 'Ticket\(int, int, int\)': a check fails with its old code from prev")
+broken49("same_result of a member that is not in changed",
+         lambda d: edit(ex(d), 'same_result=["Ticket(int, int, int)"]', 'same_result=["getSeat()"]'),
+         r"same_result: getSeat\(\) - not in changed")
+broken49("the correction of a constructor: no check of the copy",
+         lambda d: edit(ex(d), '               "c.setRow(8)",\n', '               "c.setRow(2)",\n'),
+         r"changed 'Frame\(Seat, int\)': no check fails with its old code from start/Frame.java")
+
 # the broken cases, in the order of the file
 for future, report in waiting:
     report(*future.result())

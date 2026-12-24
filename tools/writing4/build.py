@@ -29,6 +29,10 @@ EX = [dict(
                               # (or {"Seat(int, int)": "add the validity check"}, the TODO note).
                               # The skeleton shows the old code with a TODO line; a check must
                               # fail when only this member has its old code
+    same_result=["Ticket(int, int, int)"],  # members of changed that are only written in another way (the
+                              # range check moves to a new private helper): no check can fail with
+                              # the old code, and all of them must pass with it. The run file does not
+                              # tell the student whether this was done
     base="Seat",              # 4.8, a continuation in which the student writes in two classes: new members
                               # also in the base class. prev/Seat.java as handed over, src/Seat/Seat.java
                               # with the new members. Its skeleton: prev and the new members with an empty
@@ -843,14 +847,23 @@ def build(folder):
             ok, out = run_java({cls + ".java": stub, user + ".java": user_src, **extra_stub}, user)
             if not ok:
                 errors.append(f"{tag}: the run file does not compile against the interface:\n{out}")
+        same_result = {javaparse.norm_sig(x) for x in e.get("same_result", [])}
+        bad = same_result - {javaparse.norm_sig(sig) for sig, _ in (old_variants if based else [])}
+        if bad:
+            errors.append(f"{tag}: same_result: {', '.join(sorted(bad))} - not in changed")
         src_name = "prev" if continuation else "start/" + cls + ".java"
         for sig, variant in (old_variants if based else []):
             ok, out = run_java({cls + ".java": variant, user + ".java": user_src, **extra}, user)
             if not ok:
                 errors.append(f"{tag}: the solution with the old '{sig}' of {src_name} does not compile:\n{out}")
+            elif javaparse.norm_sig(sig) in same_result:
+                if failed(out):
+                    errors.append(f"{tag}: same_result '{sig}': a check fails with its old code from {src_name} - "
+                                  "the result is not the same, leave it out of same_result")
             elif not failed(out):
                 errors.append(f"{tag}: changed '{sig}': no check fails with its old code from {src_name} "
-                              "(add a check of the new behaviour)")
+                              "(add a check of the new behaviour; when it is only written in another way, "
+                              "with the same results: same_result)")
         for sig, variant in (written_variants(sol, prev, cls, given_src) if focused else []):
             ok, out = run_java({cls + ".java": variant, user + ".java": user_src, **extra}, user)
             if ok and not failed(out):
@@ -860,6 +873,11 @@ def build(folder):
         # new member of the base class, and everything the student writes in the class of the question
         parts = [] if focused else [(f"'{m.short_sig()}'", {cls + ".java": sol.replace(
             m.code, javaparse.empty_body(m, cls, other_src), 1)}) for m in objects]
+        if continuation:              # a second constructor: the steps may use only the first one
+            had = {m.signature() for m in javaparse.members(prev)[2]}
+            parts += [(f"'{m.short_sig()}'", {cls + ".java": sol.replace(m.code, javaparse.empty_body(m, cls), 1)})
+                      for m in javaparse.members(sol)[2]
+                      if m.is_block and m.is_constructor(cls) and m.signature() not in had]
         if base:
             parts += [(f"'{sig}' of {base['name']}", {base_file: variant}) for sig, variant in
                       written_variants(base["sol"], base["prev"], base["name"], {})]
