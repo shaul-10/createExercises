@@ -39,6 +39,28 @@ STRINGS = {
         "first_stage": "מחלקה זו תמשיך איתנו גם בפרקים הבאים, ובהם נוסיף לה שיטות.",
         "continuation": "זו מחלקת המשך: הקובץ {cls_file} כבר כולל את הפתרון מהפרק הקודם, ואליו מוסיפים את "
                         "מה שנדרש בפרק הזה. הקבצים החדשים מחליפים את הקבצים {cls_file} ו-{user_file} מהפרק הקודם.",
+        # 4.12: the student writes the test program (testprog.py). No Arabic yet (TEST_KEYS)
+        "heading_tests": {"write": "כתבו את תוכנית הבדיקות {user} לפי הדרישות הבאות:",
+                          "complete": "השלימו את תוכנית הבדיקות {user} לפי הדרישות הבאות:",
+                          "fix": "תקנו את תוכנית הבדיקות {user} לפי הדרישות הבאות:"},
+        "given_bug": "המחלקה {cls} נתונה, ויש בה באג. הממשק שלה:",
+        "given_bug_part": "המחלקה {cls} נתונה, ויש בה באג. חלק מהממשק שלה:",
+        "table": "טבלת הבדיקות:",
+        "topics_tests": "הבדיקות צריכות לכסות את הנושאים האלה:",
+        "run_first": "דוגמת ריצה (הבדיקות הראשונות):",
+        "run_some": "דוגמת ריצה (חלק מהבדיקות):",
+        "run_all": "דוגמת ריצה:",
+        "download_tests": {
+            "write": "הורידו את הקבצים {files} לסביבת העבודה, כתבו את תוכנית הבדיקות {user} והריצו אותה.",
+            "complete": "הורידו את הקבצים {files} לסביבת העבודה, השלימו את תוכנית הבדיקות {user} והריצו אותה.",
+            "fix": "הורידו את הקבצים {files} לסביבת העבודה, הריצו את תוכנית הבדיקות {user} ותקנו אותה."},
+        "check": "בדקו את עצמכם:",
+        "check_good": "הריצו את {user} עם הקובץ {cls_file} הנתון: כל השורות צריכות להסתיים ב- {ok}.",
+        "check_zip": "הורידו את {zip} וחלצו אותו (לא מריצים מתוך קובץ ה- {zip_word} עצמו). העתיקו את {user_file} שלכם "
+                     "לתיקייה {dir}, ליד הקובץ {cls_file} שנמצא בה, והריצו משם. בקובץ {cls_file} שבתיקייה הזו יש באג: "
+                     "לפחות שורה אחת צריכה להסתיים ב- {error}.",
+        "check_before": "לפני שמתקנים את {cls_file}: לפחות שורה אחת צריכה להסתיים ב- {error}.",
+        "check_after": "אחרי שמתקנים את {cls_file}: כל השורות צריכות להסתיים ב- {ok}.",
     },
     # Arabic: units/unit4/writing_strings_ar.md - a DRAFT until the teacher approves it; every fixed
     # string of the Arabic page is here (also the heading of the requirements and the topics)
@@ -80,6 +102,21 @@ STRINGS = {
                    "4.12": "فحوصات أوتوماتيكية"},
     },
 }
+TEST_KEYS = ("heading_tests", "given_bug", "given_bug_part", "table", "topics_tests", "run_first", "run_some", "run_all",
+             "download_tests", "check", "check_good", "check_zip", "check_before", "check_after")
+# only in a page with a question of 4.12
+TEST_CSS = """
+  .table-wrap { overflow-x: auto; margin: 6px 0 14px; }
+  .test-table { border-collapse: collapse; width: 100%; min-width: 620px; }
+  .test-table th, .test-table td {
+    border: 1px solid #d8e4f0; padding: 7px 10px; text-align: right; vertical-align: top;
+    font-size: 0.9rem; line-height: 1.6;
+  }
+  .test-table th { background: #f0f7ff; color: #1F4E79; }
+  .test-table td:first-child { text-align: center; }
+  .test-table code { display: inline-block; max-width: 100%; text-align: left; }
+  .card-body ul { margin-bottom: 10px; padding-inline-start: 1.6em; }
+"""
 LEVEL_COLORS = {1: "#27ae60", 2: "#e67e22", 3: "#c0392b"}
 
 # ── Java syntax colouring (the classes of the 3.3 page: j-kw j-type j-str j-num j-cm) ──
@@ -130,7 +167,7 @@ def missing_strings(lang, modes=(), given=False):
     """The fixed strings a page needs that the language does not have yet (a new string is
     added in Hebrew first; the Arabic comes after the teacher)."""
     S = STRINGS[lang]
-    need = [k for k in STRINGS["he"] if k not in ("heading", "topics")] if lang != "he" else []
+    need = [k for k in STRINGS["he"] if k not in ("heading", "topics") + TEST_KEYS] if lang != "he" else []
     if not given:
         need = [k for k in need if k not in ("given", "given_part")]
     out = [k for k in need if k not in S]
@@ -173,6 +210,45 @@ def doc_page(m):
     return "\n".join(out)
 
 
+def ltr(text):
+    return f'<code dir="ltr">{html.escape(text)}</code>'
+
+
+def download_links(S, names, file_index):
+    return S["sep"].join(
+        f'<strong><a href="#dl-{file_index[name]}" download="{name}" style="text-decoration: underline;">{name}</a></strong>'
+        for name in names)
+
+
+def test_parts(q, S, file_index):
+    """4.12: two lists of HTML - after the text (the test table or the topics), and at the end of the
+    question (the run, the files to download, check yourself)."""
+    t, cls, user = q["tests"], q["cls"], q["user"]
+    top, end = [], []
+    if t["table"]:
+        cells = lambda tag, row: "".join(f"<{tag}>{c}</{tag}>" for c in row)  # noqa: E731
+        top += [f'<p><strong>{S["table"]}</strong></p>',
+                '<div class="table-wrap" tabindex="0"><table class="test-table">',
+                f"<thead><tr>{cells('th', ['#'] + list(t['table']['head']))}</tr></thead>", "<tbody>"]
+        top += [f"<tr>{cells('td', [str(k)] + list(row))}</tr>" for k, row in enumerate(t["table"]["rows"], 1)]
+        top += ["</tbody>", "</table></div>"]
+    elif t["topics"]:
+        top += [f'<p><strong>{S["topics_tests"]}</strong></p>', "<ul>"]
+        top += [f"<li>{x.strip()}</li>" for x in t["topics"]] + ["</ul>"]
+    if t["shown"]:
+        run = S["run_all" if t["all"] else "run_first" if t["first"] else "run_some"]
+        end += [f"<p><strong>{run}</strong></p>", pre("\n".join(t["shown"]))]
+    names = dict(user=ltr(user), user_file=ltr(user + ".java"), cls_file=ltr(cls + ".java"), dir=ltr(cls + "_bug"),
+                 ok=ltr("- pass"), error=ltr("- Error"), zip_word='<span dir="ltr">zip</span>',
+                 zip=download_links(S, [z for z, _ in q["zips"]], file_index))
+    end.append('<p class="download-p">' + S["download_tests"][t["kind"]].format(
+        files=download_links(S, [f for f, _ in q["files"]], file_index), user=names["user"]) + "</p>")
+    items = ("check_before", "check_after") if t["bug"] else ("check_good", "check_zip")
+    end += [f'<p><strong>{S["check"]}</strong></p>', '<ol class="self-check">']
+    end += [f"<li>{S[k].format(**names)}</li>" for k in items] + ["</ol>"]
+    return top, end
+
+
 def card(q, n, lang, file_index):
     """q: dict with cls, user, level, story, title, title_en, text, iface, examples, files
     [(name, content)], continuation. file_index: name -> index in the embedded list."""
@@ -188,18 +264,24 @@ def card(q, n, lang, file_index):
         body.insert(0, f'<p class="story-note">{S["first_stage"]}</p>')
     if q.get("docpage"):
         body += [f'<p><strong>{S["doc_page"]}</strong></p>', doc_page(q["docpage"])]
+    end = []
+    if q.get("tests"):
+        top, end = test_parts(q, S, file_index)
+        body += top
     if q["iface"]:
         body += [f'<p><strong>{S["interface"]}</strong></p>', pre("\n".join(q["iface"]))]
     for g, lines, part in q.get("given", []):
-        head = S["given_part" if part else "given"].format(cls='<code dir="ltr">' + g + "</code>")
+        bug = "_bug" if q.get("tests") and q["tests"]["bug"] and g == q["cls"] else ""
+        head = S["given" + bug + ("_part" if part else "")].format(cls='<code dir="ltr">' + g + "</code>")
         body += [f"<p><strong>{head}</strong></p>", pre("\n".join(lines))]
     if q["examples"]:
         body += [f'<p><strong>{S["examples"]}</strong></p>', pre("\n".join(q["examples"]))]
-    links = S["sep"].join(
-        f'<strong><a href="#dl-{file_index[name]}" download="{name}" style="text-decoration: underline;">{name}</a></strong>'
-        for name, _ in q["files"])
-    body.append('<p class="download-p">' + S["download"].format(
-        files=links, cls=f'<code dir="ltr">{q["cls"]}</code>', user=f'<code dir="ltr">{q["user"]}</code>') + "</p>")
+    if end:
+        body += end
+    else:
+        body.append('<p class="download-p">' + S["download"].format(
+            files=download_links(S, [name for name, _ in q["files"]], file_index),
+            cls=ltr(q["cls"]), user=ltr(q["user"])) + "</p>")
     if q.get("doc_check"):
         body.append('<p class="story-note">' + S["doc_check"].format(user=f'<code dir="ltr">{q["user"]}</code>') + "</p>")
     details = "\n".join(
@@ -231,13 +313,14 @@ def page(chapter, questions, lang="he"):
     S = STRINGS[lang]
     files, index = [], {}
     for q in questions:
-        for name, content in q["files"]:
+        for name, content in q["files"] + q.get("zips", []):
+            data = content if isinstance(content, bytes) else content.encode("utf-8")
             if name in index:
-                if base64.b64decode(files[index[name]]["b"]).decode("utf-8") == content:
+                if base64.b64decode(files[index[name]]["b"]) == data:
                     continue                                    # the same file (DocCheck.java): embedded once
                 raise ValueError(f"file {name} appears in two questions")
             index[name] = len(files)
-            files.append({"n": name, "b": base64.b64encode(content.encode("utf-8")).decode()})
+            files.append({"n": name, "b": base64.b64encode(data).decode()})
     toc, cards, level = [], [], None
     for n, q in enumerate(questions, 1):
         toc.append(f'<a href="#q{n}">{S["question"]} {n} – {html.escape(q["topic"])} – {html.escape(q["title"])}</a>')
@@ -247,6 +330,8 @@ def page(chapter, questions, lang="he"):
         cards.append(card(q, n, lang, index))
     title = S["title"].format(chapter=chapter)
     out = open(TEMPLATE, encoding="utf-8").read()
+    if any(q.get("tests") for q in questions):
+        out = out.replace("</style>", TEST_CSS + "</style>", 1)
     values = {
         "LANG": S["lang"], "TITLE": html.escape(title),
         "SUBTITLE": html.escape(S["subtitle"].format(n=len(questions))),

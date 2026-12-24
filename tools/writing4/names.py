@@ -49,8 +49,10 @@ def main():
             if e.get("story"):
                 stories.add(e["story"])
                 names.discard(e["story"])
+                if e.get("tester"):
+                    names.add(e["cls"] + "Tester")
             else:
-                names.add(e["cls"] + "User")
+                names.add(e["cls"] + ("Tester" if e.get("tester") else "User"))
             for name in names:
                 if name in build.FORBIDDEN_NAMES:
                     bad.append(f"{chapter}: {name} is a forbidden name (unit4_shared.md 4.1)")

@@ -85,6 +85,7 @@ Checks (the build stops with a list of errors, nothing is written):
   checks use only the public interface.
 - names: not a forbidden name (unit4_shared.md 4.1), unique in the chapter.
 - question text: no invisible direction marks, Latin only inside <code>/<pre>, no "-5".
+A question in which the student writes the test program (4.12, the key tester): testprog.py.
 Exit code 0 when everything passes.
 """
 import importlib.util
@@ -104,6 +105,7 @@ sys.path.insert(0, HERE)
 import ar_checks  # noqa: E402
 import javaparse  # noqa: E402
 import page  # noqa: E402
+import testprog  # noqa: E402
 import tester  # noqa: E402
 
 FORBIDDEN_NAMES = {"Time", "Movie", "Backpack", "Event", "Flight", "User", "Tester", "EventUser",
@@ -149,7 +151,8 @@ def load(folder):
                         "is composed from represents_he/en, desc_he/en and reqs_he/en "
                         "(unit4_shared.md 4.10; tools/README.md, writing4)")
             continue
-        errs += [f"EX {i}: missing {k}" for k in REQUIRED_EX if k not in e]
+        errs += [f"EX {i}: missing {k}" for k in REQUIRED_EX if k not in e
+                 and not (k == "steps" and e.get("tester"))]
         if e.get("level") not in (1, 2, 3):
             errs.append(f"EX {i}: level must be 1, 2 or 3")
     if errs:
@@ -619,6 +622,13 @@ def build(folder):
         if cls in seen:
             errors.append(f"{tag}: the class appears twice in the chapter")
         seen[cls] = True
+        if e.get("tester"):               # 4.12: the student writes the test program (testprog.py)
+            b, terr, line = testprog.question(sys.modules[__name__], folder, chapter_dir, ch, e)
+            errors += [f"{tag}: {x}" for x in terr]
+            if b:
+                report.append(line)
+                built.append(b)
+            continue
         src_dir = os.path.join(folder, "src", cls)
         sol_path = os.path.join(src_dir, cls + ".java")
         if not os.path.isfile(sol_path):
@@ -951,6 +961,9 @@ def build(folder):
     questions = []
     for b in built:
         e = b["ex"]
+        if b.get("tests"):
+            questions.append(test_question(ch, b, out_dir))
+            continue
         doc = {**({"DocCheck": DOC_CHECK_SRC} if b["doc"] else {}), **b["given"]}   # unchanged, in every question
         base = b["base"]
         for sub, files in (("skeletons", {b["cls"]: b["skel"], b["user"]: b["user_src"], **doc,
@@ -985,14 +998,19 @@ def build(folder):
                "```java", b["sol"].rstrip(), "```", ""]
         if b["base"]:
             md += [f"`{b['base']['name']}.java`:", "", "```java", b["base"]["sol"].rstrip(), "```", ""]
+        if b.get("tests"):
+            md += [f"`{b['user']}.java`:", "", "```java", b["user_src"].rstrip(), "```", ""]
         md += ["פלט אמיתי של `" + b["user"] + "`:", "",
                "```", b["out"], "```", ""]
+        if b.get("tests"):
+            md += ["השורות עם `Error` על המחלקה עם הבאג שהתלמיד מקבל:", "",
+                   "```", "\n".join(testprog.errors_of(b["tests"]["student_out"])), "```", ""]
     md_path = os.path.join(out_dir, file_base + "_solutions.md")
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(md))
     stories = []
     for b in built:
-        story = b["ex"].get("story")
+        story = None if b.get("tests") else b["ex"].get("story")          # 4.12 changes no story class
         if story:
             if story != b["cls"]:
                 raise BuildError(f"{b['cls']}: story {story} — the story class must have the story's name")
@@ -1008,6 +1026,26 @@ def build(folder):
             if name not in stories:
                 stories.append(name)
     return report, html_path, md_path, stories, arabic
+
+
+def test_question(ch, b, out_dir):
+    """Writes the files of a question with tester (testprog.py) and returns the question for the page."""
+    e, t, cls, user = b["ex"], b["tests"], b["cls"], b["user"]
+    zips = {f"{cls}_bug.zip": t["zip"]} if t["zip"] else {}       # for the student: with the skeletons
+    given = {g + ".java": src for g, src in b["given"].items()}
+    for sub, files in (("skeletons", {user + ".java": t["skel"], cls + ".java": b["skel"], **given, **zips}),
+                       ("solutions", {user + ".java": b["user_src"], cls + ".java": b["sol"], **given})):
+        for name, content in files.items():
+            with open(os.path.join(out_dir, sub, name), "wb") as f:
+                f.write(content if isinstance(content, bytes) else content.encode("utf-8"))
+    show = e.get("given_show", {})
+    return dict(
+        cls=cls, user=user, level=e["level"], story=e.get("story"), topic=ch["topic_he"], topic_en=ch["topic_en"],
+        title=e["title_he"], title_en=e["title_en"], iface=[], examples=[],
+        text=testprog.text_he(e, cls, user, page.STRINGS["he"]["heading_tests"][t["kind"]]),
+        files=[(user + ".java", t["skel"]), (cls + ".java", b["skel"])] + list(given.items()), zips=list(zips.items()),
+        given=[(g, given_iface(src, show.get(g)), bool(show.get(g)))
+               for g, src in [(cls, b["sol"])] + list(b["given"].items())], tests=t)
 
 
 def compose_ar(ar, mode):
@@ -1035,7 +1073,7 @@ def arabic_page(folder, ch, built, questions, path):
         done, problems = {}, [f"exercises_ar.json cannot be read: {x}"]
     else:
         problems = []
-    missing = page.missing_strings("ar", [b["mode"] for b in built], any(b["given"] for b in built))
+    missing = page.missing_strings("ar", [b["mode"] for b in built if not b.get("tests")], any(b["given"] for b in built))
     problems += [f"no Arabic yet for the fixed string {k} (page.py, STRINGS['ar'])" for k in missing]
     topic = page.STRINGS["ar"]["topics"].get(ch["chapter"])
     if topic is None:
@@ -1043,6 +1081,10 @@ def arabic_page(folder, ch, built, questions, path):
     ar_questions = []
     for b, q in zip(built, questions):
         cls, e = b["cls"], b["ex"]
+        if b.get("tests"):
+            problems.append(f"{cls}: a question with tester (4.12) has no Arabic yet - the table, the topics "
+                            "and the fixed strings")
+            continue
         ar = done.get(cls)
         if ar is None:
             problems.append(f"{cls}: not translated")

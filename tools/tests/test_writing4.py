@@ -1067,6 +1067,156 @@ broken49("the correction of a constructor: no check of the copy",
          lambda d: edit(ex(d), '               "c.setRow(8)",\n', '               "c.setRow(2)",\n'),
          r"changed 'Frame\(Seat, int\)': no check fails with its old code from start/Frame.java")
 
+# ── 4.12: the student writes the test program (testprog.py) ──
+SAMPLE412 = ROOT / "tools/tests/writing4_sample_4.12"
+tst = lambda d, c, f, sub="": d / f"writing/src/{c}/{sub}{f}.java"  # noqa: E731
+
+
+def copy412(only=None):
+    """The sample, or only one of its questions (the broken cases: a shorter build)."""
+    d = Path(tempfile.mkdtemp()) / "4.12"
+    shutil.copytree(SAMPLE412, d)
+    (d.parent / "4.11/stories").mkdir(parents=True)
+    shutil.copy(SAMPLE412 / "writing/prev/Rental.java", d.parent / "4.11/stories/Rental.java")
+    if only:
+        with open(ex(d), "a", encoding="utf-8") as f:
+            f.write(f'\nEX = [e for e in EX if e["cls"] == "{only}"]\n')
+    return d
+
+
+def broken412(name, only, change, must_say):
+    d = copy412(only)
+    later(d, change, lambda code, out: expect(
+        f"broken 4.12: {name}", code != 0 and re.search(must_say, out) is not None
+        and not (d / "writing/build").exists() and "Traceback" not in out, out))
+
+
+d412 = copy412()
+code, out = run(d412)
+expect("4.12 sample: the five kinds of test programs build", code == 0 and "ALL OK" in out, out)
+b412 = d412 / "writing/build"
+sk412 = lambda n: rd(b412 / "skeletons" / f"{n}.java") if (b412 / "skeletons" / f"{n}.java").exists() else ""  # noqa: E731
+names = sorted(p.name for p in (b412 / "skeletons").iterdir()) if code == 0 else []
+expect("4.12: no run file User, a zip for every question but Duel",
+       not any(n.endswith("User.java") for n in names)
+       and [n for n in names if n.endswith(".zip")] == ["Kite_bug.zip", "Rental_bug.zip", "Tent_bug.zip", "Voucher_bug.zip"]
+       and not list((b412 / "solutions").glob("*.zip")), str(names))
+expect("4.12 start program from the solution: main and the methods assertEquals empty",
+       "    public static void main(String [] args) {\n        // TODO: write a test for every row of the test table\n    }\n\n"
+       "    public static void assertEquals(String msg, int exp, int act) {\n        // TODO: write your code here\n    }" in sk412("VoucherTester")
+       and "new Voucher" not in sk412("VoucherTester"), sk412("VoucherTester"))
+expect("4.12 start program: the tests written, assertEquals empty; a start file with an example; a wrong program",
+       'assertEquals("test #11 getPlace aliasing"' in sk412("KiteTester") and "exp.equals(act)" not in sk412("KiteTester")
+       and "// TODO: aliasing tests" in sk412("RentalTester") and 'exp == act ? " - pass"' in sk412("TentTester"))
+expect("4.12 the comment above the program: the task, how to use the zip, the real output",
+       "Extract Voucher_bug.zip and copy your VoucherTester.java" in sk412("VoucherTester")
+       and "test #2 amount MIN_SHEKELS : exp=10.00, act=10.00 - pass" in sk412("VoucherTester")
+       and "The class Duel is given (Duel.java), and it has a bug." in sk412("DuelTester")
+       and "_bug.zip" not in sk412("DuelTester") and "Correct the test program TentTester" in sk412("TentTester"))
+expect("4.12: the student gets Duel with the bug, the solution has it corrected",
+       "return _mine;" in sk412("Duel") and "return _mine;" not in rd(b412 / "solutions/Duel.java"))
+expect("4.12: no class is handed over", not (d412 / "stories").exists())
+import zipfile  # noqa: E402
+unz = Path(tempfile.mkdtemp())
+if (b412 / "skeletons/Voucher_bug.zip").exists():
+    with zipfile.ZipFile(b412 / "skeletons/Voucher_bug.zip") as z:
+        z.extractall(unz)
+files = sorted(str(p.relative_to(unz)) for p in unz.rglob("*") if p.is_file())
+expect("4.12 zip: one folder, the class with the bug and its base classes, no test program",
+       files == ["Voucher_bug/CalDate.java", "Voucher_bug/Money.java", "Voucher_bug/Voucher.java"], str(files))
+if files:                                         # what the student does: copy the program there and run it
+    shutil.copy(b412 / "solutions/VoucherTester.java", unz / "Voucher_bug")
+    r = subprocess.run("javac *.java && java VoucherTester", shell=True, cwd=unz / "Voucher_bug", capture_output=True, text=True)
+    expect("4.12 zip: the test program compiles in the folder and finds the bug",
+           [x.split(" : ")[0] for x in r.stdout.split("\n") if x.endswith(" - Error")] == ["test #11 isValidOn expiry day"],
+           r.stdout + r.stderr)
+p412 = rd(next(b412.glob("*_heb.html"))) if code == 0 else ""
+expect("4.12 page: the table (19 + 6 rows), the topics, the three headings, the zip not shown as code",
+       p412.count("<tr><td>") == 25 and p412.count('class="test-table"') == 2 and "הבדיקות צריכות לכסות" in p412
+       and all(x in p412 for x in ("כתבו את תוכנית", "השלימו את תוכנית", "תקנו את תוכנית"))
+       and 'download="Voucher_bug.zip"' in p412 and "day.before(_expiry)" not in p412)
+expect("4.12 page: a class with a bug, and how the student checks the program",
+       'המחלקה <code dir="ltr">Duel</code> נתונה, ויש בה באג.' in p412 and p412.count('class="self-check"') == 5
+       and p412.count("וחלצו אותו") == 4 and p412.count("לפני שמתקנים") == 1)
+expect("a page without 4.12 has nothing of it", "test-table" not in html and "self-check" not in html)
+if code == 0:
+    first_zip = (b412 / "skeletons/Voucher_bug.zip").read_bytes()
+    run(d412)
+    expect("4.12 zip: the same bytes in every build", (b412 / "skeletons/Voucher_bug.zip").read_bytes() == first_zip)
+ws412 = subprocess.run([sys.executable, str(ROOT / "tools/writing4/wrong_solutions.py"), str(d412 / "writing")],
+                       capture_output=True, text=True)
+expect("wrong_solutions 4.12: the class under test is changed; Rental: only the members in tested",
+       "40 wrong solutions: 35 caught, 5 survived" in ws412.stdout and "WARNING" not in ws412.stdout
+       and "Rental" not in ws412.stdout, ws412.stdout + ws412.stderr)
+nr = subprocess.run([sys.executable, str(ROOT / "tools/writing4/names.py"), str(d412.parent)], capture_output=True, text=True)
+expect("names.py: <Class>Tester is a name of the exercise", nr.returncode == 0 and "5 exercises, 9 class names" in nr.stdout, nr.stdout)
+tr = subprocess.run([sys.executable, str(ROOT / "tools/writing4/translate_codeQ.py"), str(d412), "--dry-run"], capture_output=True, text=True)
+expect("translate_codeQ: a question with tester is not sent, and it says so", "NOT TRANSLATED 4.12: Voucher" in tr.stdout, tr.stdout + tr.stderr)
+
+broken412("the solution fails on the correct class", "Kite", lambda d: edit(tst(d, "Kite", "KiteTester"), '"green"', '"red"'),
+          r"the solution fails on the correct class: test #2")
+broken412("another output format", "Kite", lambda d: edit(tst(d, "Kite", "KiteTester"), '" : exp="', '": exp="'),
+          r"not 'msg : exp=")
+broken412("a bug that no test finds", "Kite", lambda d: edit(ex(d), 'old="_height > other._height", new="_height >= other._height"',
+                                                             'old="_height = DEF_HEIGHT", new="_height = 50"'),
+          r"bug 'isHigherThan with >=': the solution prints no Error line")
+broken412("the old text of a bug appears twice", "Voucher",
+          lambda d: edit(ex(d), 'member="setExpiry(CalDate)", old', "old"), r"appears 2 times in the class .*member=")
+broken412("the old text of a bug does not appear", "Kite", lambda d: edit(ex(d), "&& height <= MAX", "&& height < MAX"),
+          r"appears 0 times in setHeight\(int\)")
+broken412("a bug found by another test", "Rental", lambda d: edit(ex(d), 'caught_by="test #3"', 'caught_by="test #5"'),
+          r"must be caught by 'test #5', but the Error lines are: test #3")
+broken412("caught_by: test #1 is not test #10", "Duel", lambda d: edit(ex(d), 'caught_by="test #10"', 'caught_by="test #1"'),
+          r"must be caught by 'test #1', but")
+broken412("a bug that does not compile", "Tent", lambda d: edit(ex(d), "new Tent(x, _place.getY(), _beds)", "new Tent(x)"),
+          r"bug 'moveTo keeps y' does not compile")
+broken412("no bug that shows assertEquals of boolean always printing pass", "Kite",
+          lambda d: edit(ex(d), 'old="_height > other._height", new="_height >= other._height"',
+                         'old="_color + ", new="_color + _color + "'),
+          r"assertEquals\(String, boolean, boolean\) that always prints pass: prints the same")
+broken412("strings compared with == in the solution", "Kite",
+          lambda d: edit(tst(d, "Kite", "KiteTester"), "exp.equals(act)", "exp == act"), r"the solution fails on the correct class")
+broken412("a table with a row missing", "Rental",
+          lambda d: edit(ex(d), '                  [c("getReturnDate"), "", c("06/04/2027")]]', "                  ]"),
+          r"table: 5 rows, and the solution prints 6 lines")
+broken412("a wrong expected value in the table", "Rental", lambda d: edit(ex(d), "החודש נשאר 3", "החודש נשאר 33"),
+          r"table row 3: the expected value '3'")
+broken412("Latin text outside code in the table", "Rental", lambda d: edit(ex(d), "החודש נשאר 3", "month נשאר 3"),
+          r"table row 3: Latin text outside")
+broken412("neither a table nor topics", "Duel", lambda d: edit(ex(d), "topics_he=", "unused="), r"table .* or topics_he .* is missing")
+broken412("a start program that looks finished", "Rental",
+          lambda d: (shutil.copy(tst(d, "Rental", "RentalTester"), tst(d, "Rental", "RentalTester", "start/")),
+                     edit(tst(d, "Rental", "RentalTester", "start/"), "d.setDay(20);", "d.setDay(21);"),
+                     edit(tst(d, "Rental", "RentalTester", "start/"), "/**\n * Automated", "/*\n * Automated"),
+                     tst(d, "Rental", "RentalTester", "start/").write_text(
+                         "public class" + rd(tst(d, "Rental", "RentalTester", "start/")).split("public class", 1)[1], "utf-8")),
+          r"the start program already looks finished")
+broken412("the start program with a comment above the class", "Tent",
+          lambda d: edit(tst(d, "Tent", "TentTester", "start/"), "public class", "/** Four mistakes. */\npublic class"),
+          r"start/TentTester.java: a comment above the class")
+broken412("the start program changes what the student does not write", "Tent",
+          lambda d: edit(tst(d, "Tent", "TentTester", "start/"), 'println(exp == act ? " - pass" : " - Error");',
+                         'println(exp <= act ? " - pass" : " - Error");'),
+          r"assertEquals\(String, int, int\) differs from the solution, and it is not in writes")
+broken412("fix without the wrong program", "Tent", lambda d: shutil.rmtree(d / "writing/src/Tent/start"),
+          r"missing src/Tent/start/TentTester.java")
+broken412("the given class with a second difference", "Duel",
+          lambda d: edit(tst(d, "Duel", "Duel", "start/"), "return new Duel(_theirs, _mine);", "return new Duel(_mine, _theirs);"),
+          r"start/Duel.java differs from the correct class in more than changed")
+broken412("a comment tells where the bug is", "Duel",
+          lambda d: edit(tst(d, "Duel", "Duel", "start/"), "return _mine;", "return _mine; // no copy"),
+          r"its comments differ from the correct class")
+broken412("a comment in the class with the bug that the student downloads", "Kite",
+          lambda d: edit(ex(d), 'old=" && height <= MAX_HEIGHT", new=""', 'old=" && height <= MAX_HEIGHT", new=" /* no limit */"'),
+          r"student_bug .*it changes a comment")
+broken412("student_bug is not in bugs", "Kite", lambda d: edit(ex(d), 'student_bug="setHeight without the upper limit"',
+                                                             'student_bug="no such bug"'), r"student_bug: 'no such bug' is not a name in bugs")
+broken412("the story class is not the one handed over", "Rental",
+          lambda d: edit(d / "writing/prev/Rental.java", "public class Rental {", "public class Rental {\n"),
+          r"prev/Rental.java differs from .*4.11/stories/Rental.java")
+broken412("steps in a question with tester", "Kite", lambda d: edit(ex(d), "shown=[0, 1, 4]", 'steps=["int x = 1"]'),
+          r"steps: not in a question with tester")
+
 # the broken cases, in the order of the file
 for future, report in waiting:
     report(*future.result())
