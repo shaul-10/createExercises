@@ -294,6 +294,16 @@ def given_new_errors(src, before, sigs, before_name):
         return [str(x)]
     errs = [f"given_new: {x} is not in the file" for x in sigs if x not in ms]
     errs += [f"given_new: {x} is already in {before_name}" for x in sigs if x in had]
+    # the order of a class: constants, fields, constructors, methods - a new constructor after the last one
+    name = javaparse.members(src)[0]
+    blocks = [m for m in javaparse.members(src)[2] if m.is_block]
+    ctors = [m.is_constructor(name) for m in blocks]
+    for k, m in enumerate(blocks):
+        if m.short_sig() in sigs and ctors[k]:
+            old_after = any(ctors[j] and blocks[j].short_sig() not in sigs for j in range(k + 1, len(blocks)))
+            if old_after or not all(ctors[:k]):
+                errs.append(f"given_new: the constructor {m.short_sig()} must come right after the last constructor "
+                            "(the order: constants, fields, constructors, methods)")
     if errs:
         return errs
     rest = src

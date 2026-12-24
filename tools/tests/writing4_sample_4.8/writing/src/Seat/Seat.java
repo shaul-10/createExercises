@@ -18,6 +18,15 @@ public class Seat {
     }
 
     /**
+     * Constructs a copy of another seat.
+     * @param other the seat to copy
+     */
+    public Seat(Seat other) {
+        _row = other._row;
+        _number = other._number;
+    }
+
+    /**
      * Returns the row.
      * @return the row number
      */
@@ -56,14 +65,5 @@ public class Seat {
      */
     public String toString() {
         return "row " + _row + " seat " + _number;
-    }
-
-    /**
-     * Constructs a copy of another seat.
-     * @param other the seat to copy
-     */
-    public Seat(Seat other) {
-        _row = other._row;
-        _number = other._number;
     }
 }
