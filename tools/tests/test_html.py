@@ -362,15 +362,30 @@ def build_writing_sample(sample="writing4_sample", chapter="4.1"):
     return next((d / "writing/build").glob("*_heb.html"))
 
 
-def build_writing_sample_ar():
-    """The sample translated with the fake client (no API), one requirement set by hand for the
+def writing_ar_table(page):
+    """4.12 in Chromium: the first column of the Arabic table is on the right, the code in it left to right."""
+    r = page.evaluate("""() => {
+        const t = document.querySelector('.test-table');
+        if (!t) return null;
+        const th = [...t.querySelectorAll('th')].map(x => x.getBoundingClientRect().left);
+        const code = [...t.querySelectorAll('code')];
+        return {th, dir: getComputedStyle(t).direction, codes: code.length,
+                ltr: code.every(c => getComputedStyle(c).direction === 'ltr')};
+    }""")
+    assert r, "no table"
+    assert r["dir"] == "rtl" and r["th"] == sorted(r["th"], reverse=True) and r["codes"] and r["ltr"], str(r)
+    return f"the table right to left, {r['codes']} codes in it left to right"
+
+
+def build_writing_sample_ar(sample="writing4_sample", chapter="4.1"):
+    """The sample translated with the fake client (no API), in 4.1 one requirement set by hand for the
     direction checks; built: the Arabic page."""
     import contextlib
     import io
     import json
     import shutil
-    d = Path(tempfile.mkdtemp()) / "4.1"
-    shutil.copytree(ROOT / "tools/tests/writing4_sample", d)
+    d = Path(tempfile.mkdtemp()) / chapter
+    shutil.copytree(ROOT / "tools/tests" / sample, d)
     sys.path[:0] = [str(TOOLS / "writing4"), str(TOOLS / "tests")]
     import translate_codeQ
     from fake_openai import FakeClient
@@ -378,7 +393,8 @@ def build_writing_sample_ar():
         assert translate_codeQ.main([str(d)], client=FakeClient()) == 0, "fake translation failed"
     f = d / "writing/exercises_ar.json"
     data = json.loads(f.read_text("utf-8"))
-    data["questions"]["Seat"]["reqs"][1] = AR_REQ
+    if chapter == "4.1":
+        data["questions"]["Seat"]["reqs"][1] = AR_REQ
     f.write_text(json.dumps(data, ensure_ascii=False), "utf-8")
     env = {k: v for k, v in __import__("os").environ.items() if k != "JAVA_TOOL_OPTIONS"}
     r = subprocess.run([sys.executable, str(TOOLS / "writing4/build.py"), str(d / "writing")],
@@ -466,6 +482,12 @@ with sync_playwright() as p:
         check(browser, "writing4: Arabic page direction", str(ap), writing_ar_direction)
     except AssertionError as e:
         report("writing4: Arabic sample page", False, f"build failed: {e}")
+    try:
+        ap = build_writing_sample_ar("writing4_sample_4.12", "4.12")
+        check(browser, "writing4: 4.12 Arabic sample page", str(ap), writing_page(ap))
+        check(browser, "writing4: 4.12 Arabic table direction", str(ap), writing_ar_table)
+    except AssertionError as e:
+        report("writing4: 4.12 Arabic sample page", False, f"build failed: {e}")
     if WRITING_DIR:
         wpages = sorted(WRITING_DIR.rglob("writing/build/*_codeQ_*.html"))
         if not wpages:
