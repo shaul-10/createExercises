@@ -55,12 +55,12 @@ STRINGS = {
             "complete": "הורידו את הקבצים {files} לסביבת העבודה, השלימו את תוכנית הבדיקות {user} והריצו אותה.",
             "fix": "הורידו את הקבצים {files} לסביבת העבודה, הריצו את תוכנית הבדיקות {user} ותקנו אותה."},
         "check": "בדקו את עצמכם:",
-        "check_good": "הריצו את {user} עם הקובץ {cls_file} הנתון: כל השורות צריכות להסתיים ב- {ok}.",
+        "check_good": "הריצו את {user} עם הקובץ {cls_file} הנתון: כל השורות צריכות להסתיים ב-{ok}.",
         "check_zip": "הורידו את {zip} וחלצו אותו (לא מריצים מתוך קובץ ה- {zip_word} עצמו). העתיקו את {user_file} שלכם "
                      "לתיקייה {dir}, ליד הקובץ {cls_file} שנמצא בה, והריצו משם. בקובץ {cls_file} שבתיקייה הזו יש באג: "
-                     "לפחות שורה אחת צריכה להסתיים ב- {error}.",
-        "check_before": "לפני שמתקנים את {cls_file}: לפחות שורה אחת צריכה להסתיים ב- {error}.",
-        "check_after": "אחרי שמתקנים את {cls_file}: כל השורות צריכות להסתיים ב- {ok}.",
+                     "לפחות שורה אחת צריכה להסתיים ב-{error}.",
+        "check_before": "לפני שמתקנים את {cls_file}: לפחות שורה אחת צריכה להסתיים ב-{error}.",
+        "check_after": "אחרי שמתקנים את {cls_file}: כל השורות צריכות להסתיים ב-{ok}.",
     },
     # Arabic: units/unit4/writing_strings_ar.md - a DRAFT until the teacher approves it; every fixed
     # string of the Arabic page is here (also the heading of the requirements and the topics)
@@ -239,7 +239,7 @@ def test_parts(q, S, file_index):
         run = S["run_all" if t["all"] else "run_first" if t["first"] else "run_some"]
         end += [f"<p><strong>{run}</strong></p>", pre("\n".join(t["shown"]))]
     names = dict(user=ltr(user), user_file=ltr(user + ".java"), cls_file=ltr(cls + ".java"), dir=ltr(cls + "_bug"),
-                 ok=ltr("- pass"), error=ltr("- Error"), zip_word='<span dir="ltr">zip</span>',
+                 ok=ltr("pass"), error=ltr("Error"), zip_word='<span dir="ltr">zip</span>',
                  zip=download_links(S, [z for z, _ in q["zips"]], file_index))
     end.append('<p class="download-p">' + S["download_tests"][t["kind"]].format(
         files=download_links(S, [f for f, _ in q["files"]], file_index), user=names["user"]) + "</p>")
