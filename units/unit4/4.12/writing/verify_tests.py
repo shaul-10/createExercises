@@ -203,10 +203,10 @@ def check(ex):
         print("6. topics_he: %d topics" % len(ex["topics_he"]))
 
     for g, shown in ex.get("given_show", {}).items():
-        known = set(members(read(HERE, "given", g + ".java")))
+        known = set(members(good if g == cls else read(HERE, "given", g + ".java")))
         missing = [m for m in shown if m not in known]
-        bad += bool(missing) or g not in ex["given"]
-        print("8. given_show %s: %s" % (g, "OK" if not missing and g in ex["given"] else "MISSING %s" % missing))
+        bad += bool(missing) or (g not in ex["given"] and g != cls)
+        print("8. given_show %s: %s" % (g, "OK" if not missing and (g in ex["given"] or g == cls) else "MISSING %s" % missing))
     for k in ("title_he", "title_en", "desc_he", "desc_en", "reqs_he", "reqs_en"):
         if not ex.get(k):
             bad += 1

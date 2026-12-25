@@ -49,13 +49,13 @@ EX = [
         reqs_he=[f"המחלקה {c('Voucher')} נתונה ותקינה. כתבו את המחלקה {c('VoucherTester')}: תוכנית בדיקות שבודקת "
                  "את כל השורות בטבלת הבדיקות, לפי הסדר, בדיקה אחת לכל שורה.",
                  f"כתבו שלוש העמסות של {c('assertEquals')} — ל-{c('int')}, ל-{c('boolean')} ול-{c('String')}. "
-                 f"כל אחת מדפיסה שורה אחת בפורמט {c('msg : exp=..., act=... - pass')}, ו- {c('- Error')} במקום "
-                 f"{c('- pass')} כשהערך הצפוי והערך שהתקבל שונים."],
+                 f"כל אחת מדפיסה שורה אחת בפורמט {c('msg : exp=..., act=... - pass')}, ואם הערך הצפוי והערך "
+                 f"שהתקבל שונים, השורה מסתיימת ב-{c('Error')} במקום ב-{c('pass')}."],
         reqs_en=["The class Voucher is given and correct. Write the class VoucherTester: a test program that checks "
                  "every row of the test table, in order, one test for each row.",
                  "Write three overloads of assertEquals, for int, boolean and String. Each one prints one line: "
-                 "msg : exp=..., act=... - pass, and - Error in place of - pass when the expected and the actual "
-                 "values are different."],
+                 "msg : exp=..., act=... - pass, and if the expected and the actual values are different, the line "
+                 "ends with Error in place of pass."],
         tester="write", writes=["main", "assertEquals"],
         bugs=[
             dict(name="boundary > instead of >=", member="validAmount(Money)",
@@ -106,7 +106,7 @@ EX = [
             ["הסכום אחרי התשלום", "", c("0.00")],
             ["השובר הראשון לא השתנה", f"{c('toString')} של השובר מבדיקה 1", c("Books4U: 150.00 until 30/12/2027")],
         ]),
-        shown=[0, 1, 2, 3],
+        shown=[1, 2, 3, 4],
     ),
     dict(
         cls="Duel", level=3, given=["Card"],
@@ -116,7 +116,7 @@ EX = [
         desc_he=f"בדו-קרב יש שני קלפים (אובייקטים מהמחלקה {c('Card')}): הקלף שלי והקלף שלו. הדו-קרב שומר עותקים של "
                 f"הקלפים, ושיטות האחזור מחזירות עותקים. {c('winner')} מחזירה עותק של הקלף הגבוה, לפי השיטה "
                 f"{c('higher')} של {c('Card')}: הערך הגבוה מנצח, וכשהערכים שווים מחליטה הסדרה, לפי הסדר "
-                f"{c('C')} < {c('D')} < {c('H')} < {c('S')}. כששני הקלפים זהים — אותו ערך ואותה סדרה — "
+                f"{c('C &lt; D &lt; H &lt; S')}. כששני הקלפים זהים — אותו ערך ואותה סדרה — "
                 f"{c('winner')} מחזירה עותק של הקלף שלי. {c('swap')} מחזירה דו-קרב חדש "
                 "שבו הקלפים מתחלפים, והדו-קרב המקורי לא משתנה.",
         desc_en="A duel has two cards (objects of the class Card): my card and their card. The duel keeps copies of the "
@@ -127,12 +127,12 @@ EX = [
                 "cards change places, and the original duel does not change.",
         reqs_he=[f"במחלקה {c('Duel')} שנתונה יש באג. כתבו את המחלקה {c('DuelTester')}: תכננו את הבדיקות לפי הנושאים "
                  f"ברשימה, וכתבו אותן ואת ההעמסות של {c('assertEquals')} שאתם צריכים.",
-                 f"הריצו: לפחות בדיקה אחת צריכה להדפיס {c('- Error')}. מצאו את הבאג ותקנו את {c('Duel')}. "
-                 f"אחרי התיקון כל השורות מסתיימות ב- {c('- pass')}."],
+                 f"הריצו: לפחות שורה אחת צריכה להסתיים ב-{c('Error')}. מצאו את הבאג ותקנו את {c('Duel')}. "
+                 f"אחרי התיקון כל השורות מסתיימות ב-{c('pass')}."],
         reqs_en=["The given class Duel has a bug. Write the class DuelTester: plan the tests by the topics in the list, "
                  "and write them and the overloads of assertEquals that you need.",
-                 "Run: at least one test must print - Error. Find the bug and fix Duel. After the fix every line "
-                 "ends with - pass."],
+                 "Run: at least one line must end with Error. Find the bug and fix Duel. After the fix every line "
+                 "ends with pass."],
         tester="write", writes=["main", "assertEquals"], changed=["winner()"],
         bugs=[
             dict(name="winner returns my card itself", member="winner()",
@@ -160,7 +160,7 @@ EX = [
             f"{c('aliasing')} של הקלף ש-{c('winner')} מחזירה — כשהקלף שלי מנצח וכשהקלף שלו מנצח.",
             f"{c('swap')}: הדו-קרב החדש, והדו-קרב המקורי לא השתנה.",
         ],
-        shown=[0, 1, 2],
+        shown=[1, 2, 3],
     ),
     # ── focused ──
     dict(
@@ -176,13 +176,13 @@ EX = [
                 "ignores it.",
         reqs_he=[f"המחלקה {c('Kite')} נתונה ותקינה, וב-{c('KiteTester')} כל הבדיקות כבר כתובות ב-{c('main')}.",
                  f"השלימו את שלוש ההעמסות של {c('assertEquals')} — ל-{c('int')}, ל-{c('boolean')} ול-{c('String')}. "
-                 f"כל אחת מדפיסה שורה אחת בפורמט {c('msg : exp=..., act=... - pass')}, ו- {c('- Error')} במקום "
-                 f"{c('- pass')} כשהערך הצפוי והערך שהתקבל שונים. השוו מחרוזות ב-{c('equals')}: אחת הבדיקות "
+                 f"כל אחת מדפיסה שורה אחת בפורמט {c('msg : exp=..., act=... - pass')}, ואם הערך הצפוי והערך "
+                 f"שהתקבל שונים, השורה מסתיימת ב-{c('Error')} במקום ב-{c('pass')}. השוו מחרוזות ב-{c('equals')}: אחת הבדיקות "
                  "משווה לצבע שנבנה בזמן ריצה."],
         reqs_en=["The class Kite is given and correct, and in KiteTester all the tests are already written in main.",
                  "Complete the three overloads of assertEquals, for int, boolean and String. Each one prints one line: "
-                 "msg : exp=..., act=... - pass, and - Error in place of - pass when the expected and the actual "
-                 "values are different. Compare String values with equals: one of the tests compares a color that "
+                 "msg : exp=..., act=... - pass, and if the expected and the actual values are different, the line "
+                 "ends with Error in place of pass. Compare String values with equals: one of the tests compares a color that "
                  "is built while the program runs."],
         tester="complete", writes=["assertEquals"],
         tested=["getColor()", "getPlace()", "getHeight()", "setHeight(int)", "isHigherThan(Kite)", "toString()"],
@@ -196,7 +196,7 @@ EX = [
             dict(name="toString shows DEF_HEIGHT", old='", height " + _height', new='", height " + DEF_HEIGHT'),
         ],
         student_bug="setHeight without the upper limit",
-        shown=[0, 1, 2],
+        shown=[1, 2, 3],
     ),
     dict(
         cls="Locker", level=1, given=["Point"],
@@ -254,11 +254,12 @@ EX = [
             [c("setCode(999)"), "הקוד לא השתנה", "9999"],
             [c("setCode(10000)"), "הקוד לא השתנה", "9999"],
         ]),
-        shown=[0, 1, 2, 3],
+        shown=[1, 2, 3, 4],
     ),
     dict(
         cls="Rental", story="Rental", level=2, given=["CalDate"],
-        given_show={"CalDate": SHOW["CalDate"]},
+        given_show={"CalDate": SHOW["CalDate"], "Rental": ["Rental(String, CalDate, int)", "toString()", "getStart()",
+                                                         "setStart(CalDate)", "getReturnDate()"]},
         title_he="השכרת ציוד — בדיקות", title_en="Rental: Aliasing Tests",
         represents_he="השכרה של פריט לכמה ימים", represents_en="a rental of an item for a number of days",
         desc_he=f"המחלקה {c('Rental')} מהפרק הקודם: לכל השכרה יש שם פריט, תאריך התחלה (אובייקט מהמחלקה {c('CalDate')}) "
@@ -299,7 +300,7 @@ EX = [
             [f"{c('aliasing')} ב-{c('setStart')}", c("nd.setYear(2030)"), "השנה בהשכרה נשארה 2027"],
             ["תאריך ההחזרה", c("getReturnDate()"), c("06/04/2027")],
         ]),
-        shown=[0, 1, 2],
+        shown=[1, 2, 3],
     ),
     dict(
         cls="Badge", level=2, given=["Version"],
@@ -351,7 +352,7 @@ EX = [
             [f"{c('newerThan')} — רק {c('patch')} גדול יותר", f"{c('b4')} = {c('Notes 2.4.2')}, {c('b4.newerThan(b1)')}",
              c("true")],
         ]),
-        shown=[0, 1, 2],
+        shown=[1, 2, 3],
     ),
     dict(
         cls="Tent", level=2, given=["Point"],
@@ -365,13 +366,13 @@ EX = [
                 "(8). An invalid number of beds is replaced by DEF_BEDS (2). moveTo returns a new tent at another "
                 "place, with the same number of beds, and the original tent does not change.",
         reqs_he=[f"המחלקה {c('Tent')} נתונה ותקינה, והטעויות הן בתוכנית הבדיקות {c('TentTester')}: הריצו, ומצאו למה "
-                 f"יש שורות {c('- Error')} על מחלקה תקינה.",
-                 "תקנו את תוכנית הבדיקות, בלי להוסיף בדיקות ובלי למחוק. שימו לב: גם אחרי שכל השורות מסתיימות ב- "
-                 f"{c('- pass')}, ייתכן שבדיקה לא בודקת את מה שכתוב בהודעה שלה. קראו כל בדיקה."],
+                 f"יש שורות שמסתיימות ב-{c('Error')} על מחלקה תקינה.",
+                 "תקנו את תוכנית הבדיקות, בלי להוסיף בדיקות ובלי למחוק. שימו לב: גם אחרי שכל השורות מסתיימות ב-"
+                 f"{c('pass')}, ייתכן שבדיקה לא בודקת את מה שכתוב בהודעה שלה. קראו כל בדיקה."],
         reqs_en=["The class Tent is given and correct, and the mistakes are in the test program TentTester: run it, "
-                 "and find why there are lines with - Error on a correct class.",
+                 "and find why there are lines that end with Error on a correct class.",
                  "Fix the test program, without adding or removing tests. Note: even after every line ends with "
-                 "- pass, a test may not check what its message says. Read every test."],
+                 "pass, a test may not check what its message says. Read every test."],
         tester="fix", writes=["main", "assertEquals(String, String, String)"],
         tested=["moveTo(int, int)"],
         bugs=[
@@ -386,6 +387,6 @@ EX = [
                  new="_place = new Point(y, x);\n        if"),
         ],
         student_bug="moveTo changes this tent",
-        shown=[0, 2],
+        shown=[1, 3],
     ),
 ]
