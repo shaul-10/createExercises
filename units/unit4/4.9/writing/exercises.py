@@ -61,8 +61,8 @@ def set_obj_en(name, what, whole):
             f"A change in the given object, after the call, does not change the {whole}.")
 
 
-def helper_he(decl, what):
-    return (f"הוסיפו את שיטת העזר {c(decl)}, שבודקת אם {what} חוקי. זו שיטת עזר, ולכן היא פרטית – "
+def helper_he(decl, what, fem=False):
+    return (f"הוסיפו את שיטת העזר {c(decl)}, שבודקת אם {what} {'חוקית' if fem else 'חוקי'}. זו שיטת עזר, ולכן היא פרטית – "
             f"{c('private')}: אפשר לזמן אותה רק מתוך המחלקה שבה היא כתובה.")
 
 
@@ -169,7 +169,7 @@ EX = [
                  set_he("setName", "שם המוצר"),
                  set_obj_he("setPrice", "המחיר", "המוצר"),
                  set_valid_he("setStock", "הכמות במלאי"),
-                 helper_he("validStock(int stock)", "הכמות") + f" השיטה {c('setStock')} נעזרת בה.",
+                 helper_he("validStock(int stock)", "הכמות", fem=True) + f" השיטה {c('setStock')} נעזרת בה.",
                  f"עדכנו את הבנאי הקיים, כך שיבדוק את הכמות בעזרת שיטת העזר."],
         reqs_en=["Add a constructor that gets a name, a price (an object of the class Money) and a quantity. The "
                  "constructor calls the existing constructor with this(...), and passes it the shekels and the "
