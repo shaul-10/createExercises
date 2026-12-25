@@ -15,7 +15,9 @@ For every exercise in build/solutions/ it makes one change at a time in <Class>.
 In a question with a base class (base, 4.8) both classes are changed, one at a time.
 The given classes of the exercise (given/) are compiled with it. In a focused question only the
 members the student writes or corrects are changed (the rest is given in the start file).
-A line SURVIVED means that every check printed V PASS for the wrong solution. Go over each one: add a
+In a question with tester (4.12) the class under test is changed, and the test program of the solution runs
+on it; tested=[...] in exercises.py chooses the members to change.
+A line SURVIVED means that every check printed V PASS (- pass) for the wrong solution. Go over each one: add a
 check, or decide that the change is not a mistake (the same result for every input). A report only,
 not an error: some changes are equivalent. (build.py itself already fails when the static-fields
 version survives.)
@@ -157,11 +159,17 @@ def variants(source, frozen=()):
                source[:m.start()] + f"({left} == {right})" + source[m.end():])
 
 
+def run_file(folder, cls):
+    """<Class>User, or <Class>Tester when the student writes the tests (4.12: the program of the solution)."""
+    return cls + ("Tester" if os.path.isfile(f"{folder}/{cls}Tester.java") else "User")
+
+
 def run(job):
     cls, what, source, folder, extra, target = job
     tmp = tempfile.mkdtemp(dir=os.environ.get("TMPDIR"))
     try:
-        given = ([f"{cls}User.java"] + (["DocCheck.java"] if os.path.isfile(f"{folder}/DocCheck.java") else [])
+        user = run_file(folder, cls)
+        given = ([f"{user}.java"] + (["DocCheck.java"] if os.path.isfile(f"{folder}/DocCheck.java") else [])
                  + [g + ".java" for g in [cls] + extra if g != target])
         for name in given:                         # the run file, the documentation checker, the given classes
             shutil.copy(f"{folder}/{name}", tmp)
@@ -172,20 +180,24 @@ def run(job):
         if c.returncode:
             return "no compile"
         try:
-            r = subprocess.run(["java", *build.JVM, f"{cls}User"],
+            r = subprocess.run(["java", *build.JVM, user],
                                cwd=tmp, capture_output=True, text=True, timeout=20)
         except subprocess.TimeoutExpired:
             return "caught"
         checks = r.stdout.split("Documentation of ")[0]   # the checks, without the DocCheck lines
-        if "X FAIL" in checks or r.returncode:
+        if "X FAIL" in checks or " - Error" in checks or r.returncode:
             return "caught"
-        return "SURVIVED" if "V PASS" in checks else "no output"
+        return "SURVIVED" if "V PASS" in checks or " - pass" in checks else "no output"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
 def frozen_spans(writing, e, source):
     """A focused question: the spans of the members given unchanged in the start file."""
+    if e.get("tester"):                            # only the members that the tests are about
+        tested = {javaparse.norm_sig(x) for x in e.get("tested", [])}
+        return [(source.index(m.code), source.index(m.code) + len(m.code)) for m in javaparse.members(source)[2]
+                if tested and m.short_sig() not in tested]
     if not e.get("focused"):
         return ()
     return same_members(os.path.join(writing, "src", e["cls"], "start", e["cls"] + ".java"), source)
@@ -209,8 +221,8 @@ def main():
     folder = os.path.join(sys.argv[1], "build", "solutions")
     exercises = {e["cls"]: e for e in build.load(sys.argv[1])[1]}
     jobs = []
-    for user in sorted(glob.glob(folder + "/*User.java")):
-        cls = os.path.basename(user)[:-len("User.java")]
+    for cls in sorted(re.sub(r"(User|Tester)\.java$", "", os.path.basename(f))
+                      for f in glob.glob(folder + "/*User.java") + glob.glob(folder + "/*Tester.java")):
         if cls not in exercises:
             continue                               # a given class or DocCheck, not an exercise
         e = exercises[cls]

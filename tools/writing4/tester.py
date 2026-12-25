@@ -91,13 +91,9 @@ def wrap(text, width=88, prefix=" * "):
     return out
 
 
-def user_file(user_cls, title, jd, iface, steps, examples, doc_check=None):
-    """
-    user_cls: "SeatUser"; title: "Classes and Objects – Seat"; jd: English task text
-    (paragraphs separated by blank lines); iface: signature lines; examples: step indexes.
-    doc_check: (class, members) - after the checks, DocCheck checks the documentation of these
-    members ("class", "Seat(int, int)", "MAX_ROW").
-    """
+def doc_comment(title, jd):
+    """The lines of the comment above the class, not closed: the title and the task text
+    (paragraphs separated by blank lines)."""
     doc = ["/**", f" * Exercise: {title}", " *"]
     paras = jd.strip().split("\n\n")
     for k, para in enumerate(paras):
@@ -112,6 +108,17 @@ def user_file(user_cls, title, jd, iface, steps, examples, doc_check=None):
                 doc += [" * " + num + " " + item[0][len(num) + 4:]] + item[1:]
         else:
             doc += wrap(" ".join(para.split()))
+    return doc
+
+
+def user_file(user_cls, title, jd, iface, steps, examples, doc_check=None):
+    """
+    user_cls: "SeatUser"; title: "Classes and Objects – Seat"; jd: English task text
+    (paragraphs separated by blank lines); iface: signature lines; examples: step indexes.
+    doc_check: (class, members) - after the checks, DocCheck checks the documentation of these
+    members ("class", "Seat(int, int)", "MAX_ROW").
+    """
+    doc = doc_comment(title, jd)
     if iface:
         doc += [" *", " * Interface:"] + [f" *   {s}" for s in iface]
     ex = [label(steps[i]) for i in examples]

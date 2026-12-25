@@ -114,3 +114,40 @@
 - אימות: שלושת המקבצים נבנו מחדש — אותן תוצאות, כוח גס פתרון יחיד, `validate.py` עבר. ה-diff רק מוסיף שורות הסבר.
 
 ### 16.12.2026 — השאלות הסגורות של 4.11 אושרו על ידי המשתמש (01, 02, 03). שאלות כתיבה — אחרי השאלות הסגורות של כל היחידה.
+
+## שאלות כתיבה
+
+### הטבלה אושרה (24.12.2026)
+- 7 שאלות: 4 המשך ו-3 ממוקדות. רמה 1: `Ticket` (המשך), `Sticker` (`Point`, ממוקדת — `moved(int dx, int dy)` מחזירה מדבקה חדשה) ·
+  רמה 2: `Product` (המשך), `Rental` (המשך), `Banner` (`Point`, ממוקדת — תיקון `overlap` של השקפים, שנכשלת בהתחלה זהה) ·
+  רמה 3: `Move` (המשך), `Plugin` (`Version` ×2, ממוקדת — `supports(Version v)` עם גבולות כלולים, `worksWith(Plugin other)`).
+- **ההצהרות לשרשרת (4.12 נשען עליהן):** `Ticket` — `public boolean isNextTo(Ticket other)` (אותה שורה ו-`distance == 1`),
+  `public Ticket upgrade()` (שורה אחת קדימה, אותו מושב ומחיר) · `Product` — `public Money totalValue()` (`_price.times(_stock)`),
+  `public Product discount(int percent)` (באגורות, `* (100 - percent) / 100`, מעוגל למטה) · `Rental` — `public CalDate getReturnDate()`
+  (`_start.getNext(_days)`), `public boolean overlap(Rental other)` (נגיעה ← `false`) · `Move` — `public boolean isStraight()`,
+  `public Move reverse()`.
+- הדוגמאות בטבלה הורצו ב-Java עם פתרונות זמניים מול `4.8/stories` ו-`4.6/stories/Version.java`.
+- שמות `Sticker`, `Banner`, `Plugin` — אושרו בשיחת בקרה 4. ב-`Plugin` הגרסה הצמודה מעל `3.5.9` היא `3.5.10` (לא `3.6.0`).
+
+### שלב א' — השאלות הממוקדות נבנו (24.12.2026)
+- `given/` — `Point` מ-`4.8/stories`, `Version` מ-`4.6/stories`, בלי שינוי. קובצי התחלה: `Sticker` ו-`Plugin` בלי השיטות החדשות,
+  `Banner` עם `overlap` של השקפים (`changed`).
+- `build.py` ‏ALL OK · `names.py` ייחודי · `test_html.py --writing`: ‏3 כרטיסים, 9 קבצים.
+- `wrong_solutions.py`: ‏6 נתפסו, 0 שרדו. **בדיקה ידנית, 17 טעויות:** 15 נתפסו. השתיים ששרדו אינן טעויות: ב-`Sticker` — סכום
+  ישיר לבנאי (הבנאי של `Point` בודק את הטווח), ב-`Banner` — הקוד של השקפים ועוד מקרה של x שווה (תיקון נכון).
+- הבדיקה `s1.moved(0, 0)` הוסרה: השלד מחזיר `this`, ולכן היא עוברת עליו.
+- **ממתין:** שאלות ההמשך, אחרי הקומיט של 4.10.
+
+### שלב ב' — שאלות ההמשך (24.12.2026)
+- מוזג `efcbd08` (המסירה של 4.10). `prev/` — `Ticket`, `Product`, `Rental`, `Move` מ-`4.10/stories`, בלי שינוי. `given/` — גם `Seat`,
+  `Money`, `CalDate`, `Square` מ-`4.8/stories`. כל השיטות שהטבלה נשענת עליהן נמצאו; ההצהרות כמו בטבלה.
+- `build.py` ‏ALL OK · `names.py` ייחודי (119 תרגילים) · `test_html.py --writing`: ‏7 כרטיסים, 21 קבצים, 0 כישלונות.
+- `wrong_solutions.py`: ‏79, ‏32 נתפסו, 47 שרדו — כולם בקוד שהתקבל (`prev`: בנאים, getters, setters, `validX`, `equals`, יחסים).
+  אף אחד לא בשיטות של הפרק.
+- **בדיקה ידנית, 29 טעויות בשיטות החדשות:** 28 נתפסו. שרדה אחת שאינה טעות: `reverse` שמשתפת את המשבצות עם המהלך המקורי —
+  אין דרך ציבורית לשנות משבצת בתוך `Move` (getters מחזירים עותק, setters שומרים עותק), ולכן התוצאה זהה לכל קלט.
+- **שינויים מהטבלה:** `Product` — מלאי 1 במקום 0 ל-`Bread` (`totalValue` של מלאי 0 שווה ל-`0.00` של השלד) · `Ticket` — `upgrade` בשורה 1
+  נבדק רק דרך שינוי בכרטיס החדש (תוצאה זהה למקורי עוברת על השלד, `return this`), אחרי הדוגמה · `Rental` — שינוי תאריך ההחזרה
+  שהוחזר נכנס לדוגמה.
+
+**הדף אושר על ידי המשתמש (24.12.2026).** נמסר ל-4.12 ולשיחת הבקרה. שמות: `Sticker`, `Banner`, `Plugin`.
