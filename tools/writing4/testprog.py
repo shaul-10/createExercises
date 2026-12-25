@@ -206,7 +206,8 @@ def table_errors(table, lines):
     for k, (row, line) in enumerate(zip(table["rows"], lines), 1):
         exp = " ".join(LINE.match(line).group(1).split())
         cell = " ".join(html.unescape(re.sub(r"<[^>]+>", "", row[-1])).split())
-        if exp and not re.search(rf"(?<![\w.]){re.escape(exp)}(?!\w|\.\d)", cell):
+        # ASCII: a Hebrew or Arabic letter may be attached to the value (و80)
+        if exp and not re.search(rf"(?<![\w.]){re.escape(exp)}(?!\w|\.\d)", cell, re.ASCII):
             errs.append(f"table row {k}: the expected value {exp!r} of the line {line!r} "
                         f"is not in the last column ({cell!r})")
     return errs

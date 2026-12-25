@@ -589,10 +589,6 @@ def wording_checks(tag, e, cls):
 HYPHEN_OP = ar_checks.HYPHEN_OP_HE
 
 
-# a term with no Hebrew word in the course, written in the sentence as it is (approved, 4.12)
-LATIN_TERMS = {"aliasing"}
-
-
 def text_checks(label, text):
     errs = []
     if INVISIBLE.search(text):
@@ -600,7 +596,7 @@ def text_checks(label, text):
     plain = re.sub(r"<(code|pre)\b[^>]*>.*?</\1>", " ", text, flags=re.S)
     plain = re.sub(r"<[^>]+>", " ", plain)
     for w in re.findall(r"[A-Za-z][A-Za-z0-9_.()]*", plain):
-        if w.rstrip(".") in LATIN_TERMS:
+        if w.rstrip(".") in ar_checks.LATIN_TERMS:
             continue
         errs.append(f"{label}: Latin text outside <code>: {w!r}")
     if re.search(r"(^|[\s(])-\d", plain):
@@ -1054,12 +1050,12 @@ def test_question(ch, b, out_dir):
                for g, src in [(cls, b["sol"])] + list(b["given"].items())], tests=t)
 
 
-def compose_ar(ar, mode):
-    """The Arabic question text, from exercises_ar.json, in the structure of compose(.., "he")."""
+def compose_ar(ar, heading):
+    """The Arabic question text, from exercises_ar.json, in the structure of compose(.., "he")
+    (and of testprog.text_he)."""
     desc = ar["desc"].strip()
     if desc and not desc.startswith("<"):
         desc = f"<p>{desc}</p>"
-    heading = page.STRINGS["ar"]["heading"][mode]
     return "\n".join([f"<p>{ar['represents'].strip()}</p>"] + ([desc] if desc else [])
                      + [f"<p>{heading}</p>", "<ol>"] + [f"<li>{r.strip()}</li>" for r in ar["reqs"]] + ["</ol>"])
 
@@ -1079,7 +1075,9 @@ def arabic_page(folder, ch, built, questions, path):
         done, problems = {}, [f"exercises_ar.json cannot be read: {x}"]
     else:
         problems = []
-    missing = page.missing_strings("ar", [b["mode"] for b in built if not b.get("tests")], any(b["given"] for b in built))
+    missing = page.missing_strings("ar", [b["mode"] for b in built if not b.get("tests")],
+                                   any(b["given"] or b.get("tests") for b in built),
+                                   [b["tests"]["kind"] for b in built if b.get("tests")])
     problems += [f"no Arabic yet for the fixed string {k} (page.py, STRINGS['ar'])" for k in missing]
     topic = page.STRINGS["ar"]["topics"].get(ch["chapter"])
     if topic is None:
@@ -1087,10 +1085,7 @@ def arabic_page(folder, ch, built, questions, path):
     ar_questions = []
     for b, q in zip(built, questions):
         cls, e = b["cls"], b["ex"]
-        if b.get("tests"):
-            problems.append(f"{cls}: a question with tester (4.12) has no Arabic yet - the table, the topics "
-                            "and the fixed strings")
-            continue
+        t = b.get("tests")
         ar = done.get(cls)
         if ar is None:
             problems.append(f"{cls}: not translated")
@@ -1099,11 +1094,18 @@ def arabic_page(folder, ch, built, questions, path):
             problems.append(f"{cls}: the Hebrew changed since the translation")
             continue
         errs = ar_checks.check(ar_checks.hebrew(e, cls), ar, cls)
+        if t and t["table"] and not errs:
+            errs = [f"{cls} {x}" for x in testprog.table_errors(ar["table"], testprog.lines_of(b["out"]))]
         if errs:
             problems += errs
             continue
-        if b["mode"] in page.STRINGS["ar"]["heading"]:
-            ar_questions.append(dict(q, title=ar["title"], topic=topic, text=compose_ar(ar, b["mode"])))
+        if missing:
+            continue                              # reported above: the page is not written
+        S = page.STRINGS["ar"]
+        heading = (S["heading_tests"][t["kind"]].format(user=f'<code dir="ltr">{b["user"]}</code>') if t
+                   else S["heading"][b["mode"]])
+        ar_questions.append(dict(q, title=ar["title"], topic=topic, text=compose_ar(ar, heading),
+                                 **({"tests": dict(t, table=ar.get("table"), topics=ar.get("topics"))} if t else {})))
     if problems:
         if os.path.isfile(path):
             os.remove(path)                       # an older Arabic page would not match the Hebrew one

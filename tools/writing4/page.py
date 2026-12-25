@@ -39,7 +39,7 @@ STRINGS = {
         "first_stage": "מחלקה זו תמשיך איתנו גם בפרקים הבאים, ובהם נוסיף לה שיטות.",
         "continuation": "זו מחלקת המשך: הקובץ {cls_file} כבר כולל את הפתרון מהפרק הקודם, ואליו מוסיפים את "
                         "מה שנדרש בפרק הזה. הקבצים החדשים מחליפים את הקבצים {cls_file} ו-{user_file} מהפרק הקודם.",
-        # 4.12: the student writes the test program (testprog.py). No Arabic yet (TEST_KEYS)
+        # 4.12: the student writes the test program (testprog.py; TEST_KEYS)
         "heading_tests": {"write": "כתבו את תוכנית הבדיקות {user} לפי הדרישות הבאות:",
                           "complete": "השלימו את תוכנית הבדיקות {user} לפי הדרישות הבאות:",
                           "fix": "תקנו את תוכנית הבדיקות {user} לפי הדרישות הבאות:"},
@@ -100,6 +100,29 @@ STRINGS = {
                    "4.7": "فئة مركّبة", "4.8": "عمليات الاسترجاع", "4.9": "عمليات التعيين",
                    "4.10": "العلاقات بين الكائنات المركّبة", "4.11": "عمليات الكائن المركّب",
                    "4.12": "فحوصات أوتوماتيكية"},
+        # 4.12: a draft (25.12.2026), like given
+        "heading_tests": {
+            "write": "اكتبوا برنامج الفحوصات {user} وفق المتطلبات التالية:",
+            "complete": "أكملوا برنامج الفحوصات {user} وفق المتطلبات التالية:",
+            "fix": "صحّحوا برنامج الفحوصات {user} وفق المتطلبات التالية:"},
+        "given_bug": "الفئة {cls} معطاة، وفيها خطأ برمجي. واجهتها:",
+        "given_bug_part": "الفئة {cls} معطاة، وفيها خطأ برمجي. جزء من واجهتها:",
+        "table": "جدول الفحوصات:",
+        "topics_tests": "يجب أن تغطّي الفحوصات المواضيع التالية:",
+        "run_first": "مثال تشغيل (الفحوصات الأولى):",
+        "run_some": "مثال تشغيل (جزء من الفحوصات):",
+        "run_all": "مثال تشغيل:",
+        "download_tests": {
+            "write": "نزّلوا الملفات {files} إلى بيئة التطوير، اكتبوا برنامج الفحوصات {user} وشغّلوه.",
+            "complete": "نزّلوا الملفات {files} إلى بيئة التطوير، أكملوا برنامج الفحوصات {user} وشغّلوه.",
+            "fix": "نزّلوا الملفات {files} إلى بيئة التطوير، شغّلوا برنامج الفحوصات {user} وصحّحوه."},
+        "check": "افحصوا أنفسكم:",
+        "check_good": "شغّلوا {user} مع الملف {cls_file} المعطى: يجب أن تنتهي جميع الأسطر بـ {ok}.",
+        "check_zip": "نزّلوا {zip} وفكّوا ضغطه (لا نشغّل من داخل ملف {zip_word} نفسه). انسخوا {user_file} الخاص "
+                     "بكم إلى المجلد {dir}، بجانب الملف {cls_file} الموجود فيه، وشغّلوا من هناك. في الملف "
+                     "{cls_file} الذي في هذا المجلد يوجد خطأ برمجي: يجب أن ينتهي سطر واحد على الأقل بـ {error}.",
+        "check_before": "قبل تصحيح {cls_file}: يجب أن ينتهي سطر واحد على الأقل بـ {error}.",
+        "check_after": "بعد تصحيح {cls_file}: يجب أن تنتهي جميع الأسطر بـ {ok}.",
     },
 }
 TEST_KEYS = ("heading_tests", "given_bug", "given_bug_part", "table", "topics_tests", "run_first", "run_some", "run_all",
@@ -163,15 +186,18 @@ def pre(text):
     return f'<pre>{html.escape(text)}</pre>'
 
 
-def missing_strings(lang, modes=(), given=False):
+def missing_strings(lang, modes=(), given=False, tests=()):
     """The fixed strings a page needs that the language does not have yet (a new string is
-    added in Hebrew first; the Arabic comes after the teacher)."""
+    added in Hebrew first; the Arabic comes after the teacher). tests: the kinds of the questions of 4.12."""
     S = STRINGS[lang]
     need = [k for k in STRINGS["he"] if k not in ("heading", "topics") + TEST_KEYS] if lang != "he" else []
     if not given:
         need = [k for k in need if k not in ("given", "given_part")]
     out = [k for k in need if k not in S]
     out += [f"heading {m}" for m in sorted(set(modes)) if m not in S.get("heading", {})]
+    if tests and lang != "he":
+        out += [k for k in TEST_KEYS if k not in S]
+        out += [f"{k} {t}" for k in ("heading_tests", "download_tests") if k in S for t in sorted(set(tests)) if t not in S[k]]
     return out
 
 

@@ -1152,8 +1152,96 @@ expect("wrong_solutions 4.12: the class under test is changed; Rental: only the 
        and "Rental" not in ws412.stdout, ws412.stdout + ws412.stderr)
 nr = subprocess.run([sys.executable, str(ROOT / "tools/writing4/names.py"), str(d412.parent)], capture_output=True, text=True)
 expect("names.py: <Class>Tester is a name of the exercise", nr.returncode == 0 and "5 exercises, 9 class names" in nr.stdout, nr.stdout)
-tr = subprocess.run([sys.executable, str(ROOT / "tools/writing4/translate_codeQ.py"), str(d412), "--dry-run"], capture_output=True, text=True)
-expect("translate_codeQ: a question with tester is not sent, and it says so", "NOT TRANSLATED 4.12: Voucher" in tr.stdout, tr.stdout + tr.stderr)
+
+# 4.12 in Arabic: the table and the topics, the fixed terms (the fake client)
+expect("fingerprint: the table and the topics only in a question with tester",
+       ar_checks.he_hash(dict(title_he="א", represents_he="ב", desc_he="", reqs_he=["ג"], table={"head": ["ד"], "rows": [["ה"]]},
+                              topics_he=["ו"]), "A")
+       == ar_checks.he_hash(dict(title_he="א", represents_he="ב", desc_he="", reqs_he=["ג"]), "A") == "7cb1417e4404c73c")
+real = {p.parent.parent.name: p for p in (ROOT / "units/unit4").glob("4.*/writing/exercises_ar.json")
+        if p.parent.parent.name in ("4.1", "4.2", "4.3", "4.4", "4.5", "4.6")}
+if real:                                          # the translations that were paid for stay up to date
+    out = translate(ROOT / "units/unit4", "--dry-run")[2]
+    expect("translate --dry-run on unit 4: 4.1-4.6 are up to date (their fingerprints did not change)",
+           all(f"  {ch}: 0 of 14" in out for ch in real), out)
+(d412.parent / "writing_translation.json").write_text(json.dumps({"terms": {
+    "*": {"הבנאי": "المُنشئ", "עותק": "نسخة", "מחיר": "ثمن", "ו-false אחרת": "وfalse خلاف ذلك", "aliasing": "aliasing", "קלף": "بطاقة"},
+    "Duel": {"קלף": "ورقة لعب"}}}, ensure_ascii=False), "utf-8")
+edit(ex(d412), "topics_he=[", 'topics_he=["בדיקת aliasing: מחזירה " + c("true") + ", ו-" + c("false") + " אחרת.", ')
+rc, c, out = translate(d412, "--dry-run")
+expect("translate --dry-run 4.12: the questions with tester are in the plan", rc == 0 and not c.requests
+       and "5 questions: 5 to translate" in out, out)
+rc, c, out = translate(d412)
+data = ar_json(d412)["questions"] if (d412 / "writing/exercises_ar.json").exists() else {}
+ps = {k: next((m for m in (r["messages"][-1]["content"] for r in c.requests) if f"The class {k} represents" in m), "")
+      for k in ("Voucher", "Duel", "Kite")}
+expect("translate 4.12: one call per question, no errors", rc == 0 and len(c.requests) == 5 and len(data) == 5, out)
+sent = json.loads(ps["Voucher"].split("\nInput:\n")[1]) if ps["Voucher"] else {"table": {}}
+expect("translate 4.12: only the cells with Hebrew are sent, code as marks",
+       sent["table"].get("head 1") == "מה בודקים" and sent["table"].get("row 14 column 1") == "הסכום אחרי התשלום"
+       and "row 14 column 2" not in sent["table"] and "row 14 column 3" not in sent["table"] and "row 1 column 2" not in sent["table"]
+       and all(re.search("[א-ת]", v) and "<code" not in v for v in sent["table"].values()), str(sent["table"]))
+t = data.get("Voucher", {}).get("table", {"head": [], "rows": []})
+expect("translate 4.12: the table in the same structure, cells of code and empty cells as they were",
+       len(t["head"]) == 3 and len(t["rows"]) == 19 and t["rows"][13][1:] == ["", '<code dir="ltr">29.70</code>']
+       and re.search("[א-ת]", str(t)) is None and '<code dir="ltr">m.setShekels(5)</code>' in str(t["rows"]), str(t))
+expect("translate 4.12: the topics; no table or topics where the Hebrew has none",
+       len(data.get("Duel", {}).get("topics", [])) >= 3 and "table" not in data.get("Duel", {})
+       and not {"table", "topics"} & set(data.get("Kite", {"table": 1})), str(data.get("Duel")))
+expect("translate 4.12: aliasing without <code> stays, and the model is told so",
+       "aliasing" in str(data.get("Duel", {}).get("topics")) and "except the word aliasing" in ps["Duel"]
+       and "except the word" not in ps["Voucher"], ps["Duel"])
+fixed = lambda p: p.split("FIXED TRANSLATIONS")[1].split("\nInput:")[0] if "FIXED TRANSLATIONS" in p else ""  # noqa: E731
+expect("fixed terms: found after a prefix, the class before *, not where the word is not in the text",
+       "\n- קלף -> ورقة لعب\n" in fixed(ps["Duel"]) + "\n" and "بطاقة" not in ps["Duel"] and "קלף" not in fixed(ps["Voucher"]), ps["Duel"])
+expect("fixed terms: before the glossary (one Arabic for the word)",
+       "- מחיר -> ثمن" in fixed(ps["Voucher"]) and "- מחיר (" not in ps["Voucher"], ps["Voucher"])
+expect("fixed terms: Java inside a term is sent as its mark in the text",
+       re.search(r"- ו-(⟦C\d+⟧) אחרת -> و\1 خلاف ذلك", fixed(ps["Duel"])) is not None and "- aliasing -> aliasing" in fixed(ps["Duel"]),
+       fixed(ps["Duel"]))
+expect("fixed terms: missing in the translation - a warning, not an error",
+       "WARNING 4.12 Duel: the fixed term קלף -> ورقة لعب is not in the translation" in out and "0 errors" in out, out)
+if data:
+    w = translate_codeQ.term_warnings(importlib.import_module("core_link"), [],
+                                      {"title": "קלף", "represents": "", "desc": "", "reqs": ["ו-<code>false</code> אחרת"]},
+                                      {"title": "وَرَقة لعب", "represents": "", "desc": "", "reqs": ["و<code>false</code> خلاف ذلك"]},
+                                      set(), {"קלף": "ورقة لعب", "ו-false אחרת": "وfalse خلاف ذلك"}, "Q")
+    expect("fixed terms: found in the translation without vowel marks and tags", w == [], str(w))
+code, out = run(d412)
+a412 = rd(next(b412.glob("*_ar.html"))) if code == 0 and list(b412.glob("*_ar.html")) else ""
+h412 = rd(next(b412.glob("*_heb.html"))) if code == 0 else ""
+expect("4.12 Arabic page: written, no Hebrew letter left in it", a412 and re.search("[א-ת]", a412.split("<body")[-1].split("<script")[0]) is None,
+       out + str(re.findall(".{30}[א-ת]+.{30}", a412.split("<body")[-1].split("<script")[0])[:3]))
+expect("4.12 Arabic page: the table, the topics, the headings, the zip, the same files as the Hebrew page",
+       a412.count("<tr><td>") == 25 and a412.count("جدول الفحوصات:") == 2 and "يجب أن تغطّي الفحوصات المواضيع التالية:" in a412
+       and all(x in a412 for x in ('اكتبوا برنامج الفحوصات <code dir="ltr">VoucherTester</code> وفق', "أكملوا برنامج", "صحّحوا برنامج"))
+       and "وفيها خطأ برمجي" in a412 and a412.count("وفكّوا ضغطه") == 4 and a412.count('class="self-check"') == 5
+       and all(emb(a412) == emb(h412) and emb(a412) for emb in [lambda h: h.split('id="embedded-files"')[1].split("</script>")[0]]))
+bad_cases = {                                      # (question, change) -> the error, with the place
+    "Voucher table row 14 column 1: Hebrew letters left": lambda q: q["Voucher"]["table"]["rows"][13].__setitem__(0, "سعر שלום"),
+    "Voucher table row 14 column 3: '29.70' - a cell with only code": lambda q: q["Voucher"]["table"]["rows"][13].__setitem__(2, "29.70"),
+    "Voucher table row 14 column 2: 'x' - a cell with only code": lambda q: q["Voucher"]["table"]["rows"][13].__setitem__(1, "x"),
+    "Voucher table row 3 column 2: the code differs": lambda q: q["Voucher"]["table"]["rows"][2].__setitem__(1, "مبلغ"),
+    "Voucher table row 5: 2 cells, the Hebrew has 3": lambda q: q["Voucher"]["table"]["rows"][4].pop(),
+    "Voucher table: 18 rows, the Hebrew has 19": lambda q: q["Voucher"]["table"]["rows"].pop(),
+    "Duel topics 2: Latin text outside <code>: ['copy']": lambda q: q["Duel"]["topics"].__setitem__(1, "copy"),
+    "Duel: 1 topics, the Hebrew has": lambda q: q["Duel"].__setitem__("topics", ["س"]),
+    "Voucher: missing fields table": lambda q: q["Voucher"].pop("table"),
+}
+got = {}
+if data:
+    hes = {e["cls"]: ar_checks.hebrew(e, e["cls"]) for e in translate_codeQ.build.load(str(d412 / "writing"))[1]}
+    for want, change in bad_cases.items():
+        q = json.loads(json.dumps(data))
+        change(q)
+        errs = [x for k in hes for x in ar_checks.check(hes[k], q[k], k)]
+        got[want] = len(errs) == 1 and want in errs[0] or errs
+expect("checks of a table and topics: each error with its row and column", got and all(v is True for v in got.values()), str(got))
+testprog_mod = importlib.import_module("testprog")
+L = ["test #1 a : exp=80, act=80 - pass"]
+expect("the expected value in the last column of the Arabic table, also after an attached letter",
+       testprog_mod.table_errors({"rows": [["س", "القيمة و80"]]}, L) == []
+       and "table row 1" in str(testprog_mod.table_errors({"rows": [["80", "القيمة 180"]]}, L)))
 
 broken412("the solution fails on the correct class", "Kite", lambda d: edit(tst(d, "Kite", "KiteTester"), '"green"', '"red"'),
           r"the solution fails on the correct class: test #2")
