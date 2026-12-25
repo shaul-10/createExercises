@@ -4,7 +4,7 @@
     "Ticket": {
       "hash": "302d37342282b759",
       "title": "تذكرة لعرض",
-      "represents": "الفئة <code dir=\"ltr\">Ticket</code> تمثّل تذكرة لعرض في المسرح.",
+      "represents": "الفئة <code dir=\"ltr\">Ticket</code> تمثل تذكرة لعرض في المسرح.",
       "desc": "للتذكرة اسم العرض، ومقعد (كائن من الفئة <code dir=\"ltr\">Seat</code>)، وسعر.",
       "reqs": [
         "أضيفوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت للتذكرة الحالية وللكائن <code dir=\"ltr\">other</code> القيم نفسها في جميع الصفات.",
@@ -15,17 +15,17 @@
     "MapPin": {
       "hash": "76ab1061da88801d",
       "title": "علامة على خريطة",
-      "represents": "الفئة <code dir=\"ltr\">MapPin</code> تمثّل علامة لمكان على خريطة.",
-      "desc": "للعلامة اسم ومكان على الخريطة (كائن من الفئة <code dir=\"ltr\">Point</code>). الفئة <code dir=\"ltr\">MapPin</code> مكتوبة، لكن العملية <code dir=\"ltr\">equals</code> لا تعمل كما هو مطلوب: أحيانا تُرجع <code dir=\"ltr\">false</code> لعلامتين لهما الاسم نفسه والمكان نفسه.",
+      "represents": "الفئة <code dir=\"ltr\">MapPin</code> تمثل علامة لمكان على خريطة.",
+      "desc": "للعلامة اسم ومكان على الخريطة (كائن من الفئة <code dir=\"ltr\">Point</code>). الفئة <code dir=\"ltr\">MapPin</code> مكتوبة، لكن العملية <code dir=\"ltr\">equals</code> لا تعمل كما هو مطلوب: أحيانًا تُرجع <code dir=\"ltr\">false</code> لعلامتين لهما الاسم نفسه والمكان نفسه.",
       "reqs": [
-        "يجب أن تُرجع العملية <code dir=\"ltr\">equals</code> القيمة <code dir=\"ltr\">true</code> عندما تكون العلامتان متماثلتين في الاسم والمكان، و القيمة <code dir=\"ltr\">false</code> خلاف ذلك.",
-        "توجد في العملية غلطتان. اعثروا عليهما وصححوهما. لا تغيّروا بقية الفئة."
+        "يجب أن تُرجع العملية <code dir=\"ltr\">equals</code> القيمة <code dir=\"ltr\">true</code> عندما تكون العلامتان متماثلتين في الاسم والمكان، والقيمة <code dir=\"ltr\">false</code> خلاف ذلك.",
+        "يوجد في العملية خطآن. جدوهما وصحّحوهما. لا تغيّروا بقية الفئة."
       ]
     },
     "Product": {
       "hash": "153ec1ca23384c07",
       "title": "منتج في متجر",
-      "represents": "تمثّل الفئة <code dir=\"ltr\">Product</code> منتجًا في متجر.",
+      "represents": "الفئة <code dir=\"ltr\">Product</code> تمثل منتجًا في متجر.",
       "desc": "للمنتج اسم، وسعر (كائن من الفئة <code dir=\"ltr\">Money</code>)، وكمية في المخزون.",
       "reqs": [
         "أضيفوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت للمنتج الحالي وللكائن <code dir=\"ltr\">other</code> القيم نفسها في جميع الصفات.",
@@ -37,43 +37,43 @@
       "hash": "33b7120bc6ec7d68",
       "title": "تأجير معدات",
       "represents": "الفئة <code dir=\"ltr\">Rental</code> تمثل تأجير قطعة من المعدات.",
-      "desc": "للتأجير اسم القطعة، وتاريخ بدء (كائن من الفئة <code dir=\"ltr\">CalDate</code>) وعدد من الأيام.",
+      "desc": "للتأجير اسم قطعة، وتاريخ بدء (كائن من الفئة <code dir=\"ltr\">CalDate</code>) وعدد أيام.",
       "reqs": [
         "أضيفوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت للتأجير الحالي وللكائن <code dir=\"ltr\">other</code> القيم نفسها في جميع الصفات.",
-        "أضيفوا العملية <code dir=\"ltr\">before</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان التأجير الحالي يبدأ قبل التأجير <code dir=\"ltr\">other</code>. استعِينوا بالعملية <code dir=\"ltr\">before</code> الخاصة بـ <code dir=\"ltr\">CalDate</code>.",
-        "أضيفوا العملية <code dir=\"ltr\">after</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان التأجير الحالي يبدأ بعد التأجير <code dir=\"ltr\">other</code>. استعِينوا بالعملية <code dir=\"ltr\">before</code> التي كتبتموها.",
-        "أضيفوا العملية <code dir=\"ltr\">longer</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان التأجير الحالي أطول (أيام أكثر) من التأجير <code dir=\"ltr\">other</code>."
+        "أضيفوا العملية <code dir=\"ltr\">before</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان التأجير الحالي يبدأ قبل التأجير <code dir=\"ltr\">other</code>. استعينوا بالعملية <code dir=\"ltr\">before</code> الخاصة بـ <code dir=\"ltr\">CalDate</code>.",
+        "أضيفوا العملية <code dir=\"ltr\">after</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان التأجير الحالي يبدأ بعد التأجير <code dir=\"ltr\">other</code>. استعينوا بالعملية <code dir=\"ltr\">before</code> التي كتبتموها.",
+        "أضيفوا العملية <code dir=\"ltr\">longer</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان التأجير الحالي أطول (عدد أيامه أكبر) من التأجير <code dir=\"ltr\">other</code>."
       ]
     },
     "Firmware": {
       "hash": "c4a3654a32f6a184",
       "title": "البرمجيات الثابتة لجهاز",
       "represents": "الفئة <code dir=\"ltr\">Firmware</code> تمثل البرمجيات الثابتة (البرمجيات الداخلية) لجهاز.",
-      "desc": "للبرمجيات الثابتة اسم جهاز وإصدار (كائن من الفئة <code dir=\"ltr\">Version</code>). الفئة <code dir=\"ltr\">Firmware</code> مكتوبة، بما في ذلك العملية <code dir=\"ltr\">equals</code>. تنقصها عمليتا مقارنة، تقارنان الإصدارات فقط، حتى عندما تكون الأجهزة مختلفة.",
+      "desc": "للبرمجيات الثابتة اسم جهاز وإصدار (كائن من الفئة <code dir=\"ltr\">Version</code>). الفئة <code dir=\"ltr\">Firmware</code> مكتوبة، بما في ذلك العملية <code dir=\"ltr\">equals</code>. تنقصها عمليتا علاقة، تقارنان الإصدارات فقط، حتى عندما تكون الأجهزة مختلفة.",
       "reqs": [
-        "أضيفوا العملية <code dir=\"ltr\">newerThan</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان إصدار البرمجيات الثابتة الحالية أحدث من إصدار البرمجيات الثابتة <code dir=\"ltr\">other</code>. استعِينوا بالعملية <code dir=\"ltr\">isNewerThan</code> التابعة لـ <code dir=\"ltr\">Version</code>.",
-        "أضيفوا العملية <code dir=\"ltr\">olderThan</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان إصدار البرمجيات الثابتة الحالية أقدم. استعِينوا بالعملية <code dir=\"ltr\">newerThan</code> التي كتبتموها."
+        "أضيفوا العملية <code dir=\"ltr\">newerThan</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان إصدار البرمجيات الثابتة الحالية أحدث من إصدار البرمجيات الثابتة <code dir=\"ltr\">other</code>. استعينوا بالعملية <code dir=\"ltr\">isNewerThan</code> الخاصة بـ <code dir=\"ltr\">Version</code>.",
+        "أضيفوا العملية <code dir=\"ltr\">olderThan</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كان إصدار البرمجيات الثابتة الحالية أقدم. استعينوا بالعملية <code dir=\"ltr\">newerThan</code> التي كتبتموها."
       ]
     },
     "Move": {
       "hash": "f9a1f549c5b22196",
       "title": "نقلة في الشطرنج",
-      "represents": "تمثل الفئة <code dir=\"ltr\">Move</code> نقلة لقطعة على رقعة الشطرنج.",
-      "desc": "للنقلة اسم قطعة، ومربع انطلاق ومربع هدف (كلاهما كائنان من الفئة <code dir=\"ltr\">Square</code>).",
+      "represents": "الفئة <code dir=\"ltr\">Move</code> تمثل نقلة لقطعة على رقعة الشطرنج.",
+      "desc": "للنقلة اسم قطعة، ومربع انطلاق ومربع هدف (كلاهما كائن من الفئة <code dir=\"ltr\">Square</code>).",
       "reqs": [
         "أضيفوا العملية <code dir=\"ltr\">equals</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت للنقلة الحالية وللكائن <code dir=\"ltr\">other</code> القيم نفسها في جميع الصفات.",
-        "أضيفوا العملية <code dir=\"ltr\">isReverseOf</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت النقلة الحالية عكس النقلة <code dir=\"ltr\">other</code>: القطعة نفسها، ومربع البداية لكل نقلة هو مربع الهدف للنقلة الأخرى. مثلا، <code dir=\"ltr\">Knight f3-g1</code> هي عكس <code dir=\"ltr\">Knight g1-f3</code>.",
+        "أضيفوا العملية <code dir=\"ltr\">isReverseOf</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت النقلة الحالية عكس النقلة <code dir=\"ltr\">other</code>: القطعة نفسها، ومربع الانطلاق لكل نقلة هو مربع الهدف للنقلة الأخرى. مثلًا، <code dir=\"ltr\">Knight f3-g1</code> هي عكس <code dir=\"ltr\">Knight g1-f3</code>.",
         "أضيفوا العملية <code dir=\"ltr\">continuesWith</code>، التي تُرجع <code dir=\"ltr\">true</code> إذا كانت النقلة <code dir=\"ltr\">other</code> تبدأ في المربع الذي تنتهي فيه النقلة الحالية. قد تكون القطع مختلفة."
       ]
     },
     "CardPair": {
       "hash": "2fd3909512fd8322",
       "title": "زوج من أوراق اللعب",
-      "represents": "تمثّل الفئة <code dir=\"ltr\">CardPair</code> ورقتي لعب في يد لاعب.",
-      "desc": "للزوج اسم لاعب، وورقة لعب أولى وورقة لعب ثانية (وكلاهما كائنان من الفئة <code dir=\"ltr\">Card</code>). الفئة <code dir=\"ltr\">CardPair</code> مكتوبة، وتنقصها عمليتا مقارنة.",
+      "represents": "الفئة <code dir=\"ltr\">CardPair</code> تمثل ورقتي لعب في يد لاعب.",
+      "desc": "للزوج اسم لاعب، وورقة لعب أولى وورقة لعب ثانية (كلتاهما كائن من الفئة <code dir=\"ltr\">Card</code>). الفئة <code dir=\"ltr\">CardPair</code> مكتوبة، وتنقصها عمليتا علاقة.",
       "reqs": [
         "العملية <code dir=\"ltr\">equals</code> تُرجع <code dir=\"ltr\">true</code> إذا كان للزوجين اللاعب نفسه وورقة اللعب الأولى نفسها وورقة اللعب الثانية نفسها.",
-        "العملية <code dir=\"ltr\">sameCards</code> تُرجع <code dir=\"ltr\">true</code> إذا كانت لدى الزوجين ورقتا اللعب نفساهما، بالترتيب نفسه أو بالترتيب المعكوس. لا يهم اللاعب."
+        "العملية <code dir=\"ltr\">sameCards</code> تُرجع <code dir=\"ltr\">true</code> إذا احتوى الزوجان على ورقتي اللعب نفسيهما، بالترتيب نفسه أو بالترتيب المعكوس. لا أهمية لهوية اللاعب."
       ]
     }
   }

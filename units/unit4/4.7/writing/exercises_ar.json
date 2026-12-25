@@ -4,10 +4,10 @@
     "Ticket": {
       "hash": "bd1eb30e90e560a0",
       "title": "تذكرة لعرض",
-      "represents": "الفئة <code dir=\"ltr\">Ticket</code> تمثّل تذكرة لعرض في المسرح.",
+      "represents": "الفئة <code dir=\"ltr\">Ticket</code> تمثل تذكرة لعرض في المسرح.",
       "desc": "للتذكرة اسم العرض، ومقعد (كائن من الفئة <code dir=\"ltr\">Seat</code>)، وسعر.",
       "reqs": [
-        "عملية بنائية تستقبل اسم العرض <code dir=\"ltr\">show</code>، ورقم صف <code dir=\"ltr\">row</code>، ورقم مقعد <code dir=\"ltr\">number</code>، وسعرًا <code dir=\"ltr\">price</code>. تنشئ العملية البنائية المقعد من الصف والعدد. سعر أقل من <code dir=\"ltr\">MIN_PRICE</code> يُستبدل بـ <code dir=\"ltr\">DEF_PRICE</code>.",
+        "عملية بنائية تستقبل اسم العرض <code dir=\"ltr\">show</code>، ورقم صف <code dir=\"ltr\">row</code>، ورقم مقعد <code dir=\"ltr\">number</code>، وسعرًا <code dir=\"ltr\">price</code>. تنشئ العملية البنائية المقعد من رقم الصف ورقم المقعد. سعر أقل من <code dir=\"ltr\">MIN_PRICE</code> يُستبدل بـ <code dir=\"ltr\">DEF_PRICE</code>.",
         "تنشئ العملية البنائية باستخدام <code dir=\"ltr\">new</code> الكائنات الموجودة في الصفات. لا تغيّروا الفئة المعطاة.",
         "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">Hamlet: row 5 seat 12, price 120.5</code>."
       ]
@@ -16,22 +16,22 @@
       "hash": "6a0e1aca7ee20aaf",
       "title": "إطار على الشاشة",
       "represents": "الفئة <code dir=\"ltr\">Frame</code> تمثل إطارًا مستطيلاً على الشاشة.",
-      "desc": "للإطار اسم، وزاوية علوية يسارية (كائن من الفئة <code dir=\"ltr\">Point</code>)، وعرض وارتفاع. الصفات، والثوابت، والعملية <code dir=\"ltr\">toString</code> مكتوبة مسبقًا.",
+      "desc": "للإطار اسم، وزاوية علوية يسرى (كائن من الفئة <code dir=\"ltr\">Point</code>)، وعرض وارتفاع. الصفات والثوابت والعملية <code dir=\"ltr\">toString</code> مكتوبة مسبقًا.",
       "reqs": [
         "اكتبوا العملية البنائية، التي تستقبل اسمًا <code dir=\"ltr\">name</code>، وإحداثيي الزاوية <code dir=\"ltr\">x</code> و<code dir=\"ltr\">y</code>، وعرضًا <code dir=\"ltr\">width</code> وارتفاعًا <code dir=\"ltr\">height</code>. تنشئ العملية البنائية الزاوية من الإحداثيين.",
-        "يُستبدل عرض أو ارتفاع خارج النطاق من <code dir=\"ltr\">MIN_SIZE</code> حتى <code dir=\"ltr\">MAX_SIZE</code> بـ <code dir=\"ltr\">DEF_SIZE</code>. يُفحَص كل واحد منهما على حدة.",
+        "عرض أو ارتفاع خارج النطاق من <code dir=\"ltr\">MIN_SIZE</code> إلى <code dir=\"ltr\">MAX_SIZE</code> يُستبدل بـ <code dir=\"ltr\">DEF_SIZE</code>. يُفحص كل واحد منهما على حدة.",
         "تنشئ العملية البنائية باستخدام <code dir=\"ltr\">new</code> الكائنات الموجودة في الصفات. لا تغيّروا الفئة المعطاة."
       ]
     },
     "Product": {
       "hash": "4836d8611326c506",
       "title": "منتج في متجر",
-      "represents": "تمثّل الفئة <code dir=\"ltr\">Product</code> منتجًا في متجر.",
+      "represents": "الفئة <code dir=\"ltr\">Product</code> تمثل منتجًا في متجر.",
       "desc": "للمنتج اسم، وسعر (كائن من الفئة <code dir=\"ltr\">Money</code>)، وكمية في المخزون.",
       "reqs": [
         "عرّفوا الصفات.",
         "عملية بنائية تستقبل اسمًا <code dir=\"ltr\">name</code>، والسعر بالشواقل <code dir=\"ltr\">shekels</code> وبالأغورات <code dir=\"ltr\">agorot</code>، وكمية في المخزون <code dir=\"ltr\">stock</code>. تنشئ العملية البنائية السعر من الشواقل والأغورات.",
-        "تُستبدل كمية خارج النطاق <code dir=\"ltr\">MIN_STOCK</code> حتى <code dir=\"ltr\">MAX_STOCK</code> بـ <code dir=\"ltr\">DEF_STOCK</code>.",
+        "كمية خارج النطاق من <code dir=\"ltr\">MIN_STOCK</code> إلى <code dir=\"ltr\">MAX_STOCK</code> تُستبدل بـ <code dir=\"ltr\">DEF_STOCK</code>.",
         "تنشئ العملية البنائية باستخدام <code dir=\"ltr\">new</code> الكائنات الموجودة في الصفات. لا تغيّروا الفئة المعطاة.",
         "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">Milk 6.90 (stock 40)</code>."
       ]
@@ -40,10 +40,10 @@
       "hash": "4d5d37f70ffbd706",
       "title": "تأجير معدات",
       "represents": "الفئة <code dir=\"ltr\">Rental</code> تمثل تأجير قطعة من المعدات.",
-      "desc": "للتأجير اسم القطعة، وتاريخ بدء (كائن من الفئة <code dir=\"ltr\">CalDate</code>) وعدد من الأيام.",
+      "desc": "للتأجير اسم قطعة، وتاريخ بدء (كائن من الفئة <code dir=\"ltr\">CalDate</code>) وعدد أيام.",
       "reqs": [
         "عرّفوا الصفات.",
-        "عملية بنائية تتلقى اسم قطعة <code dir=\"ltr\">item</code>، وتاريخ البدء باليوم <code dir=\"ltr\">day</code>، والشهر <code dir=\"ltr\">month</code>، والسنة <code dir=\"ltr\">year</code>، وعدد الأيام <code dir=\"ltr\">days</code>. تنشئ العملية البنائية التاريخ من اليوم والشهر والسنة.",
+        "عملية بنائية تستقبل اسم قطعة <code dir=\"ltr\">item</code>، وتاريخ البدء باليوم <code dir=\"ltr\">day</code>، والشهر <code dir=\"ltr\">month</code>، والسنة <code dir=\"ltr\">year</code>، وعدد الأيام <code dir=\"ltr\">days</code>. تنشئ العملية البنائية التاريخ من اليوم والشهر والسنة.",
         "عدد أيام خارج النطاق من <code dir=\"ltr\">MIN_DAYS</code> إلى <code dir=\"ltr\">MAX_DAYS</code> يُستبدل بـ <code dir=\"ltr\">DEF_DAYS</code>.",
         "تنشئ العملية البنائية باستخدام <code dir=\"ltr\">new</code> الكائنات الموجودة في الصفات. لا تغيّروا الفئة المعطاة.",
         "العملية <code dir=\"ltr\">toString</code>، التي تُرجع نصًا مثل <code dir=\"ltr\">Bike from 05/03/2027 for 3 days</code>. عندما يكون عدد الأيام 1 ينتهي النص بـ <code dir=\"ltr\">for 1 day</code>."
@@ -52,19 +52,19 @@
     "App": {
       "hash": "b8fecc500a0dbc3d",
       "title": "تطبيق",
-      "represents": "تمثّل الفئة <code dir=\"ltr\">App</code> تطبيقًا على الهاتف.",
+      "represents": "الفئة <code dir=\"ltr\">App</code> تمثل تطبيقًا على الهاتف.",
       "desc": "للتطبيق اسم، وإصدار (كائن من الفئة <code dir=\"ltr\">Version</code>) وحجم بالميغابايت. الفئة مكتوبة، لكن عمليتها البنائية لا تعمل كما هو مطلوب.",
       "reqs": [
-        "تتلقى العملية البنائية اسمًا <code dir=\"ltr\">name</code>، والأجزاء الثلاثة للإصدار <code dir=\"ltr\">major</code>، <code dir=\"ltr\">minor</code> و<code dir=\"ltr\">patch</code>، وحجمًا <code dir=\"ltr\">size</code>. عليها إنشاء الإصدار من الأجزاء، بحيث تُرجع <code dir=\"ltr\">toString</code> نصًا مثل <code dir=\"ltr\">Waze 4.12.1 (85 MB)</code>.",
+        "تستقبل العملية البنائية اسمًا <code dir=\"ltr\">name</code>، والأجزاء الثلاثة للإصدار <code dir=\"ltr\">major</code>، <code dir=\"ltr\">minor</code> و<code dir=\"ltr\">patch</code>، وحجمًا <code dir=\"ltr\">size</code>. عليها إنشاء الإصدار من الأجزاء، بحيث تُرجع <code dir=\"ltr\">toString</code> نصًا مثل <code dir=\"ltr\">Waze 4.12.1 (85 MB)</code>.",
         "حجم أصغر من <code dir=\"ltr\">MIN_SIZE</code> يُستبدل بـ <code dir=\"ltr\">DEF_SIZE</code>.",
-        "اعثروا على الأخطاء في العملية البنائية وصححوها. لا تغيّروا بقية الفئة."
+        "جدوا الأخطاء في العملية البنائية وصحّحوها. لا تغيّروا بقية الفئة."
       ]
     },
     "Move": {
       "hash": "3c2f722605b3e82a",
       "title": "نقلة في الشطرنج",
-      "represents": "تمثل الفئة <code dir=\"ltr\">Move</code> نقلة لقطعة على رقعة الشطرنج.",
-      "desc": "للنقلة اسم قطعة، ومربع انطلاق ومربع هدف (كلاهما كائنان من الفئة <code dir=\"ltr\">Square</code>).",
+      "represents": "الفئة <code dir=\"ltr\">Move</code> تمثل نقلة لقطعة على رقعة الشطرنج.",
+      "desc": "للنقلة اسم قطعة، ومربع انطلاق ومربع هدف (كلاهما كائن من الفئة <code dir=\"ltr\">Square</code>).",
       "reqs": [
         "عرّفوا الصفات.",
         "عملية بنائية تستقبل اسم قطعة <code dir=\"ltr\">piece</code>، ومربع الانطلاق في العمود <code dir=\"ltr\">fromColumn</code> والصف <code dir=\"ltr\">fromRow</code>، ومربع الهدف في العمود <code dir=\"ltr\">toColumn</code> والصف <code dir=\"ltr\">toRow</code>. تنشئ العملية البنائية المربعين.",
@@ -74,9 +74,9 @@
     },
     "Hand": {
       "hash": "e56e9c8683335e52",
-      "title": "يد في لعبة ورق اللعب",
-      "represents": "الفئة <code dir=\"ltr\">Hand</code> تمثّل ورقتَي اللعب الموجودتين في يد لاعب.",
-      "desc": "لليد اسم لاعب، وورقة لعب أولى وورقة لعب ثانية، وكلاهما كائنان من الفئة <code dir=\"ltr\">Card</code>. الصفات معرّفة مسبقًا.",
+      "title": "يد في لعبة ورق",
+      "represents": "الفئة <code dir=\"ltr\">Hand</code> تمثل ورقتَي اللعب الموجودتين في يد لاعب.",
+      "desc": "لليد اسم لاعب، وورقة لعب أولى وورقة لعب ثانية (كلتاهما كائن من الفئة <code dir=\"ltr\">Card</code>). الصفات معرّفة مسبقًا.",
       "reqs": [
         "عملية بنائية تستقبل اسم لاعب <code dir=\"ltr\">player</code>، وورقة اللعب الأولى بالقيمة <code dir=\"ltr\">value1</code> والشكل <code dir=\"ltr\">suit1</code>، وورقة اللعب الثانية بالقيمة <code dir=\"ltr\">value2</code> والشكل <code dir=\"ltr\">suit2</code>. تنشئ العملية البنائية ورقتَي اللعب.",
         "تنشئ العملية البنائية باستخدام <code dir=\"ltr\">new</code> الكائنات الموجودة في الصفات. لا تغيّروا الفئة المعطاة.",

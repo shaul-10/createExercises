@@ -5,10 +5,10 @@
       "hash": "e633d9be053baf00",
       "title": "قسيمة هدية",
       "represents": "الفئة <code dir=\"ltr\">Voucher</code> تمثل قسيمة هدية لمتجر.",
-      "desc": "للقسيمة اسم متجر، ومبلغ (كائن من الفئة <code dir=\"ltr\">Money</code>) وتاريخ انتهاء صلاحية (كائن من الفئة <code dir=\"ltr\">CalDate</code>). يُستبدل مبلغ عدد الشواقل فيه أقل من <code dir=\"ltr\">MIN_SHEKELS</code> (10) بالمبلغ <code dir=\"ltr\">DEF_SHEKELS</code> (100). القسيمة صالحة حتى يوم انتهاء الصلاحية، بما في ذلك ذلك اليوم. الإجراء <code dir=\"ltr\">use</code> يدفع سعرًا من القسيمة: إذا كان السعر أكبر من المبلغ، فإنه تُرجع <code dir=\"ltr\">false</code> ولا يتغير المبلغ، وإلا يقل المبلغ بالسعر وتُرجع <code dir=\"ltr\">true</code>.",
+      "desc": "للقسيمة اسم متجر، ومبلغ (كائن من الفئة <code dir=\"ltr\">Money</code>) وتاريخ انتهاء صلاحية (كائن من الفئة <code dir=\"ltr\">CalDate</code>). مبلغ عدد الشواقل فيه أقل من <code dir=\"ltr\">MIN_SHEKELS</code> (10) يُستبدل بالمبلغ <code dir=\"ltr\">DEF_SHEKELS</code> (100). القسيمة صالحة حتى يوم انتهاء الصلاحية، بما في ذلك اليوم نفسه. العملية <code dir=\"ltr\">use</code> تدفع سعرًا من القسيمة: إذا كان السعر أكبر من المبلغ، فإنها تُرجع <code dir=\"ltr\">false</code> ولا يتغير المبلغ، وإلا يقلّ المبلغ بمقدار السعر وتُرجع <code dir=\"ltr\">true</code>.",
       "reqs": [
         "الفئة <code dir=\"ltr\">Voucher</code> معطاة وصحيحة. اكتبوا الفئة <code dir=\"ltr\">VoucherTester</code>: برنامج فحوصات يفحص كل الصفوف في جدول الفحوصات، بالترتيب، فحص واحد لكل صف.",
-        "اكتبوا ثلاثة تحميلات زائدة لـ <code dir=\"ltr\">assertEquals</code> — لـ <code dir=\"ltr\">int</code>، ولـ <code dir=\"ltr\">boolean</code>، ولـ <code dir=\"ltr\">String</code>. كل واحدة تطبع سطرًا واحدًا بالتنسيق <code dir=\"ltr\">msg : exp=..., act=... - pass</code>، وإذا كانت القيمة المتوقعة والقيمة الفعلية مختلفتين، ينتهي السطر بـ <code dir=\"ltr\">Error</code> بدلًا من <code dir=\"ltr\">pass</code>."
+        "اكتبوا ثلاثة تحميلات زائدة لـ <code dir=\"ltr\">assertEquals</code> — لـ <code dir=\"ltr\">int</code>، ولـ <code dir=\"ltr\">boolean</code> ولـ <code dir=\"ltr\">String</code>. كل واحد منها يطبع سطرًا واحدًا بالتنسيق <code dir=\"ltr\">msg : exp=..., act=... - pass</code>، وإذا كانت القيمة المتوقعة والقيمة الفعلية مختلفتين، ينتهي السطر بـ <code dir=\"ltr\">Error</code> بدلًا من <code dir=\"ltr\">pass</code>."
       ],
       "table": {
         "head": [
@@ -24,32 +24,32 @@
           ],
           [
             "مبلغ عند الحد <code dir=\"ltr\">MIN_SHEKELS</code>",
-            "المبلغ <code dir=\"ltr\">10.00</code>",
+            "مبلغ <code dir=\"ltr\">10.00</code>",
             "المبلغ <code dir=\"ltr\">10.00</code>"
           ],
           [
             "مبلغ تحت الحد",
-            "المبلغ <code dir=\"ltr\">9.99</code>",
+            "مبلغ <code dir=\"ltr\">9.99</code>",
             "المبلغ <code dir=\"ltr\">100.00</code> (<code dir=\"ltr\">DEF_SHEKELS</code>)"
           ],
           [
             "<code dir=\"ltr\">aliasing</code> في العملية البنائية — المبلغ",
-            "ينشئون بـ <code dir=\"ltr\">m</code> (<code dir=\"ltr\">80.50</code>)، ثم <code dir=\"ltr\">m.setShekels(5)</code>",
+            "ننشئ قسيمة مع <code dir=\"ltr\">m</code> (<code dir=\"ltr\">80.50</code>)، ثم <code dir=\"ltr\">m.setShekels(5)</code>",
             "يبقى المبلغ <code dir=\"ltr\">80.50</code>"
           ],
           [
             "<code dir=\"ltr\">aliasing</code> في العملية البنائية — التاريخ",
-            "ينشئون بـ <code dir=\"ltr\">d</code> (<code dir=\"ltr\">15/06/2027</code>)، ثم <code dir=\"ltr\">d.setDay(20)</code>",
+            "ننشئ قسيمة مع <code dir=\"ltr\">d</code> (<code dir=\"ltr\">15/06/2027</code>)، ثم <code dir=\"ltr\">d.setDay(20)</code>",
             "يبقى التاريخ <code dir=\"ltr\">15/06/2027</code>"
           ],
           [
             "<code dir=\"ltr\">aliasing</code> في <code dir=\"ltr\">getAmount</code>",
-            "يغيرون ما أُرجع: <code dir=\"ltr\">setShekels(1)</code>",
+            "نغيّر ما أُرجع: <code dir=\"ltr\">setShekels(1)</code>",
             "تبقى الشواقل في القسيمة 80"
           ],
           [
             "<code dir=\"ltr\">aliasing</code> في <code dir=\"ltr\">getExpiry</code>",
-            "يغيرون ما أُرجع: <code dir=\"ltr\">setMonth(9)</code>",
+            "نغيّر ما أُرجع: <code dir=\"ltr\">setMonth(9)</code>",
             "يبقى الشهر في القسيمة 6"
           ],
           [
@@ -59,11 +59,11 @@
           ],
           [
             "<code dir=\"ltr\">aliasing</code> في <code dir=\"ltr\">setExpiry</code>",
-            "يغيرون التاريخ الذي أُرسل: <code dir=\"ltr\">setDay(25)</code>",
+            "نغيّر التاريخ الذي أُرسل: <code dir=\"ltr\">setDay(25)</code>",
             "يبقى اليوم في القسيمة 1"
           ],
           [
-            "<code dir=\"ltr\">isValidOn</code> — اليوم الذي قبل انتهاء الصلاحية",
+            "<code dir=\"ltr\">isValidOn</code> — يوم قبل انتهاء الصلاحية",
             "<code dir=\"ltr\">29/12/2027</code>، في قسيمة الفحص 1",
             "<code dir=\"ltr\">true</code>"
           ],
@@ -73,13 +73,13 @@
             "<code dir=\"ltr\">true</code>"
           ],
           [
-            "<code dir=\"ltr\">isValidOn</code> — اليوم الذي بعده",
+            "<code dir=\"ltr\">isValidOn</code> — يوم بعد انتهاء الصلاحية",
             "<code dir=\"ltr\">01/01/2028</code>",
             "<code dir=\"ltr\">false</code>"
           ],
           [
             "<code dir=\"ltr\">use</code> — سعر أصغر من المبلغ",
-            "قسيمة بـ <code dir=\"ltr\">50.00</code>، سعر <code dir=\"ltr\">20.30</code>",
+            "قسيمة بمبلغ <code dir=\"ltr\">50.00</code>، سعر <code dir=\"ltr\">20.30</code>",
             "<code dir=\"ltr\">true</code>"
           ],
           [
@@ -109,7 +109,7 @@
           ],
           [
             "القسيمة الأولى لم تتغير",
-            "<code dir=\"ltr\">toString</code> للقسيمة من الفحص 1",
+            "<code dir=\"ltr\">toString</code> لقسيمة الفحص 1",
             "<code dir=\"ltr\">Books4U: 150.00 until 30/12/2027</code>"
           ]
         ]
@@ -117,36 +117,36 @@
     },
     "Duel": {
       "hash": "0924c82955a7054e",
-      "title": "مبارزة أوراق اللعب",
+      "title": "مبارزة بأوراق اللعب",
       "represents": "الفئة <code dir=\"ltr\">Duel</code> تمثل مبارزة بين ورقتي لعب.",
-      "desc": "في المبارزة ورقتا لعب (كائنان من الفئة <code dir=\"ltr\">Card</code>): ورقة اللعب الخاصة بي وورقة اللعب الخاصة به. تحتفظ المبارزة بنسخ من أوراق اللعب، وعمليات الاسترجاع تُرجع نسخًا. تُرجع <code dir=\"ltr\">winner</code> نسخة من ورقة اللعب الأعلى، وفق العملية <code dir=\"ltr\">higher</code> التابعة لـ <code dir=\"ltr\">Card</code>: القيمة الأعلى تفوز، وعندما تتساوى القيم يحدد الشكل الفائز، وفق الترتيب <code dir=\"ltr\">C &lt; D &lt; H &lt; S</code>. عندما تكون ورقتا اللعب متماثلتين — لهما القيمة نفسها والشكل نفسه — تُرجع <code dir=\"ltr\">winner</code> نسخة من ورقة اللعب الخاصة بي. تُرجع <code dir=\"ltr\">swap</code> مبارزة جديدة تتبادل فيها ورقتا اللعب موقعيهما، ولا تتغير المبارزة الأصلية.",
+      "desc": "في المبارزة ورقتا لعب (كائنان من الفئة <code dir=\"ltr\">Card</code>): ورقة اللعب الخاصة بي وورقة اللعب الخاصة به. المبارزة تحفظ نسخًا من ورقتي اللعب، وعمليات الاسترجاع تُرجع نسخًا. <code dir=\"ltr\">winner</code> تُرجع نسخة من ورقة اللعب الأعلى، وفق العملية <code dir=\"ltr\">higher</code> الخاصة بـ <code dir=\"ltr\">Card</code>: القيمة الأعلى تفوز، وعندما تتساوى القيمتان يحسم الشكل، وفق الترتيب <code dir=\"ltr\">C &lt; D &lt; H &lt; S</code>. عندما تكون ورقتا اللعب متماثلتين — القيمة نفسها والشكل نفسه — تُرجع <code dir=\"ltr\">winner</code> نسخة من ورقة اللعب الخاصة بي. <code dir=\"ltr\">swap</code> تُرجع مبارزة جديدة تتبادل فيها ورقتا اللعب مكانيهما، والمبارزة الأصلية لا تتغير.",
       "reqs": [
-        "توجد علة في الفئة المعطاة <code dir=\"ltr\">Duel</code>. اكتبوا الفئة <code dir=\"ltr\">DuelTester</code>: خططوا للاختبارات وفق الموضوعات في القائمة، واكتبوها وعمليات التحميل الزائد لـ <code dir=\"ltr\">assertEquals</code> التي تحتاجون إليها.",
-        "شغّلوا: يجب أن ينتهي سطر واحد على الأقل بـ <code dir=\"ltr\">Error</code>. اعثروا على العلة وأصلحوا <code dir=\"ltr\">Duel</code>. بعد الإصلاح تنتهي جميع السطور بـ <code dir=\"ltr\">pass</code>."
+        "يوجد خطأ برمجي في الفئة المعطاة <code dir=\"ltr\">Duel</code>. اكتبوا الفئة <code dir=\"ltr\">DuelTester</code>: خطّطوا الفحوصات وفق المواضيع في القائمة، واكتبوها واكتبوا التحميلات الزائدة لـ <code dir=\"ltr\">assertEquals</code> التي تحتاجون إليها.",
+        "شغّلوا: يجب أن ينتهي سطر واحد على الأقل بـ <code dir=\"ltr\">Error</code>. جدوا الخطأ البرمجي وصحّحوا <code dir=\"ltr\">Duel</code>. بعد التصحيح تنتهي جميع الأسطر بـ <code dir=\"ltr\">pass</code>."
       ],
       "topics": [
         "العملية البنائية: كل ورقة لعب على حدة، بقيم مختلفة.",
         "<code dir=\"ltr\">aliasing</code> في العملية البنائية، وفي <code dir=\"ltr\">getMine</code> و<code dir=\"ltr\">getTheirs</code> — كل واحدة على حدة.",
-        "<code dir=\"ltr\">winner</code>: عندما تكون ورقة اللعب الخاصة بي أعلى، وعندما تكون ورقة اللعب الخاصة به أعلى، وعندما تتساوى القيم.",
+        "<code dir=\"ltr\">winner</code>: عندما تكون ورقة اللعب الخاصة بي أعلى، وعندما تكون ورقة اللعب الخاصة به أعلى، وعندما تتساوى القيمتان.",
         "<code dir=\"ltr\">aliasing</code> لورقة اللعب التي تُرجعها <code dir=\"ltr\">winner</code> — عندما تفوز ورقة اللعب الخاصة بي وعندما تفوز ورقة اللعب الخاصة به.",
-        "<code dir=\"ltr\">swap</code>: المبارزة الجديدة، وأن المبارزة الأصلية لم تتغير."
+        "<code dir=\"ltr\">swap</code>: المبارزة الجديدة، والمبارزة الأصلية لم تتغير."
       ]
     },
     "Kite": {
       "hash": "31e4ced35223e3c1",
       "title": "طائرة ورقية",
       "represents": "الفئة <code dir=\"ltr\">Kite</code> تمثل طائرة ورقية في السماء.",
-      "desc": "للطائرة الورقية لون، ومكان (كائن من الفئة <code dir=\"ltr\">Point</code>)، وارتفاع بين <code dir=\"ltr\">MIN_HEIGHT</code> (10) و<code dir=\"ltr\">MAX_HEIGHT</code> (200). الارتفاع غير الصالح في العملية البنائية يُستبدل بـ<code dir=\"ltr\">DEF_HEIGHT</code> (50)، و<code dir=\"ltr\">setHeight</code> تتجاهله.",
+      "desc": "للطائرة الورقية لون، ومكان (كائن من الفئة <code dir=\"ltr\">Point</code>)، وارتفاع بين <code dir=\"ltr\">MIN_HEIGHT</code> (10) و<code dir=\"ltr\">MAX_HEIGHT</code> (200). الارتفاع غير الصالح في العملية البنائية يُستبدل بـ <code dir=\"ltr\">DEF_HEIGHT</code> (50)، و<code dir=\"ltr\">setHeight</code> تتجاهله.",
       "reqs": [
-        "الفئة <code dir=\"ltr\">Kite</code> معطاة وصحيحة، وفي <code dir=\"ltr\">KiteTester</code> جميع الاختبارات مكتوبة مسبقًا في <code dir=\"ltr\">main</code>.",
-        "أكملوا التحميلات الزائدة الثلاث لـ<code dir=\"ltr\">assertEquals</code>: لـ<code dir=\"ltr\">int</code>، ولـ<code dir=\"ltr\">boolean</code>، ولـ<code dir=\"ltr\">String</code>. كل واحدة تطبع سطرًا واحدًا بالتنسيق <code dir=\"ltr\">msg : exp=..., act=... - pass</code>، وإذا كانت القيمة المتوقعة والقيمة الفعلية مختلفتين، ينتهي السطر بـ<code dir=\"ltr\">Error</code> بدلًا من <code dir=\"ltr\">pass</code>. قارنوا النصوص باستخدام <code dir=\"ltr\">equals</code>: أحد الاختبارات يقارن لونًا يُبنى أثناء تشغيل البرنامج."
+        "الفئة <code dir=\"ltr\">Kite</code> معطاة وصحيحة، وفي <code dir=\"ltr\">KiteTester</code> جميع الفحوصات مكتوبة مسبقًا في <code dir=\"ltr\">main</code>.",
+        "أكملوا التحميلات الزائدة الثلاثة لـ <code dir=\"ltr\">assertEquals</code> — لـ <code dir=\"ltr\">int</code>، ولـ <code dir=\"ltr\">boolean</code> ولـ <code dir=\"ltr\">String</code>. كل واحد منها يطبع سطرًا واحدًا بالتنسيق <code dir=\"ltr\">msg : exp=..., act=... - pass</code>، وإذا كانت القيمة المتوقعة والقيمة الفعلية مختلفتين، ينتهي السطر بـ <code dir=\"ltr\">Error</code> بدلًا من <code dir=\"ltr\">pass</code>. قارنوا النصوص باستخدام <code dir=\"ltr\">equals</code>: أحد الفحوصات يقارن بلون بُني أثناء التشغيل."
       ]
     },
     "Locker": {
       "hash": "cc0a4cc9e181b600",
-      "title": "خزانة",
-      "represents": "الفئة <code dir=\"ltr\">Locker</code> تمثل خزانة في جدار من الخزائن.",
-      "desc": "للخزانة عدد بين <code dir=\"ltr\">MIN_NUMBER</code> (1) و<code dir=\"ltr\">MAX_NUMBER</code> (200)، وموضع في الجدار (كائن من الفئة <code dir=\"ltr\">Point</code>)، ورمز بين <code dir=\"ltr\">MIN_CODE</code> (1000) و<code dir=\"ltr\">MAX_CODE</code> (9999). في العملية البنائية، يُستبدل العدد غير الصالح بـ<code dir=\"ltr\">DEF_NUMBER</code> (100)، والرمز غير الصالح بـ<code dir=\"ltr\">DEF_CODE</code> (1234). <code dir=\"ltr\">setCode</code> تتجاهل رمزًا غير صالح.",
+      "title": "خزانة تخزين",
+      "represents": "الفئة <code dir=\"ltr\">Locker</code> تمثل خزانة تخزين في جدار من الخزائن.",
+      "desc": "للخزانة رقم بين <code dir=\"ltr\">MIN_NUMBER</code> (1) و<code dir=\"ltr\">MAX_NUMBER</code> (200)، ومكان في الجدار (كائن من الفئة <code dir=\"ltr\">Point</code>)، وكود بين <code dir=\"ltr\">MIN_CODE</code> (1000) و<code dir=\"ltr\">MAX_CODE</code> (9999). في العملية البنائية، يُستبدل الرقم غير الصالح بـ <code dir=\"ltr\">DEF_NUMBER</code> (100)، والكود غير الصالح بـ <code dir=\"ltr\">DEF_CODE</code> (1234). <code dir=\"ltr\">setCode</code> تتجاهل الكود غير الصالح.",
       "reqs": [
         "الفئة <code dir=\"ltr\">Locker</code> معطاة وصحيحة، و<code dir=\"ltr\">assertEquals</code> في <code dir=\"ltr\">LockerTester</code> جاهزة.",
         "اكتبوا في <code dir=\"ltr\">main</code> فحصًا لكل صف في جدول الفحوصات، حسب الترتيب. الفحصان الأولان مكتوبان بالفعل. عند كل حد افحصوا الحد نفسه والقيمة الملاصقة له من خارجه، وافحصوا كل صفة على حدة."
@@ -160,82 +160,82 @@
         "rows": [
           [
             "<code dir=\"ltr\">new Locker(1, 3, 1, 5000)</code>",
-            "العدد — <code dir=\"ltr\">MIN_NUMBER</code>",
+            "الرقم — <code dir=\"ltr\">MIN_NUMBER</code>",
             "1"
           ],
           [
             "<code dir=\"ltr\">new Locker(200, 3, 1, 5000)</code>",
-            "العدد — <code dir=\"ltr\">MAX_NUMBER</code>",
+            "الرقم — <code dir=\"ltr\">MAX_NUMBER</code>",
             "200"
           ],
           [
             "<code dir=\"ltr\">new Locker(150, 3, 1, 5000)</code>",
-            "العدد — داخل النطاق",
+            "الرقم — داخل النطاق",
             "150"
           ],
           [
             "<code dir=\"ltr\">new Locker(0, 3, 1, 5000)</code>",
-            "العدد — ملاصق أسفل النطاق",
+            "الرقم — ملاصق للنطاق من أسفل",
             "100 (<code dir=\"ltr\">DEF_NUMBER</code>)"
           ],
           [
             "الخزانة نفسها",
-            "لم يتأثر الرمز بالعدد",
+            "الكود لم يتأثر بالرقم",
             "5000"
           ],
           [
             "<code dir=\"ltr\">new Locker(201, 3, 1, 5000)</code>",
-            "العدد — ملاصق أعلى النطاق",
+            "الرقم — ملاصق للنطاق من أعلى",
             "100"
           ],
           [
             "<code dir=\"ltr\">new Locker(-50, 3, 1, 5000)</code>",
-            "العدد — بعيد عن النطاق",
+            "الرقم — بعيد عن النطاق",
             "100"
           ],
           [
             "<code dir=\"ltr\">new Locker(15, 3, 1, 1000)</code>",
-            "الرمز — <code dir=\"ltr\">MIN_CODE</code>",
+            "الكود — <code dir=\"ltr\">MIN_CODE</code>",
             "1000"
           ],
           [
             "<code dir=\"ltr\">new Locker(15, 3, 1, 9999)</code>",
-            "الرمز — <code dir=\"ltr\">MAX_CODE</code>",
+            "الكود — <code dir=\"ltr\">MAX_CODE</code>",
             "9999"
           ],
           [
             "<code dir=\"ltr\">new Locker(15, 3, 1, 999)</code>",
-            "الرمز — ملاصق أسفل النطاق",
+            "الكود — ملاصق للنطاق من أسفل",
             "1234 (<code dir=\"ltr\">DEF_CODE</code>)"
           ],
           [
             "الخزانة نفسها",
-            "لم يتأثر العدد بالرمز",
+            "الرقم لم يتأثر بالكود",
             "15"
           ],
           [
             "<code dir=\"ltr\">new Locker(15, 3, 1, 10000)</code>",
-            "الرمز — ملاصق أعلى النطاق",
+            "الكود — ملاصق للنطاق من أعلى",
             "1234"
           ],
           [
-            "<code dir=\"ltr\">setCode(1000)</code>، على الخزانة من الفحص 1",
-            "الرمز",
+            "<code dir=\"ltr\">setCode(1000)</code>، على خزانة الفحص 1",
+            "الكود",
             "1000"
           ],
           [
             "<code dir=\"ltr\">setCode(9999)</code>",
-            "الرمز",
+            "الكود",
             "9999"
           ],
           [
             "<code dir=\"ltr\">setCode(999)</code>",
-            "لم يتغير الرمز",
+            "الكود لم يتغير",
             "9999"
           ],
           [
             "<code dir=\"ltr\">setCode(10000)</code>",
-            "لم يتغير الرمز",
+            "الكود لم يتغير",
             "9999"
           ]
         ]
@@ -244,11 +244,11 @@
     "Rental": {
       "hash": "9991efbdc0e1b370",
       "title": "تأجير معدات — فحوصات",
-      "represents": "فئة <code dir=\"ltr\">Rental</code> تمثل تأجير غرض لعدة أيام.",
-      "desc": "فئة <code dir=\"ltr\">Rental</code> من الفصل السابق: لكل تأجير اسم غرض، وتاريخ بدء (كائن من الفئة <code dir=\"ltr\">CalDate</code>) وعدد أيام. العملية البنائية التي تستقبل تاريخًا، <code dir=\"ltr\">getStart</code> و<code dir=\"ltr\">setStart</code> تعملان باستخدام نسخ من التاريخ، و<code dir=\"ltr\">getReturnDate</code> تُرجع تاريخ الإرجاع.",
+      "represents": "الفئة <code dir=\"ltr\">Rental</code> تمثل تأجير قطعة لعدة أيام.",
+      "desc": "الفئة <code dir=\"ltr\">Rental</code> من الفصل السابق: لكل تأجير اسم قطعة، وتاريخ بدء (كائن من الفئة <code dir=\"ltr\">CalDate</code>) وعدد أيام. العملية البنائية التي تستقبل تاريخًا، وكذلك <code dir=\"ltr\">getStart</code> و<code dir=\"ltr\">setStart</code>، تعمل مع نسخ من التاريخ، و<code dir=\"ltr\">getReturnDate</code> تُرجع تاريخ الإرجاع.",
       "reqs": [
-        "فئة <code dir=\"ltr\">Rental</code> معطاة وصحيحة، والإصدارات المحمّلة من <code dir=\"ltr\">assertEquals</code> في <code dir=\"ltr\">RentalTester</code> جاهزة.",
-        "افحصوا هذه المكونات فقط: العملية البنائية <code dir=\"ltr\">Rental(String, CalDate, int)</code>، <code dir=\"ltr\">getStart</code>، <code dir=\"ltr\">setStart</code> و<code dir=\"ltr\">getReturnDate</code>. اكتبوا في <code dir=\"ltr\">main</code> فحصًا لكل سطر في جدول الفحوصات، حسب الترتيب. الفحص الأول مكتوب بالفعل.",
+        "الفئة <code dir=\"ltr\">Rental</code> معطاة وصحيحة، والتحميلات الزائدة لـ <code dir=\"ltr\">assertEquals</code> في <code dir=\"ltr\">RentalTester</code> جاهزة.",
+        "افحصوا هذه المكوّنات فقط: العملية البنائية <code dir=\"ltr\">Rental(String, CalDate, int)</code>، <code dir=\"ltr\">getStart</code>، <code dir=\"ltr\">setStart</code> و<code dir=\"ltr\">getReturnDate</code>. اكتبوا في <code dir=\"ltr\">main</code> فحصًا لكل صف في جدول الفحوصات، بالترتيب. الفحص الأول مكتوب بالفعل.",
         "في فحص <code dir=\"ltr\">aliasing</code> غيّروا الكائن من الخارج، وافحصوا أن التاريخ في التأجير لم يتغير."
       ],
       "table": {
@@ -266,22 +266,22 @@
           [
             "<code dir=\"ltr\">aliasing</code> في العملية البنائية",
             "<code dir=\"ltr\">d.setDay(20)</code>",
-            "تاريخ البدء يبقى <code dir=\"ltr\">10/03/2027</code>"
+            "يبقى تاريخ البدء <code dir=\"ltr\">10/03/2027</code>"
           ],
           [
             "<code dir=\"ltr\">aliasing</code> في <code dir=\"ltr\">getStart</code>",
             "<code dir=\"ltr\">s = r1.getStart()</code>، ثم <code dir=\"ltr\">s.setMonth(7)</code>",
-            "الشهر في التأجير يبقى 3"
+            "يبقى الشهر في التأجير 3"
           ],
           [
             "<code dir=\"ltr\">setStart</code>",
             "<code dir=\"ltr\">setStart</code> مع <code dir=\"ltr\">nd</code> = <code dir=\"ltr\">01/04/2027</code>",
-            "تاريخ البدء هو <code dir=\"ltr\">01/04/2027</code>"
+            "تاريخ البدء <code dir=\"ltr\">01/04/2027</code>"
           ],
           [
             "<code dir=\"ltr\">aliasing</code> في <code dir=\"ltr\">setStart</code>",
             "<code dir=\"ltr\">nd.setYear(2030)</code>",
-            "السنة في التأجير تبقى 2027"
+            "تبقى السنة في التأجير 2027"
           ],
           [
             "تاريخ الإرجاع",
@@ -295,9 +295,9 @@
       "hash": "bff4ee6ec5bfbe6f",
       "title": "شارة إصدار",
       "represents": "الفئة <code dir=\"ltr\">Badge</code> تمثل شارة إصدار لتطبيق.",
-      "desc": "للشارة اسم تطبيق وإصدار (كائن من الفئة <code dir=\"ltr\">Version</code>). <code dir=\"ltr\">equals</code> تُرجع <code dir=\"ltr\">true</code> عندما تكون الأسماء والإصدارات متساوية. <code dir=\"ltr\">newerThan</code> تُرجع <code dir=\"ltr\">true</code> عندما يكون إصدار الشارة الحالي أحدث.",
+      "desc": "للشارة اسم تطبيق وإصدار (كائن من الفئة <code dir=\"ltr\">Version</code>). <code dir=\"ltr\">equals</code> تُرجع <code dir=\"ltr\">true</code> عندما يتساوى الاسمان ويتساوى الإصداران. <code dir=\"ltr\">newerThan</code> تُرجع <code dir=\"ltr\">true</code> عندما يكون إصدار الشارة الحالية أحدث.",
       "reqs": [
-        "الفئة <code dir=\"ltr\">Badge</code> معطاة وصحيحة، والعملية <code dir=\"ltr\">assertEquals</code> في <code dir=\"ltr\">BadgeTester</code> جاهزة. في بداية <code dir=\"ltr\">main</code>، بُنيت بالفعل شارتان متماثلتان، <code dir=\"ltr\">b1</code> و<code dir=\"ltr\">b2</code>. يُنشأ اسم <code dir=\"ltr\">b2</code> أثناء تشغيل البرنامج.",
+        "الفئة <code dir=\"ltr\">Badge</code> معطاة وصحيحة، و<code dir=\"ltr\">assertEquals</code> في <code dir=\"ltr\">BadgeTester</code> جاهزة. في بداية <code dir=\"ltr\">main</code> بُنيت بالفعل شارتان متماثلتان، <code dir=\"ltr\">b1</code> و<code dir=\"ltr\">b2</code>. اسم <code dir=\"ltr\">b2</code> بُني أثناء التشغيل.",
         "اكتبوا فحصًا لكل صف في جدول الفحوصات، بالترتيب: العمليتان، نتيجة <code dir=\"ltr\">true</code> ونتيجة <code dir=\"ltr\">false</code>، فرق في كل صفة على حدة، واتجاها العلاقة."
       ],
       "table": {
@@ -309,7 +309,7 @@
         "rows": [
           [
             "شارتان متماثلتان",
-            "<code dir=\"ltr\">b1.equals(b2)</code> — <code dir=\"ltr\">b2</code> متماثلة، واسمها يُنشأ أثناء تشغيل البرنامج",
+            "<code dir=\"ltr\">b1.equals(b2)</code> — <code dir=\"ltr\">b2</code> مماثلة، واسمها بُني أثناء التشغيل",
             "<code dir=\"ltr\">true</code>"
           ],
           [
@@ -318,17 +318,17 @@
             "<code dir=\"ltr\">false</code>"
           ],
           [
-            "<code dir=\"ltr\">major</code> آخر",
+            "<code dir=\"ltr\">major</code> مختلف",
             "<code dir=\"ltr\">b1.equals(new Badge(\"Notes\", 3, 4, 1))</code>",
             "<code dir=\"ltr\">false</code>"
           ],
           [
-            "<code dir=\"ltr\">minor</code> آخر",
+            "<code dir=\"ltr\">minor</code> مختلف",
             "<code dir=\"ltr\">b1.equals(new Badge(\"Notes\", 2, 5, 1))</code>",
             "<code dir=\"ltr\">false</code>"
           ],
           [
-            "<code dir=\"ltr\">patch</code> آخر",
+            "<code dir=\"ltr\">patch</code> مختلف",
             "<code dir=\"ltr\">b1.equals(new Badge(\"Notes\", 2, 4, 2))</code>",
             "<code dir=\"ltr\">false</code>"
           ],
@@ -343,12 +343,12 @@
             "<code dir=\"ltr\">false</code>"
           ],
           [
-            "<code dir=\"ltr\">newerThan</code> — إصدارات متساوية",
+            "<code dir=\"ltr\">newerThan</code> — إصداران متساويان",
             "<code dir=\"ltr\">b1.newerThan(b2)</code>",
             "<code dir=\"ltr\">false</code>"
           ],
           [
-            "<code dir=\"ltr\">newerThan</code> — فقط <code dir=\"ltr\">patch</code> أكبر",
+            "<code dir=\"ltr\">newerThan</code> — <code dir=\"ltr\">patch</code> فقط أكبر",
             "<code dir=\"ltr\">b4</code> = <code dir=\"ltr\">Notes 2.4.2</code>, <code dir=\"ltr\">b4.newerThan(b1)</code>",
             "<code dir=\"ltr\">true</code>"
           ]
@@ -357,12 +357,12 @@
     },
     "Tent": {
       "hash": "bd5a1077aa10a8f7",
-      "title": "الخيمة — تصحيح برنامج الفحوصات",
+      "title": "خيمة — تصحيح برنامج فحوصات",
       "represents": "الفئة <code dir=\"ltr\">Tent</code> تمثل خيمة في مخيم.",
-      "desc": "للخيمة مكان (كائن من الفئة <code dir=\"ltr\">Point</code>) وعدد أسرّة بين <code dir=\"ltr\">MIN_BEDS</code> (1) و<code dir=\"ltr\">MAX_BEDS</code> (8). عدد أسرّة غير صالح يُستبدل بـ<code dir=\"ltr\">DEF_BEDS</code> (2). <code dir=\"ltr\">moveTo</code> تُرجع خيمة جديدة في مكان آخر، بعدد الأسرّة نفسه، ولا تتغير الخيمة الأصلية.",
+      "desc": "للخيمة مكان (كائن من الفئة <code dir=\"ltr\">Point</code>) وعدد أسرّة بين <code dir=\"ltr\">MIN_BEDS</code> (1) و<code dir=\"ltr\">MAX_BEDS</code> (8). عدد أسرّة غير صالح يُستبدل بـ <code dir=\"ltr\">DEF_BEDS</code> (2). <code dir=\"ltr\">moveTo</code> تُرجع خيمة جديدة في مكان آخر، بعدد الأسرّة نفسه، ولا تتغير الخيمة الأصلية.",
       "reqs": [
-        "الفئة <code dir=\"ltr\">Tent</code> معطاة وصحيحة، والأخطاء موجودة في برنامج الفحوصات <code dir=\"ltr\">TentTester</code>: شغلوه، واعرفوا لماذا توجد سطور تنتهي بـ<code dir=\"ltr\">Error</code> رغم أن الفئة صحيحة.",
-        "صححوا برنامج الفحوصات، من دون إضافة فحوصات ومن دون حذفها. انتبهوا: حتى بعد أن تنتهي جميع السطور بـ<code dir=\"ltr\">pass</code>، قد لا يفحص فحص ما هو مكتوب في رسالته. اقرأوا كل فحص."
+        "الفئة <code dir=\"ltr\">Tent</code> معطاة وصحيحة، والأخطاء موجودة في برنامج الفحوصات <code dir=\"ltr\">TentTester</code>: شغّلوه، وجدوا لماذا توجد أسطر تنتهي بـ <code dir=\"ltr\">Error</code> مع أن الفئة صحيحة.",
+        "صحّحوا برنامج الفحوصات، من دون إضافة فحوصات ومن دون حذف فحوصات. انتبهوا: حتى بعد أن تنتهي جميع الأسطر بـ <code dir=\"ltr\">pass</code>، من الممكن أن فحصًا ما لا يفحص ما هو مكتوب في رسالته. اقرؤوا كل فحص."
       ]
     }
   }
