@@ -134,7 +134,7 @@ def check(ex):
     bad += not ok
     print("1. reference on the correct class: %s (%d lines)%s" % ("OK" if ok else "FAIL", len(ref),
                                                                  "" if out is not None else "\n" + err))
-    for i, x in enumerate(ref, 1):
+    for i, x in enumerate(ref):
         print("   %s%s" % ("*" if i in ex.get("shown", []) else " ", x))
 
     start_path = os.path.join(src, "start", cls + "Tester.java")
